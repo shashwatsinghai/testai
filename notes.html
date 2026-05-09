@@ -1,920 +1,337 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="google-adsense-account" content="ca-pub-7620622498248402">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Notes Scanner — BachelorPulse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --bg:#080d17; --card:#131f30;
-    --border:rgba(99,179,255,0.12);
-    --accent:#3b82f6; --accent2:#f59e0b;
-    --green:#10b981; --red:#ef4444;
-    --text:#e2eaf4; --muted:#6b7f99;
-    --radius:18px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh; overflow-x: hidden;
-  }
-  body::before {
-    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 50% at 10% 20%, rgba(59,130,246,.08) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(245,158,11,.06) 0%, transparent 60%);
-  }
+// ═══════════════════════════════════════════════════════════
+//  BachelorPulse Notes Backend — Cloudflare Workers (v6)
+//  - Gemini returns plain text + corrections list
+//  - Frontend handles bold formatting
+//  - Much more accurate
+// ═══════════════════════════════════════════════════════════
 
-  /* Topbar */
-  .topbar {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(8,13,23,.85); backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 20px; height: 56px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .topbar-brand {
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
-    background: linear-gradient(90deg, #3b82f6, #f59e0b);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .topbar-back {
-    display: flex; align-items: center; gap: 6px;
-    font-size: .82rem; color: var(--muted); text-decoration: none;
-    background: rgba(255,255,255,.04); border: 1px solid var(--border);
-    border-radius: 999px; padding: 5px 14px; transition: all .2s;
-  }
-  .topbar-back:hover { color: var(--text); background: rgba(255,255,255,.08); }
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin':  '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
 
-  .wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 28px 16px 80px; }
-
-  /* Hero */
-  .hero { text-align: center; margin-bottom: 32px; }
-  .hero-icon { font-size: 2.8rem; margin-bottom: 10px; display: block; animation: float 3s ease-in-out infinite; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .hero h1 {
-    font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800;
-    line-height: 1.2; margin-bottom: 8px;
-  }
-  .hero p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
-
-  /* Steps */
-  .steps-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
-  .step-pill {
-    display: flex; align-items: center; gap: 5px;
-    font-size: .72rem; font-weight: 600;
-    background: rgba(255,255,255,.04); border: 1px solid var(--border);
-    border-radius: 999px; padding: 5px 12px;
-    color: var(--muted); transition: all .3s;
-  }
-  .step-pill.active { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.4); color: #93c5fd; }
-  .step-pill.done { background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.3); color: #6ee7b7; }
-
-  /* Card */
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
-  }
-  .card-title {
-    font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700;
-    color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
-    margin-bottom: 16px;
-  }
-
-  /* Upload */
-  .upload-zone {
-    border: 2px dashed rgba(99,179,255,.2); border-radius: 14px;
-    padding: 36px 20px; text-align: center; cursor: pointer;
-    transition: all .25s; background: rgba(255,255,255,.02);
-    position: relative; overflow: hidden;
-  }
-  .upload-zone:hover, .upload-zone.dragover { border-color: rgba(59,130,246,.5); background: rgba(59,130,246,.05); }
-  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-  .upload-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
-  .upload-text { font-size: .9rem; color: var(--text); font-weight: 500; }
-  .upload-sub  { font-size: .75rem; color: var(--muted); margin-top: 4px; }
-
-  .or-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--muted); font-size: .78rem; }
-  .or-divider::before, .or-divider::after { content:''; flex:1; height:1px; background: var(--border); }
-
-  /* Camera */
-  .camera-btn {
-    width: 100%; padding: 14px;
-    background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.25);
-    border-radius: 12px; color: #fbbf24;
-    font-family: 'DM Sans', sans-serif; font-size: .92rem; font-weight: 600;
-    cursor: pointer; transition: all .2s;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    position: relative; overflow: hidden;
-  }
-  .camera-btn:hover { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.45); transform: translateY(-1px); }
-  .camera-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-
-  /* Webcam modal */
-  .webcam-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .webcam-overlay.open { display: flex; }
-  .webcam-box {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 22px; width: 100%; max-width: 760px; overflow: hidden;
-    animation: popIn .3s cubic-bezier(.34,1.56,.64,1) both;
-  }
-  @keyframes popIn { from { transform: scale(.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
-  .webcam-header {
-    padding: 16px 20px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
-  }
-  .webcam-close {
-    background: none; border: none; color: var(--muted);
-    font-size: 1.5rem; cursor: pointer; padding: 4px 10px; border-radius: 6px;
-    transition: all .2s;
-  }
-  .webcam-close:hover { color: var(--text); background: rgba(255,255,255,.05); }
-  #webcamFeed { width: 100%; display: block; background: #000; max-height: 70vh; object-fit: contain; }
-  .webcam-footer { padding: 14px 20px; display: flex; gap: 10px; background: rgba(0,0,0,.2); }
-  .snap-btn {
-    flex: 1; padding: 14px;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    border: none; border-radius: 12px; color: #fff;
-    font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 700;
-    cursor: pointer; transition: all .2s;
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-  }
-  .snap-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,.4); }
-  .cancel-btn {
-    padding: 14px 24px; background: rgba(255,255,255,.05);
-    border: 1px solid var(--border); border-radius: 12px;
-    color: var(--muted); font-family: 'DM Sans', sans-serif;
-    font-size: .9rem; cursor: pointer; transition: all .2s;
-  }
-  .cancel-btn:hover { color: var(--text); background: rgba(255,255,255,.1); }
-  #snapCanvas { display: none; }
-
-  /* Preview */
-  #previewWrap { display: none; }
-  .preview-img {
-    width: 100%; border-radius: 12px; border: 1px solid var(--border);
-    display: block; margin-bottom: 14px; max-height: 320px;
-    object-fit: contain; background: #000;
-  }
-  .preview-actions { display: flex; gap: 10px; }
-
-  /* Buttons */
-  .btn {
-    padding: 12px 20px; border: none; border-radius: 12px;
-    font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
-    cursor: pointer; transition: all .2s;
-    display: flex; align-items: center; gap: 7px; justify-content: center;
-  }
-  .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; flex: 1; }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,.4); }
-  .btn-ghost { background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--muted); }
-  .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,.1); }
-  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; flex: 1; }
-  .btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.35); }
-  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-  .btn-amber:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,158,11,.35); }
-
-  /* Loading */
-  #loadingCard { display: none; }
-  .loading-inner { text-align: center; padding: 12px 0; }
-  .loading-dots { display: flex; gap: 7px; justify-content: center; margin-bottom: 14px; }
-  .loading-dots span {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1.2s ease-in-out infinite;
-  }
-  .loading-dots span:nth-child(2) { animation-delay: .2s; background: var(--accent2); }
-  .loading-dots span:nth-child(3) { animation-delay: .4s; background: var(--green); }
-  @keyframes pulse { 0%,100% { transform: scale(.7); opacity: .4; } 50% { transform: scale(1.2); opacity: 1; } }
-  .loading-text { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .loading-sub { font-size: .8rem; color: var(--muted); }
-  .loading-bar-wrap { height: 4px; background: rgba(255,255,255,.06); border-radius: 999px; margin-top: 16px; overflow: hidden; }
-  .loading-bar-fill {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, #3b82f6, #f59e0b, #10b981);
-    border-radius: 999px; transition: width .4s ease;
-  }
-
-  /* Result */
-  #resultCard { display: none; }
-  .notes-output {
-    background: rgba(255,255,255,.03); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px;
-    font-size: .9rem; line-height: 1.85; color: var(--text);
-    white-space: pre-wrap; word-break: break-word;
-    min-height: 120px; outline: none; resize: vertical; width: 100%;
-    font-family: 'DM Sans', sans-serif; transition: border-color .2s;
-  }
-  .notes-output:focus { border-color: rgba(59,130,246,.4); background: rgba(59,130,246,.03); }
-  /* Bold corrections in notes */
-  .notes-output b, .notes-output strong {
-    color: #fbbf24; font-weight: 700;
-    background: rgba(245,158,11,.12);
-    padding: 1px 5px; border-radius: 4px;
-    border-bottom: 1.5px solid rgba(245,158,11,.5);
-  }
-
-  .edit-hint {
-    font-size: .72rem; color: var(--muted);
-    display: flex; align-items: center; gap: 5px; margin-bottom: 8px;
-  }
-  .edit-hint span {
-    background: rgba(255,255,255,.06);
-    border-radius: 5px; padding: 1px 6px; font-size: .68rem;
-  }
-
-  /* ── CORRECTIONS LIST (NEW!) ── */
-  .corrections-box {
-    margin-top: 16px;
-    background: rgba(245,158,11,.05);
-    border: 1px solid rgba(245,158,11,.2);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: none;
-  }
-  .corrections-box.show { display: block; animation: slideDown .35s ease both; }
-  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-  .corrections-header {
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 12px;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem;
-    color: #fbbf24;
-  }
-  .corrections-count {
-    background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.4);
-    color: #fbbf24; font-size: .68rem;
-    padding: 2px 8px; border-radius: 999px;
-    font-weight: 700; margin-left: auto;
-  }
-  .correction-item {
-    display: flex; align-items: center; gap: 8px;
-    padding: 7px 0;
-    font-size: .82rem;
-    border-bottom: 1px solid rgba(255,255,255,.05);
-  }
-  .correction-item:last-child { border-bottom: none; }
-  .correction-wrong {
-    color: #fca5a5; text-decoration: line-through;
-    font-weight: 500;
-    background: rgba(239,68,68,.08);
-    padding: 2px 7px; border-radius: 5px;
-  }
-  .correction-arrow { color: var(--muted); font-size: .9rem; }
-  .correction-right {
-    color: #6ee7b7; font-weight: 700;
-    background: rgba(16,185,129,.1);
-    padding: 2px 7px; border-radius: 5px;
-  }
-  .no-corrections {
-    text-align: center; padding: 14px 0;
-    color: #6ee7b7; font-size: .85rem; font-weight: 600;
-  }
-
-  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-
-  /* Quiz */
-  #pollCard { display: none; }
-  .poll-loading { text-align: center; padding: 20px 0; display: none; }
-  .poll-counter {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 14px; font-size: .78rem;
-  }
-  .poll-counter-num {
-    background: rgba(59,130,246,.12);
-    border: 1px solid rgba(59,130,246,.3);
-    color: #93c5fd; font-weight: 700;
-    padding: 4px 12px; border-radius: 999px;
-    font-family: 'Syne', sans-serif; font-size: .75rem;
-  }
-  .poll-counter-progress {
-    flex: 1; margin: 0 12px; height: 4px;
-    background: rgba(255,255,255,.06); border-radius: 999px; overflow: hidden;
-  }
-  .poll-counter-fill {
-    height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981);
-    border-radius: 999px; transition: width .4s ease;
-  }
-  .poll-question {
-    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
-    color: var(--text); margin-bottom: 16px; line-height: 1.4;
-  }
-  .poll-options { display: flex; flex-direction: column; gap: 9px; }
-  .poll-opt {
-    padding: 12px 16px; background: rgba(255,255,255,.04);
-    border: 1.5px solid var(--border); border-radius: 11px;
-    cursor: pointer; transition: all .18s;
-    display: flex; align-items: center; gap: 10px;
-    font-size: .88rem; position: relative; overflow: hidden;
-  }
-  .poll-opt:hover { background: rgba(59,130,246,.08); border-color: rgba(59,130,246,.3); }
-  .poll-opt.correct { background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.45); color: #6ee7b7; }
-  .poll-opt.wrong { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.3); color: #fca5a5; }
-  .poll-opt-label {
-    width: 26px; height: 26px; border-radius: 50%;
-    background: rgba(255,255,255,.07); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: .72rem; font-weight: 700; flex-shrink: 0;
-    font-family: 'Syne', sans-serif;
-  }
-  .poll-opt.correct .poll-opt-label { background: rgba(16,185,129,.2); border-color: #10b981; color: #10b981; }
-  .poll-opt.wrong .poll-opt-label { background: rgba(239,68,68,.2); border-color: #ef4444; color: #ef4444; }
-  .poll-feedback {
-    margin-top: 14px; padding: 12px 16px;
-    border-radius: 11px; font-size: .85rem; font-weight: 600;
-    display: none;
-  }
-  .poll-feedback.show { display: block; }
-  .poll-feedback.ok { background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); color: #6ee7b7; }
-  .poll-feedback.err { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.25); color: #fca5a5; }
-  .poll-explanation {
-    margin-top: 10px; padding: 10px 14px;
-    background: rgba(245,158,11,.06);
-    border: 1px solid rgba(245,158,11,.2);
-    border-radius: 10px; font-size: .8rem; color: #fbbf24;
-    line-height: 1.5; display: none;
-  }
-  .poll-explanation.show { display: block; }
-  .poll-actions { margin-top: 14px; display: flex; gap: 10px; }
-  .poll-next-btn, .poll-finish-btn {
-    flex: 1; padding: 12px; border: none; border-radius: 11px;
-    color: #fff; font-family: 'DM Sans', sans-serif;
-    font-size: .9rem; font-weight: 700;
-    cursor: pointer; transition: all .2s;
-    display: none; align-items: center; justify-content: center; gap: 6px;
-  }
-  .poll-next-btn { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-  .poll-next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,.4); }
-  .poll-finish-btn { background: linear-gradient(135deg, #10b981, #059669); }
-  .poll-finish-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.4); }
-  .poll-next-btn.show, .poll-finish-btn.show { display: flex; }
-
-  .poll-result { text-align: center; padding: 16px 0; display: none; }
-  .poll-result.show { display: block; }
-  .poll-result-emoji { font-size: 3rem; margin-bottom: 8px; }
-  .poll-result-title {
-    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .poll-result-score { font-size: .92rem; color: var(--muted); margin-bottom: 16px; }
-
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.35);
-    color: #fca5a5; font-size: .85rem; font-weight: 600;
-    padding: 12px 20px; border-radius: 999px;
-    transition: transform .3s ease; z-index: 999;
-    white-space: nowrap; max-width: 90vw;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.green { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.3); color: #6ee7b7; }
-
-  .copy-flash {
-    position: fixed; top: 70px; right: 16px;
-    background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.3);
-    color: #6ee7b7; font-size: .8rem; font-weight: 600;
-    padding: 8px 16px; border-radius: 999px; z-index: 999;
-    opacity: 0; transition: opacity .25s; pointer-events: none;
-  }
-  .copy-flash.show { opacity: 1; }
-
-  @media(max-width:480px) {
-    .hero h1 { font-size: 1.4rem; }
-    .result-actions { flex-direction: column; }
-    .preview-actions { flex-direction: column; }
-  }
-</style>
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7620622498248402" crossorigin="anonymous"></script>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-brand">📚 BachelorPulse</div>
-  <a href="index.html" class="topbar-back">← Back to Home</a>
-</header>
-
-<div class="toast" id="toast"></div>
-<div class="copy-flash" id="copyFlash">✅ Copied!</div>
-
-<!-- Webcam Modal -->
-<div class="webcam-overlay" id="webcamModal">
-  <div class="webcam-box">
-    <div class="webcam-header">
-      <span>📸 Camera</span>
-      <button class="webcam-close" onclick="closeWebcam()">×</button>
-    </div>
-    <video id="webcamFeed" autoplay playsinline muted></video>
-    <canvas id="snapCanvas"></canvas>
-    <div class="webcam-footer">
-      <button class="snap-btn" onclick="snapPhoto()">📷 Capture Photo</button>
-      <button class="cancel-btn" onclick="closeWebcam()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<main class="wrap">
-
-  <div class="hero">
-    <span class="hero-icon">📝</span>
-    <h1>Smart Notes Scanner</h1>
-    <p>Upload or capture your notes — get clean text with mistakes highlighted!<br>Hindi & English both supported! 🇮🇳</p>
-  </div>
-
-  <div class="steps-row">
-    <div class="step-pill active" id="step1">1 · Upload Image</div>
-    <div class="step-pill" id="step2">2 · Extract & Fix</div>
-    <div class="step-pill" id="step3">3 · Quiz Yourself</div>
-  </div>
-
-  <!-- Upload -->
-  <div class="card" id="uploadCard">
-    <div class="card-title">📁 Step 1 — Choose your notes image</div>
-
-    <div class="upload-zone" id="uploadZone">
-      <input type="file" id="fileInput" accept="image/*,.pdf" onchange="handleFile(event)"/>
-      <span class="upload-icon">🖼️</span>
-      <div class="upload-text">Tap to upload image or PDF</div>
-      <div class="upload-sub">JPG, PNG, WEBP, PDF — max 10MB</div>
-    </div>
-
-    <div class="or-divider">or</div>
-
-    <button class="camera-btn" id="cameraBtn" onclick="handleCameraClick()">
-      📷 <span id="cameraBtnText">Open Camera</span>
-      <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" onchange="handleFile(event)" style="display:none;"/>
-    </button>
-
-    <div id="previewWrap" style="margin-top:18px;">
-      <img id="previewImg" class="preview-img" alt="Preview"/>
-      <div class="preview-actions">
-        <button class="btn btn-primary" onclick="processImage()">✨ Extract & Fix Notes</button>
-        <button class="btn btn-ghost" onclick="resetAll()">🔄 Change</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Loading -->
-  <div class="card" id="loadingCard">
-    <div class="loading-inner">
-      <div class="loading-dots"><span></span><span></span><span></span></div>
-      <div class="loading-text" id="loadingText">Extracting your notes…</div>
-      <div class="loading-sub" id="loadingSub">Gemini Vision is reading your image ✨</div>
-      <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadingBar"></div></div>
-    </div>
-  </div>
-
-  <!-- Result -->
-  <div class="card" id="resultCard">
-    <div class="card-title">✅ Step 2 — Your cleaned notes</div>
-    <div class="edit-hint">✏️ <span>Bold</span> highlights mean we fixed those — tap to edit any text</div>
-    <div class="notes-output" id="notesOutput" contenteditable="true" spellcheck="true"></div>
-
-    <!-- Corrections box (auto-shown after processing) -->
-    <div class="corrections-box" id="correctionsBox">
-      <div class="corrections-header">
-        ✏️ Mistakes Fixed
-        <span class="corrections-count" id="correctionsCount">0</span>
-      </div>
-      <div id="correctionsList"></div>
-    </div>
-
-    <div class="result-actions">
-      <button class="btn btn-green" onclick="openPollSection()">🎯 Generate Quiz</button>
-      <button class="btn btn-ghost" onclick="copyNotes()">📋 Copy</button>
-      <button class="btn btn-ghost" onclick="resetAll()">🔄 Start Over</button>
-    </div>
-  </div>
-
-  <!-- Poll -->
-  <div class="card" id="pollCard">
-    <div class="card-title">🧠 Step 3 — Quiz yourself</div>
-
-    <div class="poll-loading" id="pollLoading">
-      <div class="loading-dots" style="margin-bottom:10px;"><span></span><span></span><span></span></div>
-      <div class="loading-text" style="font-size:.9rem;">Generating smart questions…</div>
-      <div class="loading-sub">Analyzing your notes 🧠</div>
-    </div>
-
-    <div id="pollContent" style="display:none;">
-      <div class="poll-counter">
-        <span class="poll-counter-num" id="pollCounterNum">Q 1 / 5</span>
-        <div class="poll-counter-progress"><div class="poll-counter-fill" id="pollCounterFill" style="width:20%"></div></div>
-        <span style="font-size:.72rem; color:var(--muted);" id="pollScore">Score: 0</span>
-      </div>
-      <div class="poll-question" id="pollQuestion"></div>
-      <div class="poll-options" id="pollOptions"></div>
-      <div class="poll-feedback" id="pollFeedback"></div>
-      <div class="poll-explanation" id="pollExplanation"></div>
-      <div class="poll-actions">
-        <button class="poll-next-btn" id="pollNextBtn" onclick="nextQuestion()">Next Question →</button>
-        <button class="poll-finish-btn" id="pollFinishBtn" onclick="finishQuiz()">🏁 See Results</button>
-      </div>
-    </div>
-
-    <div class="poll-result" id="pollResult">
-      <div class="poll-result-emoji" id="pollResultEmoji">🎉</div>
-      <div class="poll-result-title" id="pollResultTitle">Great Job!</div>
-      <div class="poll-result-score" id="pollResultScore">You scored 4 / 5</div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-        <button class="btn btn-primary" onclick="restartQuiz()" style="flex:0; padding:10px 20px;">🔄 Retry</button>
-        <button class="btn btn-ghost" onclick="resetAll()" style="flex:0; padding:10px 20px;">🏠 Start Over</button>
-      </div>
-    </div>
-
-    <div id="pollError" style="display:none; text-align:center; padding: 16px 0;">
-      <div style="font-size:2rem; margin-bottom:8px;">😕</div>
-      <div style="font-size:.88rem; color:var(--muted); margin-bottom:12px;">Failed to generate questions.</div>
-      <button class="btn btn-amber" style="margin:auto;" onclick="generatePoll()">🔄 Try Again</button>
-    </div>
-  </div>
-
-</main>
-
-<script>
-const BACKEND = 'https://backend.bachelorpulse.workers.dev';
-
-// Device detection
-const IS_MOBILE = /android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent);
-window.addEventListener('DOMContentLoaded', () => {
-  const txt = document.getElementById('cameraBtnText');
-  if (txt) txt.textContent = IS_MOBILE ? 'Open Camera' : 'Open Webcam';
-});
-
-// State
-let currentBase64 = null;
-let currentMime   = null;
-let stream        = null;
-let allQuestions  = [];
-let currentQIdx   = 0;
-let userScore     = 0;
-let questionAnswered = false;
-
-// Toast
-function showToast(msg, green = false) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast' + (green ? ' green' : '') + ' show';
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 3500);
-}
-
-function setStep(n) {
-  [1,2,3].forEach(i => {
-    const el = document.getElementById('step' + i);
-    el.classList.remove('active','done');
-    if (i < n)  el.classList.add('done');
-    if (i === n) el.classList.add('active');
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
   });
 }
 
-// Drag drop
-const zone = document.getElementById('uploadZone');
-zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-zone.addEventListener('drop', e => {
-  e.preventDefault(); zone.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file) loadFile(file);
-});
-
-function handleFile(e) {
-  const file = e.target.files[0];
-  if (file) loadFile(file);
-}
-
-function loadFile(file) {
-  const allowed = ['image/jpeg','image/png','image/webp','image/gif','application/pdf'];
-  if (!allowed.includes(file.type)) { showToast('⚠️ Only images and PDF are supported.'); return; }
-  if (file.size > 10 * 1024 * 1024) { showToast('⚠️ File too large. Max 10MB.'); return; }
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const dataUrl = ev.target.result;
-    currentBase64 = dataUrl.split(',')[1];
-    currentMime   = file.type === 'application/pdf' ? 'application/pdf' : file.type;
-    const prev = document.getElementById('previewImg');
-    if (file.type.startsWith('image/')) prev.src = dataUrl;
-    else prev.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="%236b7f99"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>';
-    document.getElementById('previewWrap').style.display = 'block';
-    setStep(1);
-  };
-  reader.readAsDataURL(file);
-}
-
-function handleCameraClick() {
-  if (IS_MOBILE) document.getElementById('mobileCameraInput').click();
-  else openWebcam();
-}
-
-async function openWebcam() {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } } });
-    document.getElementById('webcamFeed').srcObject = stream;
-    document.getElementById('webcamModal').classList.add('open');
-  } catch(err) {
-    showToast('📷 Camera access denied. Please allow camera permission.');
-  }
-}
-
-function closeWebcam() {
-  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-  document.getElementById('webcamModal').classList.remove('open');
-}
-
-function snapPhoto() {
-  const video = document.getElementById('webcamFeed');
-  const canvas = document.getElementById('snapCanvas');
-  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-  canvas.getContext('2d').drawImage(video, 0, 0);
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-  currentBase64 = dataUrl.split(',')[1];
-  currentMime = 'image/jpeg';
-  document.getElementById('previewImg').src = dataUrl;
-  document.getElementById('previewWrap').style.display = 'block';
-  closeWebcam();
-  setStep(1);
-}
-
-// ── Convert **bold** markdown to <b> tags ──
-function markdownBoldToHTML(text) {
-  // Escape HTML first to prevent injection
-  const div = document.createElement('div');
-  div.textContent = text;
-  const escaped = div.innerHTML;
-  // Then convert **text** to <b>text</b>
-  return escaped.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-}
-
-// ── Strip ** from text (for copy / quiz) ──
-function stripMarkdown(text) {
-  return text.replace(/\*\*/g, '');
-}
-
-// ── Render corrections list ──
-function renderCorrections(corrections) {
-  const box  = document.getElementById('correctionsBox');
-  const list = document.getElementById('correctionsList');
-  const cnt  = document.getElementById('correctionsCount');
-
-  if (!corrections || corrections.length === 0) {
-    list.innerHTML = '<div class="no-corrections">✨ No mistakes found — your notes are perfect!</div>';
-    cnt.textContent = '0';
-    box.classList.add('show');
-    return;
-  }
-
-  cnt.textContent = corrections.length;
-  list.innerHTML = corrections.map(c => `
-    <div class="correction-item">
-      <span class="correction-wrong">${escapeHTML(c.wrong)}</span>
-      <span class="correction-arrow">→</span>
-      <span class="correction-right">${escapeHTML(c.right)}</span>
-    </div>
-  `).join('');
-  box.classList.add('show');
-}
-
-function escapeHTML(s) {
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
-}
-
-// Process Image
-async function processImage() {
-  if (!currentBase64) { showToast('⚠️ Please select an image first.'); return; }
-
-  document.getElementById('uploadCard').style.display = 'none';
-  document.getElementById('resultCard').style.display = 'none';
-  document.getElementById('pollCard').style.display = 'none';
-  document.getElementById('correctionsBox').classList.remove('show');
-  document.getElementById('loadingCard').style.display = 'block';
-  setStep(2);
-
-  let pct = 0;
-  const bar = document.getElementById('loadingBar');
-  const barInterval = setInterval(() => {
-    pct = Math.min(pct + (Math.random() * 8), 88);
-    bar.style.width = pct + '%';
-  }, 300);
-
-  const msgs = [
-    ['Extracting your notes…', 'Gemini Vision is reading your image ✨'],
-    ['Fixing spelling & grammar…', 'Tracking every mistake 🔍'],
-    ['Almost ready…', 'Finalizing corrections 📋'],
-  ];
-  let mi = 0;
-  const msgInterval = setInterval(() => {
-    if (mi < msgs.length - 1) {
-      mi++;
-      document.getElementById('loadingText').textContent = msgs[mi][0];
-      document.getElementById('loadingSub').textContent  = msgs[mi][1];
-    }
-  }, 2200);
-
-  try {
-    const res = await fetch(`${BACKEND}/api/process-image`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: currentBase64, mimeType: currentMime })
-    });
-
-    clearInterval(barInterval);
-    clearInterval(msgInterval);
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Server error');
-    }
-
-    const data = await res.json();
-    bar.style.width = '100%';
-
-    setTimeout(() => {
-      document.getElementById('loadingCard').style.display = 'none';
-      document.getElementById('uploadCard').style.display  = 'block';
-      document.getElementById('resultCard').style.display  = 'block';
-      // Render with bold corrections
-      document.getElementById('notesOutput').innerHTML = markdownBoldToHTML(data.cleanedText);
-      // Render corrections list
-      renderCorrections(data.corrections || []);
-      window.scrollTo({ top: document.getElementById('resultCard').offsetTop - 20, behavior: 'smooth' });
-    }, 400);
-
-  } catch (err) {
-    clearInterval(barInterval);
-    clearInterval(msgInterval);
-    document.getElementById('loadingCard').style.display = 'none';
-    document.getElementById('uploadCard').style.display  = 'block';
-    showToast('❌ ' + (err.message || 'Image not clear, please retake.'));
-    setStep(1);
-  }
-}
-
-// Quiz
-function openPollSection() {
-  const pollCard = document.getElementById('pollCard');
-  pollCard.style.display = 'block';
-  setStep(3);
-  window.scrollTo({ top: pollCard.offsetTop - 20, behavior: 'smooth' });
-  generatePoll();
-}
-
-async function generatePoll() {
-  // Get text without bold markdown
-  const notes = stripMarkdown(document.getElementById('notesOutput').innerText.trim());
-  if (!notes || notes.length < 20) { showToast('⚠️ Notes are too short.'); return; }
-
-  document.getElementById('pollLoading').style.display = 'flex';
-  document.getElementById('pollContent').style.display = 'none';
-  document.getElementById('pollResult').style.display = 'none';
-  document.getElementById('pollResult').classList.remove('show');
-  document.getElementById('pollError').style.display = 'none';
-
-  try {
-    const res = await fetch(`${BACKEND}/api/generate-poll`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ notes })
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Failed to generate questions');
-    }
-    const data = await res.json();
-    if (!data.questions || !data.questions.length) throw new Error('No questions returned');
-
-    allQuestions = data.questions;
-    currentQIdx = 0; userScore = 0;
-    showQuestion(0);
-
-    document.getElementById('pollLoading').style.display = 'none';
-    document.getElementById('pollContent').style.display = 'block';
-  } catch (err) {
-    document.getElementById('pollLoading').style.display = 'none';
-    document.getElementById('pollError').style.display = 'block';
-    showToast('❌ ' + (err.message || 'Failed to generate questions, try again.'));
-  }
-}
-
-function showQuestion(idx) {
-  const q = allQuestions[idx];
-  const total = allQuestions.length;
-  document.getElementById('pollCounterNum').textContent = `Q ${idx+1} / ${total}`;
-  document.getElementById('pollCounterFill').style.width = `${((idx+1)/total)*100}%`;
-  document.getElementById('pollScore').textContent = `Score: ${userScore}`;
-  document.getElementById('pollQuestion').textContent = q.question;
-
-  const LABELS = ['A','B','C','D'];
-  const optsEl = document.getElementById('pollOptions');
-  optsEl.innerHTML = '';
-  questionAnswered = false;
-
-  q.options.forEach((opt, i) => {
-    const div = document.createElement('div');
-    div.className = 'poll-opt';
-    div.innerHTML = `<span class="poll-opt-label">${LABELS[i]}</span><span>${escapeHTML(opt)}</span>`;
-    div.onclick = () => {
-      if (questionAnswered) return;
-      questionAnswered = true;
-      const isCorrect = opt === q.correct_answer;
-      if (isCorrect) userScore++;
-      optsEl.querySelectorAll('.poll-opt').forEach((el, j) => {
-        if (q.options[j] === q.correct_answer) el.classList.add('correct');
-        else if (j === i && !isCorrect) el.classList.add('wrong');
-      });
-      const fb = document.getElementById('pollFeedback');
-      fb.className = 'poll-feedback show ' + (isCorrect ? 'ok' : 'err');
-      fb.textContent = isCorrect ? '🎉 Correct! Well done!' : `❌ Correct answer: ${q.correct_answer}`;
-      if (q.explanation) {
-        const ex = document.getElementById('pollExplanation');
-        ex.textContent = '💡 ' + q.explanation;
-        ex.classList.add('show');
-      }
-      document.getElementById('pollScore').textContent = `Score: ${userScore}`;
-      const isLast = (idx === total - 1);
-      document.getElementById('pollNextBtn').classList.toggle('show', !isLast);
-      document.getElementById('pollFinishBtn').classList.toggle('show', isLast);
+async function callGemini(apiKey, contents, useJsonMode = false) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+  const body = { contents };
+  if (useJsonMode) {
+    body.generationConfig = {
+      responseMimeType: 'application/json',
+      temperature: 0.3,  // Lower = more precise, less creative
     };
-    optsEl.appendChild(div);
-  });
-
-  document.getElementById('pollFeedback').className = 'poll-feedback';
-  document.getElementById('pollExplanation').className = 'poll-explanation';
-  document.getElementById('pollNextBtn').classList.remove('show');
-  document.getElementById('pollFinishBtn').classList.remove('show');
-}
-
-function nextQuestion() {
-  currentQIdx++;
-  if (currentQIdx < allQuestions.length) showQuestion(currentQIdx);
-}
-
-function finishQuiz() {
-  document.getElementById('pollContent').style.display = 'none';
-  document.getElementById('pollResult').classList.add('show');
-  document.getElementById('pollResult').style.display = 'block';
-  const total = allQuestions.length;
-  const pct = Math.round((userScore / total) * 100);
-  let emoji = '📚', title = 'Keep Practicing!';
-  if (pct === 100) { emoji = '🏆'; title = 'PERFECT SCORE! 🎉'; }
-  else if (pct >= 80) { emoji = '🌟'; title = 'Excellent Work!'; }
-  else if (pct >= 60) { emoji = '👏'; title = 'Good Job!'; }
-  else if (pct >= 40) { emoji = '💪'; title = 'Keep Learning!'; }
-  document.getElementById('pollResultEmoji').textContent = emoji;
-  document.getElementById('pollResultTitle').textContent = title;
-  document.getElementById('pollResultScore').textContent = `You scored ${userScore} / ${total} (${pct}%)`;
-}
-
-function restartQuiz() {
-  document.getElementById('pollResult').style.display = 'none';
-  document.getElementById('pollResult').classList.remove('show');
-  document.getElementById('pollContent').style.display = 'block';
-  currentQIdx = 0; userScore = 0;
-  showQuestion(0);
-}
-
-async function copyNotes() {
-  // Copy plain text without ** markdown or HTML
-  const text = stripMarkdown(document.getElementById('notesOutput').innerText);
-  try {
-    await navigator.clipboard.writeText(text);
-    const f = document.getElementById('copyFlash');
-    f.classList.add('show');
-    setTimeout(() => f.classList.remove('show'), 2000);
-  } catch {
-    showToast('⚠️ Could not copy. Please copy manually.');
   }
+  const res = await fetch(url, {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`Gemini error ${res.status}: ${err}`);
+  }
+  const data = await res.json();
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
 }
 
-function resetAll() {
-  currentBase64 = null; currentMime = null;
-  allQuestions = []; currentQIdx = 0; userScore = 0;
-  document.getElementById('fileInput').value = '';
-  document.getElementById('mobileCameraInput').value = '';
-  document.getElementById('previewWrap').style.display = 'none';
-  document.getElementById('previewImg').src = '';
-  document.getElementById('notesOutput').innerHTML = '';
-  document.getElementById('correctionsBox').classList.remove('show');
-  document.getElementById('uploadCard').style.display = 'block';
-  document.getElementById('loadingCard').style.display = 'none';
-  document.getElementById('resultCard').style.display = 'none';
-  document.getElementById('pollCard').style.display = 'none';
-  document.getElementById('loadingBar').style.width = '0%';
-  setStep(1);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function extractJSON(rawText) {
+  if (!rawText) return null;
+  let cleaned = rawText
+    .replace(/^```json\s*/gi, '')
+    .replace(/^```\s*/gi, '')
+    .replace(/```\s*$/gi, '')
+    .trim();
+  try { return JSON.parse(cleaned); } catch {}
+  const firstBracket = cleaned.indexOf('[');
+  const lastBracket  = cleaned.lastIndexOf(']');
+  if (firstBracket !== -1 && lastBracket > firstBracket) {
+    try { return JSON.parse(cleaned.slice(firstBracket, lastBracket + 1)); } catch {}
+  }
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace  = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    try { return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)); } catch {}
+  }
+  return null;
 }
-</script>
-</body>
-</html>
+
+export default {
+  async fetch(request, env) {
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url      = new URL(request.url);
+    const pathname = url.pathname;
+
+    if (request.method === 'GET' && pathname === '/') {
+      return json({ status: 'Server is running ✅', version: 'v6' });
+    }
+
+    // ── POST /api/process-image ───────────────────────────
+    if (request.method === 'POST' && pathname === '/api/process-image') {
+      try {
+        const { image, mimeType } = await request.json();
+
+        if (!image || !mimeType) {
+          return json({ error: 'Image data and mimeType are required.' }, 400);
+        }
+
+        const prompt = `You are a careful note-cleaning assistant for Indian school students (classes 6-10).
+
+Your job: Read the image, extract the text accurately, fix REAL mistakes only, and report what you fixed.
+
+═══════════════════════════════════════
+STEP 1: Extract text accurately
+═══════════════════════════════════════
+
+Read every word from the image carefully.
+Preserve original structure (paragraphs, line breaks, lists).
+
+═══════════════════════════════════════
+STEP 2: Fix ONLY genuine mistakes
+═══════════════════════════════════════
+
+Fix these types of mistakes when you find them:
+- Misspelled words: "recieve" → "receive"
+- Wrong grammar: "He go" → "He goes"
+- Missing capitals at sentence start: "the dog" → "The dog"
+- OCR-broken words: "scho ol" → "school"
+- Missing periods at end of sentences
+
+DO NOT fix things that are already correct.
+DO NOT change technical terms, names, formulas.
+DO NOT translate Hindi ↔ English.
+DO NOT rewrite sentences.
+
+═══════════════════════════════════════
+STEP 3: Return BOTH the clean text AND the list of corrections
+═══════════════════════════════════════
+
+Return STRICT JSON in this exact format:
+
+{
+  "cleaned_text": "the corrected text here, plain text, no bold markdown, no asterisks, just clean readable text with proper line breaks",
+  "corrections": [
+    {"wrong": "exact wrong word", "right": "corrected word"}
+  ]
+}
+
+═══════════════════════════════════════
+RULES FOR cleaned_text
+═══════════════════════════════════════
+
+- Plain text only (NO **asterisks**, NO bold markers)
+- Preserve line breaks with \\n
+- Keep paragraph structure
+- Already-correct words stay as-is
+
+═══════════════════════════════════════
+RULES FOR corrections array
+═══════════════════════════════════════
+
+- ONLY list ACTUAL mistakes you fixed
+- If text was already perfect, return EMPTY array: []
+- "wrong" = exact word as it appeared (with the error)
+- "right" = the corrected word
+- For grammar: include the phrase, not single word
+  - Example: {"wrong": "he go to school", "right": "he goes to school"}
+- Hindi corrections in Devanagari
+- Maximum 15 corrections, list most important
+
+═══════════════════════════════════════
+EXAMPLE 1 (text WITH mistakes)
+═══════════════════════════════════════
+
+Image text: "photosynthsis is process by which plant make food"
+
+Output:
+{
+  "cleaned_text": "Photosynthesis is the process by which plants make food.",
+  "corrections": [
+    {"wrong": "photosynthsis", "right": "Photosynthesis"},
+    {"wrong": "is process", "right": "is the process"},
+    {"wrong": "plant make", "right": "plants make"}
+  ]
+}
+
+═══════════════════════════════════════
+EXAMPLE 2 (text WITHOUT mistakes)
+═══════════════════════════════════════
+
+Image text: "Sugar / Sucrose = C12H22O11"
+
+Output:
+{
+  "cleaned_text": "Sugar / Sucrose = C12H22O11",
+  "corrections": []
+}
+
+═══════════════════════════════════════
+FINAL RULES
+═══════════════════════════════════════
+
+- Output VALID JSON only
+- No markdown code fences
+- No explanations
+- Be PRECISE — only flag real mistakes`;
+
+        const contents = [{
+          parts: [
+            { text: prompt },
+            { inline_data: { mime_type: mimeType, data: image } },
+          ],
+        }];
+
+        let rawText = await callGemini(env.GEMINI_API_KEY, contents, true);
+        let result  = extractJSON(rawText);
+
+        if (!result || !result.cleaned_text) {
+          rawText = await callGemini(env.GEMINI_API_KEY, contents, true);
+          result  = extractJSON(rawText);
+        }
+
+        if (!result || !result.cleaned_text) {
+          return json({ error: 'Image not clear, please retake.' }, 422);
+        }
+
+        // Clean any stray ** that might still be in output
+        const cleanedText = result.cleaned_text.replace(/\*\*/g, '').trim();
+        const corrections = Array.isArray(result.corrections) ? result.corrections : [];
+
+        // Validate corrections — filter out garbage
+        const validCorrections = corrections.filter(c =>
+          c &&
+          typeof c.wrong === 'string' &&
+          typeof c.right === 'string' &&
+          c.wrong.trim().length > 0 &&
+          c.right.trim().length > 0 &&
+          c.wrong !== c.right  // Skip if same
+        );
+
+        return json({
+          cleanedText: cleanedText,
+          corrections: validCorrections
+        });
+
+      } catch (err) {
+        console.error('process-image error:', err.message);
+        return json({ error: 'Image not clear, please retake.' }, 500);
+      }
+    }
+
+    // ── POST /api/generate-poll ───────────────────────────
+    if (request.method === 'POST' && pathname === '/api/generate-poll') {
+      try {
+        const { notes } = await request.json();
+
+        if (!notes || notes.trim().length < 20) {
+          return json({ error: 'Notes are too short to generate a question.' }, 400);
+        }
+
+        const cleanNotes = notes.replace(/\*\*/g, '');
+
+        const prompt = `You are an expert educational question generator for school students (classes 6–10).
+
+Your task: Generate FLEXIBLE number of high-quality MCQs (between 1 to 5) from the given notes.
+
+═══════════════════════════════════════
+QUESTION COUNT (FLEXIBLE)
+═══════════════════════════════════════
+- Very short notes (1-2 facts) → 1 question
+- Short notes (3-4 facts) → 2 questions
+- Medium notes (5-7 facts) → 3 questions
+- Long notes (8-10 facts) → 4 questions
+- Very long / detailed notes → 5 questions (MAX)
+
+═══════════════════════════════════════
+QUALITY RULES
+═══════════════════════════════════════
+- Mix memorization (facts) and understanding (reasoning)
+- Use ONLY information from the notes
+- Do NOT add external knowledge
+- Do NOT copy full sentences
+
+═══════════════════════════════════════
+OPTIONS RULES
+═══════════════════════════════════════
+- Exactly 4 options per question
+- Options similar in length
+- Only ONE correct answer
+- "correct_answer" must EXACTLY match one option
+
+═══════════════════════════════════════
+OUTPUT FORMAT (STRICT JSON ARRAY)
+═══════════════════════════════════════
+
+[
+  {
+    "question": "question text",
+    "options": ["option 1", "option 2", "option 3", "option 4"],
+    "correct_answer": "option 1",
+    "explanation": "1-line explanation from notes"
+  }
+]
+
+═══════════════════════════════════════
+NOTES TO ANALYZE
+═══════════════════════════════════════
+${cleanNotes}
+
+═══════════════════════════════════════
+FINAL RULES
+═══════════════════════════════════════
+- Output VALID JSON ARRAY only
+- No markdown, no code fences
+- Always wrap in [ ... ]`;
+
+        const contents = [{ parts: [{ text: prompt }] }];
+        let rawText = await callGemini(env.GEMINI_API_KEY, contents, true);
+        let pollData = extractJSON(rawText);
+
+        if (!pollData) {
+          rawText  = await callGemini(env.GEMINI_API_KEY, contents, true);
+          pollData = extractJSON(rawText);
+        }
+
+        if (!pollData) {
+          return json({ error: 'Failed to generate question, try again.' }, 422);
+        }
+
+        if (!Array.isArray(pollData)) {
+          if (pollData.question) pollData = [pollData];
+          else return json({ error: 'Failed to generate question, try again.' }, 422);
+        }
+
+        const valid = pollData.filter(q =>
+          q &&
+          typeof q.question === 'string' &&
+          q.question.length > 0 &&
+          Array.isArray(q.options) &&
+          q.options.length === 4 &&
+          typeof q.correct_answer === 'string' &&
+          q.options.includes(q.correct_answer)
+        );
+
+        if (valid.length === 0) {
+          return json({ error: 'Failed to generate question, try again.' }, 422);
+        }
+
+        return json({ questions: valid.slice(0, 5), count: Math.min(valid.length, 5) });
+
+      } catch (err) {
+        console.error('generate-poll error:', err.message);
+        return json({ error: 'Failed to generate question, try again.' }, 500);
+      }
+    }
+
+    return json({ error: 'Route not found.' }, 404);
+  },
+};
