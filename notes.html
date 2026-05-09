@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="google-adsense-account" content="ca-pub-7620622498248402">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Notes Scanner — BachelorPulse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -166,7 +167,7 @@
     content:''; flex:1; height:1px; background: var(--border);
   }
 
-  /* ── Camera btn ── */
+  /* ── Camera btn (now triggers native camera) ── */
   .camera-btn {
     width: 100%; padding: 14px;
     background: rgba(245,158,11,.08);
@@ -176,74 +177,17 @@
     font-size: .92rem; font-weight: 600;
     cursor: pointer; transition: all .2s;
     display: flex; align-items: center; justify-content: center; gap: 8px;
+    position: relative; overflow: hidden;
   }
   .camera-btn:hover {
     background: rgba(245,158,11,.14);
     border-color: rgba(245,158,11,.45);
     transform: translateY(-1px);
   }
-
-  /* ── Camera modal ── */
-  .modal-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,.85); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center;
-    padding: 16px;
+  /* Hidden input that triggers native phone camera */
+  .camera-btn input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
   }
-  .modal-overlay.open { display: flex; }
-  .modal-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    width: 100%; max-width: 480px;
-    overflow: hidden;
-    animation: popIn .3s cubic-bezier(.34,1.56,.64,1) both;
-  }
-  @keyframes popIn {
-    from { transform: scale(.88) translateY(20px); opacity: 0; }
-    to   { transform: scale(1) translateY(0);      opacity: 1; }
-  }
-  .modal-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
-  }
-  .modal-close {
-    background: none; border: none; color: var(--muted);
-    font-size: 1.4rem; cursor: pointer; line-height: 1;
-    padding: 2px 6px; border-radius: 6px;
-    transition: color .2s;
-  }
-  .modal-close:hover { color: var(--text); }
-  #cameraFeed {
-    width: 100%; display: block;
-    background: #000; max-height: 360px; object-fit: cover;
-  }
-  .modal-footer {
-    padding: 14px 20px;
-    display: flex; gap: 10px;
-  }
-  .snap-btn {
-    flex: 1; padding: 12px;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    border: none; border-radius: 12px;
-    color: #fff; font-family: 'DM Sans', sans-serif;
-    font-size: .9rem; font-weight: 700;
-    cursor: pointer; transition: all .2s;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .snap-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,.4); }
-  .cancel-btn {
-    padding: 12px 18px;
-    background: rgba(255,255,255,.05);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--muted); font-family: 'DM Sans', sans-serif;
-    font-size: .9rem; cursor: pointer; transition: all .2s;
-  }
-  .cancel-btn:hover { color: var(--text); background: rgba(255,255,255,.1); }
-  #snapCanvas { display: none; }
 
   /* ── Preview ── */
   #previewWrap { display: none; }
@@ -449,6 +393,9 @@
     .preview-actions { flex-direction: column; }
   }
 </style>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7620622498248402" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -461,22 +408,6 @@
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 <div class="copy-flash" id="copyFlash">✅ Copied!</div>
-
-<!-- Camera Modal -->
-<div class="modal-overlay" id="cameraModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span>📸 Camera</span>
-      <button class="modal-close" onclick="closeCamera()">×</button>
-    </div>
-    <video id="cameraFeed" autoplay playsinline muted></video>
-    <canvas id="snapCanvas"></canvas>
-    <div class="modal-footer">
-      <button class="snap-btn" onclick="snapPhoto()">📷 Capture</button>
-      <button class="cancel-btn" onclick="closeCamera()">Cancel</button>
-    </div>
-  </div>
-</div>
 
 <!-- Main -->
 <main class="wrap">
@@ -499,7 +430,7 @@
   <div class="card" id="uploadCard">
     <div class="card-title">📁 Step 1 — Choose your notes image</div>
 
-    <!-- Upload Zone -->
+    <!-- Upload Zone (gallery / files) -->
     <div class="upload-zone" id="uploadZone">
       <input type="file" id="fileInput" accept="image/*,.pdf" onchange="handleFile(event)"/>
       <span class="upload-icon">🖼️</span>
@@ -509,10 +440,11 @@
 
     <div class="or-divider">or</div>
 
-    <!-- Camera -->
-    <button class="camera-btn" onclick="openCamera()">
+    <!-- Native Camera (uses phone's full-screen camera app) -->
+    <label class="camera-btn">
       📷 Open Camera & Capture Live
-    </button>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handleFile(event)"/>
+    </label>
 
     <!-- Preview -->
     <div id="previewWrap" style="margin-top:18px;">
@@ -594,7 +526,6 @@ const BACKEND = 'https://backend.bachelorpulse.workers.dev';
 // ── State ───────────────────────────────────────────────────────────────
 let currentBase64 = null;
 let currentMime   = null;
-let stream        = null;
 let pollAnswered  = false;
 
 // ── Toast ────────────────────────────────────────────────────────────────
@@ -626,7 +557,7 @@ zone.addEventListener('drop', e => {
   if (file) loadFile(file);
 });
 
-// ── File Handling ──────────────────────────────────────────────────────────
+// ── File Handling (works for upload + camera both) ─────────────────────────
 function handleFile(e) {
   const file = e.target.files[0];
   if (file) loadFile(file);
@@ -658,39 +589,6 @@ function loadFile(file) {
     setStep(1);
   };
   reader.readAsDataURL(file);
-}
-
-// ── Camera ──────────────────────────────────────────────────────────────────
-async function openCamera() {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
-    });
-    document.getElementById('cameraFeed').srcObject = stream;
-    document.getElementById('cameraModal').classList.add('open');
-  } catch(err) {
-    showToast('📷 Camera access denied. Please allow camera permission.');
-  }
-}
-
-function closeCamera() {
-  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-  document.getElementById('cameraModal').classList.remove('open');
-}
-
-function snapPhoto() {
-  const video  = document.getElementById('cameraFeed');
-  const canvas = document.getElementById('snapCanvas');
-  canvas.width  = video.videoWidth;
-  canvas.height = video.videoHeight;
-  canvas.getContext('2d').drawImage(video, 0, 0);
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-  currentBase64 = dataUrl.split(',')[1];
-  currentMime   = 'image/jpeg';
-  document.getElementById('previewImg').src = dataUrl;
-  document.getElementById('previewWrap').style.display = 'block';
-  closeCamera();
-  setStep(1);
 }
 
 // ── Process Image ──────────────────────────────────────────────────────────
@@ -861,6 +759,7 @@ function resetAll() {
   pollAnswered  = false;
 
   document.getElementById('fileInput').value        = '';
+  document.getElementById('cameraInput').value      = '';
   document.getElementById('previewWrap').style.display = 'none';
   document.getElementById('previewImg').src         = '';
   document.getElementById('notesOutput').value      = '';
