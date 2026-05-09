@@ -2718,36 +2718,21 @@ async function checkAndRoute(user) {
     showSection('login');
   }
 }
-// Setup auth listener lazily — deferred until idle or first user interaction
-// This prevents Firebase from blocking LCP on initial paint
-(function deferAuthInit() {
-  let _authInitStarted = false;
-  async function _initAuthListener() {
-    if (_authInitStarted) return;
-    _authInitStarted = true;
-    const { auth, onAuthStateChanged } = await getAuthModule();
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        _user  = null;
-        _uname = null;
-        _stopSessionWatch();
-        showSection('out');
-        return;
-      }
-      _user = user;
-      if (_busy) { _busy = false; return; }
-      await checkAndRoute(user);
-    });
-  }
-  const _interactionEvts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-  _interactionEvts.forEach(evt =>
-    window.addEventListener(evt, _initAuthListener, { once: true, passive: true, capture: true })
-  );
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(_initAuthListener, { timeout: 3500 });
-  } else {
-    setTimeout(_initAuthListener, 3500);
-  }
+// Setup auth listener — initialised immediately so login works on first click
+(async function initAuthListener() {
+  const { auth, onAuthStateChanged } = await getAuthModule();
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      _user  = null;
+      _uname = null;
+      _stopSessionWatch();
+      showSection('out');
+      return;
+    }
+    _user = user;
+    if (_busy) { _busy = false; return; }
+    await checkAndRoute(user);
+  });
 })();
 async function signInGoogle() {
   const btn = $('bpGoogleBtn');
@@ -3489,7 +3474,7 @@ gtag('config', 'G-8HB9BRCDNP');
     if (!isInput(e.target) && (e.ctrlKey || e.metaKey)) {
       if (['c','x','a','u','s'].includes(e.key.toLowerCase())) { e.preventDefault(); return false; }
     }
-    if (e.key === 'F12') { e.preventDefault(); return false; }
+
   });
   document.addEventListener('selectstart', e => { if (!isInput(e.target)) e.preventDefault(); });
 })();
