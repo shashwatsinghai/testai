@@ -2453,7 +2453,7 @@ async function getAuthModule() {
     import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
   ]);
   const app = appMod.initializeApp({
-    apiKey:            "AIzaSyCIL8vGCepu1ZZSk-UIVhBxJs3ExHHD8x8",
+    apiKey:            "AIzaSyC_VR22xA337epHUQsfPiq1PWyLdqc_FUU",
     authDomain:        "bachelorpulse19.firebaseapp.com",
     projectId:         "bachelorpulse19",
     storageBucket:     "bachelorpulse19.firebasestorage.app",
