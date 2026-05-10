@@ -100,6 +100,21 @@
   }
   .camera-btn:hover { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.45); transform: translateY(-1px); }
   .camera-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+  /* ─── Compression Info Badge ─── */
+  .compress-info {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(16,185,129,.08);
+    border: 1px solid rgba(16,185,129,.2);
+    border-radius: 8px;
+    font-size: .72rem;
+    color: #6ee7b7;
+    display: flex; align-items: center; gap: 6px;
+    animation: slideDown .35s ease both;
+  }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
   .webcam-overlay {
     position: fixed; inset: 0; z-index: 200;
     background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
@@ -182,8 +197,6 @@
     border-radius: 999px; transition: width .4s ease;
   }
   #resultCard { display: none; }
-  
-  /* ─── Smart Notes Output (with markdown rendering) ─── */
   .notes-output {
     background: rgba(255,255,255,.03); border: 1px solid var(--border);
     border-radius: 12px; padding: 18px;
@@ -194,8 +207,6 @@
     overflow-x: auto;
   }
   .notes-output:focus { border-color: rgba(59,130,246,.4); background: rgba(59,130,246,.03); }
-
-  /* Markdown rendered styles */
   .notes-output h1, .notes-output h2 {
     font-family: 'Syne', sans-serif;
     font-size: 1.15rem; font-weight: 800;
@@ -243,14 +254,12 @@
     font-family: 'Courier New', monospace;
     font-size: .85em;
   }
-  /* Mistake highlight */
   .notes-output mark {
     background: rgba(245,158,11,.18);
     color: #fbbf24; font-weight: 700;
     padding: 1px 5px; border-radius: 4px;
     border-bottom: 1.5px solid rgba(245,158,11,.5);
   }
-
   .edit-hint {
     font-size: .72rem; color: var(--muted);
     display: flex; align-items: center; gap: 5px; margin-bottom: 8px;
@@ -270,7 +279,6 @@
     display: none;
   }
   .corrections-box.show { display: block; animation: slideDown .35s ease both; }
-  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
   .corrections-header {
     display: flex; align-items: center; gap: 8px;
     margin-bottom: 12px;
@@ -461,7 +469,7 @@
       <input type="file" id="fileInput" accept="image/*,.pdf" onchange="handleFile(event)"/>
       <span class="upload-icon">🖼️</span>
       <div class="upload-text">Tap to upload image or PDF</div>
-      <div class="upload-sub">JPG, PNG, WEBP, PDF — max 10MB</div>
+      <div class="upload-sub">JPG, PNG, WEBP, PDF — up to 20MB (auto-compressed)</div>
     </div>
     <div class="or-divider">or</div>
     <button class="camera-btn" id="cameraBtn" onclick="handleCameraClick()">
@@ -470,7 +478,11 @@
     </button>
     <div id="previewWrap" style="margin-top:18px;">
       <img id="previewImg" class="preview-img" alt="Preview"/>
-      <div class="preview-actions">
+      <div id="compressInfo" class="compress-info" style="display:none;">
+        <span>🗜️</span>
+        <span id="compressInfoText"></span>
+      </div>
+      <div class="preview-actions" style="margin-top:14px;">
         <button class="btn btn-primary" onclick="processImage()">✨ Extract & Format</button>
         <button class="btn btn-ghost" onclick="resetAll()">🔄 Change</button>
       </div>
@@ -488,9 +500,8 @@
 
   <div class="card" id="resultCard">
     <div class="card-title">✅ Step 2 — Smart formatted notes</div>
-    <div class="edit-hint" id="editHint">📚 Auto-formatted with headings & tables • <span>Yellow</span> = mistakes fixed</div>
+    <div class="edit-hint" id="editHint">📚 Auto-formatted with smart structure ✨</div>
     <div class="notes-output" id="notesOutput"></div>
-
     <div class="corrections-box" id="correctionsBox">
       <div class="corrections-header">
         ✏️ Mistakes Fixed
@@ -498,7 +509,6 @@
       </div>
       <div id="correctionsList"></div>
     </div>
-
     <div class="result-actions">
       <button class="btn btn-green" onclick="openPollSection()">🎯 Generate Quiz</button>
       <button class="btn btn-ghost" onclick="copyNotes()">📋 Copy</button>
@@ -586,22 +596,146 @@ zone.addEventListener('drop', e => {
 
 function handleFile(e) { const file = e.target.files[0]; if (file) loadFile(file); }
 
-function loadFile(file) {
+// ════════════════════════════════════════════════════════
+//  IMAGE COMPRESSION — Convert to WebP without quality loss
+// ════════════════════════════════════════════════════════
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/(1024*1024)).toFixed(2) + ' MB';
+}
+
+async function compressImage(file) {
+  // PDFs can't be compressed — pass through
+  if (file.type === 'application/pdf') {
+    return { blob: file, originalSize: file.size, finalSize: file.size, finalMime: 'application/pdf' };
+  }
+
+  const originalSize = file.size;
+
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = (e) => { img.src = e.target.result; };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+
+    img.onload = () => {
+      // Smart sizing: keep readable for OCR (max 2000px on longest side)
+      const MAX_DIMENSION = 2000;
+      let { width, height } = img;
+
+      if (width > MAX_DIMENSION || height > MAX_DIMENSION) {
+        if (width > height) {
+          height = Math.round(height * (MAX_DIMENSION / width));
+          width = MAX_DIMENSION;
+        } else {
+          width = Math.round(width * (MAX_DIMENSION / height));
+          height = MAX_DIMENSION;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      // High-quality smoothing for resize
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, width, height);
+
+      // Convert to WebP at 0.92 quality (excellent for OCR)
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            // WebP not supported — fallback to JPEG
+            canvas.toBlob(
+              (jpegBlob) => {
+                if (!jpegBlob) reject(new Error('Compression failed'));
+                else resolve({
+                  blob: jpegBlob,
+                  originalSize,
+                  finalSize: jpegBlob.size,
+                  finalMime: 'image/jpeg'
+                });
+              },
+              'image/jpeg',
+              0.92
+            );
+          } else {
+            resolve({
+              blob,
+              originalSize,
+              finalSize: blob.size,
+              finalMime: 'image/webp'
+            });
+          }
+        },
+        'image/webp',
+        0.92
+      );
+    };
+
+    img.onerror = () => reject(new Error('Image load failed'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadFile(file) {
   const allowed = ['image/jpeg','image/png','image/webp','image/gif','application/pdf'];
   if (!allowed.includes(file.type)) { showToast('⚠️ Only images and PDF are supported.'); return; }
-  if (file.size > 10 * 1024 * 1024) { showToast('⚠️ File too large. Max 10MB.'); return; }
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const dataUrl = ev.target.result;
-    currentBase64 = dataUrl.split(',')[1];
-    currentMime = file.type === 'application/pdf' ? 'application/pdf' : file.type;
+  if (file.size > 20 * 1024 * 1024) { showToast('⚠️ File too large. Max 20MB.'); return; }
+
+  // Show preview immediately for instant feedback
+  const previewReader = new FileReader();
+  previewReader.onload = ev => {
     const prev = document.getElementById('previewImg');
-    if (file.type.startsWith('image/')) prev.src = dataUrl;
+    if (file.type.startsWith('image/')) prev.src = ev.target.result;
     else prev.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="%236b7f99"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>';
     document.getElementById('previewWrap').style.display = 'block';
     setStep(1);
   };
-  reader.readAsDataURL(file);
+  previewReader.readAsDataURL(file);
+
+  // Now compress in background
+  const compressInfo = document.getElementById('compressInfo');
+  const compressText = document.getElementById('compressInfoText');
+  compressInfo.style.display = 'flex';
+  compressText.textContent = 'Compressing image…';
+
+  try {
+    const result = await compressImage(file);
+
+    // Convert blob to base64 for backend
+    const blobReader = new FileReader();
+    blobReader.onload = () => {
+      currentBase64 = blobReader.result.split(',')[1];
+      currentMime = result.finalMime;
+
+      // Show compression stats
+      const savedPct = Math.round((1 - result.finalSize / result.originalSize) * 100);
+      if (result.finalSize < result.originalSize && savedPct > 5) {
+        compressText.innerHTML = `Optimized: <strong>${formatBytes(result.originalSize)}</strong> → <strong>${formatBytes(result.finalSize)}</strong> (${savedPct}% smaller)`;
+      } else {
+        compressText.innerHTML = `Ready: <strong>${formatBytes(result.finalSize)}</strong>`;
+      }
+    };
+    blobReader.onerror = () => { showToast('⚠️ Failed to process image.'); };
+    blobReader.readAsDataURL(result.blob);
+
+  } catch (err) {
+    console.error('Compression error:', err);
+    showToast('⚠️ Compression failed, using original.');
+    // Fallback — use original file
+    const fallbackReader = new FileReader();
+    fallbackReader.onload = ev => {
+      currentBase64 = ev.target.result.split(',')[1];
+      currentMime = file.type === 'application/pdf' ? 'application/pdf' : file.type;
+      compressText.innerHTML = `Ready: <strong>${formatBytes(file.size)}</strong>`;
+    };
+    fallbackReader.readAsDataURL(file);
+  }
 }
 
 function handleCameraClick() {
@@ -622,21 +756,21 @@ function closeWebcam() {
   document.getElementById('webcamModal').classList.remove('open');
 }
 
-function snapPhoto() {
+async function snapPhoto() {
   const video = document.getElementById('webcamFeed');
   const canvas = document.getElementById('snapCanvas');
   canvas.width = video.videoWidth; canvas.height = video.videoHeight;
   canvas.getContext('2d').drawImage(video, 0, 0);
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-  currentBase64 = dataUrl.split(',')[1];
-  currentMime = 'image/jpeg';
-  document.getElementById('previewImg').src = dataUrl;
-  document.getElementById('previewWrap').style.display = 'block';
-  closeWebcam();
-  setStep(1);
+
+  // Convert canvas to file, then compress
+  canvas.toBlob(async (blob) => {
+    if (!blob) { showToast('⚠️ Capture failed.'); return; }
+    const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
+    closeWebcam();
+    await loadFile(file);
+  }, 'image/jpeg', 0.95);
 }
 
-// ─── Markdown to HTML Renderer (lightweight) ───
 function escapeHTML(s) {
   const d = document.createElement('div');
   d.textContent = s;
@@ -649,11 +783,8 @@ function escapeRegex(s) {
 
 function renderMarkdown(text) {
   if (!text) return '';
-
-  // Split into lines for processing
   const lines = text.split('\n');
   const html = [];
-  let inTable = false;
   let inList = false;
   let listType = null;
   let i = 0;
@@ -662,22 +793,18 @@ function renderMarkdown(text) {
     const line = lines[i];
     const trimmed = line.trim();
 
-    // Empty line — close any open lists
     if (!trimmed) {
       if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
-      i++;
-      continue;
+      i++; continue;
     }
 
-    // Table detection (line with | and next line has |---|)
     if (trimmed.startsWith('|') && i+1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i+1].trim())) {
-      // Build table
       if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
       const headerCells = trimmed.split('|').slice(1, -1).map(c => c.trim());
       html.push('<table>');
       html.push('<thead><tr>' + headerCells.map(c => `<th>${escapeHTML(c)}</th>`).join('') + '</tr></thead>');
       html.push('<tbody>');
-      i += 2; // skip header and separator
+      i += 2;
       while (i < lines.length && lines[i].trim().startsWith('|')) {
         const cells = lines[i].trim().split('|').slice(1, -1).map(c => c.trim());
         html.push('<tr>' + cells.map(c => `<td>${escapeHTML(c)}</td>`).join('') + '</tr>');
@@ -687,7 +814,6 @@ function renderMarkdown(text) {
       continue;
     }
 
-    // Headings
     if (/^###\s/.test(trimmed)) {
       if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
       html.push(`<h3>${escapeHTML(trimmed.replace(/^###\s+/, ''))}</h3>`);
@@ -704,7 +830,6 @@ function renderMarkdown(text) {
       i++; continue;
     }
 
-    // Numbered list
     if (/^\d+\.\s/.test(trimmed)) {
       if (!inList || listType !== 'ol') {
         if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
@@ -714,7 +839,6 @@ function renderMarkdown(text) {
       i++; continue;
     }
 
-    // Bulleted list
     if (/^[-*]\s/.test(trimmed)) {
       if (!inList || listType !== 'ul') {
         if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
@@ -724,36 +848,25 @@ function renderMarkdown(text) {
       i++; continue;
     }
 
-    // Regular paragraph
     if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
     html.push(`<p>${escapeHTML(trimmed)}</p>`);
     i++;
   }
 
   if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
-
   return html.join('\n');
 }
 
-// Highlight corrections (after markdown rendering)
 function highlightCorrectionsInHTML(html, corrections) {
   if (!corrections || corrections.length === 0) return html;
-
-  const sorted = [...corrections].sort((a, b) =>
-    (b.right || '').length - (a.right || '').length
-  );
-
+  const sorted = [...corrections].sort((a, b) => (b.right || '').length - (a.right || '').length);
   sorted.forEach(c => {
     if (!c.right) return;
     const right = escapeHTML(c.right);
-    // Match phrase, case-insensitive, but not inside HTML tags or already inside <mark>
     const regex = new RegExp(`(?<!<[^>]*?)(?<![\\w])(${escapeRegex(right)})(?![\\w])(?![^<]*?>)`, 'gi');
     html = html.replace(regex, `<mark>$1</mark>`);
   });
-
-  // Clean up nested marks
   html = html.replace(/<mark>(<mark>)+/g, '<mark>').replace(/(<\/mark>)+<\/mark>/g, '</mark>');
-
   return html;
 }
 
@@ -821,10 +934,26 @@ async function processImage() {
     });
     clearInterval(barInterval);
     clearInterval(msgInterval);
+
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Server error');
+      // Smart error handling
+      let errMsg = 'Server error';
+      try {
+        const err = await res.json();
+        errMsg = err.error || errMsg;
+      } catch {}
+
+      if (res.status === 429) {
+        errMsg = '⏳ Too many requests. Please wait a minute and try again.';
+      } else if (res.status === 500 || res.status === 503) {
+        errMsg = '🔄 Server busy or quota reached. Please try again in a moment.';
+      } else if (res.status === 413) {
+        errMsg = '📦 Image too large even after compression. Try a smaller one.';
+      }
+
+      throw new Error(errMsg);
     }
+
     const data = await res.json();
     bar.style.width = '100%';
 
@@ -832,15 +961,10 @@ async function processImage() {
       document.getElementById('loadingCard').style.display = 'none';
       document.getElementById('uploadCard').style.display = 'block';
       document.getElementById('resultCard').style.display = 'block';
-
-      // Store raw cleaned text for quiz generation
       rawCleanedText = data.cleanedText;
-
-      // Render markdown to HTML, then highlight corrections
       let html = renderMarkdown(data.cleanedText);
       html = highlightCorrectionsInHTML(html, data.corrections || []);
       document.getElementById('notesOutput').innerHTML = html;
-
       renderCorrections(data.corrections || []);
       window.scrollTo({ top: document.getElementById('resultCard').offsetTop - 20, behavior: 'smooth' });
     }, 400);
@@ -864,7 +988,6 @@ function openPollSection() {
 }
 
 async function generatePoll() {
-  // Use raw cleaned text (with markdown) — backend strips it
   const notes = rawCleanedText.trim();
   if (!notes || notes.length < 20) { showToast('⚠️ Notes are too short.'); return; }
 
@@ -881,8 +1004,10 @@ async function generatePoll() {
       body: JSON.stringify({ notes })
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Failed to generate questions');
+      let errMsg = 'Failed to generate questions';
+      try { const err = await res.json(); errMsg = err.error || errMsg; } catch {}
+      if (res.status === 429) errMsg = '⏳ Too many requests. Wait a minute.';
+      throw new Error(errMsg);
     }
     const data = await res.json();
     if (!data.questions || !data.questions.length) throw new Error('No questions returned');
@@ -978,7 +1103,6 @@ function restartQuiz() {
 }
 
 async function copyNotes() {
-  // Copy plain text version (without markdown formatting)
   const text = document.getElementById('notesOutput').innerText;
   try {
     await navigator.clipboard.writeText(text);
@@ -997,6 +1121,7 @@ function resetAll() {
   document.getElementById('mobileCameraInput').value = '';
   document.getElementById('previewWrap').style.display = 'none';
   document.getElementById('previewImg').src = '';
+  document.getElementById('compressInfo').style.display = 'none';
   document.getElementById('notesOutput').innerHTML = '';
   document.getElementById('correctionsBox').classList.remove('show');
   document.getElementById('uploadCard').style.display = 'block';
