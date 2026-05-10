@@ -957,6 +957,7 @@ else if(urlViewerFrom === 'learn') goBack('learn');
 else goBack('mode');
 }
 function goBack(to){
+if(to==='bpai')   {updateBreadcrumb('bpai');showScreen('bpai');}
 if(to==='class')  {selClass=null;selSubject=null;selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('class');}
 if(to==='subject'){selSubject=null;selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('subject');}
 if(to==='chapter'){selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('chapter');}
@@ -2453,7 +2454,7 @@ async function getAuthModule() {
     import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
   ]);
   const app = appMod.initializeApp({
-    apiKey:            "AIzaSyC_VR22xA337epHUQsfPiq1PWyLdqc_FUU",
+    apiKey:            "AIzaSyCIL8vGCepu1ZZSk-UIVhBxJs3ExHHD8x8",
     authDomain:        "bachelorpulse19.firebaseapp.com",
     projectId:         "bachelorpulse19",
     storageBucket:     "bachelorpulse19.firebasestorage.app",
@@ -3486,3 +3487,11 @@ gtag('config', 'G-8HB9BRCDNP');
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* ═══════════════════════════════════════════════════
+   BP AI Navigation
+═══════════════════════════════════════════════════ */
+function selectBPAI() {
+  updateBreadcrumb('bpai');
+  showScreen('bpai');
+}
