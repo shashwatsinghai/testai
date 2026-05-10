@@ -28,7 +28,6 @@
       radial-gradient(ellipse 70% 50% at 10% 20%, rgba(59,130,246,.08) 0%, transparent 60%),
       radial-gradient(ellipse 50% 40% at 90% 80%, rgba(245,158,11,.06) 0%, transparent 60%);
   }
-
   .topbar {
     position: sticky; top: 0; z-index: 100;
     background: rgba(8,13,23,.85); backdrop-filter: blur(16px);
@@ -49,9 +48,7 @@
     border-radius: 999px; padding: 5px 14px; transition: all .2s;
   }
   .topbar-back:hover { color: var(--text); background: rgba(255,255,255,.08); }
-
   .wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 28px 16px 80px; }
-
   .hero { text-align: center; margin-bottom: 32px; }
   .hero-icon { font-size: 2.8rem; margin-bottom: 10px; display: block; animation: float 3s ease-in-out infinite; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -60,7 +57,6 @@
     line-height: 1.2; margin-bottom: 8px;
   }
   .hero p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
-
   .steps-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
   .step-pill {
     display: flex; align-items: center; gap: 5px;
@@ -71,7 +67,6 @@
   }
   .step-pill.active { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.4); color: #93c5fd; }
   .step-pill.done { background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.3); color: #6ee7b7; }
-
   .card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
@@ -81,7 +76,6 @@
     color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
     margin-bottom: 16px;
   }
-
   .upload-zone {
     border: 2px dashed rgba(99,179,255,.2); border-radius: 14px;
     padding: 36px 20px; text-align: center; cursor: pointer;
@@ -93,10 +87,8 @@
   .upload-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
   .upload-text { font-size: .9rem; color: var(--text); font-weight: 500; }
   .upload-sub  { font-size: .75rem; color: var(--muted); margin-top: 4px; }
-
   .or-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--muted); font-size: .78rem; }
   .or-divider::before, .or-divider::after { content:''; flex:1; height:1px; background: var(--border); }
-
   .camera-btn {
     width: 100%; padding: 14px;
     background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.25);
@@ -108,7 +100,6 @@
   }
   .camera-btn:hover { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.45); transform: translateY(-1px); }
   .camera-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-
   .webcam-overlay {
     position: fixed; inset: 0; z-index: 200;
     background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
@@ -150,7 +141,6 @@
   }
   .cancel-btn:hover { color: var(--text); background: rgba(255,255,255,.1); }
   #snapCanvas { display: none; }
-
   #previewWrap { display: none; }
   .preview-img {
     width: 100%; border-radius: 12px; border: 1px solid var(--border);
@@ -158,7 +148,6 @@
     object-fit: contain; background: #000;
   }
   .preview-actions { display: flex; gap: 10px; }
-
   .btn {
     padding: 12px 20px; border: none; border-radius: 12px;
     font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
@@ -173,7 +162,6 @@
   .btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.35); }
   .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
   .btn-amber:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,158,11,.35); }
-
   #loadingCard { display: none; }
   .loading-inner { text-align: center; padding: 12px 0; }
   .loading-dots { display: flex; gap: 7px; justify-content: center; margin-bottom: 14px; }
@@ -193,18 +181,69 @@
     background: linear-gradient(90deg, #3b82f6, #f59e0b, #10b981);
     border-radius: 999px; transition: width .4s ease;
   }
-
   #resultCard { display: none; }
+  
+  /* ─── Smart Notes Output (with markdown rendering) ─── */
   .notes-output {
     background: rgba(255,255,255,.03); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px;
-    font-size: .9rem; line-height: 1.85; color: var(--text);
-    white-space: pre-wrap; word-break: break-word;
+    border-radius: 12px; padding: 18px;
+    font-size: .92rem; line-height: 1.75; color: var(--text);
+    word-break: break-word;
     min-height: 120px; outline: none; width: 100%;
     font-family: 'DM Sans', sans-serif; transition: border-color .2s;
+    overflow-x: auto;
   }
   .notes-output:focus { border-color: rgba(59,130,246,.4); background: rgba(59,130,246,.03); }
-  /* Highlighted corrections — only on actual fixes */
+
+  /* Markdown rendered styles */
+  .notes-output h1, .notes-output h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 800;
+    color: #93c5fd;
+    margin: 14px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(59,130,246,.2);
+  }
+  .notes-output h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: #fbbf24;
+    margin: 12px 0 8px;
+  }
+  .notes-output h1:first-child, .notes-output h2:first-child, .notes-output h3:first-child { margin-top: 0; }
+  .notes-output p { margin: 8px 0; }
+  .notes-output ul, .notes-output ol { padding-left: 24px; margin: 10px 0; }
+  .notes-output li { margin: 4px 0; }
+  .notes-output table {
+    width: 100%; border-collapse: collapse;
+    margin: 12px 0; font-size: .88rem;
+    background: rgba(255,255,255,.02);
+    border-radius: 8px; overflow: hidden;
+  }
+  .notes-output th {
+    background: rgba(59,130,246,.15);
+    color: #93c5fd; font-weight: 700;
+    padding: 10px 12px; text-align: left;
+    border-bottom: 1px solid rgba(59,130,246,.3);
+    font-family: 'Syne', sans-serif;
+    font-size: .82rem;
+  }
+  .notes-output td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .notes-output tr:last-child td { border-bottom: none; }
+  .notes-output tr:hover td { background: rgba(59,130,246,.04); }
+  .notes-output strong, .notes-output b { color: var(--text); font-weight: 700; }
+  .notes-output em, .notes-output i { color: #93c5fd; font-style: italic; }
+  .notes-output code {
+    background: rgba(245,158,11,.1);
+    color: #fbbf24;
+    padding: 1px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: .85em;
+  }
+  /* Mistake highlight */
   .notes-output mark {
     background: rgba(245,158,11,.18);
     color: #fbbf24; font-weight: 700;
@@ -215,13 +254,13 @@
   .edit-hint {
     font-size: .72rem; color: var(--muted);
     display: flex; align-items: center; gap: 5px; margin-bottom: 8px;
+    flex-wrap: wrap;
   }
   .edit-hint span {
     background: rgba(255,255,255,.06);
     border-radius: 5px; padding: 1px 6px; font-size: .68rem;
     color: #fbbf24;
   }
-
   .corrections-box {
     margin-top: 16px;
     background: rgba(245,158,11,.05);
@@ -267,7 +306,6 @@
     text-align: center; padding: 14px 0;
     color: #6ee7b7; font-size: .85rem; font-weight: 600;
   }
-
   .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
   #pollCard { display: none; }
@@ -342,7 +380,6 @@
   .poll-finish-btn { background: linear-gradient(135deg, #10b981, #059669); }
   .poll-finish-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.4); }
   .poll-next-btn.show, .poll-finish-btn.show { display: flex; }
-
   .poll-result { text-align: center; padding: 16px 0; display: none; }
   .poll-result.show { display: block; }
   .poll-result-emoji { font-size: 3rem; margin-bottom: 8px; }
@@ -351,7 +388,6 @@
     margin-bottom: 4px;
   }
   .poll-result-score { font-size: .92rem; color: var(--muted); margin-bottom: 16px; }
-
   .toast {
     position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(80px);
@@ -363,7 +399,6 @@
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.green { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.3); color: #6ee7b7; }
-
   .copy-flash {
     position: fixed; top: 70px; right: 16px;
     background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.3);
@@ -372,14 +407,14 @@
     opacity: 0; transition: opacity .25s; pointer-events: none;
   }
   .copy-flash.show { opacity: 1; }
-
   @media(max-width:480px) {
     .hero h1 { font-size: 1.4rem; }
     .result-actions { flex-direction: column; }
     .preview-actions { flex-direction: column; }
+    .notes-output table { font-size: .8rem; }
+    .notes-output th, .notes-output td { padding: 7px 9px; }
   }
 </style>
-
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7620622498248402" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -408,17 +443,16 @@
 </div>
 
 <main class="wrap">
-
   <div class="hero">
-    <span class="hero-icon">📝</span>
+    <span class="hero-icon">🧠</span>
     <h1>Smart Notes Scanner</h1>
-    <p>Upload or capture your notes — get clean text with mistakes highlighted!<br>Hindi & English both supported! 🇮🇳</p>
+    <p>AI-powered note cleaner with auto-formatting!<br>Tables, headings, lists — all auto-detected ✨</p>
   </div>
 
   <div class="steps-row">
-    <div class="step-pill active" id="step1">1 · Upload Image</div>
-    <div class="step-pill" id="step2">2 · Extract & Fix</div>
-    <div class="step-pill" id="step3">3 · Quiz Yourself</div>
+    <div class="step-pill active" id="step1">1 · Upload</div>
+    <div class="step-pill" id="step2">2 · Smart Format</div>
+    <div class="step-pill" id="step3">3 · Quiz</div>
   </div>
 
   <div class="card" id="uploadCard">
@@ -437,7 +471,7 @@
     <div id="previewWrap" style="margin-top:18px;">
       <img id="previewImg" class="preview-img" alt="Preview"/>
       <div class="preview-actions">
-        <button class="btn btn-primary" onclick="processImage()">✨ Extract & Fix Notes</button>
+        <button class="btn btn-primary" onclick="processImage()">✨ Extract & Format</button>
         <button class="btn btn-ghost" onclick="resetAll()">🔄 Change</button>
       </div>
     </div>
@@ -446,16 +480,16 @@
   <div class="card" id="loadingCard">
     <div class="loading-inner">
       <div class="loading-dots"><span></span><span></span><span></span></div>
-      <div class="loading-text" id="loadingText">Extracting your notes…</div>
-      <div class="loading-sub" id="loadingSub">Gemini Vision is reading your image ✨</div>
+      <div class="loading-text" id="loadingText">Reading your notes…</div>
+      <div class="loading-sub" id="loadingSub">AI is analyzing the image ✨</div>
       <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadingBar"></div></div>
     </div>
   </div>
 
   <div class="card" id="resultCard">
-    <div class="card-title">✅ Step 2 — Your cleaned notes</div>
-    <div class="edit-hint" id="editHint">✏️ Highlighted in <span>yellow</span> = mistakes we fixed</div>
-    <div class="notes-output" id="notesOutput" contenteditable="true" spellcheck="true"></div>
+    <div class="card-title">✅ Step 2 — Smart formatted notes</div>
+    <div class="edit-hint" id="editHint">📚 Auto-formatted with headings & tables • <span>Yellow</span> = mistakes fixed</div>
+    <div class="notes-output" id="notesOutput"></div>
 
     <div class="corrections-box" id="correctionsBox">
       <div class="corrections-header">
@@ -490,7 +524,7 @@
       <div class="poll-feedback" id="pollFeedback"></div>
       <div class="poll-explanation" id="pollExplanation"></div>
       <div class="poll-actions">
-        <button class="poll-next-btn" id="pollNextBtn" onclick="nextQuestion()">Next Question →</button>
+        <button class="poll-next-btn" id="pollNextBtn" onclick="nextQuestion()">Next →</button>
         <button class="poll-finish-btn" id="pollFinishBtn" onclick="finishQuiz()">🏁 See Results</button>
       </div>
     </div>
@@ -509,25 +543,20 @@
       <button class="btn btn-amber" style="margin:auto;" onclick="generatePoll()">🔄 Try Again</button>
     </div>
   </div>
-
 </main>
 
 <script>
 const BACKEND = 'https://backend.bachelorpulse.workers.dev';
-
 const IS_MOBILE = /android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent);
+
 window.addEventListener('DOMContentLoaded', () => {
   const txt = document.getElementById('cameraBtnText');
   if (txt) txt.textContent = IS_MOBILE ? 'Open Camera' : 'Open Webcam';
 });
 
-let currentBase64 = null;
-let currentMime   = null;
-let stream        = null;
-let allQuestions  = [];
-let currentQIdx   = 0;
-let userScore     = 0;
-let questionAnswered = false;
+let currentBase64 = null, currentMime = null, stream = null;
+let allQuestions = [], currentQIdx = 0, userScore = 0, questionAnswered = false;
+let rawCleanedText = '';
 
 function showToast(msg, green = false) {
   const t = document.getElementById('toast');
@@ -555,10 +584,7 @@ zone.addEventListener('drop', e => {
   if (file) loadFile(file);
 });
 
-function handleFile(e) {
-  const file = e.target.files[0];
-  if (file) loadFile(file);
-}
+function handleFile(e) { const file = e.target.files[0]; if (file) loadFile(file); }
 
 function loadFile(file) {
   const allowed = ['image/jpeg','image/png','image/webp','image/gif','application/pdf'];
@@ -568,7 +594,7 @@ function loadFile(file) {
   reader.onload = ev => {
     const dataUrl = ev.target.result;
     currentBase64 = dataUrl.split(',')[1];
-    currentMime   = file.type === 'application/pdf' ? 'application/pdf' : file.type;
+    currentMime = file.type === 'application/pdf' ? 'application/pdf' : file.type;
     const prev = document.getElementById('previewImg');
     if (file.type.startsWith('image/')) prev.src = dataUrl;
     else prev.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="%236b7f99"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>';
@@ -588,9 +614,7 @@ async function openWebcam() {
     stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } } });
     document.getElementById('webcamFeed').srcObject = stream;
     document.getElementById('webcamModal').classList.add('open');
-  } catch(err) {
-    showToast('📷 Camera access denied. Please allow camera permission.');
-  }
+  } catch(err) { showToast('📷 Camera access denied.'); }
 }
 
 function closeWebcam() {
@@ -612,9 +636,7 @@ function snapPhoto() {
   setStep(1);
 }
 
-// ────────────────────────────────────────────────────────────
-//  KEY FUNCTION: Highlight ONLY actually corrected words
-// ────────────────────────────────────────────────────────────
+// ─── Markdown to HTML Renderer (lightweight) ───
 function escapeHTML(s) {
   const d = document.createElement('div');
   d.textContent = s;
@@ -625,51 +647,127 @@ function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function highlightCorrections(text, corrections) {
-  if (!corrections || corrections.length === 0) {
-    return escapeHTML(text);
+function renderMarkdown(text) {
+  if (!text) return '';
+
+  // Split into lines for processing
+  const lines = text.split('\n');
+  const html = [];
+  let inTable = false;
+  let inList = false;
+  let listType = null;
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Empty line — close any open lists
+    if (!trimmed) {
+      if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+      i++;
+      continue;
+    }
+
+    // Table detection (line with | and next line has |---|)
+    if (trimmed.startsWith('|') && i+1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i+1].trim())) {
+      // Build table
+      if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+      const headerCells = trimmed.split('|').slice(1, -1).map(c => c.trim());
+      html.push('<table>');
+      html.push('<thead><tr>' + headerCells.map(c => `<th>${escapeHTML(c)}</th>`).join('') + '</tr></thead>');
+      html.push('<tbody>');
+      i += 2; // skip header and separator
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        const cells = lines[i].trim().split('|').slice(1, -1).map(c => c.trim());
+        html.push('<tr>' + cells.map(c => `<td>${escapeHTML(c)}</td>`).join('') + '</tr>');
+        i++;
+      }
+      html.push('</tbody></table>');
+      continue;
+    }
+
+    // Headings
+    if (/^###\s/.test(trimmed)) {
+      if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+      html.push(`<h3>${escapeHTML(trimmed.replace(/^###\s+/, ''))}</h3>`);
+      i++; continue;
+    }
+    if (/^##\s/.test(trimmed)) {
+      if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+      html.push(`<h2>${escapeHTML(trimmed.replace(/^##\s+/, ''))}</h2>`);
+      i++; continue;
+    }
+    if (/^#\s/.test(trimmed)) {
+      if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+      html.push(`<h2>${escapeHTML(trimmed.replace(/^#\s+/, ''))}</h2>`);
+      i++; continue;
+    }
+
+    // Numbered list
+    if (/^\d+\.\s/.test(trimmed)) {
+      if (!inList || listType !== 'ol') {
+        if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
+        html.push('<ol>'); inList = true; listType = 'ol';
+      }
+      html.push(`<li>${escapeHTML(trimmed.replace(/^\d+\.\s+/, ''))}</li>`);
+      i++; continue;
+    }
+
+    // Bulleted list
+    if (/^[-*]\s/.test(trimmed)) {
+      if (!inList || listType !== 'ul') {
+        if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
+        html.push('<ul>'); inList = true; listType = 'ul';
+      }
+      html.push(`<li>${escapeHTML(trimmed.replace(/^[-*]\s+/, ''))}</li>`);
+      i++; continue;
+    }
+
+    // Regular paragraph
+    if (inList) { html.push(listType === 'ol' ? '</ol>' : '</ul>'); inList = false; listType = null; }
+    html.push(`<p>${escapeHTML(trimmed)}</p>`);
+    i++;
   }
 
-  // Sort corrections by 'right' length (longest first) to avoid partial matches
+  if (inList) html.push(listType === 'ol' ? '</ol>' : '</ul>');
+
+  return html.join('\n');
+}
+
+// Highlight corrections (after markdown rendering)
+function highlightCorrectionsInHTML(html, corrections) {
+  if (!corrections || corrections.length === 0) return html;
+
   const sorted = [...corrections].sort((a, b) =>
     (b.right || '').length - (a.right || '').length
   );
 
-  // Escape the entire text first
-  let html = escapeHTML(text);
-
-  // Track which positions are already wrapped to avoid double-wrapping
-  const wrappedRanges = [];
-
   sorted.forEach(c => {
     if (!c.right) return;
     const right = escapeHTML(c.right);
-    // Match as whole phrase (allow surrounding spaces/punctuation)
-    const regex = new RegExp(`(?<![\\w])(${escapeRegex(right)})(?![\\w])`, 'g');
-
-    html = html.replace(regex, (match, offsetCheck) => {
-      // Only wrap if not already inside <mark>
-      return `<mark>${match}</mark>`;
-    });
+    // Match phrase, case-insensitive, but not inside HTML tags or already inside <mark>
+    const regex = new RegExp(`(?<!<[^>]*?)(?<![\\w])(${escapeRegex(right)})(?![\\w])(?![^<]*?>)`, 'gi');
+    html = html.replace(regex, `<mark>$1</mark>`);
   });
 
-  // Cleanup nested marks (if any)
-  html = html.replace(/<mark><mark>/g, '<mark>').replace(/<\/mark><\/mark>/g, '</mark>');
+  // Clean up nested marks
+  html = html.replace(/<mark>(<mark>)+/g, '<mark>').replace(/(<\/mark>)+<\/mark>/g, '</mark>');
 
   return html;
 }
 
 function renderCorrections(corrections) {
-  const box  = document.getElementById('correctionsBox');
+  const box = document.getElementById('correctionsBox');
   const list = document.getElementById('correctionsList');
-  const cnt  = document.getElementById('correctionsCount');
+  const cnt = document.getElementById('correctionsCount');
   const hint = document.getElementById('editHint');
 
   if (!corrections || corrections.length === 0) {
-    list.innerHTML = '<div class="no-corrections">✨ No mistakes found — your notes are already perfect!</div>';
+    list.innerHTML = '<div class="no-corrections">✨ No mistakes found — your notes are perfect!</div>';
     cnt.textContent = '0';
     box.classList.add('show');
-    hint.innerHTML = '✏️ Tap text to edit';
+    hint.innerHTML = '📚 Auto-formatted with smart structure ✨';
     return;
   }
 
@@ -682,12 +780,11 @@ function renderCorrections(corrections) {
     </div>
   `).join('');
   box.classList.add('show');
-  hint.innerHTML = `✏️ Highlighted in <span>yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
+  hint.innerHTML = `📚 Smart formatted • <span>Yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
 }
 
 async function processImage() {
   if (!currentBase64) { showToast('⚠️ Please select an image first.'); return; }
-
   document.getElementById('uploadCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('pollCard').style.display = 'none';
@@ -703,16 +800,16 @@ async function processImage() {
   }, 300);
 
   const msgs = [
-    ['Extracting your notes…', 'Gemini Vision is reading your image ✨'],
-    ['Fixing spelling & grammar…', 'Tracking every mistake 🔍'],
-    ['Almost ready…', 'Finalizing corrections 📋'],
+    ['Reading your notes…', 'AI is analyzing the image ✨'],
+    ['Detecting structure…', 'Finding headings, tables, lists 📐'],
+    ['Smart formatting…', 'Almost ready! 🎨'],
   ];
   let mi = 0;
   const msgInterval = setInterval(() => {
     if (mi < msgs.length - 1) {
       mi++;
       document.getElementById('loadingText').textContent = msgs[mi][0];
-      document.getElementById('loadingSub').textContent  = msgs[mi][1];
+      document.getElementById('loadingSub').textContent = msgs[mi][1];
     }
   }, 2200);
 
@@ -733,14 +830,17 @@ async function processImage() {
 
     setTimeout(() => {
       document.getElementById('loadingCard').style.display = 'none';
-      document.getElementById('uploadCard').style.display  = 'block';
-      document.getElementById('resultCard').style.display  = 'block';
+      document.getElementById('uploadCard').style.display = 'block';
+      document.getElementById('resultCard').style.display = 'block';
 
-      // Frontend handles bold formatting — only highlights actual corrections
-      document.getElementById('notesOutput').innerHTML = highlightCorrections(
-        data.cleanedText,
-        data.corrections || []
-      );
+      // Store raw cleaned text for quiz generation
+      rawCleanedText = data.cleanedText;
+
+      // Render markdown to HTML, then highlight corrections
+      let html = renderMarkdown(data.cleanedText);
+      html = highlightCorrectionsInHTML(html, data.corrections || []);
+      document.getElementById('notesOutput').innerHTML = html;
+
       renderCorrections(data.corrections || []);
       window.scrollTo({ top: document.getElementById('resultCard').offsetTop - 20, behavior: 'smooth' });
     }, 400);
@@ -749,7 +849,7 @@ async function processImage() {
     clearInterval(barInterval);
     clearInterval(msgInterval);
     document.getElementById('loadingCard').style.display = 'none';
-    document.getElementById('uploadCard').style.display  = 'block';
+    document.getElementById('uploadCard').style.display = 'block';
     showToast('❌ ' + (err.message || 'Image not clear, please retake.'));
     setStep(1);
   }
@@ -764,8 +864,8 @@ function openPollSection() {
 }
 
 async function generatePoll() {
-  // Plain text without HTML tags
-  const notes = document.getElementById('notesOutput').innerText.trim();
+  // Use raw cleaned text (with markdown) — backend strips it
+  const notes = rawCleanedText.trim();
   if (!notes || notes.length < 20) { showToast('⚠️ Notes are too short.'); return; }
 
   document.getElementById('pollLoading').style.display = 'flex';
@@ -828,7 +928,7 @@ function showQuestion(idx) {
       });
       const fb = document.getElementById('pollFeedback');
       fb.className = 'poll-feedback show ' + (isCorrect ? 'ok' : 'err');
-      fb.textContent = isCorrect ? '🎉 Correct! Well done!' : `❌ Correct answer: ${q.correct_answer}`;
+      fb.textContent = isCorrect ? '🎉 Correct!' : `❌ Correct answer: ${q.correct_answer}`;
       if (q.explanation) {
         const ex = document.getElementById('pollExplanation');
         ex.textContent = '💡 ' + q.explanation;
@@ -878,6 +978,7 @@ function restartQuiz() {
 }
 
 async function copyNotes() {
+  // Copy plain text version (without markdown formatting)
   const text = document.getElementById('notesOutput').innerText;
   try {
     await navigator.clipboard.writeText(text);
@@ -890,7 +991,7 @@ async function copyNotes() {
 }
 
 function resetAll() {
-  currentBase64 = null; currentMime = null;
+  currentBase64 = null; currentMime = null; rawCleanedText = '';
   allQuestions = []; currentQIdx = 0; userScore = 0;
   document.getElementById('fileInput').value = '';
   document.getElementById('mobileCameraInput').value = '';
