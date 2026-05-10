@@ -158,3 +158,120 @@ input,textarea,button,a,[contenteditable="true"],[role="button"]{-webkit-user-se
 
 /* Burst particles */
 .bpBurst { position:absolute;border-radius:50%;animation:bpBadgeBurst .7s ease-out both; pointer-events:none; }
+
+/* ═══════════════════════════════════════════════════
+   BP AI — Class Card + Tools Screen
+═══════════════════════════════════════════════════ */
+
+/* BP AI card in class grid */
+.bpai-class-card{
+  background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(245,158,11,.1));
+  border:1.5px solid rgba(59,130,246,.45);
+  border-radius:var(--radius);
+  padding:24px 16px 20px;
+  text-align:center;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;overflow:hidden;isolation:isolate;
+}
+.bpai-class-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#3b82f6,#f59e0b,#10b981);
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+.bpai-cc-shimmer{
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
+  animation:bpaiSweep 3s ease-in-out infinite;pointer-events:none;
+}
+@keyframes bpaiSweep{0%{left:-100%}60%,100%{left:140%}}
+.bpai-class-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(59,130,246,.8);
+  box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 0 1px rgba(59,130,246,.5),0 0 20px rgba(59,130,246,.15);
+}
+.bpai-cc-logo{
+  display:block;margin:0 auto 8px;border-radius:8px;
+  width:32px;height:32px;
+  filter:drop-shadow(0 0 8px rgba(59,130,246,.5));
+  transition:transform .2s;
+}
+.bpai-class-card:hover .bpai-cc-logo{transform:scale(1.15) rotate(-5deg);}
+.bpai-cc-label{
+  font-family:Arial,sans-serif;font-size:1.05rem;font-weight:800;
+  background:linear-gradient(90deg,#60a5fa,#fbbf24);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.bpai-cc-sub{font-size:.75rem;color:var(--muted);margin-top:3px;}
+
+/* BP AI Tools Grid */
+.bpai-tools-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+  max-width:520px;
+  margin:0 auto;
+}
+
+/* BP AI Tool Card */
+.bpai-tool-card{
+  display:block;text-decoration:none;
+  background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(245,158,11,.07),rgba(16,185,129,.05));
+  border:1.5px solid rgba(59,130,246,.4);
+  border-radius:var(--radius);
+  padding:24px 22px 20px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.bpai-tool-top-bar{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#3b82f6,#f59e0b,#10b981);
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+.bpai-tool-shimmer{
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);
+  animation:bpaiSweep 3.5s ease-in-out infinite;pointer-events:none;
+}
+.bpai-tool-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(59,130,246,.75);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(59,130,246,.45),0 0 28px rgba(59,130,246,.18);
+}
+.bpai-tool-icon{
+  font-size:3rem;display:block;margin-bottom:12px;
+  filter:drop-shadow(0 0 12px rgba(59,130,246,.4));
+  transition:transform .2s;
+}
+.bpai-tool-card:hover .bpai-tool-icon{transform:scale(1.15) rotate(-5deg);}
+.bpai-tool-name{
+  font-family:Arial,sans-serif;font-size:1.25rem;font-weight:800;
+  background:linear-gradient(90deg,#60a5fa,#fbbf24,#34d399);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:8px;
+}
+.bpai-tool-desc{font-size:.82rem;color:#93a8c0;line-height:1.6;margin-bottom:14px;}
+.bpai-tool-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
+.bpai-tool-pill{font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;}
+.bpai-pill-blue{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.3);}
+.bpai-pill-amber{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3);}
+.bpai-pill-green{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.3);}
+.bpai-tool-cta{
+  display:inline-block;
+  background:linear-gradient(135deg,#3b82f6,#2563eb);
+  color:#fff;font-family:Arial,sans-serif;font-size:.85rem;font-weight:700;
+  padding:10px 24px;border-radius:999px;
+  transition:filter .2s,transform .2s;
+  box-shadow:0 6px 18px rgba(59,130,246,.4);
+}
+.bpai-tool-card:hover .bpai-tool-cta{filter:brightness(1.12);transform:translateY(-1px);}
+
+@media(max-width:768px){
+  .bpai-class-card{grid-column:span 1;}
+}
+@media(max-width:600px){
+  .bpai-tool-card{padding:20px 16px 18px;}
+  .bpai-tool-name{font-size:1.1rem;}
+}
