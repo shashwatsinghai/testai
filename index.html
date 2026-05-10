@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,6 +94,41 @@
 <div class="class-card" onclick="selectClass(10)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span class="emoji">🏆</span><div class="class-label">Class 10</div><div class="class-sub">Board Exam Prep</div></div>
 </div>
 </div>
+
+<!-- ── BP AI Card in class grid ── -->
+<div class="bpai-class-card" onclick="selectBPAI()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+  <span class="bpai-cc-shimmer"></span>
+  <img src="use-logo.webp" alt="BP AI" class="bpai-cc-logo" width="32" height="32"/>
+  <div class="bpai-cc-label">BP AI</div>
+  <div class="bpai-cc-sub">Smart Tools</div>
+</div>
+
+
+<!-- ── BP AI Tools Screen ── -->
+<div class="screen" id="s-bpai">
+  <button class="back-btn" onclick="goBack('class')" aria-label="Go back to class selection">&#8592; Go Back</button>
+  <div class="screen-tip">
+    <span class="screen-tip-icon">&#129504;</span>
+    <div><strong>BP AI Tools</strong>Smart AI-powered tools to supercharge your studies.</div>
+  </div>
+  <p class="section-title">&#129504; BP AI Tools</p>
+  <div class="bpai-tools-grid">
+    <a href="notes.html" class="bpai-tool-card" aria-label="PerfectNote AI">
+      <span class="bpai-tool-shimmer"></span>
+      <div class="bpai-tool-top-bar"></div>
+      <div class="bpai-tool-icon">&#128221;</div>
+      <div class="bpai-tool-name">PerfectNote AI</div>
+      <div class="bpai-tool-desc">Scan your handwritten notes &mdash; BP AI reads, cleans &amp; generates quiz questions instantly. Hindi &amp; English both supported.</div>
+      <div class="bpai-tool-pills">
+        <span class="bpai-tool-pill bpai-pill-blue">&#128247; Scan Notes</span>
+        <span class="bpai-tool-pill bpai-pill-amber">&#10024; Auto Format</span>
+        <span class="bpai-tool-pill bpai-pill-green">&#127919; Quiz Generator</span>
+      </div>
+      <div class="bpai-tool-cta">Open PerfectNote AI &#8594;</div>
+    </a>
+  </div>
+</div>
+
 <div class="screen" id="s-subject">
 <button class="back-btn" onclick="goBack('class')" aria-label="Go back to class selection">← Go Back</button>
 <div class="screen-tip"><span class="screen-tip-icon">📘</span><div><strong>Choose a Subject</strong>Pick Science, Mathematics, or Social Science. Each subject has all chapters from your selected class.</div></div>
