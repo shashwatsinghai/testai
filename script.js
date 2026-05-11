@@ -2711,6 +2711,11 @@ async function checkAndRoute(user) {
       await loadDataFromCloud(user.uid);
       await _registerSession(user.uid);
       showSection('dashboard');
+      if (typeof BadgeSystem !== 'undefined') BadgeSystem.init();
+      if (typeof StrikeManager !== 'undefined') StrikeManager.init();
+      if (typeof BookmarkSystem !== 'undefined') {
+        try { BookmarkSystem._refreshUI(); } catch(_) {}
+      }
     } else {
       showSection('setup');
     }
