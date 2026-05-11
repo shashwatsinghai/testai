@@ -272,9 +272,29 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 const SUPABASE_URL = 'https://lfmiaxzegsjappthzbly.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmbWlheHplZ3NqYXBwdGh6Ymx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDY5OTcsImV4cCI6MjA5NDA4Mjk5N30.STB0SvwJ4ZJEbk9UI8_M3bhByTv5LO-XewJLI3In6tw';
 
-async function saveToSupabase(userId, extractedText, mcqs) {
+async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMime) {
   try {
-    // Step 1: Upload record save karo
+    // Step 1: Image upload karo Storage mein
+    let imageUrl = 'perfectnote_scan';
+    if (imageBase64) {
+      const byteArr = Uint8Array.from(atob(imageBase64), c => c.charCodeAt(0));
+      const blob = new Blob([byteArr], { type: imageMime || 'image/jpeg' });
+      const fileName = `${userId}/${Date.now()}.jpg`;
+      const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/notes-images/${fileName}`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': imageMime || 'image/jpeg'
+        },
+        body: blob
+      });
+      if (uploadRes.ok) {
+        imageUrl = `${SUPABASE_URL}/storage/v1/object/public/notes-images/${fileName}`;
+      }
+    }
+
+    // Step 2: Upload record save karo
     const uploadRes = await fetch(`${SUPABASE_URL}/rest/v1/uploads`, {
       method: 'POST',
       headers: {
@@ -285,7 +305,7 @@ async function saveToSupabase(userId, extractedText, mcqs) {
       },
       body: JSON.stringify({
         user_id: userId,
-        image_url: 'perfectnote_scan',
+        image_url: imageUrl,
         tool_name: 'perfectnote'
       })
     });
@@ -293,7 +313,7 @@ async function saveToSupabase(userId, extractedText, mcqs) {
     const uploadId = uploadData[0]?.id;
     if (!uploadId) return;
 
-    // Step 2: AI output save karo
+    // Step 3: AI output save karo
     await fetch(`${SUPABASE_URL}/rest/v1/ai_outputs`, {
       method: 'POST',
       headers: {
@@ -312,6 +332,7 @@ async function saveToSupabase(userId, extractedText, mcqs) {
   } catch(err) {
     console.error('Supabase save failed:', err);
   }
+}
 }
 </script>
 </head>
@@ -760,7 +781,7 @@ window.processImages = async () => {
 
       // ✅ Supabase mein notes save karo
       if(window._currentUserId){
-        saveToSupabase(window._currentUserId, combinedText, null);
+        saveToSupabase(window._currentUserId, combinedText, null, images[0]?.base64, images[0]?.mime);
       }
 
       let html=renderMarkdown(combinedText);
