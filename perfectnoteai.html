@@ -20,8 +20,7 @@
 <meta name="twitter:description" content="AI-powered notes scanner for CBSE students. Hindi and English both supported!"/>
 <meta name="twitter:image" content="https://bachelorpulse.in/logo.webp"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BachelorPulse — Free NCERT MCQ Practice","item":"https://bachelorpulse.in"},{"@type":"ListItem","position":2,"name":"BP AI Tools","item":"https://bachelorpulse.in/#bpai"},{"@type":"ListItem","position":3,"name":"PerfectNote AI — Smart Notes Scanner","item":"https://bachelorpulse.in/perfectnoteai"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerfectNote AI","description":"AI-powered handwritten notes scanner for CBSE students powered by BP AI Engine. Converts notes to clean text, tables and quiz questions instantly.","url":"https://bachelorpulse.in/perfectnoteai","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"BachelorPulse","url":"https://bachelorpulse.in","logo":"https://bachelorpulse.in/logo.webp"},"audience":{"@type":"EducationalAudience","educationalRole":"student","educationLevel":"Class 6 to Class 10"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PerfectNote AI?","acceptedAnswer":{"@type":"Answer","text":"PerfectNote AI is a free AI-powered notes scanner by BachelorPulse. It reads your handwritten or printed NCERT notes from a photo, cleans them, fixes spelling mistakes, and auto-formats them into headings, bullet points and tables. It also generates quiz questions from your notes instantly."}},{"@type":"Question","name":"Is PerfectNote AI free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, PerfectNote AI is completely free for all CBSE students from Class 6 to Class 10. Login with Google is required to use the scanner."}},{"@type":"Question","name":"Does PerfectNote AI support Hindi notes?","acceptedAnswer":{"@type":"Answer","text":"Yes! PerfectNote AI by BachelorPulse supports both Hindi and English handwritten notes. You can upload notes in either language and BP AI Engine will read and clean them accurately."}},{"@type":"Question","name":"How many photos can I upload at once?","acceptedAnswer":{"@type":"Answer","text":"You can upload up to 2 photos at a time in PerfectNote AI. This allows you to scan both pages of a spread or two different pages of your notes together."}},{"@type":"Question","name":"What subjects and classes does PerfectNote AI support?","acceptedAnswer":{"@type":"Answer","text":"PerfectNote AI works for all NCERT subjects — Science, Mathematics and Social Science for Class 6, 7, 8, 9 and 10. It can read notes from any topic or chapter."}},{"@type":"Question","name":"Why do I need to wait 5 seconds between scans?","acceptedAnswer":{"@type":"Answer","text":"A short 5-second wait between scans helps BP AI Engine process each request carefully and ensures accurate results for every student."}},{"@type":"Question","name":"Can PerfectNote AI generate quiz questions from my notes?","acceptedAnswer":{"@type":"Answer","text":"Yes! After BP AI cleans your notes, you can tap Generate Quiz and PerfectNote AI will create multiple-choice questions based on your notes with correct answers and explanations."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerfectNote AI","description":"AI-powered handwritten notes scanner for CBSE students powered by BP AI Engine.","url":"https://bachelorpulse.in/perfectnoteai","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"BachelorPulse","url":"https://bachelorpulse.in","logo":"https://bachelorpulse.in/logo.webp"},"audience":{"@type":"EducationalAudience","educationalRole":"student","educationLevel":"Class 6 to Class 10"}}</script>
 <link rel="icon" type="image/webp" href="logo.webp"/>
 <link rel="apple-touch-icon" href="logo.webp"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -34,7 +33,10 @@
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 10% 20%,rgba(59,130,246,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 90% 80%,rgba(245,158,11,.06) 0%,transparent 60%);}
 
-/* TOPBAR */
+/* MOBILE LOCK — text/image copy block */
+*{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;}
+input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-webkit-user-select:auto!important;-moz-user-select:auto!important;user-select:auto!important;}
+
 .topbar{position:sticky;top:0;z-index:100;background:rgba(8,13,23,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .topbar-left{display:flex;align-items:center;gap:10px;}
 .topbar-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;border:1px solid rgba(99,179,255,.15);}
@@ -43,28 +45,21 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .topbar-right{display:flex;align-items:center;gap:8px;}
 .topbar-back{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted);text-decoration:none;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px;padding:5px 12px;transition:all .2s;white-space:nowrap;}
 .topbar-back:hover{color:var(--text);background:rgba(255,255,255,.08);}
-.topbar-login{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#1a1410;background:linear-gradient(135deg,#f59e0b,#fbbf24);border:none;border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .2s;white-space:nowrap;text-decoration:none;}
+.topbar-login{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#1a1410;background:linear-gradient(135deg,#f59e0b,#fbbf24);border:none;border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .2s;white-space:nowrap;}
 .topbar-login:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,158,11,.4);}
-
-/* User avatar in topbar */
 .topbar-user{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 10px 4px 4px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:999px;transition:all .2s;}
 .topbar-user:hover{background:rgba(255,255,255,.1);}
 .topbar-user-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,158,11,.5);}
 .topbar-user-avatar-placeholder{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff;border:2px solid rgba(245,158,11,.5);}
 .topbar-user-name{font-size:.78rem;font-weight:600;color:var(--text);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .topbar-signout{font-size:.7rem;color:#fca5a5;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:999px;padding:3px 8px;cursor:pointer;transition:all .2s;white-space:nowrap;}
-.topbar-signout:hover{background:rgba(239,68,68,.2);color:#fca5a5;}
-
+.topbar-signout:hover{background:rgba(239,68,68,.2);}
 .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:20px 16px 80px;}
-
-/* BREADCRUMB */
 .breadcrumb-nav{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);margin-bottom:20px;flex-wrap:wrap;}
 .breadcrumb-nav a{color:var(--muted);text-decoration:none;transition:color .2s;}
 .breadcrumb-nav a:hover{color:var(--accent2);}
 .breadcrumb-nav .sep{color:rgba(255,255,255,.15);font-size:.65rem;}
 .breadcrumb-nav .current{color:#93c5fd;font-weight:600;}
-
-/* HERO */
 .bpai-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(245,158,11,.1));border:1px solid rgba(99,179,255,.25);border-radius:999px;padding:6px 16px;margin-bottom:12px;}
 .bpai-badge img{width:20px;height:20px;border-radius:4px;}
 .bpai-badge span{font-size:.72rem;font-weight:700;background:linear-gradient(90deg,#93c5fd,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.05em;}
@@ -81,12 +76,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .step-pill{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--muted);transition:all .3s;}
 .step-pill.active{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.4);color:#93c5fd;}
 .step-pill.done{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#6ee7b7;}
-
-/* CARD */
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;}
 .card-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;}
-
-/* LOGIN WALL */
 .login-wall{text-align:center;padding:36px 20px;}
 .login-wall-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
 .login-wall-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:8px;}
@@ -95,8 +86,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .google-signin-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
 .google-signin-btn svg{width:20px;height:20px;flex-shrink:0;}
 .login-wall-sub{font-size:.72rem;color:var(--muted);margin-top:14px;}
-
-/* LOGIN MODAL */
 .login-modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px;}
 .login-modal-overlay.open{display:flex;}
 .login-modal{background:var(--card);border:1px solid var(--border);border-radius:24px;width:100%;max-width:400px;padding:36px 28px;text-align:center;position:relative;animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both;}
@@ -113,8 +102,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .google-btn-modal svg{width:22px;height:22px;flex-shrink:0;}
 .login-modal-terms{font-size:.68rem;color:var(--muted);margin-top:16px;line-height:1.5;}
 .login-modal-terms a{color:var(--muted);text-decoration:underline;}
-
-/* UPLOAD */
 .upload-zone{border:2px dashed rgba(99,179,255,.2);border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:all .25s;background:rgba(255,255,255,.02);position:relative;overflow:hidden;}
 .upload-zone:hover,.upload-zone.dragover{border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.05);}
 .upload-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
@@ -142,8 +129,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .cooldown-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .1s linear;}
 .cooldown-msg{display:none;text-align:center;margin-top:8px;font-size:.78rem;color:#fbbf24;font-weight:600;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.18);border-radius:8px;padding:7px 12px;}
 .cooldown-msg.show{display:block;}
-
-/* WEBCAM */
 .webcam-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;}
 .webcam-overlay.open{display:flex;}
 .webcam-box{background:var(--card);border:1px solid var(--border);border-radius:22px;width:100%;max-width:760px;overflow:hidden;animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both;}
@@ -157,8 +142,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .cancel-btn{padding:14px 24px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.9rem;cursor:pointer;}
 .cancel-btn:hover{color:var(--text);background:rgba(255,255,255,.1);}
 #snapCanvas{display:none;}
-
-/* BUTTONS */
 .btn{padding:12px 20px;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;justify-content:center;}
 .btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;flex:1;}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.4);}
@@ -169,8 +152,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .btn-green:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(16,185,129,.35);}
 .btn-amber{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;}
 .btn-amber:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,.35);}
-
-/* LOADING */
 #loadingCard{display:none;}
 .loading-inner{text-align:center;padding:12px 0;}
 .loading-dots{display:flex;gap:7px;justify-content:center;margin-bottom:14px;}
@@ -184,10 +165,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .loading-bpai img{width:16px;height:16px;border-radius:3px;}
 .loading-bar-wrap{height:4px;background:rgba(255,255,255,.06);border-radius:999px;margin-top:16px;overflow:hidden;}
 .loading-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#f59e0b,#10b981);border-radius:999px;transition:width .4s ease;}
-
-/* RESULT */
 #resultCard{display:none;}
-.notes-output{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:18px;font-size:.92rem;line-height:1.75;color:var(--text);word-break:break-word;min-height:120px;width:100%;font-family:'DM Sans',sans-serif;overflow-x:auto;user-select:text;}
+.notes-output{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:18px;font-size:.92rem;line-height:1.75;color:var(--text);word-break:break-word;min-height:120px;width:100%;font-family:'DM Sans',sans-serif;overflow-x:auto;user-select:text;-webkit-user-select:text;}
 .notes-output h1,.notes-output h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:#93c5fd;margin:14px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(59,130,246,.2);}
 .notes-output h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fbbf24;margin:12px 0 8px;}
 .notes-output h1:first-child,.notes-output h2:first-child,.notes-output h3:first-child{margin-top:0;}
@@ -209,7 +188,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .corrections-box.show{display:block;animation:slideDown .35s ease both;}
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
 .corrections-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:#fbbf24;}
-.corrections-count{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,1,.4);color:#fbbf24;font-size:.68rem;padding:2px 8px;border-radius:999px;font-weight:700;margin-left:auto;}
+.corrections-count{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);color:#fbbf24;font-size:.68rem;padding:2px 8px;border-radius:999px;font-weight:700;margin-left:auto;}
 .correction-item{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.05);flex-wrap:wrap;}
 .correction-item:last-child{border-bottom:none;}
 .correction-wrong{color:#fca5a5;text-decoration:line-through;font-weight:500;background:rgba(239,68,68,.08);padding:2px 7px;border-radius:5px;}
@@ -217,8 +196,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .correction-right{color:#6ee7b7;font-weight:700;background:rgba(16,185,129,.1);padding:2px 7px;border-radius:5px;}
 .no-corrections{text-align:center;padding:14px 0;color:#6ee7b7;font-size:.85rem;font-weight:600;}
 .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
-
-/* QUIZ */
 #pollCard{display:none;}
 .poll-loading{text-align:center;padding:20px 0;display:none;}
 .poll-counter{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:.78rem;}
@@ -252,8 +229,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .poll-result-emoji{font-size:3rem;margin-bottom:8px;}
 .poll-result-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:4px;}
 .poll-result-score{font-size:.92rem;color:var(--muted);margin-bottom:16px;}
-
-/* FAQ */
 .faq-section{margin-top:40px;margin-bottom:16px;}
 .faq-section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s;}
@@ -264,8 +239,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .faq-item.open .faq-arrow{transform:rotate(180deg);}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:.85rem;color:var(--muted);line-height:1.7;padding:0 18px;}
 .faq-item.open .faq-a{max-height:200px;padding:0 18px 16px;}
-
-/* FOOTER */
 .site-footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:32px 20px 24px;text-align:center;}
 .footer-logo-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;}
 .footer-logo{width:28px;height:28px;border-radius:6px;}
@@ -281,8 +254,66 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .toast.amber{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fbbf24;}
 .copy-flash{position:fixed;top:70px;right:16px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:999px;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;}
 .copy-flash.show{opacity:1;}
-@media(max-width:480px){.hero h1{font-size:1.4rem;}.result-actions{flex-direction:column;}.preview-actions{flex-direction:column;}.topbar-badge{display:none;}.topbar-user-name{max-width:60px;}}
+@media(max-width:480px){
+  .hero h1{font-size:1.4rem;}
+  .result-actions{flex-direction:column;}
+  .preview-actions{flex-direction:column;}
+  .topbar-badge{display:none;}
+  .topbar-user-name{max-width:60px;}
+  .wrap{padding:16px 12px 80px;}
+  .card{padding:18px 16px;}
+  .btn{font-size:.85rem;padding:11px 16px;}
+  .poll-opt{padding:10px 12px;font-size:.84rem;}
+}
 </style>
+
+<!-- ═══ SUPABASE CONFIG ═══ -->
+<script>
+const SUPABASE_URL = 'https://lfmiaxzegsjappthzbly.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmbWlheHplZ3NqYXBwdGh6Ymx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDY5OTcsImV4cCI6MjA5NDA4Mjk5N30.STB0SvwJ4ZJEbk9UI8_M3bhByTv5LO-XewJLI3In6tw';
+
+async function saveToSupabase(userId, extractedText, mcqs) {
+  try {
+    // Step 1: Upload record save karo
+    const uploadRes = await fetch(`${SUPABASE_URL}/rest/v1/uploads`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Prefer': 'return=representation'
+      },
+      body: JSON.stringify({
+        user_id: userId,
+        image_url: 'perfectnote_scan',
+        tool_name: 'perfectnote'
+      })
+    });
+    const uploadData = await uploadRes.json();
+    const uploadId = uploadData[0]?.id;
+    if (!uploadId) return;
+
+    // Step 2: AI output save karo
+    await fetch(`${SUPABASE_URL}/rest/v1/ai_outputs`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      },
+      body: JSON.stringify({
+        upload_id: uploadId,
+        user_id: userId,
+        extracted_text: extractedText,
+        generated_mcqs: mcqs || null,
+        ai_response: extractedText
+      })
+    });
+  } catch(err) {
+    console.error('Supabase save failed:', err);
+  }
+}
+</script>
 </head>
 <body>
 
@@ -294,9 +325,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
   </div>
   <div class="topbar-right">
     <a href="index.html" class="topbar-back">&#8592; Home</a>
-    <!-- LOGIN BUTTON — shown when logged out -->
     <button class="topbar-login" id="topbarLoginBtn" onclick="openLoginModal()">&#128273; Login</button>
-    <!-- USER INFO — shown when logged in -->
     <div class="topbar-user" id="topbarUser" style="display:none;">
       <div class="topbar-user-avatar-placeholder" id="userAvatarPlaceholder"></div>
       <img id="userAvatarImg" class="topbar-user-avatar" style="display:none;" alt="avatar"/>
@@ -317,12 +346,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <div class="login-modal-title">Login to PerfectNote AI</div>
     <div class="login-modal-subtitle">Sign in with Google to use <strong>BP AI Engine</strong> and scan your notes for free!</div>
     <button class="google-btn-modal" id="googleSignInBtn" onclick="signInWithGoogle()">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-      </svg>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
       Continue with Google
     </button>
     <div class="login-modal-terms">By signing in, you agree to our <a href="terms-and-conditions.html">Terms</a> &amp; <a href="privacy_policy.html">Privacy Policy</a></div>
@@ -343,8 +367,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 </div>
 
 <main class="wrap">
-
-  <!-- Breadcrumb -->
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <a href="index.html">&#127968; BachelorPulse</a>
     <span class="sep">&#9656;</span>
@@ -367,27 +389,17 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <div class="step-pill" id="step3">3 &#183; Take Quiz</div>
   </div>
 
-  <!-- UPLOAD CARD — hidden until logged in -->
   <div class="card" id="uploadCard">
-
-    <!-- LOGIN WALL — shown when logged out -->
     <div class="login-wall" id="loginWall">
       <span class="login-wall-icon">&#128274;</span>
       <div class="login-wall-title">Login Required</div>
       <div class="login-wall-desc">Sign in with your Google account to scan notes with BP AI Engine. It&#8217;s completely free!</div>
       <button class="google-signin-btn" onclick="openLoginModal()">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
-          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-        </svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
         Sign in with Google &#8212; It&#8217;s Free!
       </button>
       <p class="login-wall-sub">No subscription. No spam. Just your Google account.</p>
     </div>
-
-    <!-- ACTUAL UPLOAD UI — shown when logged in -->
     <div id="uploadUI" style="display:none;">
       <div class="card-title">&#128247; Step 1 &#8212; Upload your notes image</div>
       <div class="upload-zone" id="uploadZone">
@@ -477,39 +489,16 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     </div>
   </div>
 
-  <!-- FAQ -->
   <section class="faq-section" aria-label="Frequently Asked Questions">
     <div class="faq-section-title">&#10067; Frequently Asked Questions</div>
-    <div class="faq-item" id="faq1">
-      <button class="faq-q" onclick="toggleFaq('faq1')" aria-expanded="false">What is PerfectNote AI? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">PerfectNote AI is a free AI-powered notes scanner by BachelorPulse. Upload a photo of your handwritten or printed NCERT notes — BP AI Engine reads them, cleans spelling mistakes, auto-formats headings, bullet points and tables, and generates quiz questions instantly.</div>
-    </div>
-    <div class="faq-item" id="faq2">
-      <button class="faq-q" onclick="toggleFaq('faq2')" aria-expanded="false">Is PerfectNote AI completely free? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">Yes! PerfectNote AI is 100% free for all CBSE students from Class 6 to Class 10. Just login with your Google account — no subscription, no hidden charges. Google login keeps your experience secure.</div>
-    </div>
-    <div class="faq-item" id="faq3">
-      <button class="faq-q" onclick="toggleFaq('faq3')" aria-expanded="false">Does it support Hindi notes? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">Haan bilkul! PerfectNote AI supports both Hindi and English handwritten notes. BP AI Engine can read and clean notes in either language accurately — perfect for CBSE students across India.</div>
-    </div>
-    <div class="faq-item" id="faq4">
-      <button class="faq-q" onclick="toggleFaq('faq4')" aria-expanded="false">Why do I have to wait 5 seconds between scans? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">The 5-second wait ensures BP AI Engine gives accurate and thorough results for every student. This small break keeps the tool fast, stable and completely free for everyone.</div>
-    </div>
-    <div class="faq-item" id="faq5">
-      <button class="faq-q" onclick="toggleFaq('faq5')" aria-expanded="false">How many photos can I upload at once? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">You can upload up to 2 photos at a time. This is useful if your notes span two pages — upload both together and BP AI will read and clean them as one combined output.</div>
-    </div>
-    <div class="faq-item" id="faq6">
-      <button class="faq-q" onclick="toggleFaq('faq6')" aria-expanded="false">Which subjects and classes does it support? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">PerfectNote AI works for all NCERT subjects — Science, Mathematics and Social Science for Class 6, 7, 8, 9 and 10. It can read notes from any topic or chapter of the CBSE curriculum.</div>
-    </div>
-    <div class="faq-item" id="faq7">
-      <button class="faq-q" onclick="toggleFaq('faq7')" aria-expanded="false">Can BP AI generate quiz questions from my notes? <span class="faq-arrow">&#8964;</span></button>
-      <div class="faq-a">Yes! After BP AI cleans your notes, tap "Generate Quiz" and PerfectNote AI will instantly create multiple-choice questions based on your notes — with correct answers and explanations. Great for last-minute revision!</div>
-    </div>
+    <div class="faq-item" id="faq1"><button class="faq-q" onclick="toggleFaq('faq1')" aria-expanded="false">What is PerfectNote AI? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI is a free AI-powered notes scanner by BachelorPulse. Upload a photo of your handwritten or printed NCERT notes — BP AI Engine reads them, cleans spelling mistakes, auto-formats headings, bullet points and tables, and generates quiz questions instantly.</div></div>
+    <div class="faq-item" id="faq2"><button class="faq-q" onclick="toggleFaq('faq2')" aria-expanded="false">Is PerfectNote AI completely free? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! PerfectNote AI is 100% free for all CBSE students from Class 6 to Class 10. Just login with your Google account — no subscription, no hidden charges.</div></div>
+    <div class="faq-item" id="faq3"><button class="faq-q" onclick="toggleFaq('faq3')" aria-expanded="false">Does it support Hindi notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Haan bilkul! PerfectNote AI supports both Hindi and English handwritten notes. BP AI Engine can read and clean notes in either language accurately.</div></div>
+    <div class="faq-item" id="faq4"><button class="faq-q" onclick="toggleFaq('faq4')" aria-expanded="false">Why do I have to wait 5 seconds between scans? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">The 5-second wait ensures BP AI Engine gives accurate and thorough results for every student. This small break keeps the tool fast, stable and completely free for everyone.</div></div>
+    <div class="faq-item" id="faq5"><button class="faq-q" onclick="toggleFaq('faq5')" aria-expanded="false">How many photos can I upload at once? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">You can upload up to 2 photos at a time. Upload both pages together and BP AI will read and clean them as one combined output.</div></div>
+    <div class="faq-item" id="faq6"><button class="faq-q" onclick="toggleFaq('faq6')" aria-expanded="false">Which subjects and classes does it support? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI works for all NCERT subjects — Science, Mathematics and Social Science for Class 6, 7, 8, 9 and 10.</div></div>
+    <div class="faq-item" id="faq7"><button class="faq-q" onclick="toggleFaq('faq7')" aria-expanded="false">Can BP AI generate quiz questions from my notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! After BP AI cleans your notes, tap "Generate Quiz" and PerfectNote AI will instantly create multiple-choice questions based on your notes — with correct answers and explanations.</div></div>
   </section>
-
 </main>
 
 <footer class="site-footer">
@@ -527,45 +516,35 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 <script type="module">
 // ═══════════════════════════════════════════════
-//  Firebase Auth — Google Sign-In
+//  Firebase Auth
 // ═══════════════════════════════════════════════
-const [appMod, authMod, provMod] = await Promise.all([
+const [appMod, authMod] = await Promise.all([
   import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-  import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
   import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
 ]);
-
 const app = appMod.initializeApp({
-  apiKey:            "AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",
-  authDomain:        "bachelorpulse19.firebaseapp.com",
-  projectId:         "bachelorpulse19",
-  storageBucket:     "bachelorpulse19.firebasestorage.app",
-  messagingSenderId: "784421328477",
-  appId:             "1:784421328477:web:dfdba9bd894de03a52dfb4"
+  apiKey:"AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",
+  authDomain:"bachelorpulse19.firebaseapp.com",
+  projectId:"bachelorpulse19",
+  storageBucket:"bachelorpulse19.firebasestorage.app",
+  messagingSenderId:"784421328477",
+  appId:"1:784421328477:web:dfdba9bd894de03a52dfb4"
 });
 const auth = authMod.getAuth(app);
 const provider = new authMod.GoogleAuthProvider();
 
-// Auth state observer
 authMod.onAuthStateChanged(auth, (user) => {
-  if (user) {
-    showLoggedIn(user);
-  } else {
-    showLoggedOut();
-  }
+  if (user) showLoggedIn(user);
+  else showLoggedOut();
 });
 
 function showLoggedIn(user) {
-  // Topbar
+  window._currentUserId = user.uid;
   document.getElementById('topbarLoginBtn').style.display = 'none';
   document.getElementById('topbarUser').style.display = 'flex';
   document.getElementById('topbarSignout').style.display = 'flex';
-
-  // Name
   const firstName = (user.displayName || 'Student').split(' ')[0];
   document.getElementById('topbarUserName').textContent = firstName;
-
-  // Avatar
   if (user.photoURL) {
     document.getElementById('userAvatarImg').src = user.photoURL;
     document.getElementById('userAvatarImg').style.display = 'block';
@@ -575,16 +554,13 @@ function showLoggedIn(user) {
     document.getElementById('userAvatarPlaceholder').style.display = 'flex';
     document.getElementById('userAvatarImg').style.display = 'none';
   }
-
-  // Show upload UI, hide login wall
   document.getElementById('loginWall').style.display = 'none';
   document.getElementById('uploadUI').style.display = 'block';
-
-  // Close modal if open
   closeLoginModal();
 }
 
 function showLoggedOut() {
+  window._currentUserId = null;
   document.getElementById('topbarLoginBtn').style.display = 'flex';
   document.getElementById('topbarUser').style.display = 'none';
   document.getElementById('topbarSignout').style.display = 'none';
@@ -594,15 +570,14 @@ function showLoggedOut() {
 
 window.signInWithGoogle = async function() {
   const btn = document.getElementById('googleSignInBtn');
-  btn.disabled = true;
-  btn.textContent = 'Signing in...';
+  btn.disabled = true; btn.textContent = 'Signing in...';
   try {
     await authMod.signInWithPopup(auth, provider);
-  } catch (err) {
+  } catch(err) {
     console.error(err);
     showToast('Sign-in failed. Please try again.');
     btn.disabled = false;
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google';
   }
 };
 
@@ -611,9 +586,7 @@ window.signOutUser = async function() {
     await authMod.signOut(auth);
     resetAll();
     showToast('Signed out successfully.', 'green');
-  } catch(err) {
-    showToast('Sign-out failed.');
-  }
+  } catch(err) { showToast('Sign-out failed.'); }
 };
 
 // ═══════════════════════════════════════════════
@@ -628,20 +601,17 @@ window.addEventListener('DOMContentLoaded', () => {
   if (t) t.textContent = IS_MOBILE ? 'Open Camera' : 'Open Webcam';
 });
 
-let images=[], stream=null, allQuestions=[], currentQIdx=0, userScore=0, questionAnswered=false, rawCleanedText='', lastRequestTime=0, cooldownTimer=null;
+let images=[], stream=null, allQuestions=[], currentQIdx=0, userScore=0,
+    questionAnswered=false, rawCleanedText='', lastRequestTime=0, cooldownTimer=null;
 
 window.openLoginModal  = () => document.getElementById('loginModal').classList.add('open');
 window.closeLoginModal = () => document.getElementById('loginModal').classList.remove('open');
-
-// Close modal on backdrop click
-document.getElementById('loginModal').addEventListener('click', function(e) {
-  if (e.target === this) closeLoginModal();
-});
+document.getElementById('loginModal').addEventListener('click', function(e){ if(e.target===this) closeLoginModal(); });
 
 function showToast(msg, type='error') {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.className = 'toast show' + (type==='green' ? ' green' : type==='amber' ? ' amber' : '');
+  t.className = 'toast show' + (type==='green'?' green':type==='amber'?' amber':'');
   clearTimeout(t._t);
   t._t = setTimeout(() => t.classList.remove('show'), 3500);
 }
@@ -651,14 +621,13 @@ function setStep(n) {
   [1,2,3].forEach(i => {
     const el = document.getElementById('step'+i);
     el.classList.remove('active','done');
-    if (i < n) el.classList.add('done');
-    if (i === n) el.classList.add('active');
+    if(i<n) el.classList.add('done');
+    if(i===n) el.classList.add('active');
   });
 }
 
-// Drag drop
 const zone = document.getElementById('uploadZone');
-if (zone) {
+if(zone){
   zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
   zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
   zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); [...e.dataTransfer.files].slice(0,2-images.length).forEach(f=>addImage(f)); });
@@ -672,14 +641,14 @@ async function compressToWebP(file) {
     reader.onload = e => { img.src = e.target.result; };
     reader.onerror = () => reject(new Error('Read failed'));
     img.onload = () => {
-      const MAX = 2000; let {width, height} = img;
-      if (width>MAX||height>MAX) { if(width>height){height=Math.round(height*(MAX/width));width=MAX;}else{width=Math.round(width*(MAX/height));height=MAX;} }
-      const canvas = document.createElement('canvas'); canvas.width=width; canvas.height=height;
-      const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(img,0,0,width,height);
-      canvas.toBlob(blob => {
-        if (!blob) { canvas.toBlob(j => { if(!j) reject(new Error('Failed')); else resolve({blob:j,mime:'image/jpeg'}); }, 'image/jpeg', 0.92); }
-        else resolve({blob, mime:'image/webp'});
-      }, 'image/webp', 0.92);
+      const MAX=2000; let {width,height}=img;
+      if(width>MAX||height>MAX){ if(width>height){height=Math.round(height*(MAX/width));width=MAX;}else{width=Math.round(width*(MAX/height));height=MAX;} }
+      const canvas=document.createElement('canvas'); canvas.width=width; canvas.height=height;
+      const ctx=canvas.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(img,0,0,width,height);
+      canvas.toBlob(blob=>{
+        if(!blob){canvas.toBlob(j=>{if(!j)reject(new Error('Failed'));else resolve({blob:j,mime:'image/jpeg'});},'image/jpeg',0.92);}
+        else resolve({blob,mime:'image/webp'});
+      },'image/webp',0.92);
     };
     img.onerror = () => reject(new Error('Load failed'));
     reader.readAsDataURL(file);
@@ -687,19 +656,19 @@ async function compressToWebP(file) {
 }
 
 async function addImage(file) {
-  if (images.length >= 2) { showToast('Only 2 photos allowed at once!'); return; }
-  const allowed = ['image/jpeg','image/png','image/webp','image/gif'];
-  if (!allowed.includes(file.type)) { showToast('Only image files are supported!'); return; }
-  if (file.size > 20*1024*1024) { showToast('File too large. Max 20MB.'); return; }
-  const previewSrc = URL.createObjectURL(file);
+  if(images.length>=2){showToast('Only 2 photos allowed at once!');return;}
+  const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+  if(!allowed.includes(file.type)){showToast('Only image files are supported!');return;}
+  if(file.size>20*1024*1024){showToast('File too large. Max 20MB.');return;}
+  const previewSrc=URL.createObjectURL(file);
   try {
-    const {blob, mime} = await compressToWebP(file);
-    const reader = new FileReader();
-    reader.onload = () => { images.push({base64:reader.result.split(',')[1], mime, previewSrc}); renderPreviews(); };
+    const {blob,mime}=await compressToWebP(file);
+    const reader=new FileReader();
+    reader.onload=()=>{images.push({base64:reader.result.split(',')[1],mime,previewSrc});renderPreviews();};
     reader.readAsDataURL(blob);
   } catch {
-    const reader = new FileReader();
-    reader.onload = ev => { images.push({base64:ev.target.result.split(',')[1], mime:file.type, previewSrc}); renderPreviews(); };
+    const reader=new FileReader();
+    reader.onload=ev=>{images.push({base64:ev.target.result.split(',')[1],mime:file.type,previewSrc});renderPreviews();};
     reader.readAsDataURL(file);
   }
 }
@@ -707,31 +676,42 @@ async function addImage(file) {
 window.removeImage = (idx) => { URL.revokeObjectURL(images[idx].previewSrc); images.splice(idx,1); renderPreviews(); };
 
 function renderPreviews() {
-  const grid=document.getElementById('previewGrid'), wrap=document.getElementById('previewWrap'), countEl=document.getElementById('previewCount');
-  grid.innerHTML = '';
-  images.forEach((img,i) => {
-    const item = document.createElement('div'); item.className='preview-item';
-    item.innerHTML = `<img src="${img.previewSrc}" alt="Preview ${i+1}"/><button class="preview-remove" onclick="removeImage(${i})">x</button>`;
+  const grid=document.getElementById('previewGrid'),wrap=document.getElementById('previewWrap'),countEl=document.getElementById('previewCount');
+  grid.innerHTML='';
+  images.forEach((img,i)=>{
+    const item=document.createElement('div'); item.className='preview-item';
+    item.innerHTML=`<img src="${img.previewSrc}" alt="Preview ${i+1}"/><button class="preview-remove" onclick="removeImage(${i})">x</button>`;
     grid.appendChild(item);
   });
-  if (images.length===1) {
-    const addSlot = document.createElement('label'); addSlot.className='preview-add';
-    addSlot.innerHTML = `<span style="font-size:1.5rem;">+</span><span>Add 2nd photo</span><input type="file" accept="image/*" onchange="handleFile(event)"/>`;
+  if(images.length===1){
+    const addSlot=document.createElement('label'); addSlot.className='preview-add';
+    addSlot.innerHTML=`<span style="font-size:1.5rem;">+</span><span>Add 2nd photo</span><input type="file" accept="image/*" onchange="handleFile(event)"/>`;
     grid.appendChild(addSlot); grid.className='preview-grid';
-  } else if (images.length===2) { grid.className='preview-grid'; }
-  else { grid.className='preview-grid single'; }
-  if (images.length > 0) { wrap.style.display='block'; countEl.textContent=`${images.length} photo${images.length>1?'s':''} ready`; setStep(1); }
-  else { wrap.style.display='none'; }
+  } else if(images.length===2){grid.className='preview-grid';}
+  else{grid.className='preview-grid single';}
+  if(images.length>0){wrap.style.display='block';countEl.textContent=`${images.length} photo${images.length>1?'s':''} ready`;setStep(1);}
+  else{wrap.style.display='none';}
 }
 
-window.handleCameraClick = () => { if(images.length>=2){showToast('Remove one photo first!');return;} if(IS_MOBILE)document.getElementById('mobileCameraInput').click(); else openWebcam(); };
-async function openWebcam() { try { stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}}); document.getElementById('webcamFeed').srcObject=stream; document.getElementById('webcamModal').classList.add('open'); } catch { showToast('Camera access denied.'); } }
+window.handleCameraClick = () => {
+  if(images.length>=2){showToast('Remove one photo first!');return;}
+  if(IS_MOBILE) document.getElementById('mobileCameraInput').click();
+  else openWebcam();
+};
+async function openWebcam(){
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}});document.getElementById('webcamFeed').srcObject=stream;document.getElementById('webcamModal').classList.add('open');}
+  catch{showToast('Camera access denied.');}
+}
 window.closeWebcam = () => { if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} document.getElementById('webcamModal').classList.remove('open'); };
-window.snapPhoto = async () => { const v=document.getElementById('webcamFeed'),c=document.getElementById('snapCanvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); c.toBlob(async blob=>{ if(!blob){showToast('Capture failed.');return;} const f=new File([blob],'camera.jpg',{type:'image/jpeg'}); closeWebcam(); await addImage(f); },'image/jpeg',0.95); };
+window.snapPhoto = async () => {
+  const v=document.getElementById('webcamFeed'),c=document.getElementById('snapCanvas');
+  c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(async blob=>{if(!blob){showToast('Capture failed.');return;}const f=new File([blob],'camera.jpg',{type:'image/jpeg'});closeWebcam();await addImage(f);},'image/jpeg',0.95);
+};
 
-function startCooldown() {
-  const btn=document.getElementById('scanBtn'), bar=document.getElementById('cooldownBar'), fill=document.getElementById('cooldownFill'), msg=document.getElementById('cooldownMsg');
-  btn.disabled=true; btn.textContent='Please wait...'; bar.classList.add('show'); fill.style.width='100%'; msg.classList.add('show');
+function startCooldown(){
+  const btn=document.getElementById('scanBtn'),bar=document.getElementById('cooldownBar'),fill=document.getElementById('cooldownFill'),msg=document.getElementById('cooldownMsg');
+  btn.disabled=true;btn.textContent='Please wait...';bar.classList.add('show');fill.style.width='100%';msg.classList.add('show');
   const start=Date.now(); clearInterval(cooldownTimer);
   cooldownTimer=setInterval(()=>{
     const remaining=Math.max(0,COOLDOWN_MS-(Date.now()-start));
@@ -743,40 +723,57 @@ function startCooldown() {
 }
 
 window.processImages = async () => {
-  if (images.length===0) { showToast('Please select a photo first!'); return; }
+  if(images.length===0){showToast('Please select a photo first!');return;}
   const now=Date.now();
-  if (now-lastRequestTime<COOLDOWN_MS) { showToast(`Please wait ${Math.ceil((COOLDOWN_MS-(now-lastRequestTime))/1000)} seconds!`,'amber'); return; }
+  if(now-lastRequestTime<COOLDOWN_MS){showToast(`Please wait ${Math.ceil((COOLDOWN_MS-(now-lastRequestTime))/1000)} seconds!`,'amber');return;}
   lastRequestTime=now;
-  document.getElementById('uploadCard').style.display='none'; document.getElementById('resultCard').style.display='none'; document.getElementById('pollCard').style.display='none'; document.getElementById('correctionsBox').classList.remove('show'); document.getElementById('loadingCard').style.display='block'; setStep(2);
+  document.getElementById('uploadCard').style.display='none';
+  document.getElementById('resultCard').style.display='none';
+  document.getElementById('pollCard').style.display='none';
+  document.getElementById('correctionsBox').classList.remove('show');
+  document.getElementById('loadingCard').style.display='block';
+  setStep(2);
   let pct=0; const bar=document.getElementById('loadingBar');
   const barInterval=setInterval(()=>{pct=Math.min(pct+Math.random()*8,88);bar.style.width=pct+'%';},300);
   const msgs=[['BP AI is reading your notes...','Analysing handwriting and structure'],['Detecting structure...','Finding headings, tables, lists'],['Smart formatting...','Almost ready!']];
   let mi=0; const msgInterval=setInterval(()=>{if(mi<msgs.length-1){mi++;document.getElementById('loadingText').textContent=msgs[mi][0];document.getElementById('loadingSub').textContent=msgs[mi][1];}},2200);
   try {
     let combinedText='', combinedCorrections=[];
-    for (let i=0; i<images.length; i++) {
+    for(let i=0;i<images.length;i++){
       const img=images[i];
       const res=await fetch(`${BACKEND}/api/process-image`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:img.base64,mimeType:img.mime})});
-      if (!res.ok) { let e='Something went wrong'; try{const err=await res.json();e=err.error||e;}catch{} if(res.status===429)e='Too many requests. Please wait.'; else if(res.status===500)e='BP AI is busy. Please try again.'; throw new Error(e); }
+      if(!res.ok){let e='Something went wrong';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';else if(res.status===500)e='BP AI is busy. Please try again.';throw new Error(e);}
       const data=await res.json();
-      if (i>0) combinedText+='\n\n---\n\n';
+      if(i>0) combinedText+='\n\n---\n\n';
       combinedText+=data.cleanedText;
       combinedCorrections=[...combinedCorrections,...(data.corrections||[])];
-      if (i<images.length-1) await new Promise(r=>setTimeout(r,COOLDOWN_MS));
+      if(i<images.length-1) await new Promise(r=>setTimeout(r,COOLDOWN_MS));
     }
     clearInterval(barInterval); clearInterval(msgInterval); bar.style.width='100%';
     setTimeout(()=>{
-      document.getElementById('loadingCard').style.display='none'; document.getElementById('uploadCard').style.display='block'; document.getElementById('resultCard').style.display='block';
-      rawCleanedText=combinedText;
-      let html=renderMarkdown(combinedText); html=highlightCorrectionsInHTML(html,combinedCorrections);
+      document.getElementById('loadingCard').style.display='none';
+      document.getElementById('uploadCard').style.display='block';
+      document.getElementById('resultCard').style.display='block';
+
+      // ✅ rawCleanedText set karo
+      rawCleanedText = combinedText;
+
+      // ✅ Supabase mein notes save karo
+      if(window._currentUserId){
+        saveToSupabase(window._currentUserId, combinedText, null);
+      }
+
+      let html=renderMarkdown(combinedText);
+      html=highlightCorrectionsInHTML(html,combinedCorrections);
       document.getElementById('notesOutput').innerHTML=html;
       renderCorrections(combinedCorrections);
       window.scrollTo({top:document.getElementById('resultCard').offsetTop-20,behavior:'smooth'});
     },400);
     startCooldown();
-  } catch(err) {
+  } catch(err){
     clearInterval(barInterval); clearInterval(msgInterval);
-    document.getElementById('loadingCard').style.display='none'; document.getElementById('uploadCard').style.display='block';
+    document.getElementById('loadingCard').style.display='none';
+    document.getElementById('uploadCard').style.display='block';
     showToast('Error: '+(err.message||'Please try again.')); setStep(1);
   }
 };
@@ -825,67 +822,134 @@ function renderCorrections(corrections){
   box.classList.add('show');hint.innerHTML=`Formatted by BP AI &#183; <span>Yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
 }
 
-window.openPollSection = () => { document.getElementById('pollCard').style.display='block'; setStep(3); window.scrollTo({top:document.getElementById('pollCard').offsetTop-20,behavior:'smooth'}); generatePoll(); };
+window.openPollSection = () => {
+  document.getElementById('pollCard').style.display='block';
+  setStep(3);
+  window.scrollTo({top:document.getElementById('pollCard').offsetTop-20,behavior:'smooth'});
+  generatePoll();
+};
 
 async function generatePoll(){
-  const notes=rawCleanedText.trim();if(!notes||notes.length<20){showToast('Notes are too short.');return;}
-  document.getElementById('pollLoading').style.display='flex';document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollError').style.display='none';
+  const notes=rawCleanedText.trim();
+  if(!notes||notes.length<20){showToast('Notes are too short.');return;}
+  document.getElementById('pollLoading').style.display='flex';
+  document.getElementById('pollContent').style.display='none';
+  document.getElementById('pollResult').style.display='none';
+  document.getElementById('pollResult').classList.remove('show');
+  document.getElementById('pollError').style.display='none';
   try{
     const res=await fetch(`${BACKEND}/api/generate-poll`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes})});
     if(!res.ok){let e='Failed to generate questions';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';throw new Error(e);}
-    const data=await res.json();if(!data.questions||!data.questions.length)throw new Error('No questions returned');
-    allQuestions=data.questions;currentQIdx=0;userScore=0;showQuestion(0);
-    document.getElementById('pollLoading').style.display='none';document.getElementById('pollContent').style.display='block';
-  }catch(err){document.getElementById('pollLoading').style.display='none';document.getElementById('pollError').style.display='block';showToast('Error: '+(err.message||'Please try again.'));}
+    const data=await res.json();
+    if(!data.questions||!data.questions.length)throw new Error('No questions returned');
+    allQuestions=data.questions; currentQIdx=0; userScore=0; showQuestion(0);
+
+    // ✅ Quiz questions bhi Supabase mein save karo
+    if(window._currentUserId){
+      saveToSupabase(window._currentUserId, rawCleanedText, data.questions);
+    }
+
+    document.getElementById('pollLoading').style.display='none';
+    document.getElementById('pollContent').style.display='block';
+  } catch(err){
+    document.getElementById('pollLoading').style.display='none';
+    document.getElementById('pollError').style.display='block';
+    showToast('Error: '+(err.message||'Please try again.'));
+  }
 }
 window.generatePoll = generatePoll;
 
 function showQuestion(idx){
   const q=allQuestions[idx],total=allQuestions.length;
-  document.getElementById('pollCounterNum').textContent=`Q ${idx+1} / ${total}`;document.getElementById('pollCounterFill').style.width=`${((idx+1)/total)*100}%`;document.getElementById('pollScore').textContent=`Score: ${userScore}`;document.getElementById('pollQuestion').textContent=q.question;
-  const LABELS=['A','B','C','D'],optsEl=document.getElementById('pollOptions');optsEl.innerHTML='';questionAnswered=false;
+  document.getElementById('pollCounterNum').textContent=`Q ${idx+1} / ${total}`;
+  document.getElementById('pollCounterFill').style.width=`${((idx+1)/total)*100}%`;
+  document.getElementById('pollScore').textContent=`Score: ${userScore}`;
+  document.getElementById('pollQuestion').textContent=q.question;
+  const LABELS=['A','B','C','D'],optsEl=document.getElementById('pollOptions');
+  optsEl.innerHTML=''; questionAnswered=false;
   q.options.forEach((opt,i)=>{
-    const div=document.createElement('div');div.className='poll-opt';div.innerHTML=`<span class="poll-opt-label">${LABELS[i]}</span><span>${escapeHTML(opt)}</span>`;
+    const div=document.createElement('div'); div.className='poll-opt';
+    div.innerHTML=`<span class="poll-opt-label">${LABELS[i]}</span><span>${escapeHTML(opt)}</span>`;
     div.onclick=()=>{
-      if(questionAnswered)return;questionAnswered=true;const isCorrect=opt===q.correct_answer;if(isCorrect)userScore++;
+      if(questionAnswered)return; questionAnswered=true;
+      const isCorrect=opt===q.correct_answer; if(isCorrect)userScore++;
       optsEl.querySelectorAll('.poll-opt').forEach((el,j)=>{if(q.options[j]===q.correct_answer)el.classList.add('correct');else if(j===i&&!isCorrect)el.classList.add('wrong');});
       const fb=document.getElementById('pollFeedback');fb.className='poll-feedback show '+(isCorrect?'ok':'err');fb.textContent=isCorrect?'Correct!':`Wrong! Correct answer: ${q.correct_answer}`;
       if(q.explanation){const ex=document.getElementById('pollExplanation');ex.textContent='Tip: '+q.explanation;ex.classList.add('show');}
-      document.getElementById('pollScore').textContent=`Score: ${userScore}`;const isLast=(idx===total-1);document.getElementById('pollNextBtn').classList.toggle('show',!isLast);document.getElementById('pollFinishBtn').classList.toggle('show',isLast);
-    };optsEl.appendChild(div);
+      document.getElementById('pollScore').textContent=`Score: ${userScore}`;
+      const isLast=(idx===total-1);
+      document.getElementById('pollNextBtn').classList.toggle('show',!isLast);
+      document.getElementById('pollFinishBtn').classList.toggle('show',isLast);
+    };
+    optsEl.appendChild(div);
   });
-  document.getElementById('pollFeedback').className='poll-feedback';document.getElementById('pollExplanation').className='poll-explanation';document.getElementById('pollNextBtn').classList.remove('show');document.getElementById('pollFinishBtn').classList.remove('show');
+  document.getElementById('pollFeedback').className='poll-feedback';
+  document.getElementById('pollExplanation').className='poll-explanation';
+  document.getElementById('pollNextBtn').classList.remove('show');
+  document.getElementById('pollFinishBtn').classList.remove('show');
 }
 
 window.nextQuestion = () => { currentQIdx++; if(currentQIdx<allQuestions.length)showQuestion(currentQIdx); };
 
 window.finishQuiz = () => {
-  document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').classList.add('show');document.getElementById('pollResult').style.display='block';
+  document.getElementById('pollContent').style.display='none';
+  document.getElementById('pollResult').classList.add('show');
+  document.getElementById('pollResult').style.display='block';
   const total=allQuestions.length,pct=Math.round((userScore/total)*100);
   let emoji='&#128218;',title='Keep Practicing!';
-  if(pct===100){emoji='&#127942;';title='PERFECT SCORE!';}else if(pct>=80){emoji='&#127775;';title='Excellent Work!';}else if(pct>=60){emoji='&#128079;';title='Good Job!';}else if(pct>=40){emoji='&#128170;';title='Keep Learning!';}
-  document.getElementById('pollResultEmoji').innerHTML=emoji;document.getElementById('pollResultTitle').textContent=title;document.getElementById('pollResultScore').textContent=`${userScore} / ${total} correct (${pct}%)`;
+  if(pct===100){emoji='&#127942;';title='PERFECT SCORE!';}
+  else if(pct>=80){emoji='&#127775;';title='Excellent Work!';}
+  else if(pct>=60){emoji='&#128079;';title='Good Job!';}
+  else if(pct>=40){emoji='&#128170;';title='Keep Learning!';}
+  document.getElementById('pollResultEmoji').innerHTML=emoji;
+  document.getElementById('pollResultTitle').textContent=title;
+  document.getElementById('pollResultScore').textContent=`${userScore} / ${total} correct (${pct}%)`;
 };
 
-window.restartQuiz = () => { document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollContent').style.display='block';currentQIdx=0;userScore=0;showQuestion(0); };
+window.restartQuiz = () => {
+  document.getElementById('pollResult').style.display='none';
+  document.getElementById('pollResult').classList.remove('show');
+  document.getElementById('pollContent').style.display='block';
+  currentQIdx=0; userScore=0; showQuestion(0);
+};
 
-window.copyNotes = async () => { try{await navigator.clipboard.writeText(document.getElementById('notesOutput').innerText);const f=document.getElementById('copyFlash');f.classList.add('show');setTimeout(()=>f.classList.remove('show'),2000);}catch{showToast('Could not copy. Please copy manually.');} };
+window.copyNotes = async () => {
+  try{
+    await navigator.clipboard.writeText(document.getElementById('notesOutput').innerText);
+    const f=document.getElementById('copyFlash'); f.classList.add('show');
+    setTimeout(()=>f.classList.remove('show'),2000);
+  } catch{ showToast('Could not copy. Please copy manually.'); }
+};
 
 window.resetAll = () => {
-  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));images=[];rawCleanedText='';allQuestions=[];currentQIdx=0;userScore=0;clearInterval(cooldownTimer);
-  document.getElementById('previewWrap').style.display='none';document.getElementById('previewGrid').innerHTML='';document.getElementById('notesOutput').innerHTML='';document.getElementById('correctionsBox').classList.remove('show');
-  document.getElementById('uploadCard').style.display='block';document.getElementById('loadingCard').style.display='none';document.getElementById('resultCard').style.display='none';document.getElementById('pollCard').style.display='none';document.getElementById('loadingBar').style.width='0%';
-  const btn=document.getElementById('scanBtn'); if(btn){btn.disabled=false;btn.innerHTML='✨ Scan with BP AI';}
-  document.getElementById('cooldownBar').classList.remove('show');document.getElementById('cooldownMsg').classList.remove('show');
-  setStep(1);window.scrollTo({top:0,behavior:'smooth'});
+  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));
+  images=[]; rawCleanedText=''; allQuestions=[]; currentQIdx=0; userScore=0;
+  clearInterval(cooldownTimer);
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('previewGrid').innerHTML='';
+  document.getElementById('notesOutput').innerHTML='';
+  document.getElementById('correctionsBox').classList.remove('show');
+  document.getElementById('uploadCard').style.display='block';
+  document.getElementById('loadingCard').style.display='none';
+  document.getElementById('resultCard').style.display='none';
+  document.getElementById('pollCard').style.display='none';
+  document.getElementById('loadingBar').style.width='0%';
+  const btn=document.getElementById('scanBtn');
+  if(btn){btn.disabled=false;btn.innerHTML='✨ Scan with BP AI';}
+  document.getElementById('cooldownBar').classList.remove('show');
+  document.getElementById('cooldownMsg').classList.remove('show');
+  setStep(1); window.scrollTo({top:0,behavior:'smooth'});
 };
 
 window.toggleFaq = (id) => {
   const item=document.getElementById(id);
   const isOpen=item.classList.contains('open');
   document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
+  if(!isOpen) item.classList.add('open');
 };
+
+// Mobile: image pe right click / long press block karo
+document.addEventListener('contextmenu', e => { if(e.target.tagName==='IMG') e.preventDefault(); });
 </script>
 </body>
 </html>
