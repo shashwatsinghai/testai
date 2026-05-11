@@ -2481,18 +2481,36 @@ async function syncDataToCloud() {
   try {
     const { doc, setDoc, serverTimestamp } = await getFirestoreFns();
     const _db = await getDB();
-    const stats    = (() => { try { return JSON.parse(localStorage.getItem('bp_stats')    || '{}'); } catch(e) { return {}; } })();
-    const earned   = (() => { try { return JSON.parse(localStorage.getItem('bp_badges')   || '{}'); } catch(e) { return {}; } })();
-    const bmarks   = (() => { try { return JSON.parse(localStorage.getItem('bp_bookmarks')|| '[]'); } catch(e) { return []; } })();
-    const strike   = (() => { try { return JSON.parse(localStorage.getItem('bp_strike')   || '{}'); } catch(e) { return {}; } })();
+
+    const get = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key) || fallback); }
+      catch(e) { return JSON.parse(fallback); }
+    };
+
+    const bpComplete = {};
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith('bp_done_')) {
+        bpComplete[k] = localStorage.getItem(k);
+      }
+    });
+
     await setDoc(doc(_db, 'users', _user.uid), {
-      bp_stats:     stats,
-      bp_badges:    earned,
-      bp_bookmarks: bmarks,
-      bp_strike:    strike,
-      lastSync:     serverTimestamp()
+      bp_stats:         get('bp_stats',         '{}'),
+      bp_badges:        get('bp_badges',         '{}'),
+      bp_bookmarks:     get('bp_bookmarks',      '[]'),
+      bp_strike:        get('bp_strike',         '{}'),
+      bp_pd_log:        get('bp_pd_log',         '[]'),
+      bp_pd_time:       get('bp_pd_time',        '{}'),
+      bp_subjects_done: get('bp_subjects_done',  '[]'),
+      bp_guide_done:    localStorage.getItem('bp_guide_done') || null,
+      bp_chal_prog:     get('bp_chal_prog',      '{}'),
+      bp_chal_gen:      get('bp_chal_gen',       'null'),
+      bp_complete:      bpComplete,
+      lastSync:         serverTimestamp()
     }, { merge: true });
+
   } catch(err) {
+    console.error('Sync failed:', err);
   }
 }
 async function loadDataFromCloud(uid) {
@@ -2502,18 +2520,37 @@ async function loadDataFromCloud(uid) {
     const snap = await getDoc(doc(_db, 'users', uid));
     if (!snap.exists()) return;
     const data = snap.data();
-    if (data.bp_stats     && typeof data.bp_stats === 'object')
-      localStorage.setItem('bp_stats',     JSON.stringify(data.bp_stats));
-    if (data.bp_badges    && typeof data.bp_badges === 'object')
-      localStorage.setItem('bp_badges',    JSON.stringify(data.bp_badges));
-    if (data.bp_bookmarks && Array.isArray(data.bp_bookmarks))
-      localStorage.setItem('bp_bookmarks', JSON.stringify(data.bp_bookmarks));
-    if (data.bp_strike    && typeof data.bp_strike === 'object')
-      localStorage.setItem('bp_strike',    JSON.stringify(data.bp_strike));
+
+    const set = (key, val, isArray) => {
+      if (isArray ? Array.isArray(val) : (val && typeof val === 'object'))
+        localStorage.setItem(key, JSON.stringify(val));
+    };
+
+    set('bp_stats',          data.bp_stats,         false);
+    set('bp_badges',         data.bp_badges,         false);
+    set('bp_bookmarks',      data.bp_bookmarks,      true);
+    set('bp_strike',         data.bp_strike,         false);
+    set('bp_pd_log',         data.bp_pd_log,         true);
+    set('bp_pd_time',        data.bp_pd_time,        false);
+    set('bp_subjects_done',  data.bp_subjects_done,  true);
+    set('bp_chal_prog',      data.bp_chal_prog,      false);
+    set('bp_chal_gen',       data.bp_chal_gen,       false);
+
+    if (data.bp_guide_done)
+      localStorage.setItem('bp_guide_done', data.bp_guide_done);
+
+    if (data.bp_complete && typeof data.bp_complete === 'object') {
+      Object.entries(data.bp_complete).forEach(([k, v]) => {
+        localStorage.setItem(k, v);
+      });
+    }
+
     if (typeof BadgeSystem    !== 'undefined') BadgeSystem.init();
     if (typeof BookmarkSystem !== 'undefined') { try { BookmarkSystem._refreshUI(); } catch(_) {} }
     if (typeof StrikeManager  !== 'undefined') StrikeManager.init();
+
   } catch(err) {
+    console.error('Load failed:', err);
   }
 }
 window._bpSyncToCloud = syncDataToCloud;
