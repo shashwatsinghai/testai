@@ -32,11 +32,8 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 10% 20%,rgba(59,130,246,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 90% 80%,rgba(245,158,11,.06) 0%,transparent 60%);}
-
-/* MOBILE LOCK — text/image copy block */
 *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;}
 input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-webkit-user-select:auto!important;-moz-user-select:auto!important;user-select:auto!important;}
-
 .topbar{position:sticky;top:0;z-index:100;background:rgba(8,13,23,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .topbar-left{display:flex;align-items:center;gap:10px;}
 .topbar-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;border:1px solid rgba(99,179,255,.15);}
@@ -229,6 +226,31 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .poll-result-emoji{font-size:3rem;margin-bottom:8px;}
 .poll-result-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:4px;}
 .poll-result-score{font-size:.92rem;color:var(--muted);margin-bottom:16px;}
+
+/* REPORT BUTTON */
+.report-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid rgba(239,68,68,.35);background:rgba(239,68,68,.08);color:#fca5a5;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;border-radius:999px;cursor:pointer;transition:all .2s;}
+.report-btn:hover{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.65);color:#fff;}
+
+/* REPORT MODAL */
+.report-modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px;}
+.report-modal-overlay.open{display:flex;animation:popIn .3s ease both;}
+.report-modal{background:var(--card);border:1px solid rgba(239,68,68,.3);border-radius:24px;width:100%;max-width:440px;padding:28px;position:relative;}
+.report-modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;color:var(--muted);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.report-modal-close:hover{color:var(--red);border-color:var(--red);}
+.report-modal-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:#fca5a5;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.report-modal-sub{font-size:.78rem;color:var(--muted);margin-bottom:20px;line-height:1.5;}
+.report-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.report-type-btn{padding:10px 12px;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:12px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;}
+.report-type-btn:hover{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.07);color:#fca5a5;}
+.report-type-btn.selected{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.15);color:#fca5a5;}
+.report-textarea{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;resize:vertical;min-height:90px;outline:none;transition:border-color .2s;margin-bottom:6px;}
+.report-textarea:focus{border-color:rgba(239,68,68,.5);}
+.report-textarea::placeholder{color:var(--muted);}
+.report-lang-hint{font-size:.72rem;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:5px;}
+.report-submit-btn{width:100%;padding:13px;background:linear-gradient(135deg,#ef4444,#dc2626);border:none;border-radius:12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.report-submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(239,68,68,.4);}
+.report-submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
 .faq-section{margin-top:40px;margin-bottom:16px;}
 .faq-section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s;}
@@ -264,75 +286,53 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
   .card{padding:18px 16px;}
   .btn{font-size:.85rem;padding:11px 16px;}
   .poll-opt{padding:10px 12px;font-size:.84rem;}
+  .report-types{grid-template-columns:1fr;}
 }
 </style>
 
-<!-- ═══ SUPABASE CONFIG ═══ -->
+<!-- SUPABASE -->
 <script>
 const SUPABASE_URL = 'https://lfmiaxzegsjappthzbly.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmbWlheHplZ3NqYXBwdGh6Ymx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDY5OTcsImV4cCI6MjA5NDA4Mjk5N30.STB0SvwJ4ZJEbk9UI8_M3bhByTv5LO-XewJLI3In6tw';
 
 async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMime) {
   try {
-    // Step 1: Image upload karo Storage mein
     let imageUrl = 'perfectnote_scan';
     if (imageBase64) {
       const byteArr = Uint8Array.from(atob(imageBase64), c => c.charCodeAt(0));
       const blob = new Blob([byteArr], { type: imageMime || 'image/jpeg' });
       const fileName = `${userId}/${Date.now()}.jpg`;
-      const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/notes-images/${fileName}`, {
+      const imgRes = await fetch(`${SUPABASE_URL}/storage/v1/object/notes-images/${fileName}`, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': imageMime || 'image/jpeg'
-        },
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': imageMime || 'image/jpeg' },
         body: blob
       });
-      if (uploadRes.ok) {
-        imageUrl = `${SUPABASE_URL}/storage/v1/object/public/notes-images/${fileName}`;
-      }
+      if (imgRes.ok) imageUrl = `${SUPABASE_URL}/storage/v1/object/public/notes-images/${fileName}`;
     }
-
-    // Step 2: Upload record save karo
     const uploadRes = await fetch(`${SUPABASE_URL}/rest/v1/uploads`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Prefer': 'return=representation'
-      },
-      body: JSON.stringify({
-        user_id: userId,
-        image_url: imageUrl,
-        tool_name: 'perfectnote'
-      })
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=representation' },
+      body: JSON.stringify({ user_id: userId, image_url: imageUrl, tool_name: 'perfectnote' })
     });
     const uploadData = await uploadRes.json();
     const uploadId = uploadData[0]?.id;
     if (!uploadId) return;
-
-    // Step 3: AI output save karo
     await fetch(`${SUPABASE_URL}/rest/v1/ai_outputs`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`
-      },
-      body: JSON.stringify({
-        upload_id: uploadId,
-        user_id: userId,
-        extracted_text: extractedText,
-        generated_mcqs: mcqs || null,
-        ai_response: extractedText
-      })
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+      body: JSON.stringify({ upload_id: uploadId, user_id: userId, extracted_text: extractedText, generated_mcqs: mcqs || null, ai_response: extractedText })
     });
-  } catch(err) {
-    console.error('Supabase save failed:', err);
-  }
+  } catch(err) { console.error('Supabase save failed:', err); }
 }
+
+async function submitReport(userId, reportType, description, pageContext) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/reports`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+      body: JSON.stringify({ user_id: userId || 'anonymous', report_type: reportType, description: description || '', page_context: pageContext || 'PerfectNote AI' })
+    });
+  } catch(err) { console.error('Report submit failed:', err); }
 }
 </script>
 </head>
@@ -384,6 +384,24 @@ async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMim
       <button class="snap-btn" onclick="snapPhoto()">&#128247; Capture</button>
       <button class="cancel-btn" onclick="closeWebcam()">Cancel</button>
     </div>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="report-modal-overlay" id="reportModal">
+  <div class="report-modal">
+    <button class="report-modal-close" onclick="closeReportModal()">&#215;</button>
+    <div class="report-modal-title">&#128681; Report a Problem</div>
+    <div class="report-modal-sub">Found a mistake or issue? Let us know and we will fix it as soon as possible.</div>
+    <div class="report-types">
+      <button class="report-type-btn" onclick="selectReportType(this,'Wrong output')">&#10060; Wrong Output</button>
+      <button class="report-type-btn" onclick="selectReportType(this,'Missing content')">&#128203; Missing Content</button>
+      <button class="report-type-btn" onclick="selectReportType(this,'Quiz mistake')">&#10067; Quiz Mistake</button>
+      <button class="report-type-btn" onclick="selectReportType(this,'Other')">&#128221; Other</button>
+    </div>
+    <textarea class="report-textarea" id="reportDescription" placeholder="Describe the issue here... (optional)"></textarea>
+    <div class="report-lang-hint">&#127760; You can write in any language — Hindi, English, or any other.</div>
+    <button class="report-submit-btn" id="reportSubmitBtn" onclick="handleReportSubmit()">&#128681; Submit Report</button>
   </div>
 </div>
 
@@ -470,6 +488,9 @@ async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMim
       <button class="btn btn-ghost" onclick="copyNotes()">&#128203; Copy</button>
       <button class="btn btn-ghost" onclick="resetAll()">&#128247; New Scan</button>
     </div>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+      <button class="report-btn" onclick="openReportModal('result')">&#128681; Report a Mistake</button>
+    </div>
   </div>
 
   <div class="card" id="pollCard">
@@ -492,6 +513,9 @@ async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMim
       <div class="poll-actions">
         <button class="poll-next-btn" id="pollNextBtn" onclick="nextQuestion()">Next &#8594;</button>
         <button class="poll-finish-btn" id="pollFinishBtn" onclick="finishQuiz()">&#127937; See Results</button>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+        <button class="report-btn" onclick="openReportModal('quiz')">&#128681; Report Quiz Mistake</button>
       </div>
     </div>
     <div class="poll-result" id="pollResult">
@@ -525,215 +549,156 @@ async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMim
 <footer class="site-footer">
   <div class="footer-logo-row"><img src="logo.webp" alt="BachelorPulse" class="footer-logo"/><div class="footer-brand">BachelorPulse</div></div>
   <nav class="footer-links" aria-label="Footer navigation">
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="disclaimer.html">Disclaimer</a>
-    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+    <a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="disclaimer.html">Disclaimer</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a>
     <a href="privacy_policy.html">Privacy Policy</a>
   </nav>
   <p class="footer-copy">&#169; 2026 <span>BachelorPulse</span>. All rights reserved.<br/>PerfectNote AI &#8212; Free smart notes scanner powered by BP AI Engine for CBSE students Class 6-10.</p>
 </footer>
 
 <script type="module">
-// ═══════════════════════════════════════════════
-//  Firebase Auth
-// ═══════════════════════════════════════════════
 const [appMod, authMod] = await Promise.all([
   import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
   import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
 ]);
 const app = appMod.initializeApp({
-  apiKey:"AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",
-  authDomain:"bachelorpulse19.firebaseapp.com",
-  projectId:"bachelorpulse19",
-  storageBucket:"bachelorpulse19.firebasestorage.app",
-  messagingSenderId:"784421328477",
-  appId:"1:784421328477:web:dfdba9bd894de03a52dfb4"
+  apiKey:"AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",authDomain:"bachelorpulse19.firebaseapp.com",
+  projectId:"bachelorpulse19",storageBucket:"bachelorpulse19.firebasestorage.app",
+  messagingSenderId:"784421328477",appId:"1:784421328477:web:dfdba9bd894de03a52dfb4"
 });
-const auth = authMod.getAuth(app);
-const provider = new authMod.GoogleAuthProvider();
+const auth=authMod.getAuth(app), provider=new authMod.GoogleAuthProvider();
 
-authMod.onAuthStateChanged(auth, (user) => {
-  if (user) showLoggedIn(user);
-  else showLoggedOut();
-});
+authMod.onAuthStateChanged(auth,(user)=>{ if(user)showLoggedIn(user); else showLoggedOut(); });
 
-function showLoggedIn(user) {
-  window._currentUserId = user.uid;
-  document.getElementById('topbarLoginBtn').style.display = 'none';
-  document.getElementById('topbarUser').style.display = 'flex';
-  document.getElementById('topbarSignout').style.display = 'flex';
-  const firstName = (user.displayName || 'Student').split(' ')[0];
-  document.getElementById('topbarUserName').textContent = firstName;
-  if (user.photoURL) {
-    document.getElementById('userAvatarImg').src = user.photoURL;
-    document.getElementById('userAvatarImg').style.display = 'block';
-    document.getElementById('userAvatarPlaceholder').style.display = 'none';
-  } else {
-    document.getElementById('userAvatarPlaceholder').textContent = firstName[0].toUpperCase();
-    document.getElementById('userAvatarPlaceholder').style.display = 'flex';
-    document.getElementById('userAvatarImg').style.display = 'none';
-  }
-  document.getElementById('loginWall').style.display = 'none';
-  document.getElementById('uploadUI').style.display = 'block';
+function showLoggedIn(user){
+  window._currentUserId=user.uid;
+  document.getElementById('topbarLoginBtn').style.display='none';
+  document.getElementById('topbarUser').style.display='flex';
+  document.getElementById('topbarSignout').style.display='flex';
+  const firstName=(user.displayName||'Student').split(' ')[0];
+  document.getElementById('topbarUserName').textContent=firstName;
+  if(user.photoURL){document.getElementById('userAvatarImg').src=user.photoURL;document.getElementById('userAvatarImg').style.display='block';document.getElementById('userAvatarPlaceholder').style.display='none';}
+  else{document.getElementById('userAvatarPlaceholder').textContent=firstName[0].toUpperCase();document.getElementById('userAvatarPlaceholder').style.display='flex';document.getElementById('userAvatarImg').style.display='none';}
+  document.getElementById('loginWall').style.display='none';
+  document.getElementById('uploadUI').style.display='block';
   closeLoginModal();
 }
-
-function showLoggedOut() {
-  window._currentUserId = null;
-  document.getElementById('topbarLoginBtn').style.display = 'flex';
-  document.getElementById('topbarUser').style.display = 'none';
-  document.getElementById('topbarSignout').style.display = 'none';
-  document.getElementById('loginWall').style.display = 'block';
-  document.getElementById('uploadUI').style.display = 'none';
+function showLoggedOut(){
+  window._currentUserId=null;
+  document.getElementById('topbarLoginBtn').style.display='flex';
+  document.getElementById('topbarUser').style.display='none';
+  document.getElementById('topbarSignout').style.display='none';
+  document.getElementById('loginWall').style.display='block';
+  document.getElementById('uploadUI').style.display='none';
 }
+window.signInWithGoogle=async function(){
+  const btn=document.getElementById('googleSignInBtn');
+  btn.disabled=true;btn.textContent='Signing in...';
+  try{await authMod.signInWithPopup(auth,provider);}
+  catch(err){console.error(err);showToast('Sign-in failed. Please try again.');btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google';}
+};
+window.signOutUser=async function(){try{await authMod.signOut(auth);resetAll();showToast('Signed out successfully.','green');}catch(err){showToast('Sign-out failed.');}};
 
-window.signInWithGoogle = async function() {
-  const btn = document.getElementById('googleSignInBtn');
-  btn.disabled = true; btn.textContent = 'Signing in...';
-  try {
-    await authMod.signInWithPopup(auth, provider);
-  } catch(err) {
-    console.error(err);
-    showToast('Sign-in failed. Please try again.');
-    btn.disabled = false;
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google';
-  }
+const BACKEND='https://backend.bachelorpulse.workers.dev';
+const IS_MOBILE=/android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent);
+const COOLDOWN_MS=5000;
+
+window.addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('cameraBtnText');if(t)t.textContent=IS_MOBILE?'Open Camera':'Open Webcam';});
+
+let images=[],stream=null,allQuestions=[],currentQIdx=0,userScore=0,questionAnswered=false,rawCleanedText='',lastRequestTime=0,cooldownTimer=null;
+let _reportContext='general',_selectedReportType='';
+
+window.openLoginModal=()=>document.getElementById('loginModal').classList.add('open');
+window.closeLoginModal=()=>document.getElementById('loginModal').classList.remove('open');
+document.getElementById('loginModal').addEventListener('click',function(e){if(e.target===this)closeLoginModal();});
+
+// Report Modal
+window.openReportModal=(context)=>{
+  _reportContext=context; _selectedReportType='';
+  document.getElementById('reportDescription').value='';
+  document.querySelectorAll('.report-type-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('reportModal').classList.add('open');
+  document.body.style.overflow='hidden';
+};
+window.closeReportModal=()=>{document.getElementById('reportModal').classList.remove('open');document.body.style.overflow='';};
+document.getElementById('reportModal').addEventListener('click',function(e){if(e.target===this)closeReportModal();});
+window.selectReportType=(btn,type)=>{document.querySelectorAll('.report-type-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');_selectedReportType=type;};
+window.handleReportSubmit=async()=>{
+  if(!_selectedReportType){showToast('Please select a report type first.','amber');return;}
+  const desc=document.getElementById('reportDescription').value.trim();
+  const submitBtn=document.getElementById('reportSubmitBtn');
+  submitBtn.disabled=true;submitBtn.textContent='Submitting...';
+  await submitReport(window._currentUserId,_selectedReportType,desc,`PerfectNote AI — ${_reportContext==='quiz'?'Quiz Section':'Notes Output'}`);
+  submitBtn.disabled=false;submitBtn.innerHTML='&#128681; Submit Report';
+  closeReportModal();
+  showToast('Report submitted. Thank you!','green');
 };
 
-window.signOutUser = async function() {
-  try {
-    await authMod.signOut(auth);
-    resetAll();
-    showToast('Signed out successfully.', 'green');
-  } catch(err) { showToast('Sign-out failed.'); }
-};
-
-// ═══════════════════════════════════════════════
-//  App Logic
-// ═══════════════════════════════════════════════
-const BACKEND = 'https://backend.bachelorpulse.workers.dev';
-const IS_MOBILE = /android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent);
-const COOLDOWN_MS = 5000;
-
-window.addEventListener('DOMContentLoaded', () => {
-  const t = document.getElementById('cameraBtnText');
-  if (t) t.textContent = IS_MOBILE ? 'Open Camera' : 'Open Webcam';
-});
-
-let images=[], stream=null, allQuestions=[], currentQIdx=0, userScore=0,
-    questionAnswered=false, rawCleanedText='', lastRequestTime=0, cooldownTimer=null;
-
-window.openLoginModal  = () => document.getElementById('loginModal').classList.add('open');
-window.closeLoginModal = () => document.getElementById('loginModal').classList.remove('open');
-document.getElementById('loginModal').addEventListener('click', function(e){ if(e.target===this) closeLoginModal(); });
-
-function showToast(msg, type='error') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type==='green'?' green':type==='amber'?' amber':'');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 3500);
+function showToast(msg,type='error'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show'+(type==='green'?' green':type==='amber'?' amber':'');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3500);
 }
-window.showToast = showToast;
+window.showToast=showToast;
 
-function setStep(n) {
-  [1,2,3].forEach(i => {
-    const el = document.getElementById('step'+i);
-    el.classList.remove('active','done');
-    if(i<n) el.classList.add('done');
-    if(i===n) el.classList.add('active');
-  });
-}
+function setStep(n){[1,2,3].forEach(i=>{const el=document.getElementById('step'+i);el.classList.remove('active','done');if(i<n)el.classList.add('done');if(i===n)el.classList.add('active');});}
 
-const zone = document.getElementById('uploadZone');
+const zone=document.getElementById('uploadZone');
 if(zone){
-  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); [...e.dataTransfer.files].slice(0,2-images.length).forEach(f=>addImage(f)); });
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));
+  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragover');[...e.dataTransfer.files].slice(0,2-images.length).forEach(f=>addImage(f));});
 }
 
-window.handleFile = (e) => { [...e.target.files].slice(0,2-images.length).forEach(f=>addImage(f)); e.target.value=''; };
+window.handleFile=(e)=>{[...e.target.files].slice(0,2-images.length).forEach(f=>addImage(f));e.target.value='';};
 
-async function compressToWebP(file) {
-  return new Promise((resolve, reject) => {
-    const img = new Image(), reader = new FileReader();
-    reader.onload = e => { img.src = e.target.result; };
-    reader.onerror = () => reject(new Error('Read failed'));
-    img.onload = () => {
-      const MAX=2000; let {width,height}=img;
-      if(width>MAX||height>MAX){ if(width>height){height=Math.round(height*(MAX/width));width=MAX;}else{width=Math.round(width*(MAX/height));height=MAX;} }
-      const canvas=document.createElement('canvas'); canvas.width=width; canvas.height=height;
-      const ctx=canvas.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(img,0,0,width,height);
-      canvas.toBlob(blob=>{
-        if(!blob){canvas.toBlob(j=>{if(!j)reject(new Error('Failed'));else resolve({blob:j,mime:'image/jpeg'});},'image/jpeg',0.92);}
-        else resolve({blob,mime:'image/webp'});
-      },'image/webp',0.92);
+async function compressToWebP(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(),reader=new FileReader();
+    reader.onload=e=>{img.src=e.target.result;};
+    reader.onerror=()=>reject(new Error('Read failed'));
+    img.onload=()=>{
+      const MAX=2000;let{width,height}=img;
+      if(width>MAX||height>MAX){if(width>height){height=Math.round(height*(MAX/width));width=MAX;}else{width=Math.round(width*(MAX/height));height=MAX;}}
+      const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,width,height);
+      canvas.toBlob(blob=>{if(!blob){canvas.toBlob(j=>{if(!j)reject(new Error('Failed'));else resolve({blob:j,mime:'image/jpeg'});},'image/jpeg',0.92);}else resolve({blob,mime:'image/webp'});},'image/webp',0.92);
     };
-    img.onerror = () => reject(new Error('Load failed'));
+    img.onerror=()=>reject(new Error('Load failed'));
     reader.readAsDataURL(file);
   });
 }
 
-async function addImage(file) {
+async function addImage(file){
   if(images.length>=2){showToast('Only 2 photos allowed at once!');return;}
   const allowed=['image/jpeg','image/png','image/webp','image/gif'];
   if(!allowed.includes(file.type)){showToast('Only image files are supported!');return;}
   if(file.size>20*1024*1024){showToast('File too large. Max 20MB.');return;}
   const previewSrc=URL.createObjectURL(file);
-  try {
-    const {blob,mime}=await compressToWebP(file);
-    const reader=new FileReader();
-    reader.onload=()=>{images.push({base64:reader.result.split(',')[1],mime,previewSrc});renderPreviews();};
-    reader.readAsDataURL(blob);
-  } catch {
-    const reader=new FileReader();
-    reader.onload=ev=>{images.push({base64:ev.target.result.split(',')[1],mime:file.type,previewSrc});renderPreviews();};
-    reader.readAsDataURL(file);
-  }
+  try{const{blob,mime}=await compressToWebP(file);const reader=new FileReader();reader.onload=()=>{images.push({base64:reader.result.split(',')[1],mime,previewSrc});renderPreviews();};reader.readAsDataURL(blob);}
+  catch{const reader=new FileReader();reader.onload=ev=>{images.push({base64:ev.target.result.split(',')[1],mime:file.type,previewSrc});renderPreviews();};reader.readAsDataURL(file);}
 }
 
-window.removeImage = (idx) => { URL.revokeObjectURL(images[idx].previewSrc); images.splice(idx,1); renderPreviews(); };
+window.removeImage=(idx)=>{URL.revokeObjectURL(images[idx].previewSrc);images.splice(idx,1);renderPreviews();};
 
-function renderPreviews() {
+function renderPreviews(){
   const grid=document.getElementById('previewGrid'),wrap=document.getElementById('previewWrap'),countEl=document.getElementById('previewCount');
   grid.innerHTML='';
-  images.forEach((img,i)=>{
-    const item=document.createElement('div'); item.className='preview-item';
-    item.innerHTML=`<img src="${img.previewSrc}" alt="Preview ${i+1}"/><button class="preview-remove" onclick="removeImage(${i})">x</button>`;
-    grid.appendChild(item);
-  });
-  if(images.length===1){
-    const addSlot=document.createElement('label'); addSlot.className='preview-add';
-    addSlot.innerHTML=`<span style="font-size:1.5rem;">+</span><span>Add 2nd photo</span><input type="file" accept="image/*" onchange="handleFile(event)"/>`;
-    grid.appendChild(addSlot); grid.className='preview-grid';
-  } else if(images.length===2){grid.className='preview-grid';}
-  else{grid.className='preview-grid single';}
-  if(images.length>0){wrap.style.display='block';countEl.textContent=`${images.length} photo${images.length>1?'s':''} ready`;setStep(1);}
-  else{wrap.style.display='none';}
+  images.forEach((img,i)=>{const item=document.createElement('div');item.className='preview-item';item.innerHTML=`<img src="${img.previewSrc}" alt="Preview ${i+1}"/><button class="preview-remove" onclick="removeImage(${i})">x</button>`;grid.appendChild(item);});
+  if(images.length===1){const addSlot=document.createElement('label');addSlot.className='preview-add';addSlot.innerHTML=`<span style="font-size:1.5rem;">+</span><span>Add 2nd photo</span><input type="file" accept="image/*" onchange="handleFile(event)"/>`;grid.appendChild(addSlot);grid.className='preview-grid';}
+  else if(images.length===2){grid.className='preview-grid';}else{grid.className='preview-grid single';}
+  if(images.length>0){wrap.style.display='block';countEl.textContent=`${images.length} photo${images.length>1?'s':''} ready`;setStep(1);}else{wrap.style.display='none';}
 }
 
-window.handleCameraClick = () => {
-  if(images.length>=2){showToast('Remove one photo first!');return;}
-  if(IS_MOBILE) document.getElementById('mobileCameraInput').click();
-  else openWebcam();
-};
-async function openWebcam(){
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}});document.getElementById('webcamFeed').srcObject=stream;document.getElementById('webcamModal').classList.add('open');}
-  catch{showToast('Camera access denied.');}
-}
-window.closeWebcam = () => { if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} document.getElementById('webcamModal').classList.remove('open'); };
-window.snapPhoto = async () => {
-  const v=document.getElementById('webcamFeed'),c=document.getElementById('snapCanvas');
-  c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(async blob=>{if(!blob){showToast('Capture failed.');return;}const f=new File([blob],'camera.jpg',{type:'image/jpeg'});closeWebcam();await addImage(f);},'image/jpeg',0.95);
-};
+window.handleCameraClick=()=>{if(images.length>=2){showToast('Remove one photo first!');return;}if(IS_MOBILE)document.getElementById('mobileCameraInput').click();else openWebcam();};
+async function openWebcam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}});document.getElementById('webcamFeed').srcObject=stream;document.getElementById('webcamModal').classList.add('open');}catch{showToast('Camera access denied.');}}
+window.closeWebcam=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}document.getElementById('webcamModal').classList.remove('open');};
+window.snapPhoto=async()=>{const v=document.getElementById('webcamFeed'),c=document.getElementById('snapCanvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(async blob=>{if(!blob){showToast('Capture failed.');return;}const f=new File([blob],'camera.jpg',{type:'image/jpeg'});closeWebcam();await addImage(f);},'image/jpeg',0.95);};
 
 function startCooldown(){
   const btn=document.getElementById('scanBtn'),bar=document.getElementById('cooldownBar'),fill=document.getElementById('cooldownFill'),msg=document.getElementById('cooldownMsg');
   btn.disabled=true;btn.textContent='Please wait...';bar.classList.add('show');fill.style.width='100%';msg.classList.add('show');
-  const start=Date.now(); clearInterval(cooldownTimer);
+  const start=Date.now();clearInterval(cooldownTimer);
   cooldownTimer=setInterval(()=>{
     const remaining=Math.max(0,COOLDOWN_MS-(Date.now()-start));
     fill.style.width=(remaining/COOLDOWN_MS*100)+'%';
@@ -743,59 +708,45 @@ function startCooldown(){
   },100);
 }
 
-window.processImages = async () => {
+window.processImages=async()=>{
   if(images.length===0){showToast('Please select a photo first!');return;}
   const now=Date.now();
   if(now-lastRequestTime<COOLDOWN_MS){showToast(`Please wait ${Math.ceil((COOLDOWN_MS-(now-lastRequestTime))/1000)} seconds!`,'amber');return;}
   lastRequestTime=now;
-  document.getElementById('uploadCard').style.display='none';
-  document.getElementById('resultCard').style.display='none';
-  document.getElementById('pollCard').style.display='none';
-  document.getElementById('correctionsBox').classList.remove('show');
-  document.getElementById('loadingCard').style.display='block';
-  setStep(2);
-  let pct=0; const bar=document.getElementById('loadingBar');
+  document.getElementById('uploadCard').style.display='none';document.getElementById('resultCard').style.display='none';document.getElementById('pollCard').style.display='none';document.getElementById('correctionsBox').classList.remove('show');document.getElementById('loadingCard').style.display='block';setStep(2);
+  let pct=0;const bar=document.getElementById('loadingBar');
   const barInterval=setInterval(()=>{pct=Math.min(pct+Math.random()*8,88);bar.style.width=pct+'%';},300);
   const msgs=[['BP AI is reading your notes...','Analysing handwriting and structure'],['Detecting structure...','Finding headings, tables, lists'],['Smart formatting...','Almost ready!']];
-  let mi=0; const msgInterval=setInterval(()=>{if(mi<msgs.length-1){mi++;document.getElementById('loadingText').textContent=msgs[mi][0];document.getElementById('loadingSub').textContent=msgs[mi][1];}},2200);
-  try {
-    let combinedText='', combinedCorrections=[];
+  let mi=0;const msgInterval=setInterval(()=>{if(mi<msgs.length-1){mi++;document.getElementById('loadingText').textContent=msgs[mi][0];document.getElementById('loadingSub').textContent=msgs[mi][1];}},2200);
+  try{
+    let combinedText='',combinedCorrections=[];
     for(let i=0;i<images.length;i++){
       const img=images[i];
       const res=await fetch(`${BACKEND}/api/process-image`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:img.base64,mimeType:img.mime})});
       if(!res.ok){let e='Something went wrong';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';else if(res.status===500)e='BP AI is busy. Please try again.';throw new Error(e);}
       const data=await res.json();
-      if(i>0) combinedText+='\n\n---\n\n';
+      if(i>0)combinedText+='\n\n---\n\n';
       combinedText+=data.cleanedText;
       combinedCorrections=[...combinedCorrections,...(data.corrections||[])];
-      if(i<images.length-1) await new Promise(r=>setTimeout(r,COOLDOWN_MS));
+      if(i<images.length-1)await new Promise(r=>setTimeout(r,COOLDOWN_MS));
     }
-    clearInterval(barInterval); clearInterval(msgInterval); bar.style.width='100%';
+    clearInterval(barInterval);clearInterval(msgInterval);bar.style.width='100%';
     setTimeout(()=>{
       document.getElementById('loadingCard').style.display='none';
       document.getElementById('uploadCard').style.display='block';
       document.getElementById('resultCard').style.display='block';
-
-      // ✅ rawCleanedText set karo
-      rawCleanedText = combinedText;
-
-      // ✅ Supabase mein notes save karo
-      if(window._currentUserId){
-        saveToSupabase(window._currentUserId, combinedText, null, images[0]?.base64, images[0]?.mime);
-      }
-
-      let html=renderMarkdown(combinedText);
-      html=highlightCorrectionsInHTML(html,combinedCorrections);
+      rawCleanedText=combinedText;
+      if(window._currentUserId){saveToSupabase(window._currentUserId,combinedText,null,images[0]?.base64,images[0]?.mime);}
+      let html=renderMarkdown(combinedText);html=highlightCorrectionsInHTML(html,combinedCorrections);
       document.getElementById('notesOutput').innerHTML=html;
       renderCorrections(combinedCorrections);
       window.scrollTo({top:document.getElementById('resultCard').offsetTop-20,behavior:'smooth'});
     },400);
     startCooldown();
-  } catch(err){
-    clearInterval(barInterval); clearInterval(msgInterval);
-    document.getElementById('loadingCard').style.display='none';
-    document.getElementById('uploadCard').style.display='block';
-    showToast('Error: '+(err.message||'Please try again.')); setStep(1);
+  }catch(err){
+    clearInterval(barInterval);clearInterval(msgInterval);
+    document.getElementById('loadingCard').style.display='none';document.getElementById('uploadCard').style.display='block';
+    showToast('Error: '+(err.message||'Please try again.'));setStep(1);
   }
 };
 
@@ -843,42 +794,23 @@ function renderCorrections(corrections){
   box.classList.add('show');hint.innerHTML=`Formatted by BP AI &#183; <span>Yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
 }
 
-window.openPollSection = () => {
-  document.getElementById('pollCard').style.display='block';
-  setStep(3);
-  window.scrollTo({top:document.getElementById('pollCard').offsetTop-20,behavior:'smooth'});
-  generatePoll();
-};
+window.openPollSection=()=>{document.getElementById('pollCard').style.display='block';setStep(3);window.scrollTo({top:document.getElementById('pollCard').offsetTop-20,behavior:'smooth'});generatePoll();};
 
 async function generatePoll(){
   const notes=rawCleanedText.trim();
   if(!notes||notes.length<20){showToast('Notes are too short.');return;}
-  document.getElementById('pollLoading').style.display='flex';
-  document.getElementById('pollContent').style.display='none';
-  document.getElementById('pollResult').style.display='none';
-  document.getElementById('pollResult').classList.remove('show');
-  document.getElementById('pollError').style.display='none';
+  document.getElementById('pollLoading').style.display='flex';document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollError').style.display='none';
   try{
     const res=await fetch(`${BACKEND}/api/generate-poll`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes})});
     if(!res.ok){let e='Failed to generate questions';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';throw new Error(e);}
     const data=await res.json();
     if(!data.questions||!data.questions.length)throw new Error('No questions returned');
-    allQuestions=data.questions; currentQIdx=0; userScore=0; showQuestion(0);
-
-    // ✅ Quiz questions bhi Supabase mein save karo
-    if(window._currentUserId){
-      saveToSupabase(window._currentUserId, rawCleanedText, data.questions);
-    }
-
-    document.getElementById('pollLoading').style.display='none';
-    document.getElementById('pollContent').style.display='block';
-  } catch(err){
-    document.getElementById('pollLoading').style.display='none';
-    document.getElementById('pollError').style.display='block';
-    showToast('Error: '+(err.message||'Please try again.'));
-  }
+    allQuestions=data.questions;currentQIdx=0;userScore=0;showQuestion(0);
+    if(window._currentUserId){saveToSupabase(window._currentUserId,rawCleanedText,data.questions);}
+    document.getElementById('pollLoading').style.display='none';document.getElementById('pollContent').style.display='block';
+  }catch(err){document.getElementById('pollLoading').style.display='none';document.getElementById('pollError').style.display='block';showToast('Error: '+(err.message||'Please try again.'));}
 }
-window.generatePoll = generatePoll;
+window.generatePoll=generatePoll;
 
 function showQuestion(idx){
   const q=allQuestions[idx],total=allQuestions.length;
@@ -887,13 +819,12 @@ function showQuestion(idx){
   document.getElementById('pollScore').textContent=`Score: ${userScore}`;
   document.getElementById('pollQuestion').textContent=q.question;
   const LABELS=['A','B','C','D'],optsEl=document.getElementById('pollOptions');
-  optsEl.innerHTML=''; questionAnswered=false;
+  optsEl.innerHTML='';questionAnswered=false;
   q.options.forEach((opt,i)=>{
-    const div=document.createElement('div'); div.className='poll-opt';
-    div.innerHTML=`<span class="poll-opt-label">${LABELS[i]}</span><span>${escapeHTML(opt)}</span>`;
+    const div=document.createElement('div');div.className='poll-opt';div.innerHTML=`<span class="poll-opt-label">${LABELS[i]}</span><span>${escapeHTML(opt)}</span>`;
     div.onclick=()=>{
-      if(questionAnswered)return; questionAnswered=true;
-      const isCorrect=opt===q.correct_answer; if(isCorrect)userScore++;
+      if(questionAnswered)return;questionAnswered=true;
+      const isCorrect=opt===q.correct_answer;if(isCorrect)userScore++;
       optsEl.querySelectorAll('.poll-opt').forEach((el,j)=>{if(q.options[j]===q.correct_answer)el.classList.add('correct');else if(j===i&&!isCorrect)el.classList.add('wrong');});
       const fb=document.getElementById('pollFeedback');fb.className='poll-feedback show '+(isCorrect?'ok':'err');fb.textContent=isCorrect?'Correct!':`Wrong! Correct answer: ${q.correct_answer}`;
       if(q.explanation){const ex=document.getElementById('pollExplanation');ex.textContent='Tip: '+q.explanation;ex.classList.add('show');}
@@ -904,73 +835,36 @@ function showQuestion(idx){
     };
     optsEl.appendChild(div);
   });
-  document.getElementById('pollFeedback').className='poll-feedback';
-  document.getElementById('pollExplanation').className='poll-explanation';
-  document.getElementById('pollNextBtn').classList.remove('show');
-  document.getElementById('pollFinishBtn').classList.remove('show');
+  document.getElementById('pollFeedback').className='poll-feedback';document.getElementById('pollExplanation').className='poll-explanation';
+  document.getElementById('pollNextBtn').classList.remove('show');document.getElementById('pollFinishBtn').classList.remove('show');
 }
 
-window.nextQuestion = () => { currentQIdx++; if(currentQIdx<allQuestions.length)showQuestion(currentQIdx); };
+window.nextQuestion=()=>{currentQIdx++;if(currentQIdx<allQuestions.length)showQuestion(currentQIdx);};
 
-window.finishQuiz = () => {
-  document.getElementById('pollContent').style.display='none';
-  document.getElementById('pollResult').classList.add('show');
-  document.getElementById('pollResult').style.display='block';
+window.finishQuiz=()=>{
+  document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').classList.add('show');document.getElementById('pollResult').style.display='block';
   const total=allQuestions.length,pct=Math.round((userScore/total)*100);
   let emoji='&#128218;',title='Keep Practicing!';
-  if(pct===100){emoji='&#127942;';title='PERFECT SCORE!';}
-  else if(pct>=80){emoji='&#127775;';title='Excellent Work!';}
-  else if(pct>=60){emoji='&#128079;';title='Good Job!';}
-  else if(pct>=40){emoji='&#128170;';title='Keep Learning!';}
-  document.getElementById('pollResultEmoji').innerHTML=emoji;
-  document.getElementById('pollResultTitle').textContent=title;
-  document.getElementById('pollResultScore').textContent=`${userScore} / ${total} correct (${pct}%)`;
+  if(pct===100){emoji='&#127942;';title='PERFECT SCORE!';}else if(pct>=80){emoji='&#127775;';title='Excellent Work!';}else if(pct>=60){emoji='&#128079;';title='Good Job!';}else if(pct>=40){emoji='&#128170;';title='Keep Learning!';}
+  document.getElementById('pollResultEmoji').innerHTML=emoji;document.getElementById('pollResultTitle').textContent=title;document.getElementById('pollResultScore').textContent=`${userScore} / ${total} correct (${pct}%)`;
 };
 
-window.restartQuiz = () => {
-  document.getElementById('pollResult').style.display='none';
-  document.getElementById('pollResult').classList.remove('show');
-  document.getElementById('pollContent').style.display='block';
-  currentQIdx=0; userScore=0; showQuestion(0);
+window.restartQuiz=()=>{document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollContent').style.display='block';currentQIdx=0;userScore=0;showQuestion(0);};
+
+window.copyNotes=async()=>{try{await navigator.clipboard.writeText(document.getElementById('notesOutput').innerText);const f=document.getElementById('copyFlash');f.classList.add('show');setTimeout(()=>f.classList.remove('show'),2000);}catch{showToast('Could not copy. Please copy manually.');}};
+
+window.resetAll=()=>{
+  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));images=[];rawCleanedText='';allQuestions=[];currentQIdx=0;userScore=0;clearInterval(cooldownTimer);
+  document.getElementById('previewWrap').style.display='none';document.getElementById('previewGrid').innerHTML='';document.getElementById('notesOutput').innerHTML='';document.getElementById('correctionsBox').classList.remove('show');
+  document.getElementById('uploadCard').style.display='block';document.getElementById('loadingCard').style.display='none';document.getElementById('resultCard').style.display='none';document.getElementById('pollCard').style.display='none';document.getElementById('loadingBar').style.width='0%';
+  const btn=document.getElementById('scanBtn');if(btn){btn.disabled=false;btn.innerHTML='✨ Scan with BP AI';}
+  document.getElementById('cooldownBar').classList.remove('show');document.getElementById('cooldownMsg').classList.remove('show');
+  setStep(1);window.scrollTo({top:0,behavior:'smooth'});
 };
 
-window.copyNotes = async () => {
-  try{
-    await navigator.clipboard.writeText(document.getElementById('notesOutput').innerText);
-    const f=document.getElementById('copyFlash'); f.classList.add('show');
-    setTimeout(()=>f.classList.remove('show'),2000);
-  } catch{ showToast('Could not copy. Please copy manually.'); }
-};
+window.toggleFaq=(id)=>{const item=document.getElementById(id);const isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));if(!isOpen)item.classList.add('open');};
 
-window.resetAll = () => {
-  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));
-  images=[]; rawCleanedText=''; allQuestions=[]; currentQIdx=0; userScore=0;
-  clearInterval(cooldownTimer);
-  document.getElementById('previewWrap').style.display='none';
-  document.getElementById('previewGrid').innerHTML='';
-  document.getElementById('notesOutput').innerHTML='';
-  document.getElementById('correctionsBox').classList.remove('show');
-  document.getElementById('uploadCard').style.display='block';
-  document.getElementById('loadingCard').style.display='none';
-  document.getElementById('resultCard').style.display='none';
-  document.getElementById('pollCard').style.display='none';
-  document.getElementById('loadingBar').style.width='0%';
-  const btn=document.getElementById('scanBtn');
-  if(btn){btn.disabled=false;btn.innerHTML='✨ Scan with BP AI';}
-  document.getElementById('cooldownBar').classList.remove('show');
-  document.getElementById('cooldownMsg').classList.remove('show');
-  setStep(1); window.scrollTo({top:0,behavior:'smooth'});
-};
-
-window.toggleFaq = (id) => {
-  const item=document.getElementById(id);
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
-  if(!isOpen) item.classList.add('open');
-};
-
-// Mobile: image pe right click / long press block karo
-document.addEventListener('contextmenu', e => { if(e.target.tagName==='IMG') e.preventDefault(); });
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
 </script>
 </body>
 </html>
