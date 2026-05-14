@@ -621,27 +621,43 @@ Answer:`
             // Get all available voices
             const voices = synthesis.getVoices();
             
-            // Priority order for voice selection - ENGLISH ONLY:
-            // 1. English (India) voices - Best for Indian English accent
-            // 2. English (US) voices - Clear American accent
-            // 3. English (UK) voices - British accent
-            // 4. Any English voice
+            // Detect language: Check if text has Devanagari script (Hindi)
+            const hasHindi = /[\u0900-\u097F]/.test(cleanText);
             
-            const selectedVoice = 
-                voices.find(voice => voice.lang === 'en-IN') ||
-                voices.find(voice => voice.lang === 'en-US') ||
-                voices.find(voice => voice.lang === 'en-GB') ||
-                voices.find(voice => voice.lang.startsWith('en')) ||
-                voices[0];
+            let selectedVoice;
+            
+            if (hasHindi) {
+                // Text has Hindi words — use Hindi voice
+                selectedVoice = 
+                    voices.find(voice => voice.lang === 'hi-IN' && voice.name.toLowerCase().includes('female')) ||
+                    voices.find(voice => voice.lang === 'hi-IN') ||
+                    voices.find(voice => voice.lang.startsWith('hi'));
+                console.log('Hindi detected - using Hindi voice');
+            } else {
+                // Pure English — use English voice (prefer female)
+                selectedVoice = 
+                    voices.find(voice => voice.lang === 'en-US' && voice.name.toLowerCase().includes('female')) ||
+                    voices.find(voice => voice.lang === 'en-IN' && voice.name.toLowerCase().includes('female')) ||
+                    voices.find(voice => voice.lang === 'en-GB' && voice.name.toLowerCase().includes('female')) ||
+                    voices.find(voice => voice.lang === 'en-US') ||
+                    voices.find(voice => voice.lang === 'en-IN') ||
+                    voices.find(voice => voice.lang.startsWith('en'));
+                console.log('English detected - using English voice');
+            }
+            
+            // Fallback to any available voice
+            if (!selectedVoice) {
+                selectedVoice = voices[0];
+            }
             
             if (selectedVoice) {
                 currentUtterance.voice = selectedVoice;
                 console.log('Using voice:', selectedVoice.name, selectedVoice.lang);
             }
             
-            // Optimized settings for natural English speech
-            currentUtterance.rate = 0.95;  // Slightly slower for clarity
-            currentUtterance.pitch = 1.0;  // Natural pitch
+            // Child-friendly settings: Higher pitch, slightly faster (energetic)
+            currentUtterance.rate = 1.0;   // Normal speed (bacche jaise energetic)
+            currentUtterance.pitch = 1.15; // Slightly higher pitch (friendly tone)
             currentUtterance.volume = 1.0; // Full volume
 
             currentUtterance.onstart = () => {
@@ -668,12 +684,22 @@ Answer:`
                 const voices = synthesis.getVoices();
                 console.log('Available voices loaded:', voices.length);
                 
-                // Log available English voices for debugging
-                const englishVoices = voices.filter(v => 
-                    v.lang.startsWith('en')
+                // Log available female voices for debugging
+                const femaleVoices = voices.filter(v => 
+                    v.name.toLowerCase().includes('female') || 
+                    v.name.toLowerCase().includes('samantha') ||
+                    v.name.toLowerCase().includes('zira') ||
+                    v.name.toLowerCase().includes('heera') ||
+                    v.name.toLowerCase().includes('raveena')
                 );
-                if (englishVoices.length > 0) {
-                    console.log('English voices found:', englishVoices.map(v => `${v.name} (${v.lang})`));
+                if (femaleVoices.length > 0) {
+                    console.log('Female voices found:', femaleVoices.map(v => `${v.name} (${v.lang})`));
+                }
+                
+                // Log Hindi voices
+                const hindiVoices = voices.filter(v => v.lang.startsWith('hi'));
+                if (hindiVoices.length > 0) {
+                    console.log('Hindi voices found:', hindiVoices.map(v => `${v.name} (${v.lang})`));
                 }
             };
         }
