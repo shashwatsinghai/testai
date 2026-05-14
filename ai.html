@@ -621,14 +621,13 @@ Answer:`
             // Get all available voices
             const voices = synthesis.getVoices();
             
-            // Priority order for voice selection:
-            // 1. Hindi (India) voices
-            // 2. English (India) voices  
-            // 3. English (US/UK) voices
-            // 4. Any available voice
+            // Priority order for voice selection - ENGLISH ONLY:
+            // 1. English (India) voices - Best for Indian English accent
+            // 2. English (US) voices - Clear American accent
+            // 3. English (UK) voices - British accent
+            // 4. Any English voice
             
             const selectedVoice = 
-                voices.find(voice => voice.lang === 'hi-IN') ||
                 voices.find(voice => voice.lang === 'en-IN') ||
                 voices.find(voice => voice.lang === 'en-US') ||
                 voices.find(voice => voice.lang === 'en-GB') ||
@@ -640,7 +639,7 @@ Answer:`
                 console.log('Using voice:', selectedVoice.name, selectedVoice.lang);
             }
             
-            // Optimized settings for natural speech
+            // Optimized settings for natural English speech
             currentUtterance.rate = 0.95;  // Slightly slower for clarity
             currentUtterance.pitch = 1.0;  // Natural pitch
             currentUtterance.volume = 1.0; // Full volume
@@ -669,12 +668,12 @@ Answer:`
                 const voices = synthesis.getVoices();
                 console.log('Available voices loaded:', voices.length);
                 
-                // Log available Hindi/English voices for debugging
-                const indianVoices = voices.filter(v => 
-                    v.lang.includes('hi') || v.lang.includes('en-IN')
+                // Log available English voices for debugging
+                const englishVoices = voices.filter(v => 
+                    v.lang.startsWith('en')
                 );
-                if (indianVoices.length > 0) {
-                    console.log('Indian voices found:', indianVoices.map(v => v.name));
+                if (englishVoices.length > 0) {
+                    console.log('English voices found:', englishVoices.map(v => `${v.name} (${v.lang})`));
                 }
             };
         }
