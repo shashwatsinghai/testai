@@ -618,18 +618,32 @@ Answer:`
 
             currentUtterance = new SpeechSynthesisUtterance(cleanText);
             
-            // Try to use best voice available
+            // Get all available voices
             const voices = synthesis.getVoices();
-            const hindiVoice = voices.find(voice => voice.lang === 'hi-IN') || 
-                             voices.find(voice => voice.lang.startsWith('en'));
             
-            if (hindiVoice) {
-                currentUtterance.voice = hindiVoice;
+            // Priority order for voice selection:
+            // 1. Hindi (India) voices
+            // 2. English (India) voices  
+            // 3. English (US/UK) voices
+            // 4. Any available voice
+            
+            const selectedVoice = 
+                voices.find(voice => voice.lang === 'hi-IN') ||
+                voices.find(voice => voice.lang === 'en-IN') ||
+                voices.find(voice => voice.lang === 'en-US') ||
+                voices.find(voice => voice.lang === 'en-GB') ||
+                voices.find(voice => voice.lang.startsWith('en')) ||
+                voices[0];
+            
+            if (selectedVoice) {
+                currentUtterance.voice = selectedVoice;
+                console.log('Using voice:', selectedVoice.name, selectedVoice.lang);
             }
             
-            currentUtterance.rate = 0.9;
-            currentUtterance.pitch = 1;
-            currentUtterance.volume = 1;
+            // Optimized settings for natural speech
+            currentUtterance.rate = 0.95;  // Slightly slower for clarity
+            currentUtterance.pitch = 1.0;  // Natural pitch
+            currentUtterance.volume = 1.0; // Full volume
 
             currentUtterance.onstart = () => {
                 controlsRow.style.display = 'flex';
@@ -649,10 +663,19 @@ Answer:`
             synthesis.speak(currentUtterance);
         }
 
-        // Load voices when available
+        // Load voices when available (important for Chrome)
         if (synthesis.onvoiceschanged !== undefined) {
             synthesis.onvoiceschanged = () => {
-                synthesis.getVoices();
+                const voices = synthesis.getVoices();
+                console.log('Available voices loaded:', voices.length);
+                
+                // Log available Hindi/English voices for debugging
+                const indianVoices = voices.filter(v => 
+                    v.lang.includes('hi') || v.lang.includes('en-IN')
+                );
+                if (indianVoices.length > 0) {
+                    console.log('Indian voices found:', indianVoices.map(v => v.name));
+                }
             };
         }
     </script>
