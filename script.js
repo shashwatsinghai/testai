@@ -958,6 +958,18 @@ else goBack('mode');
 }
 function goBack(to){
 if(to==='bpai')   {updateBreadcrumb('bpai');showScreen('bpai');}
+if(to==='skills') // Handle special "bpai" and "skills" tokens
+if (typeof arguments[0] === 'string' && arguments[0] === 'skills') {
+  document.getElementById('breadcrumb').innerHTML =
+    '<span onclick="goHome()" style="cursor:pointer;color:var(--accent)">🏠 Home</span> <span class="sep">›</span><span>🧠 Skills</span>';
+  return;
+}
+if (typeof arguments[0] === 'string' && arguments[0] === 'bpai') {
+  document.getElementById('breadcrumb').innerHTML =
+    '<span onclick="goHome()" style="cursor:pointer;color:var(--accent)">🏠 Home</span> <span class="sep">›</span><span>🤖 BP AI</span>';
+  return;
+}
+ {updateBreadcrumb('skills');showScreen('skills');}
 if(to==='class')  {selClass=null;selSubject=null;selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('class');}
 if(to==='subject'){selSubject=null;selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('subject');}
 if(to==='chapter'){selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('chapter');}
@@ -3536,4 +3548,8 @@ gtag('config', 'G-8HB9BRCDNP');
 function selectBPAI() {
   updateBreadcrumb('bpai');
   showScreen('bpai');
+}
+function selectSkills() {
+  updateBreadcrumb('skills');
+  showScreen('skills');
 }
