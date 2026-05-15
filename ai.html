@@ -272,8 +272,10 @@ Rules:
   ws.onmessage = (event) => {
     if (typeof event.data === 'string') {
       handleMessage(event.data);
-    } else {
-      console.warn('Received unexpected binary data, size:', event.data.byteLength);
+    } else if (event.data instanceof Blob) {
+      event.data.arrayBuffer().then(buf => playBinaryAudio(buf));
+    } else if (event.data instanceof ArrayBuffer) {
+      playBinaryAudio(event.data);
     }
   };
 
@@ -293,7 +295,7 @@ Rules:
   };
 }
 
-// ── Handle ALL messages from Gemini ──
+// ── Handle text messages from Gemini ──
 function handleMessage(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch (e) { console.warn('Failed to parse:', raw); return; }
@@ -309,44 +311,12 @@ function handleMessage(raw) {
     setStatus('error', '❌ ' + (msg.error.message || 'Error from Gemini'));
     return;
   }
-
-  const parts = msg.serverContent?.modelTurn?.parts;
-  if (parts && parts.length > 0) {
-    setStatus('speaking', 'AI is answering... 🔊');
-    visualizer.classList.add('show');
-    stopBtn.classList.add('show');
-
-    for (const part of parts) {
-      if (part.inlineData && part.inlineData.data) {
-        playBase64Audio(part.inlineData.data);
-      }
-      if (part.text) {
-        console.log('Gemini text:', part.text);
-      }
-    }
-  }
-
-  if (msg.serverContent?.turnComplete) {
-    console.log('Turn complete');
-    if (!isPlaying && audioQueue.length === 0) {
-      setStatus('idle', 'Done! Ask another doubt 🎓');
-      visualizer.classList.remove('show');
-      stopBtn.classList.remove('show');
-    }
-  }
 }
 
-// ── Decode base64 PCM and queue for playback ──
-function playBase64Audio(b64) {
+// ── Decode binary PCM and queue for playback ──
+function playBinaryAudio(arrayBuffer) {
   const ctx = getCtx();
-
-  const binaryString = atob(b64);
-  const bytes = new Uint8Array(binaryString.length);
-  for (let i = 0; i < binaryString.length; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
-  }
-
-  const int16 = new Int16Array(bytes.buffer);
+  const int16 = new Int16Array(arrayBuffer);
   const f32 = new Float32Array(int16.length);
   for (let i = 0; i < int16.length; i++) {
     f32[i] = int16[i] / 32768.0;
@@ -355,7 +325,13 @@ function playBase64Audio(b64) {
   const buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
   audioQueue.push(buf);
-  if (!isPlaying) playNext();
+
+  if (!isPlaying) {
+    setStatus('speaking', 'AI is answering... 🔊');
+    visualizer.classList.add('show');
+    stopBtn.classList.add('show');
+    playNext();
+  }
 }
 
 // ── AudioContext ──
