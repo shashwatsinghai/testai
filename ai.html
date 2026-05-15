@@ -592,7 +592,8 @@ function handleMessage(raw) {
         }
       } catch (e) {
         console.warn("JSON parse fail, applying basic fallback cleaning:", e);
-        finalText = finalText.replace(/\*\*[^\n*]+\*\"/g, '');
+        // FIX: Regex ko perfectly balance kar diya hai yahan
+        finalText = finalText.replace(/\*\*[^\n*]+\*\*/g, '');
         finalText = finalText.replace(/\*/g, '');
         finalText = finalText.replace(/^.*(I've|I have|Now I|Okay|Let me|I'm going|I am going|My understanding|I will now|I need to|I should|As per my)[^\n]*\n?/gim, '');
         finalText = finalText.replace(/\n{3,}/g, '\n\n').trim();
@@ -609,7 +610,6 @@ function handleMessage(raw) {
     pendingText  = '';
   }
 }
-
 function sendQuestion(q) {
   if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
   stopAudio();
