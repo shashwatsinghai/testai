@@ -165,7 +165,7 @@
 <script>
 // ── CONFIG ──
 const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
-const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent';
+const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 
 // ── STATE ──
 let ws          = null;
@@ -243,7 +243,7 @@ function connectGemini() {
     console.log('WebSocket open, sending setup...');
     ws.send(JSON.stringify({
       setup: {
-        model: ''models/gemini-2.0-flash-live-001',',
+        model: 'models/gemini-2.5-flash-native-audio-latest',
         generation_config: {
           response_modalities: ['AUDIO'],
           speech_config: {
@@ -270,12 +270,9 @@ Rules:
   };
 
   ws.onmessage = (event) => {
-    // Gemini sends everything as JSON text strings,
-    // including audio which is base64-encoded inside the JSON
     if (typeof event.data === 'string') {
       handleMessage(event.data);
     } else {
-      // Fallback: if binary data ever arrives, try to decode it
       console.warn('Received unexpected binary data, size:', event.data.byteLength);
     }
   };
@@ -296,26 +293,23 @@ Rules:
   };
 }
 
-// ── Handle ALL messages from Gemini (text + audio are both inside JSON) ──
+// ── Handle ALL messages from Gemini ──
 function handleMessage(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch (e) { console.warn('Failed to parse:', raw); return; }
 
-  // 1. Setup complete
   if (msg.setupComplete !== undefined) {
     console.log('Gemini setup complete');
     setReady(true);
     return;
   }
 
-  // 2. Error
   if (msg.error) {
     console.error('Gemini error:', msg.error);
     setStatus('error', '❌ ' + (msg.error.message || 'Error from Gemini'));
     return;
   }
 
-  // 3. Model turn — extract audio (base64) and/or text from parts
   const parts = msg.serverContent?.modelTurn?.parts;
   if (parts && parts.length > 0) {
     setStatus('speaking', 'AI is answering... 🔊');
@@ -323,21 +317,17 @@ function handleMessage(raw) {
     stopBtn.classList.add('show');
 
     for (const part of parts) {
-      // Audio comes as base64-encoded PCM inside inlineData
       if (part.inlineData && part.inlineData.data) {
         playBase64Audio(part.inlineData.data);
       }
-      // Text part (if model ever sends text alongside audio)
       if (part.text) {
         console.log('Gemini text:', part.text);
       }
     }
   }
 
-  // 4. Turn complete — audio queue will drain naturally
   if (msg.serverContent?.turnComplete) {
     console.log('Turn complete');
-    // If no audio was queued, reset status immediately
     if (!isPlaying && audioQueue.length === 0) {
       setStatus('idle', 'Done! Ask another doubt 🎓');
       visualizer.classList.remove('show');
@@ -350,21 +340,18 @@ function handleMessage(raw) {
 function playBase64Audio(b64) {
   const ctx = getCtx();
 
-  // Decode base64 to raw bytes
   const binaryString = atob(b64);
   const bytes = new Uint8Array(binaryString.length);
   for (let i = 0; i < binaryString.length; i++) {
     bytes[i] = binaryString.charCodeAt(i);
   }
 
-  // Convert 16-bit PCM to Float32
   const int16 = new Int16Array(bytes.buffer);
   const f32 = new Float32Array(int16.length);
   for (let i = 0; i < int16.length; i++) {
     f32[i] = int16[i] / 32768.0;
   }
 
-  // Create audio buffer and queue it
   const buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
   audioQueue.push(buf);
@@ -480,7 +467,7 @@ function resetMic() {
 // ── Events ──
 micBtn.addEventListener('click', () => {
   if (!isReady || !recognition) return;
-  getCtx(); // ensure AudioContext is created on user gesture
+  getCtx();
 
   if (!isListening) {
     isListening = true;
