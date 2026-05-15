@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -554,19 +555,9 @@ function handleMessage(raw) {
   if (parts) {
     for (const part of parts) {
       if (part.text) {
-        // Clean Gemini's thinking/reasoning kachra
-        let clean = part.text;
-        // Remove **Bold Headers** lines that are thinking text
-        clean = clean.replace(/\*\*[^*]+\*\*/g, '');
-        // Remove leftover asterisks
-        clean = clean.replace(/\*/g, '');
-        // Remove empty lines left behind
-        clean = clean.replace(/\n{3,}/g, '\n\n').trim();
-        
-        if (clean) {
-          pendingText += clean;
-          if (currentMsgId) updateAiBubble(currentMsgId, pendingText);
-        }
+        // Sirf raw text collect karo — abhi dikhao mat
+        // turnComplete pe ek saath clean karke dikhayenge
+        pendingText += part.text;
       }
       if (part.inlineData?.data) {
         const bin = atob(part.inlineData.data);
@@ -582,9 +573,24 @@ function handleMessage(raw) {
   }
 
   if (msg.serverContent?.turnComplete) {
-    console.log('Turn complete');
-    if (currentMsgId && !pendingText) {
-      updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
+    if (currentMsgId) {
+      let finalText = pendingText;
+
+      // ── Strip Gemini thinking kachra ──
+      // 1. **Heading** type lines hataao (thinking headers)
+      finalText = finalText.replace(/\*\*[^\n*]+\*\*/g, '');
+      // 2. Remaining asterisks
+      finalText = finalText.replace(/\*/g, '');
+      // 3. Lines jisme sirf I've / Now I / Okay / Let me type words hain (thinking sentences)
+      finalText = finalText.replace(/^.*(I've|I have|Now I|Okay|Let me|I'm going|I am going|My understanding|I will now|I need to|I should|As per my|I've processed|I've formulated|I've tackled|I've broken|I've elaborated|I've solidified|I've got)[^\n]*\n?/gim, '');
+      // 4. Extra blank lines
+      finalText = finalText.replace(/\n{3,}/g, '\n\n').trim();
+
+      if (finalText.length > 5) {
+        updateAiBubble(currentMsgId, finalText);
+      } else {
+        updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
+      }
     }
     setStatus('idle', 'Ready — ask your doubt!');
     currentMsgId = null;
