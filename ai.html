@@ -214,24 +214,33 @@ async function fetchToken() {
   setStatus('connecting', 'Getting credentials...');
   try {
     const res  = await fetch(`${WORKER_URL}/api/token`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    if (!data.token) throw new Error('No token');
+    if (!data.token) throw new Error('No token received');
     apiKey = data.token;
     connectGemini();
   } catch (e) {
+    console.error('Token fetch failed:', e);
     setStatus('error', 'Failed to connect. Retrying...');
     setTimeout(fetchToken, 3000);
   }
 }
 
-// ── STEP 2: Connect directly to Gemini WebSocket ──
+// ── STEP 2: Connect to Gemini WebSocket ──
 function connectGemini() {
   setStatus('connecting', 'Connecting to Gemini...');
-  ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
-  ws.binaryType = 'arraybuffer';
+
+  try {
+    ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
+  } catch (e) {
+    console.error('WebSocket creation failed:', e);
+    setStatus('error', 'Connection failed. Retrying...');
+    setTimeout(connectGemini, 3000);
+    return;
+  }
 
   ws.onopen = () => {
-    // Send setup
+    console.log('WebSocket open, sending setup...');
     ws.send(JSON.stringify({
       setup: {
         model: 'models/gemini-2.5-flash-preview-native-audio-dialog',
@@ -261,73 +270,123 @@ Rules:
   };
 
   ws.onmessage = (event) => {
+    // Gemini sends everything as JSON text strings,
+    // including audio which is base64-encoded inside the JSON
     if (typeof event.data === 'string') {
-      handleText(event.data);
+      handleMessage(event.data);
     } else {
-      handleAudio(event.data);
+      // Fallback: if binary data ever arrives, try to decode it
+      console.warn('Received unexpected binary data, size:', event.data.byteLength);
     }
   };
 
-  ws.onclose = () => {
+  ws.onclose = (e) => {
+    console.log('WebSocket closed:', e.code, e.reason);
     setReady(false);
     setStatus('error', 'Disconnected. Reconnecting...');
-    setTimeout(connectGemini, 3000);
+    setTimeout(() => {
+      if (apiKey) connectGemini();
+      else fetchToken();
+    }, 3000);
   };
 
-  ws.onerror = () => {
-    setStatus('error', 'Connection error. Retrying...');
+  ws.onerror = (e) => {
+    console.error('WebSocket error:', e);
+    setStatus('error', 'Connection error.');
   };
 }
 
-// ── Handle text messages from Gemini ──
-function handleText(raw) {
+// ── Handle ALL messages from Gemini (text + audio are both inside JSON) ──
+function handleMessage(raw) {
   let msg;
-  try { msg = JSON.parse(raw); } catch { return; }
+  try { msg = JSON.parse(raw); } catch (e) { console.warn('Failed to parse:', raw); return; }
 
+  // 1. Setup complete
   if (msg.setupComplete !== undefined) {
+    console.log('Gemini setup complete');
     setReady(true);
     return;
   }
 
+  // 2. Error
   if (msg.error) {
-    setStatus('error', '❌ ' + (msg.error.message || 'Error'));
+    console.error('Gemini error:', msg.error);
+    setStatus('error', '❌ ' + (msg.error.message || 'Error from Gemini'));
     return;
   }
 
-  if (msg.serverContent?.modelTurn) {
+  // 3. Model turn — extract audio (base64) and/or text from parts
+  const parts = msg.serverContent?.modelTurn?.parts;
+  if (parts && parts.length > 0) {
     setStatus('speaking', 'AI is answering... 🔊');
     visualizer.classList.add('show');
     stopBtn.classList.add('show');
+
+    for (const part of parts) {
+      // Audio comes as base64-encoded PCM inside inlineData
+      if (part.inlineData && part.inlineData.data) {
+        playBase64Audio(part.inlineData.data);
+      }
+      // Text part (if model ever sends text alongside audio)
+      if (part.text) {
+        console.log('Gemini text:', part.text);
+      }
+    }
   }
 
+  // 4. Turn complete — audio queue will drain naturally
   if (msg.serverContent?.turnComplete) {
-    // audio finishes naturally
+    console.log('Turn complete');
+    // If no audio was queued, reset status immediately
+    if (!isPlaying && audioQueue.length === 0) {
+      setStatus('idle', 'Done! Ask another doubt 🎓');
+      visualizer.classList.remove('show');
+      stopBtn.classList.remove('show');
+    }
   }
 }
 
-// ── PCM Audio Playback ──
-function getCtx() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+// ── Decode base64 PCM and queue for playback ──
+function playBase64Audio(b64) {
+  const ctx = getCtx();
+
+  // Decode base64 to raw bytes
+  const binaryString = atob(b64);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
   }
-  return audioCtx;
-}
 
-function handleAudio(arrayBuffer) {
-  const ctx    = getCtx();
-  const int16  = new Int16Array(arrayBuffer);
-  const f32    = new Float32Array(int16.length);
-  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
+  // Convert 16-bit PCM to Float32
+  const int16 = new Int16Array(bytes.buffer);
+  const f32 = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) {
+    f32[i] = int16[i] / 32768.0;
+  }
 
+  // Create audio buffer and queue it
   const buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
   audioQueue.push(buf);
   if (!isPlaying) playNext();
 }
 
+// ── AudioContext ──
+function getCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+// ── Sequential audio buffer playback ──
 function playNext() {
   if (!audioQueue.length) {
     isPlaying = false;
+    nextTime  = 0;
     setStatus('idle', 'Done! Ask another doubt 🎓');
     visualizer.classList.remove('show');
     stopBtn.classList.remove('show');
@@ -352,7 +411,10 @@ function stopAudio() {
   audioQueue = [];
   isPlaying  = false;
   nextTime   = 0;
-  if (curSource) { try { curSource.stop(); } catch {} curSource = null; }
+  if (curSource) {
+    try { curSource.stop(); } catch (e) {}
+    curSource = null;
+  }
   visualizer.classList.remove('show');
   stopBtn.classList.remove('show');
 }
@@ -360,6 +422,7 @@ function stopAudio() {
 // ── Send question to Gemini ──
 function sendQuestion(q) {
   if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
+
   stopAudio();
   transcriptText.textContent = q;
   transcriptCard.classList.add('show');
@@ -378,17 +441,32 @@ function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
     micBtn.style.opacity = '0.3';
     micLabel.textContent = 'MIC NOT SUPPORTED';
+    micBtn.disabled = true;
     return;
   }
-  const SR   = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   recognition = new SR();
   recognition.lang = 'en-IN';
   recognition.continuous = false;
   recognition.interimResults = false;
 
-  recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
-  recognition.onerror  = () => resetMic();
-  recognition.onend    = () => resetMic();
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    console.log('STT result:', transcript);
+    sendQuestion(transcript);
+  };
+
+  recognition.onerror = (e) => {
+    console.warn('STT error:', e.error);
+    resetMic();
+    if (e.error === 'not-allowed') {
+      setStatus('error', 'Microphone access denied');
+    }
+  };
+
+  recognition.onend = () => {
+    resetMic();
+  };
 }
 
 function resetMic() {
@@ -396,13 +474,13 @@ function resetMic() {
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
   micLabel.textContent = 'CLICK TO SPEAK';
+  if (isReady) setStatus('idle', 'Ready! Ask your doubt 🎓');
 }
 
 // ── Events ──
 micBtn.addEventListener('click', () => {
-  if (!isReady) return;
-  getCtx();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (!isReady || !recognition) return;
+  getCtx(); // ensure AudioContext is created on user gesture
 
   if (!isListening) {
     isListening = true;
@@ -412,7 +490,12 @@ micBtn.addEventListener('click', () => {
     setStatus('listening', 'Listening... speak your doubt!');
     stopAudio();
     transcriptCard.classList.remove('show');
-    recognition.start();
+    try {
+      recognition.start();
+    } catch (e) {
+      console.warn('STT start error:', e);
+      resetMic();
+    }
   } else {
     recognition.stop();
   }
@@ -420,7 +503,6 @@ micBtn.addEventListener('click', () => {
 
 sendBtn.addEventListener('click', () => {
   getCtx();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
   const q = textInput.value.trim();
   if (q) { sendQuestion(q); textInput.value = ''; }
 });
@@ -428,7 +510,6 @@ sendBtn.addEventListener('click', () => {
 textInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     getCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
     const q = textInput.value.trim();
     if (q) { sendQuestion(q); textInput.value = ''; }
   }
@@ -441,7 +522,7 @@ stopBtn.addEventListener('click', () => {
 
 // ── INIT ──
 setupSTT();
-fetchToken(); // Fetch key from Worker, then connect to Gemini
+fetchToken();
 </script>
 </body>
 </html>
