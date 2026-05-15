@@ -208,6 +208,7 @@
 </head>
 <body>
 
+<!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo-mark">BP</div>
@@ -222,26 +223,30 @@
   </div>
 </div>
 
+<!-- CHAT AREA -->
 <div class="chat-area" id="chatArea">
   <div class="empty-state" id="emptyState">
     <div class="empty-icon">🎓</div>
-    <div class="empty-title">Koi bhi doubt poochho!</div>
-    <div class="empty-sub">Mic dabao ya type karo — AI text aur voice mein jawab dega.</div>
+    <div class="empty-title">Ask anything!</div>
+    <div class="empty-sub">Type or tap the mic to speak your doubt. I'll answer in text + voice.</div>
   </div>
 </div>
 
+<!-- STATUS BAR -->
 <div class="status-bar">
   <div class="status-orb connecting" id="statusOrb"></div>
   <span id="statusText">Connecting to AI...</span>
 </div>
 
+<!-- INPUT AREA -->
 <div class="input-area">
   <button class="mic-btn" id="micBtn" disabled title="Speak">🎤</button>
   <div class="text-wrap">
+    <!-- FIX 1: inputmode="none" REMOVED — ab mobile keyboard kaam karega -->
     <textarea
       class="text-input"
       id="textInput"
-      placeholder="Apna doubt type karo..."
+      placeholder="Type your doubt..."
       rows="1"
       disabled
     ></textarea>
@@ -255,11 +260,21 @@ const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
 const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 
 // ── STATE ──
-let ws = null, apiKey = null, systemPrompt = '';
-let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
-let recognition = null, isListening = false, isReady = false;
-let pendingText = '', currentMsgId = null;
-let msgAudioMap = {};
+let ws           = null;
+let apiKey       = null;
+let systemPrompt = null;
+let audioCtx     = null;
+let audioQueue   = [];
+let isPlaying    = false;
+let nextTime     = 0;
+let curSource    = null;
+let recognition  = null;
+let isListening  = false;
+let isReady      = false;
+let pendingText  = '';
+let currentMsgId = null;
+let pendingAudioBuffers = [];
+let msgAudioMap  = {};
 
 // ── ELEMENTS ──
 const chatArea   = document.getElementById('chatArea');
@@ -289,7 +304,7 @@ function setReady(yes) {
   micBtn.disabled    = !yes;
   textInput.disabled = !yes;
   sendBtn.disabled   = !yes;
-  if (yes) setStatus('idle', 'Ready — apna doubt poochho!');
+  if (yes) setStatus('idle', 'Ready — ask your doubt!');
 }
 
 function getTime() {
@@ -332,21 +347,22 @@ function updateAiBubble(id, text) {
   const row = document.getElementById(id);
   if (!row) return;
   const wrap = row.querySelector('.bubble-wrap');
-  const hasAudio = msgAudioMap[id] && msgAudioMap[id].length > 0;
   wrap.innerHTML = `
     <div class="bubble ai">${formatText(text)}</div>
     <div class="bubble-footer">
-      ${hasAudio ? `<button class="voice-btn" id="vbtn-${id}" onclick="playMsgAudio('${id}')">
+      <button class="voice-btn" id="vbtn-${id}" onclick="playMsgAudio('${id}')">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
         Listen
-      </button>` : ''}
+      </button>
       <span class="msg-time">${getTime()}</span>
     </div>`;
   scrollBottom();
 }
 
 function formatText(text) {
-  return escapeHtml(text).replace(/\n/g, '<br>');
+  return escapeHtml(text)
+    .replace(/\n/g, '<br>')
+    .replace(/(\d+\.\s)/g, '<br>$1');
 }
 
 function escapeHtml(t) {
@@ -357,32 +373,28 @@ function scrollBottom() {
   setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50);
 }
 
-// ── AUDIO ──
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 
-function pcmToBuffer(ab) {
-  const ctx = getCtx();
-  const i16 = new Int16Array(ab);
-  const f32 = new Float32Array(i16.length);
-  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
+function playBinaryAudio(arrayBuffer) {
+  const ctx   = getCtx();
+  const int16 = new Int16Array(arrayBuffer);
+  const f32   = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
   const buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
-  return buf;
-}
-
-function streamAudio(ab) {
-  audioQueue.push(pcmToBuffer(ab));
+  audioQueue.push(buf);
   if (!isPlaying) playNext();
 }
 
 function playNext() {
   if (!audioQueue.length) {
-    isPlaying = false; nextTime = 0;
-    setStatus('idle', 'Ready — apna doubt poochho!');
+    isPlaying = false;
+    nextTime  = 0;
+    setStatus('idle', 'Ready — ask your doubt!');
     document.querySelectorAll('.voice-btn.playing').forEach(b => {
       b.classList.remove('playing');
       b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
@@ -390,35 +402,53 @@ function playNext() {
     return;
   }
   isPlaying = true;
-  const ctx = getCtx();
-  const buf = audioQueue.shift();
-  const src = ctx.createBufferSource();
-  src.buffer = buf; src.connect(ctx.destination); curSource = src;
+  const ctx   = getCtx();
+  const buf   = audioQueue.shift();
+  const src   = ctx.createBufferSource();
+  src.buffer  = buf;
+  src.connect(ctx.destination);
+  curSource   = src;
   const start = Math.max(ctx.currentTime, nextTime);
-  src.start(start); nextTime = start + buf.duration;
+  src.start(start);
+  nextTime = start + buf.duration;
   src.onended = playNext;
 }
 
 function stopAudio() {
-  audioQueue = []; isPlaying = false; nextTime = 0;
+  audioQueue = [];
+  isPlaying  = false;
+  nextTime   = 0;
   if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
 }
 
 function playMsgAudio(id) {
   const buffers = msgAudioMap[id];
+  const btn = document.getElementById('vbtn-' + id);
   if (!buffers || !buffers.length) return;
+
   stopAudio();
   document.querySelectorAll('.voice-btn.playing').forEach(b => {
     b.classList.remove('playing');
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
   });
-  const btn = document.getElementById('vbtn-' + id);
-  if (btn) { btn.classList.add('playing'); btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Playing...`; }
-  for (const ab of buffers) audioQueue.push(pcmToBuffer(ab));
+
+  if (btn) {
+    btn.classList.add('playing');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Playing...`;
+  }
+
+  for (const ab of buffers) {
+    const ctx   = getCtx();
+    const int16 = new Int16Array(ab);
+    const f32   = new Float32Array(int16.length);
+    for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
+    const buf = ctx.createBuffer(1, f32.length, 24000);
+    buf.copyToChannel(f32, 0);
+    audioQueue.push(buf);
+  }
   if (!isPlaying) playNext();
 }
 
-// ── FETCH TOKEN ──
 async function fetchToken() {
   setStatus('connecting', 'Getting credentials...');
   try {
@@ -430,23 +460,28 @@ async function fetchToken() {
     systemPrompt = data.systemPrompt || '';
     connectGemini();
   } catch(e) {
+    console.error('Token fetch failed:', e);
     setStatus('error', 'Failed to connect. Retrying...');
     setTimeout(fetchToken, 3000);
   }
 }
 
-// ── CONNECT GEMINI ──
 function connectGemini() {
   setStatus('connecting', 'Connecting to Gemini...');
-  try { ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`); }
-  catch(e) { setStatus('error', 'Connection failed. Retrying...'); setTimeout(connectGemini, 3000); return; }
-
-  ws.binaryType = 'arraybuffer';
+  try {
+    ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
+  } catch(e) {
+    setStatus('error', 'Connection failed. Retrying...');
+    setTimeout(connectGemini, 3000);
+    return;
+  }
 
   ws.onopen = () => {
+    console.log('WS open, sending setup...');
     ws.send(JSON.stringify({
       setup: {
-        model: 'models/gemini-2.5-flash-preview-native-audio-dialog',
+        // FIX 2: Same model name that was already working for you
+        model: 'models/gemini-2.5-flash-native-audio-latest',
         generation_config: {
           response_modalities: ['AUDIO'],
           speech_config: {
@@ -455,33 +490,41 @@ function connectGemini() {
             }
           }
         },
-        system_instruction: { parts: [{ text: systemPrompt }] }
+        system_instruction: {
+          parts: [{ text: systemPrompt }]
+        }
       }
     }));
   };
 
   ws.onmessage = async (event) => {
-    // Handle binary (ArrayBuffer)
-    if (event.data instanceof ArrayBuffer) {
-      // Try JSON first
-      try {
-        const txt = new TextDecoder().decode(event.data).trim();
-        if (txt.startsWith('{')) { handleMessage(txt); return; }
-      } catch(e) {}
-      // PCM audio — stream + save
-      if (currentMsgId) {
-        if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-        msgAudioMap[currentMsgId].push(event.data.slice(0));
-        streamAudio(event.data);
-        setStatus('speaking', 'AI bol raha hai... 🔊');
-      }
+    let buffer;
+    if (typeof event.data === 'string') {
+      handleMessage(event.data);
       return;
+    } else if (event.data instanceof Blob) {
+      buffer = await event.data.arrayBuffer();
+    } else if (event.data instanceof ArrayBuffer) {
+      buffer = event.data;
+    } else { return; }
+
+    try {
+      const text = new TextDecoder().decode(buffer);
+      const trimmed = text.trim();
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        handleMessage(text);
+        return;
+      }
+    } catch(e) {}
+
+    if (currentMsgId) {
+      if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
+      msgAudioMap[currentMsgId].push(buffer.slice(0));
     }
-    // String JSON
-    if (typeof event.data === 'string') handleMessage(event.data);
   };
 
-  ws.onclose = () => {
+  ws.onclose = (e) => {
+    console.log('WS closed:', e.code, e.reason);
     setReady(false);
     setStatus('error', 'Disconnected. Reconnecting...');
     setTimeout(() => apiKey ? connectGemini() : fetchToken(), 3000);
@@ -490,13 +533,22 @@ function connectGemini() {
   ws.onerror = () => setStatus('error', 'Connection error.');
 }
 
-// ── HANDLE JSON ──
 function handleMessage(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch(e) { return; }
 
-  if (msg.setupComplete !== undefined) { setReady(true); return; }
-  if (msg.error) { setStatus('error', '❌ ' + (msg.error.message || 'Gemini error')); return; }
+  console.log('JSON:', Object.keys(msg));
+
+  if (msg.setupComplete !== undefined) {
+    console.log('Setup complete ✅');
+    setReady(true);
+    return;
+  }
+
+  if (msg.error) {
+    setStatus('error', '❌ ' + (msg.error.message || 'Gemini error'));
+    return;
+  }
 
   const parts = msg.serverContent?.modelTurn?.parts;
   if (parts) {
@@ -507,36 +559,39 @@ function handleMessage(raw) {
       }
       if (part.inlineData?.data) {
         const bin = atob(part.inlineData.data);
-        const ab = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ab = bytes.buffer;
         if (currentMsgId) {
           if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-          msgAudioMap[currentMsgId].push(ab.buffer);
-          streamAudio(ab.buffer);
-          setStatus('speaking', 'AI bol raha hai... 🔊');
+          msgAudioMap[currentMsgId].push(ab);
         }
       }
     }
   }
 
   if (msg.serverContent?.turnComplete) {
-    if (currentMsgId) {
-      if (!pendingText) updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
-      else updateAiBubble(currentMsgId, pendingText);
+    console.log('Turn complete');
+    if (currentMsgId && !pendingText) {
+      updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
     }
-    setStatus('idle', 'Ready — apna doubt poochho!');
-    currentMsgId = null; pendingText = '';
+    setStatus('idle', 'Ready — ask your doubt!');
+    currentMsgId = null;
+    pendingText  = '';
   }
 }
 
-// ── SEND ──
 function sendQuestion(q) {
   if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
   stopAudio();
+
   addUserBubble(q);
   currentMsgId = addThinkingBubble();
-  pendingText = ''; msgAudioMap[currentMsgId] = [];
-  setStatus('thinking', 'AI soch raha hai...');
+  pendingText  = '';
+  msgAudioMap[currentMsgId] = [];
+
+  setStatus('thinking', 'AI is thinking...');
+
   ws.send(JSON.stringify({
     client_content: {
       turns: [{ role: 'user', parts: [{ text: q }] }],
@@ -545,18 +600,21 @@ function sendQuestion(q) {
   }));
 }
 
-// ── STT ──
 function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    micBtn.style.opacity = '0.3'; return;
+    micBtn.title = 'Mic not supported';
+    micBtn.style.opacity = '0.3';
+    return;
   }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR    = window.SpeechRecognition || window.webkitSpeechRecognition;
   recognition = new SR();
-  recognition.lang = 'hi-IN';
-  recognition.continuous = false;
-  recognition.interimResults = false;
+  // FIX 3: hi-IN se Hindi + English dono samjhega (en-IN sirf English samajhta tha)
+  recognition.lang            = 'hi-IN';
+  recognition.continuous      = false;
+  recognition.interimResults  = false;
+
   recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
-  recognition.onerror  = () => resetMic();
+  recognition.onerror  = (e) => { console.warn('STT:', e.error); resetMic(); };
   recognition.onend    = () => resetMic();
 }
 
@@ -564,18 +622,18 @@ function resetMic() {
   isListening = false;
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
-  if (isReady) setStatus('idle', 'Ready — apna doubt poochho!');
+  if (isReady) setStatus('idle', 'Ready — ask your doubt!');
 }
 
-// ── EVENTS ──
 micBtn.addEventListener('click', () => {
   if (!isReady || !recognition) return;
   getCtx();
+
   if (!isListening) {
     isListening = true;
     micBtn.classList.add('listening');
     micBtn.textContent = '⏺';
-    setStatus('listening', 'Sun raha hoon... bolo apna doubt!');
+    setStatus('listening', 'Listening... speak your doubt!');
     stopAudio();
     try { recognition.start(); } catch(e) { resetMic(); }
   } else {
