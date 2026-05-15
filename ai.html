@@ -30,350 +30,93 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background-image: radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.12) 0%, transparent 50%),
-                      radial-gradient(ellipse at 80% 80%, rgba(252,92,125,0.08) 0%, transparent 50%);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(252,92,125,0.08) 0%, transparent 50%);
   }
 
-  .container {
-    width: 100%;
-    max-width: 520px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+  .container { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 16px; }
 
-  /* ── Header ── */
-  .header {
-    text-align: center;
-    padding: 10px 0 6px;
-  }
+  .header { text-align: center; padding: 10px 0 6px; }
+  .logo { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-family: 'Space Mono', monospace; margin-bottom: 10px; }
+  .title { font-size: 2.2rem; font-weight: 900; background: linear-gradient(135deg, #7c5cfc, #fc5c7d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; }
+  .subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
 
-  .logo {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-    margin-bottom: 10px;
-  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 
-  .title {
-    font-size: 2.2rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, #7c5cfc, #fc5c7d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.1;
-  }
+  .status-area { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--border); min-height: 52px; }
 
-  .subtitle {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 6px;
-    font-weight: 600;
-  }
-
-  /* ── Card ── */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-  }
-
-  /* ── Status Orb ── */
-  .status-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    background: rgba(255,255,255,0.03);
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    min-height: 52px;
-  }
-
-  .orb {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--muted);
-    flex-shrink: 0;
-    transition: background 0.3s;
-  }
-
-  .orb.idle     { background: var(--muted); }
+  .orb { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex-shrink: 0; transition: background 0.3s; }
+  .orb.idle      { background: var(--muted); }
+  .orb.connecting{ background: #ffd32a; animation: blink 1s infinite; }
   .orb.listening { background: var(--accent2); animation: blink 1s infinite; }
   .orb.thinking  { background: var(--accent); animation: blink 0.6s infinite; }
   .orb.speaking  { background: var(--green); animation: blink 0.8s infinite; }
   .orb.error     { background: #ff4757; }
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.4; transform: scale(0.85); }
-  }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.85)} }
 
-  .status-text {
-    font-size: 0.88rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .status-text { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
 
-  /* ── Transcript ── */
-  .transcript-card {
-    padding: 14px 18px;
-    background: rgba(124,92,252,0.08);
-    border: 1px solid rgba(124,92,252,0.2);
-    border-radius: 12px;
-    display: none;
-  }
-
+  .transcript-card { padding: 14px 18px; background: rgba(124,92,252,0.08); border: 1px solid rgba(124,92,252,0.2); border-radius: 12px; display: none; margin-top: 14px; }
   .transcript-card.show { display: block; }
+  .transcript-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 6px; }
+  .transcript-text { font-size: 0.95rem; color: var(--text); font-weight: 600; line-height: 1.5; }
 
-  .transcript-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-family: 'Space Mono', monospace;
-    margin-bottom: 6px;
-  }
+  .mic-wrap { display: flex; justify-content: center; padding: 10px 0; }
+  .mic-btn { width: 80px; height: 80px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 2rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .mic-btn:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 0 30px rgba(124,92,252,0.4); }
+  .mic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .mic-btn.listening { animation: ripple 1.5s infinite; background: linear-gradient(135deg, var(--accent2), #ff6b9d); }
+  @keyframes ripple { 0%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 20px rgba(252,92,125,0)}100%{box-shadow:0 0 0 0 rgba(252,92,125,0)} }
 
-  .transcript-text {
-    font-size: 0.95rem;
-    color: var(--text);
-    font-weight: 600;
-    line-height: 1.5;
-  }
+  .mic-label { text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-top: 8px; letter-spacing: 0.5px; }
 
-  /* ── Mic Button ── */
-  .mic-wrap {
-    display: flex;
-    justify-content: center;
-    padding: 10px 0;
-  }
+  .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; margin: 18px 0 14px; }
+  .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
 
-  .mic-btn {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    box-shadow: 0 0 0 0 rgba(124,92,252,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
-  }
-
-  .mic-btn:hover:not(:disabled) {
-    transform: scale(1.06);
-    box-shadow: 0 0 30px rgba(124,92,252,0.4);
-  }
-
-  .mic-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  .mic-btn.listening {
-    animation: ripple 1.5s infinite;
-    background: linear-gradient(135deg, var(--accent2), #ff6b9d);
-  }
-
-  @keyframes ripple {
-    0%   { box-shadow: 0 0 0 0 rgba(252,92,125,0.5); }
-    70%  { box-shadow: 0 0 0 20px rgba(252,92,125,0); }
-    100% { box-shadow: 0 0 0 0 rgba(252,92,125,0); }
-  }
-
-  .mic-label {
-    text-align: center;
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 700;
-    margin-top: 8px;
-    letter-spacing: 0.5px;
-  }
-
-  /* ── Divider ── */
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .divider::before,
-  .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ── Text Input ── */
-  .input-row {
-    display: flex;
-    gap: 10px;
-  }
-
-  .text-input {
-    flex: 1;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 16px;
-    color: var(--text);
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
+  .input-row { display: flex; gap: 10px; }
+  .text-input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--text); font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 600; outline: none; transition: border-color 0.2s; }
   .text-input::placeholder { color: var(--muted); }
   .text-input:focus { border-color: var(--accent); }
 
-  .send-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white;
-    font-size: 1.1rem;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: transform 0.2s, opacity 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
+  .send-btn { width: 46px; height: 46px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; transition: transform 0.2s, opacity 0.2s; display: flex; align-items: center; justify-content: center; }
   .send-btn:hover:not(:disabled) { transform: scale(1.05); }
   .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* ── Stop Button ── */
-  .stop-btn {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,71,87,0.3);
-    background: rgba(255,71,87,0.1);
-    color: #ff4757;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: none;
-    letter-spacing: 0.5px;
-  }
-
+  .stop-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,71,87,0.3); background: rgba(255,71,87,0.1); color: #ff4757; font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: none; margin-top: 12px; letter-spacing: 0.5px; }
   .stop-btn.show { display: block; }
   .stop-btn:hover { background: rgba(255,71,87,0.2); }
 
-  /* ── Audio Visualizer ── */
-  .visualizer {
-    display: none;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 4px;
-    height: 36px;
-    padding: 4px 0;
-  }
-
+  .visualizer { display: none; justify-content: center; align-items: flex-end; gap: 4px; height: 36px; padding: 4px 0; margin-top: 14px; }
   .visualizer.show { display: flex; }
+  .bar { width: 4px; border-radius: 2px; background: linear-gradient(to top, var(--accent), var(--green)); animation: wave 1s ease-in-out infinite; }
+  .bar:nth-child(1){height:10px;animation-delay:0.0s} .bar:nth-child(2){height:22px;animation-delay:0.1s}
+  .bar:nth-child(3){height:32px;animation-delay:0.2s} .bar:nth-child(4){height:20px;animation-delay:0.3s}
+  .bar:nth-child(5){height:28px;animation-delay:0.15s} .bar:nth-child(6){height:14px;animation-delay:0.25s}
+  .bar:nth-child(7){height:30px;animation-delay:0.05s} .bar:nth-child(8){height:18px;animation-delay:0.35s}
+  .bar:nth-child(9){height:26px;animation-delay:0.45s} .bar:nth-child(10){height:12px;animation-delay:0.2s}
+  @keyframes wave { 0%,100%{transform:scaleY(0.4);opacity:0.6}50%{transform:scaleY(1);opacity:1} }
 
-  .bar {
-    width: 4px;
-    border-radius: 2px;
-    background: linear-gradient(to top, var(--accent), var(--green));
-    animation: wave 1s ease-in-out infinite;
-  }
-
-  .bar:nth-child(1)  { height: 10px; animation-delay: 0.0s; }
-  .bar:nth-child(2)  { height: 22px; animation-delay: 0.1s; }
-  .bar:nth-child(3)  { height: 32px; animation-delay: 0.2s; }
-  .bar:nth-child(4)  { height: 20px; animation-delay: 0.3s; }
-  .bar:nth-child(5)  { height: 28px; animation-delay: 0.15s; }
-  .bar:nth-child(6)  { height: 14px; animation-delay: 0.25s; }
-  .bar:nth-child(7)  { height: 30px; animation-delay: 0.05s; }
-  .bar:nth-child(8)  { height: 18px; animation-delay: 0.35s; }
-  .bar:nth-child(9)  { height: 26px; animation-delay: 0.45s; }
-  .bar:nth-child(10) { height: 12px; animation-delay: 0.2s; }
-
-  @keyframes wave {
-    0%, 100% { transform: scaleY(0.4); opacity: 0.6; }
-    50%       { transform: scaleY(1);   opacity: 1; }
-  }
-
-  /* ── Footer ── */
-  .footer {
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--muted);
-    font-weight: 600;
-    padding: 4px 0;
-  }
-
-  .footer span {
-    color: var(--accent);
-  }
-
-  /* ── Connection Badge ── */
-  .conn-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    font-family: 'Space Mono', monospace;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-  }
-
-  .conn-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-  }
-
+  .conn-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; font-family: 'Space Mono', monospace; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); border-radius: 20px; }
+  .conn-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
   .conn-dot.connected { background: var(--green); }
 
-  @media (max-width: 480px) {
-    .title { font-size: 1.8rem; }
-    .mic-btn { width: 70px; height: 70px; font-size: 1.7rem; }
-  }
+  .footer { text-align: center; font-size: 0.75rem; color: var(--muted); font-weight: 600; padding: 4px 0; }
+  .footer span { color: var(--accent); }
+
+  @media (max-width: 480px) { .title{font-size:1.8rem} .mic-btn{width:70px;height:70px;font-size:1.7rem} }
 </style>
 </head>
 <body>
-
 <div class="container">
 
-  <!-- Header -->
   <div class="header">
     <div class="logo">BachelorPulse</div>
     <div class="title">Doubt Solver</div>
     <div class="subtitle">Class 6–10 · All Subjects · Voice + Text</div>
   </div>
 
-  <!-- Connection Badge -->
   <div style="display:flex;justify-content:center;">
     <div class="conn-badge" id="connBadge">
       <div class="conn-dot" id="connDot"></div>
@@ -381,349 +124,285 @@
     </div>
   </div>
 
-  <!-- Main Card -->
   <div class="card">
-
-    <!-- Status -->
     <div class="status-area">
-      <div class="orb idle" id="orb"></div>
+      <div class="orb connecting" id="orb"></div>
       <div class="status-text" id="statusText">Connecting to AI...</div>
     </div>
 
-    <!-- Transcript (what student said) -->
-    <div class="transcript-card" id="transcriptCard" style="margin-top:14px;">
+    <div class="transcript-card" id="transcriptCard">
       <div class="transcript-label">Your Question</div>
       <div class="transcript-text" id="transcriptText"></div>
     </div>
 
-    <!-- Audio Visualizer (when AI is speaking) -->
-    <div class="visualizer" id="visualizer" style="margin-top:14px;">
+    <div class="visualizer" id="visualizer">
       <div class="bar"></div><div class="bar"></div><div class="bar"></div>
       <div class="bar"></div><div class="bar"></div><div class="bar"></div>
       <div class="bar"></div><div class="bar"></div><div class="bar"></div>
       <div class="bar"></div>
     </div>
 
-    <!-- Mic Button -->
     <div class="mic-wrap" style="margin-top:20px;">
       <div>
         <button class="mic-btn" id="micBtn" disabled>🎤</button>
-        <div class="mic-label" id="micLabel">HOLD TO SPEAK</div>
+        <div class="mic-label" id="micLabel">CLICK TO SPEAK</div>
       </div>
     </div>
 
-    <!-- Divider -->
-    <div class="divider" style="margin: 18px 0 14px;">OR TYPE</div>
+    <div class="divider">OR TYPE</div>
 
-    <!-- Text Input -->
     <div class="input-row">
-      <input
-        class="text-input"
-        id="textInput"
-        type="text"
-        placeholder="Type your doubt here..."
-        disabled
-      />
+      <input class="text-input" id="textInput" type="text" placeholder="Type your doubt here..." disabled />
       <button class="send-btn" id="sendBtn" disabled>➤</button>
     </div>
 
-    <!-- Stop Button -->
-    <button class="stop-btn" id="stopBtn" style="margin-top:12px;">⏹ Stop Speaking</button>
-
+    <button class="stop-btn" id="stopBtn">⏹ Stop Speaking</button>
   </div>
 
-  <!-- Footer -->
-  <div class="footer">
-    Powered by <span>Gemini 2.5 Flash Native Audio</span>
-  </div>
-
+  <div class="footer">Powered by <span>Gemini 2.5 Flash Native Audio</span></div>
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-//  CONFIG
-// ─────────────────────────────────────────────
-const WORKER_WS_URL = 'wss://backend.bachelorpulse.workers.dev/ws';
+// ── CONFIG ──
+const WORKER_URL = 'https://backend.bachelorpulse.workers.dev';
+const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent';
 
-// ─────────────────────────────────────────────
-//  STATE
-// ─────────────────────────────────────────────
-let ws = null;
-let audioContext = null;
-let audioQueue = [];
-let isPlaying = false;
-let isConnected = false;
+// ── STATE ──
+let ws          = null;
+let apiKey      = null;
+let audioCtx    = null;
+let audioQueue  = [];
+let isPlaying   = false;
+let nextTime    = 0;
+let curSource   = null;
 let recognition = null;
 let isListening = false;
-let currentSource = null;
+let isReady     = false;
 
-// ─────────────────────────────────────────────
-//  ELEMENTS
-// ─────────────────────────────────────────────
-const orb          = document.getElementById('orb');
-const statusText   = document.getElementById('statusText');
-const micBtn       = document.getElementById('micBtn');
-const micLabel     = document.getElementById('micLabel');
-const textInput    = document.getElementById('textInput');
-const sendBtn      = document.getElementById('sendBtn');
-const stopBtn      = document.getElementById('stopBtn');
-const visualizer   = document.getElementById('visualizer');
+// ── ELEMENTS ──
+const orb            = document.getElementById('orb');
+const statusText     = document.getElementById('statusText');
+const micBtn         = document.getElementById('micBtn');
+const micLabel       = document.getElementById('micLabel');
+const textInput      = document.getElementById('textInput');
+const sendBtn        = document.getElementById('sendBtn');
+const stopBtn        = document.getElementById('stopBtn');
+const visualizer     = document.getElementById('visualizer');
 const transcriptCard = document.getElementById('transcriptCard');
 const transcriptText = document.getElementById('transcriptText');
-const connBadge    = document.getElementById('connBadge');
-const connDot      = document.getElementById('connDot');
-const connText     = document.getElementById('connText');
+const connDot        = document.getElementById('connDot');
+const connText       = document.getElementById('connText');
 
-// ─────────────────────────────────────────────
-//  STATUS HELPER
-// ─────────────────────────────────────────────
+// ── HELPERS ──
 function setStatus(state, msg) {
   orb.className = `orb ${state}`;
   statusText.textContent = msg;
 }
 
-function setConnected(yes) {
-  isConnected = yes;
+function setReady(yes) {
+  isReady = yes;
   connDot.className = `conn-dot ${yes ? 'connected' : ''}`;
   connText.textContent = yes ? 'AI CONNECTED' : 'DISCONNECTED';
-  micBtn.disabled = !yes;
+  micBtn.disabled   = !yes;
   textInput.disabled = !yes;
-  sendBtn.disabled = !yes;
+  sendBtn.disabled   = !yes;
   if (yes) setStatus('idle', 'Ready! Ask your doubt 🎓');
 }
 
-// ─────────────────────────────────────────────
-//  WEBSOCKET — Connect to Cloudflare Worker
-// ─────────────────────────────────────────────
-function connectWS() {
-  setStatus('idle', 'Connecting to AI...');
+// ── STEP 1: Fetch API key from Cloudflare Worker ──
+async function fetchToken() {
+  setStatus('connecting', 'Getting credentials...');
+  try {
+    const res  = await fetch(`${WORKER_URL}/api/token`);
+    const data = await res.json();
+    if (!data.token) throw new Error('No token');
+    apiKey = data.token;
+    connectGemini();
+  } catch (e) {
+    setStatus('error', 'Failed to connect. Retrying...');
+    setTimeout(fetchToken, 3000);
+  }
+}
 
-  ws = new WebSocket(WORKER_WS_URL);
-
+// ── STEP 2: Connect directly to Gemini WebSocket ──
+function connectGemini() {
+  setStatus('connecting', 'Connecting to Gemini...');
+  ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
   ws.binaryType = 'arraybuffer';
 
   ws.onopen = () => {
-    console.log('Worker WS connected');
-    // Wait for Gemini setup ACK
+    // Send setup
+    ws.send(JSON.stringify({
+      setup: {
+        model: 'models/gemini-2.5-flash-preview-native-audio-dialog',
+        generation_config: {
+          response_modalities: ['AUDIO'],
+          speech_config: {
+            voice_config: {
+              prebuilt_voice_config: { voice_name: 'Aoede' }
+            }
+          }
+        },
+        system_instruction: {
+          parts: [{
+            text: `You are a friendly helpful AI teacher for Indian school students Class 6 to 10. Solve doubts clearly.
+Rules:
+- Always respond in English only
+- Speak like a friendly energetic teacher talking to a child
+- Keep answers short under 150 words when spoken
+- For Math or Science give step by step solution
+- Use simple words no jargon
+- Be encouraging and positive
+- If question is in Hindi or Hinglish still reply in English`
+          }]
+        }
+      }
+    }));
   };
 
   ws.onmessage = (event) => {
     if (typeof event.data === 'string') {
-      handleTextMessage(event.data);
+      handleText(event.data);
     } else {
-      // Binary = raw PCM audio from Gemini
-      handleAudioChunk(event.data);
+      handleAudio(event.data);
     }
   };
 
   ws.onclose = () => {
-    setConnected(false);
+    setReady(false);
     setStatus('error', 'Disconnected. Reconnecting...');
-    setTimeout(connectWS, 3000);
+    setTimeout(connectGemini, 3000);
   };
 
-  ws.onerror = (err) => {
-    console.error('WS error:', err);
+  ws.onerror = () => {
     setStatus('error', 'Connection error. Retrying...');
   };
 }
 
-// ─────────────────────────────────────────────
-//  HANDLE TEXT MESSAGES FROM GEMINI
-// ─────────────────────────────────────────────
-function handleTextMessage(raw) {
+// ── Handle text messages from Gemini ──
+function handleText(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch { return; }
 
-  // Setup complete from Gemini
   if (msg.setupComplete !== undefined) {
-    setConnected(true);
+    setReady(true);
     return;
   }
 
-  // Error
   if (msg.error) {
-    setStatus('error', '❌ ' + msg.error);
+    setStatus('error', '❌ ' + (msg.error.message || 'Error'));
     return;
   }
 
-  // Turn complete — AI done speaking
-  if (msg.serverContent?.turnComplete) {
-    // Audio will finish playing naturally
-    return;
-  }
-
-  // Model turn starting
   if (msg.serverContent?.modelTurn) {
-    setStatus('speaking', 'AI is answering...');
+    setStatus('speaking', 'AI is answering... 🔊');
     visualizer.classList.add('show');
     stopBtn.classList.add('show');
   }
-}
 
-// ─────────────────────────────────────────────
-//  AUDIO PLAYBACK — PCM → Web Audio API
-// ─────────────────────────────────────────────
-function getAudioContext() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)({
-      sampleRate: 24000 // Gemini Native Audio outputs 24kHz
-    });
+  if (msg.serverContent?.turnComplete) {
+    // audio finishes naturally
   }
-  return audioContext;
 }
 
-async function handleAudioChunk(arrayBuffer) {
-  const ctx = getAudioContext();
-
-  // PCM 16-bit little-endian → float32
-  const int16 = new Int16Array(arrayBuffer);
-  const float32 = new Float32Array(int16.length);
-  for (let i = 0; i < int16.length; i++) {
-    float32[i] = int16[i] / 32768.0;
+// ── PCM Audio Playback ──
+function getCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
   }
-
-  const audioBuffer = ctx.createBuffer(1, float32.length, 24000);
-  audioBuffer.copyToChannel(float32, 0);
-
-  audioQueue.push(audioBuffer);
-  if (!isPlaying) playNextChunk();
+  return audioCtx;
 }
 
-let nextPlayTime = 0;
+function handleAudio(arrayBuffer) {
+  const ctx    = getCtx();
+  const int16  = new Int16Array(arrayBuffer);
+  const f32    = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
 
-function playNextChunk() {
-  if (audioQueue.length === 0) {
+  const buf = ctx.createBuffer(1, f32.length, 24000);
+  buf.copyToChannel(f32, 0);
+  audioQueue.push(buf);
+  if (!isPlaying) playNext();
+}
+
+function playNext() {
+  if (!audioQueue.length) {
     isPlaying = false;
-    // Done playing
     setStatus('idle', 'Done! Ask another doubt 🎓');
     visualizer.classList.remove('show');
     stopBtn.classList.remove('show');
     return;
   }
-
   isPlaying = true;
-  const ctx = getAudioContext();
-  const buffer = audioQueue.shift();
+  const ctx  = getCtx();
+  const buf  = audioQueue.shift();
+  const src  = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(ctx.destination);
+  curSource  = src;
 
-  const source = ctx.createBufferSource();
-  source.buffer = buffer;
-  source.connect(ctx.destination);
-  currentSource = source;
-
-  const now = ctx.currentTime;
-  const startTime = Math.max(now, nextPlayTime);
-  source.start(startTime);
-  nextPlayTime = startTime + buffer.duration;
-
-  source.onended = () => {
-    playNextChunk();
-  };
+  const now   = ctx.currentTime;
+  const start = Math.max(now, nextTime);
+  src.start(start);
+  nextTime = start + buf.duration;
+  src.onended = playNext;
 }
 
-// ─────────────────────────────────────────────
-//  SEND QUESTION TO GEMINI (text only)
-// ─────────────────────────────────────────────
-function sendQuestion(question) {
-  if (!ws || ws.readyState !== WebSocket.OPEN) {
-    setStatus('error', 'Not connected. Please wait...');
-    return;
-  }
-
-  if (!question.trim()) return;
-
-  // Stop any ongoing audio
-  stopAudio();
-
-  // Show transcript
-  transcriptText.textContent = question;
-  transcriptCard.classList.add('show');
-
-  setStatus('thinking', 'AI is thinking...');
-
-  // Send as text turn to Gemini Live API format
-  const msg = {
-    client_content: {
-      turns: [{
-        role: 'user',
-        parts: [{ text: question }]
-      }],
-      turn_complete: true
-    }
-  };
-
-  ws.send(JSON.stringify(msg));
-}
-
-// ─────────────────────────────────────────────
-//  STOP AUDIO
-// ─────────────────────────────────────────────
 function stopAudio() {
   audioQueue = [];
-  isPlaying = false;
-  nextPlayTime = 0;
-
-  if (currentSource) {
-    try { currentSource.stop(); } catch {}
-    currentSource = null;
-  }
-
+  isPlaying  = false;
+  nextTime   = 0;
+  if (curSource) { try { curSource.stop(); } catch {} curSource = null; }
   visualizer.classList.remove('show');
   stopBtn.classList.remove('show');
 }
 
-// ─────────────────────────────────────────────
-//  SPEECH RECOGNITION (Browser STT — FREE)
-// ─────────────────────────────────────────────
-function setupSpeechRecognition() {
+// ── Send question to Gemini ──
+function sendQuestion(q) {
+  if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
+  stopAudio();
+  transcriptText.textContent = q;
+  transcriptCard.classList.add('show');
+  setStatus('thinking', 'AI is thinking...');
+
+  ws.send(JSON.stringify({
+    client_content: {
+      turns: [{ role: 'user', parts: [{ text: q }] }],
+      turn_complete: true
+    }
+  }));
+}
+
+// ── Speech Recognition ──
+function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    micBtn.disabled = true;
+    micBtn.style.opacity = '0.3';
     micLabel.textContent = 'MIC NOT SUPPORTED';
     return;
   }
-
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR   = window.SpeechRecognition || window.webkitSpeechRecognition;
   recognition = new SR();
+  recognition.lang = 'en-IN';
   recognition.continuous = false;
   recognition.interimResults = false;
-  recognition.lang = 'en-IN';
 
-  recognition.onresult = (e) => {
-    const text = e.results[0][0].transcript;
-    sendQuestion(text);
-  };
-
-  recognition.onerror = (e) => {
-    setStatus('idle', 'Mic error: ' + e.error);
-    resetMic();
-  };
-
-  recognition.onend = () => {
-    resetMic();
-    if (!isPlaying) setStatus('thinking', 'AI is thinking...');
-  };
+  recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
+  recognition.onerror  = () => resetMic();
+  recognition.onend    = () => resetMic();
 }
 
 function resetMic() {
   isListening = false;
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
-  micLabel.textContent = 'HOLD TO SPEAK';
+  micLabel.textContent = 'CLICK TO SPEAK';
 }
 
-// ─────────────────────────────────────────────
-//  EVENT LISTENERS
-// ─────────────────────────────────────────────
-
-// Mic button — click to toggle
+// ── Events ──
 micBtn.addEventListener('click', () => {
-  if (!isConnected) return;
-
-  // Resume AudioContext on user gesture
-  if (audioContext && audioContext.state === 'suspended') {
-    audioContext.resume();
-  }
-  getAudioContext(); // Initialize on first click
+  if (!isReady) return;
+  getCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 
   if (!isListening) {
     isListening = true;
@@ -733,51 +412,36 @@ micBtn.addEventListener('click', () => {
     setStatus('listening', 'Listening... speak your doubt!');
     stopAudio();
     transcriptCard.classList.remove('show');
-
     recognition.start();
   } else {
     recognition.stop();
-    resetMic();
   }
 });
 
-// Send button
 sendBtn.addEventListener('click', () => {
+  getCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
   const q = textInput.value.trim();
-  if (!q) return;
-
-  // Resume AudioContext on user gesture
-  if (audioContext && audioContext.state === 'suspended') {
-    audioContext.resume();
-  }
-  getAudioContext();
-
-  sendQuestion(q);
-  textInput.value = '';
+  if (q) { sendQuestion(q); textInput.value = ''; }
 });
 
-// Enter key in text input
 textInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
+    getCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const q = textInput.value.trim();
-    if (!q) return;
-    getAudioContext();
-    sendQuestion(q);
-    textInput.value = '';
+    if (q) { sendQuestion(q); textInput.value = ''; }
   }
 });
 
-// Stop button
 stopBtn.addEventListener('click', () => {
   stopAudio();
   setStatus('idle', 'Ready! Ask your doubt 🎓');
 });
 
-// ─────────────────────────────────────────────
-//  INIT
-// ─────────────────────────────────────────────
-setupSpeechRecognition();
-connectWS();
+// ── INIT ──
+setupSTT();
+fetchToken(); // Fetch key from Worker, then connect to Gemini
 </script>
 </body>
 </html>
