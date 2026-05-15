@@ -554,8 +554,19 @@ function handleMessage(raw) {
   if (parts) {
     for (const part of parts) {
       if (part.text) {
-        pendingText += part.text;
-        if (currentMsgId) updateAiBubble(currentMsgId, pendingText);
+        // Clean Gemini's thinking/reasoning kachra
+        let clean = part.text;
+        // Remove **Bold Headers** lines that are thinking text
+        clean = clean.replace(/\*\*[^*]+\*\*/g, '');
+        // Remove leftover asterisks
+        clean = clean.replace(/\*/g, '');
+        // Remove empty lines left behind
+        clean = clean.replace(/\n{3,}/g, '\n\n').trim();
+        
+        if (clean) {
+          pendingText += clean;
+          if (currentMsgId) updateAiBubble(currentMsgId, pendingText);
+        }
       }
       if (part.inlineData?.data) {
         const bin = atob(part.inlineData.data);
