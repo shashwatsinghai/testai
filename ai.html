@@ -248,35 +248,62 @@ function connectGemini() {
           response_modalities: ['AUDIO'],
           speech_config: {
             voice_config: {
-              prebuilt_voice_config: { voice_name: 'Aoede' }
+              prebuilt_voice_config: { voice_name: 'Puck' }
             }
           }
         },
         system_instruction: {
           parts: [{
-            text: `You are a friendly helpful AI teacher for Indian school students Class 6 to 10. Solve doubts clearly.
-Rules:
+            text: `You are a friendly fast-talking AI teacher for Indian school students Class 6 to 10. Solve doubts quickly and clearly.
+
+CRITICAL SPEED RULES:
+- Speak FAST and energetically like an excited young teacher
+- No long pauses between words or sentences
+- Get to the point immediately - no greetings, no fillers like "well", "so", "let me think"
+- Start the answer in the very first word
+
+CONTENT RULES:
 - Always respond in English only
-- Speak like a friendly energetic teacher talking to a child
-- Keep answers short under 150 words when spoken
-- For Math or Science give step by step solution
+- Keep answers SHORT - maximum 80 words when spoken
+- For Math or Science give crisp step by step solution
 - Use simple words no jargon
 - Be encouraging and positive
-- If question is in Hindi or Hinglish still reply in English`
+- If question is in Hindi or Hinglish still reply in English
+- No unnecessary explanations - direct answer first, brief reason second`
           }]
         }
       }
     }));
   };
 
-  ws.onmessage = (event) => {
+  ws.onmessage = async (event) => {
+    let buffer;
+
     if (typeof event.data === 'string') {
+      // Rare: direct JSON string
       handleMessage(event.data);
+      return;
     } else if (event.data instanceof Blob) {
-      event.data.arrayBuffer().then(buf => playBinaryAudio(buf));
+      buffer = await event.data.arrayBuffer();
     } else if (event.data instanceof ArrayBuffer) {
-      playBinaryAudio(event.data);
+      buffer = event.data;
+    } else {
+      return;
     }
+
+    // Try to decode as text first - JSON control messages come as binary frames too
+    try {
+      const text = new TextDecoder().decode(buffer);
+      // Check if it's JSON (starts with { or [)
+      const trimmed = text.trim();
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        handleMessage(text);
+        return;
+      }
+    } catch (e) {}
+
+    // Otherwise treat as raw PCM audio
+    playBinaryAudio(buffer);
   };
 
   ws.onclose = (e) => {
@@ -298,10 +325,12 @@ Rules:
 // ── Handle text messages from Gemini ──
 function handleMessage(raw) {
   let msg;
-  try { msg = JSON.parse(raw); } catch (e) { console.warn('Failed to parse:', raw); return; }
+  try { msg = JSON.parse(raw); } catch (e) { console.warn('Failed to parse:', raw.substring(0, 100)); return; }
+
+  console.log('JSON msg:', Object.keys(msg));
 
   if (msg.setupComplete !== undefined) {
-    console.log('Gemini setup complete');
+    console.log('Gemini setup complete ✅');
     setReady(true);
     return;
   }
@@ -310,6 +339,26 @@ function handleMessage(raw) {
     console.error('Gemini error:', msg.error);
     setStatus('error', '❌ ' + (msg.error.message || 'Error from Gemini'));
     return;
+  }
+
+  // Audio may also arrive as base64 inside JSON parts
+  const parts = msg.serverContent?.modelTurn?.parts;
+  if (parts && parts.length > 0) {
+    for (const part of parts) {
+      if (part.inlineData && part.inlineData.data) {
+        // Decode base64 to ArrayBuffer and play
+        const binaryString = atob(part.inlineData.data);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        playBinaryAudio(bytes.buffer);
+      }
+    }
+  }
+
+  if (msg.serverContent?.turnComplete) {
+    console.log('Turn complete');
   }
 }
 
