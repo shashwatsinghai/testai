@@ -339,7 +339,6 @@ function connectGemini() {
           }
         },
         output_audio_transcription: {},
-        thinking_config: { thinking_budget: 0 },
         system_instruction: { parts: [{ text: systemPrompt }] }
       }
     }));
@@ -371,13 +370,17 @@ function connectGemini() {
     }
   };
 
-  ws.onclose = () => {
+  ws.onclose = (e) => {
+    console.log('WS CLOSED - Code:', e.code, 'Reason:', e.reason);
     setReady(false);
-    setStatus('error', 'Disconnected. Reconnecting...');
+    setStatus('error', 'Disconnected (code:' + e.code + '). Reconnecting...');
     setTimeout(() => apiKey ? connectGemini() : fetchToken(), 3000);
   };
 
-  ws.onerror = () => setStatus('error', 'Connection error.');
+  ws.onerror = (e) => {
+    console.error('WS ERROR:', e);
+    setStatus('error', 'Connection error.');
+  };
 }
 
 // ── HANDLE JSON ──
