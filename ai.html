@@ -332,7 +332,7 @@ function connectGemini() {
         model: 'models/gemini-2.5-flash-native-audio-latest',
         generation_config: {
           // ✅ DONO chahiye — AUDIO ke saath TEXT bhi
-          response_modalities: ['AUDIO', 'TEXT'],
+          response_modalities: ['AUDIO'],
           speech_config: {
             voice_config: {
               prebuilt_voice_config: { voice_name: 'Puck' }
