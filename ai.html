@@ -7,208 +7,86 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a14;
-    --surface: #111120;
-    --card: #16162a;
-    --border: #252540;
-    --accent: #7c5cfc;
-    --accent2: #fc5c7d;
-    --green: #34d399;
-    --text: #e2e2f0;
-    --muted: #5a5a7a;
-    --user-bubble: #1e1e3a;
-    --ai-bubble: #131328;
-    --radius: 14px;
+    --bg: #0a0a14; --surface: #111120; --card: #16162a; --border: #252540;
+    --accent: #7c5cfc; --accent2: #fc5c7d; --green: #34d399;
+    --text: #e2e2f0; --muted: #5a5a7a; --user-bubble: #1e1e3a; --ai-bubble: #131328;
   }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-shrink:0; }
+  .topbar-left { display:flex; align-items:center; gap:10px; }
+  .logo-mark { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:white; font-family:'Space Mono',monospace; }
+  .topbar-title { font-size:0.95rem; font-weight:700; }
+  .topbar-sub { font-size:0.7rem; color:var(--muted); font-weight:500; }
+  .conn-pill { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; border:1px solid var(--border); font-size:0.68rem; font-weight:700; letter-spacing:0.5px; color:var(--muted); font-family:'Space Mono',monospace; text-transform:uppercase; }
+  .conn-pill .dot { width:6px; height:6px; border-radius:50%; background:var(--muted); transition:background 0.3s; }
+  .conn-pill .dot.on { background:var(--green); }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
+  .chat-area { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; scroll-behavior:smooth; }
+  .chat-area::-webkit-scrollbar { width:4px; }
+  .chat-area::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
 
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-  .topbar-left { display: flex; align-items: center; gap: 10px; }
-  .logo-mark {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 800; color: white; font-family: 'Space Mono', monospace;
-  }
-  .topbar-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
-  .topbar-sub { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+  .empty-state { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:40px 20px; text-align:center; }
+  .empty-icon { font-size:2.5rem; }
+  .empty-title { font-size:1rem; font-weight:700; }
+  .empty-sub { font-size:0.8rem; color:var(--muted); line-height:1.5; max-width:240px; }
 
-  .conn-pill {
-    display: flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 20px;
-    border: 1px solid var(--border);
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px;
-    color: var(--muted); font-family: 'Space Mono', monospace; text-transform: uppercase;
-  }
-  .conn-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transition: background 0.3s; }
-  .conn-pill .dot.on { background: var(--green); }
+  .msg-row { display:flex; gap:8px; align-items:flex-end; animation:msgIn 0.2s ease-out; }
+  .msg-row.user { flex-direction:row-reverse; }
+  @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
 
-  .chat-area {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scroll-behavior: smooth;
-  }
-  .chat-area::-webkit-scrollbar { width: 4px; }
-  .chat-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .avatar { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; font-weight:700; }
+  .avatar.ai { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; }
+  .avatar.user { background:var(--user-bubble); color:var(--muted); border:1px solid var(--border); }
 
-  .empty-state {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 10px; padding: 40px 20px; text-align: center;
-  }
-  .empty-icon { font-size: 2.5rem; }
-  .empty-title { font-size: 1rem; font-weight: 700; color: var(--text); }
-  .empty-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.5; max-width: 240px; }
+  .bubble-wrap { display:flex; flex-direction:column; gap:4px; max-width:78%; }
+  .msg-row.user .bubble-wrap { align-items:flex-end; }
 
-  .msg-row { display: flex; gap: 8px; align-items: flex-end; }
-  .msg-row.user { flex-direction: row-reverse; }
+  .bubble { padding:10px 14px; border-radius:12px; font-size:0.88rem; line-height:1.6; font-weight:500; }
+  .bubble.user { background:var(--user-bubble); border:1px solid var(--border); border-bottom-right-radius:4px; }
+  .bubble.ai { background:var(--ai-bubble); border:1px solid var(--border); border-bottom-left-radius:4px; }
 
-  .avatar {
-    width: 28px; height: 28px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; flex-shrink: 0; font-weight: 700;
-  }
-  .avatar.ai { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
-  .avatar.user { background: var(--user-bubble); color: var(--muted); border: 1px solid var(--border); }
-
-  .bubble-wrap { display: flex; flex-direction: column; gap: 4px; max-width: 78%; }
-  .msg-row.user .bubble-wrap { align-items: flex-end; }
-
-  .bubble {
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-  .bubble.user {
-    background: var(--user-bubble);
-    border: 1px solid var(--border);
-    border-bottom-right-radius: 4px;
-    color: var(--text);
-  }
-  .bubble.ai {
-    background: var(--ai-bubble);
-    border: 1px solid var(--border);
-    border-bottom-left-radius: 4px;
-    color: var(--text);
-  }
-  .bubble.thinking { color: var(--muted); font-style: italic; }
-
-  .typing-dots { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
-  .typing-dots span {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--muted); animation: dot 1.2s infinite;
-  }
-  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .typing-dots { display:flex; gap:4px; align-items:center; padding:4px 0; }
+  .typing-dots span { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:dot 1.2s infinite; }
+  .typing-dots span:nth-child(2) { animation-delay:0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay:0.4s; }
   @keyframes dot { 0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)} }
 
-  .bubble-footer { display: flex; align-items: center; gap: 6px; }
-  .voice-btn {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 3px 8px; border-radius: 8px;
-    border: 1px solid var(--border);
-    background: rgba(124,92,252,0.1);
-    color: var(--accent); font-size: 0.7rem; font-weight: 700;
-    cursor: pointer; transition: all 0.15s;
-    font-family: 'Inter', sans-serif; letter-spacing: 0.3px;
-  }
-  .voice-btn:hover { background: rgba(124,92,252,0.2); }
-  .voice-btn.playing { background: rgba(252,92,125,0.15); color: var(--accent2); border-color: rgba(252,92,125,0.3); }
-  .voice-btn svg { width: 11px; height: 11px; }
-  .msg-time { font-size: 0.65rem; color: var(--muted); padding: 0 2px; }
+  .bubble-footer { display:flex; align-items:center; gap:6px; margin-top:2px; }
+  .voice-btn { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:8px; border:1px solid var(--border); background:rgba(124,92,252,0.1); color:var(--accent); font-size:0.7rem; font-weight:700; cursor:pointer; transition:all 0.15s; font-family:'Inter',sans-serif; }
+  .voice-btn:hover { background:rgba(124,92,252,0.2); }
+  .voice-btn.playing { background:rgba(252,92,125,0.15); color:var(--accent2); border-color:rgba(252,92,125,0.3); }
+  .voice-btn svg { width:11px; height:11px; }
+  .msg-time { font-size:0.65rem; color:var(--muted); }
 
-  .status-bar {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 16px;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    font-size: 0.75rem; color: var(--muted); font-weight: 600;
-    flex-shrink: 0; min-height: 36px;
-  }
-  .status-orb {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--muted); flex-shrink: 0;
-  }
-  .status-orb.connecting { background: #fbbf24; animation: pulse 1s infinite; }
-  .status-orb.listening  { background: var(--accent2); animation: pulse 0.8s infinite; }
-  .status-orb.thinking   { background: var(--accent); animation: pulse 0.6s infinite; }
-  .status-orb.speaking   { background: var(--green); animation: pulse 0.8s infinite; }
-  .status-orb.idle       { background: var(--green); }
-  .status-orb.error      { background: #f87171; }
+  .status-bar { display:flex; align-items:center; gap:8px; padding:8px 16px; background:var(--surface); border-top:1px solid var(--border); font-size:0.75rem; color:var(--muted); font-weight:600; flex-shrink:0; min-height:36px; }
+  .status-orb { width:8px; height:8px; border-radius:50%; background:var(--muted); flex-shrink:0; }
+  .status-orb.connecting { background:#fbbf24; animation:pulse 1s infinite; }
+  .status-orb.listening  { background:var(--accent2); animation:pulse 0.8s infinite; }
+  .status-orb.thinking   { background:var(--accent); animation:pulse 0.6s infinite; }
+  .status-orb.speaking   { background:var(--green); animation:pulse 0.8s infinite; }
+  .status-orb.idle       { background:var(--green); }
+  .status-orb.error      { background:#f87171; }
   @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
 
-  .input-area {
-    padding: 12px 16px;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    display: flex; gap: 8px; align-items: flex-end;
-    flex-shrink: 0;
-  }
-
-  .mic-btn {
-    width: 44px; height: 44px; border-radius: 12px; border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white; font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .mic-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .mic-btn:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 4px 16px rgba(124,92,252,0.35); }
-  .mic-btn.listening { animation: mic-pulse 1s infinite; background: linear-gradient(135deg, var(--accent2), #ff6b9d); }
+  .input-area { padding:12px 16px; background:var(--surface); border-top:1px solid var(--border); display:flex; gap:8px; align-items:flex-end; flex-shrink:0; }
+  .mic-btn { width:44px; height:44px; border-radius:12px; border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; font-size:1.1rem; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:transform 0.15s,box-shadow 0.15s; }
+  .mic-btn:disabled { opacity:0.35; cursor:not-allowed; }
+  .mic-btn:hover:not(:disabled) { transform:scale(1.05); box-shadow:0 4px 16px rgba(124,92,252,0.35); }
+  .mic-btn.listening { animation:mic-pulse 1s infinite; background:linear-gradient(135deg,var(--accent2),#ff6b9d); }
   @keyframes mic-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)} }
 
-  .text-wrap { flex: 1; position: relative; }
-  .text-input {
-    width: 100%; background: var(--card);
-    border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 14px; padding-right: 42px;
-    color: var(--text); font-family: 'Inter', sans-serif;
-    font-size: 0.88rem; font-weight: 500; outline: none;
-    transition: border-color 0.2s; resize: none;
-    line-height: 1.5; max-height: 100px; overflow-y: auto;
-  }
-  .text-input::placeholder { color: var(--muted); }
-  .text-input:focus { border-color: var(--accent); }
-
-  .send-btn {
-    position: absolute; right: 8px; bottom: 8px;
-    width: 28px; height: 28px; border-radius: 8px; border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white; font-size: 0.8rem; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.2s;
-  }
-  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .text-wrap { flex:1; position:relative; }
+  .text-input { width:100%; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:11px 42px 11px 14px; color:var(--text); font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:500; outline:none; transition:border-color 0.2s; resize:none; line-height:1.5; max-height:100px; overflow-y:auto; }
+  .text-input::placeholder { color:var(--muted); }
+  .text-input:focus { border-color:var(--accent); }
+  .send-btn { position:absolute; right:8px; bottom:8px; width:28px; height:28px; border-radius:8px; border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; font-size:0.8rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:opacity 0.2s; }
+  .send-btn:disabled { opacity:0.35; cursor:not-allowed; }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo-mark">BP</div>
@@ -223,58 +101,36 @@
   </div>
 </div>
 
-<!-- CHAT AREA -->
 <div class="chat-area" id="chatArea">
   <div class="empty-state" id="emptyState">
     <div class="empty-icon">🎓</div>
-    <div class="empty-title">Ask anything!</div>
-    <div class="empty-sub">Type or tap the mic to speak your doubt. I'll answer in text + voice.</div>
+    <div class="empty-title">Koi bhi doubt poochho!</div>
+    <div class="empty-sub">Mic dabao ya type karo — AI text aur voice mein jawab dega.</div>
   </div>
 </div>
 
-<!-- STATUS BAR -->
 <div class="status-bar">
   <div class="status-orb connecting" id="statusOrb"></div>
   <span id="statusText">Connecting to AI...</span>
 </div>
 
-<!-- INPUT AREA -->
 <div class="input-area">
-  <button class="mic-btn" id="micBtn" disabled title="Speak">🎤</button>
+  <button class="mic-btn" id="micBtn" disabled>🎤</button>
   <div class="text-wrap">
-    <textarea
-      class="text-input"
-      id="textInput"
-      placeholder="Type your doubt..."
-      rows="1"
-      disabled
-    ></textarea>
+    <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1" disabled></textarea>
     <button class="send-btn" id="sendBtn" disabled>➤</button>
   </div>
 </div>
 
 <script>
-// ── CONFIG ──
 const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
 const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 
-// ── STATE ──
-let ws           = null;
-let apiKey       = null;
-let systemPrompt = null;
-let audioCtx     = null;
-let audioQueue   = [];
-let isPlaying    = false;
-let nextTime     = 0;
-let curSource    = null;
-let recognition  = null;
-let isListening  = false;
-let isReady      = false;
-let pendingText  = '';
-let currentMsgId = null;
-let msgAudioMap  = {};
+let ws = null, apiKey = null, systemPrompt = '';
+let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
+let recognition = null, isListening = false, isReady = false;
+let pendingText = '', currentMsgId = null, msgAudioMap = {};
 
-// ── ELEMENTS ──
 const chatArea   = document.getElementById('chatArea');
 const emptyState = document.getElementById('emptyState');
 const statusOrb  = document.getElementById('statusOrb');
@@ -299,14 +155,26 @@ function setReady(yes) {
   isReady = yes;
   connDot.className = `dot ${yes ? 'on' : ''}`;
   connText.textContent = yes ? 'Connected' : 'Disconnected';
-  micBtn.disabled    = !yes;
+  micBtn.disabled = !yes;
   textInput.disabled = !yes;
-  sendBtn.disabled   = !yes;
-  if (yes) setStatus('idle', 'Ready — ask your doubt!');
+  sendBtn.disabled = !yes;
+  if (yes) setStatus('idle', 'Ready — apna doubt poochho!');
 }
 
 function getTime() {
-  return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true });
+}
+
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatText(text) {
+  return escapeHtml(text).replace(/\n/g,'<br>');
+}
+
+function scrollBottom() {
+  setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50);
 }
 
 function addUserBubble(text) {
@@ -332,7 +200,7 @@ function addThinkingBubble() {
   row.innerHTML = `
     <div class="avatar ai">AI</div>
     <div class="bubble-wrap">
-      <div class="bubble ai thinking">
+      <div class="bubble ai">
         <div class="typing-dots"><span></span><span></span><span></span></div>
       </div>
     </div>`;
@@ -344,55 +212,40 @@ function addThinkingBubble() {
 function updateAiBubble(id, text) {
   const row = document.getElementById(id);
   if (!row) return;
-  const wrap = row.querySelector('.bubble-wrap');
-  wrap.innerHTML = `
+  const hasAudio = msgAudioMap[id] && msgAudioMap[id].length > 0;
+  row.querySelector('.bubble-wrap').innerHTML = `
     <div class="bubble ai">${formatText(text)}</div>
     <div class="bubble-footer">
-      <button class="voice-btn" id="vbtn-${id}" onclick="playMsgAudio('${id}')">
+      ${hasAudio ? `<button class="voice-btn" id="vbtn-${id}" onclick="toggleAudio('${id}')">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
         Listen
-      </button>
+      </button>` : ''}
       <span class="msg-time">${getTime()}</span>
     </div>`;
   scrollBottom();
 }
 
-function formatText(text) {
-  return escapeHtml(text)
-    .replace(/\n/g, '<br>')
-    .replace(/(\d+\.\s)/g, '<br>$1');
-}
-
-function escapeHtml(t) {
-  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function scrollBottom() {
-  setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50);
-}
-
+// ── AUDIO ──
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 
-function playBinaryAudio(arrayBuffer) {
-  const ctx   = getCtx();
-  const int16 = new Int16Array(arrayBuffer);
-  const f32   = new Float32Array(int16.length);
-  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
+function pcmToBuffer(ab) {
+  const ctx = getCtx();
+  const i16 = new Int16Array(ab);
+  const f32 = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
   const buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
-  audioQueue.push(buf);
-  if (!isPlaying) playNext();
+  return buf;
 }
 
 function playNext() {
   if (!audioQueue.length) {
-    isPlaying = false;
-    nextTime  = 0;
-    setStatus('idle', 'Ready — ask your doubt!');
+    isPlaying = false; nextTime = 0;
+    setStatus('idle', 'Ready — apna doubt poochho!');
     document.querySelectorAll('.voice-btn.playing').forEach(b => {
       b.classList.remove('playing');
       b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
@@ -400,140 +253,117 @@ function playNext() {
     return;
   }
   isPlaying = true;
-  const ctx   = getCtx();
-  const buf   = audioQueue.shift();
-  const src   = ctx.createBufferSource();
-  src.buffer  = buf;
-  src.connect(ctx.destination);
-  curSource   = src;
+  const ctx = getCtx();
+  const buf = audioQueue.shift();
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); curSource = src;
   const start = Math.max(ctx.currentTime, nextTime);
-  src.start(start);
-  nextTime = start + buf.duration;
+  src.start(start); nextTime = start + buf.duration;
   src.onended = playNext;
 }
 
 function stopAudio() {
-  audioQueue = [];
-  isPlaying  = false;
-  nextTime   = 0;
+  audioQueue = []; isPlaying = false; nextTime = 0;
   if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
 }
 
-function playMsgAudio(id) {
+// ── TOGGLE AUDIO (chalu/band ek hi button se) ──
+function toggleAudio(id) {
   const btn = document.getElementById('vbtn-' + id);
   
-  // NAYA BADLAV: Agar yahi button pehle se chal raha hai, to ise stop karke reset kar do
+  // Agar yahi chal raha hai → BAND KARO
   if (btn && btn.classList.contains('playing')) {
     stopAudio();
     btn.classList.remove('playing');
     btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
-    setStatus('idle', 'Ready — ask your doubt!');
+    setStatus('idle', 'Ready — apna doubt poochho!');
     return;
   }
 
   const buffers = msgAudioMap[id];
   if (!buffers || !buffers.length) return;
 
-  // Pehle se chal rahe kisi bhi dusre audio ko band karein
+  // Pehle se chal raha koi bhi band karo
   stopAudio();
   document.querySelectorAll('.voice-btn.playing').forEach(b => {
     b.classList.remove('playing');
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
   });
 
-  // Is active button ka state change karein
+  // Ye wala CHALU karo
   if (btn) {
     btn.classList.add('playing');
     btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Stop`;
   }
 
-  for (const ab of buffers) {
-    const ctx   = getCtx();
-    const int16 = new Int16Array(ab);
-    const f32   = new Float32Array(int16.length);
-    for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768.0;
-    const buf = ctx.createBuffer(1, f32.length, 24000);
-    buf.copyToChannel(f32, 0);
-    audioQueue.push(buf);
-  }
+  for (const ab of buffers) audioQueue.push(pcmToBuffer(ab));
+  setStatus('speaking', 'Audio chal raha hai... 🔊');
   if (!isPlaying) playNext();
 }
 
+// ── FETCH TOKEN ──
 async function fetchToken() {
   setStatus('connecting', 'Getting credentials...');
   try {
-    const res  = await fetch(`${WORKER_URL}/api/token`);
+    const res = await fetch(`${WORKER_URL}/api/token`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!data.token) throw new Error('No token');
-    apiKey       = data.token;
+    apiKey = data.token;
     systemPrompt = data.systemPrompt || '';
     connectGemini();
   } catch(e) {
-    console.error('Token fetch failed:', e);
     setStatus('error', 'Failed to connect. Retrying...');
     setTimeout(fetchToken, 3000);
   }
 }
 
+// ── CONNECT GEMINI ──
 function connectGemini() {
   setStatus('connecting', 'Connecting to Gemini...');
-  try {
-    ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
-  } catch(e) {
-    setStatus('error', 'Connection failed. Retrying...');
-    setTimeout(connectGemini, 3000);
-    return;
-  }
+  try { ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`); }
+  catch(e) { setStatus('error', 'Connection failed. Retrying...'); setTimeout(connectGemini, 3000); return; }
+
+  ws.binaryType = 'arraybuffer';
 
   ws.onopen = () => {
-    console.log('WS open, sending setup...');
     ws.send(JSON.stringify({
       setup: {
         model: 'models/gemini-2.5-flash-native-audio-latest',
         generation_config: {
-          response_modalities: ['AUDIO'],
+          // ✅ DONO chahiye — AUDIO ke saath TEXT bhi
+          response_modalities: ['AUDIO', 'TEXT'],
           speech_config: {
             voice_config: {
               prebuilt_voice_config: { voice_name: 'Puck' }
             }
           }
         },
-        system_instruction: {
-          parts: [{ text: systemPrompt }]
-        }
+        system_instruction: { parts: [{ text: systemPrompt }] }
       }
     }));
   };
 
-  ws.onmessage = async (event) => {
-    let buffer;
-    if (typeof event.data === 'string') {
-      handleMessage(event.data);
-      return;
-    } else if (event.data instanceof Blob) {
-      buffer = await event.data.arrayBuffer();
-    } else if (event.data instanceof ArrayBuffer) {
-      buffer = event.data;
-    } else { return; }
-
-    try {
-      const text = new TextDecoder().decode(buffer);
-      const trimmed = text.trim();
-      if (trimmed.startsWith('{') || trimmed.startsWith('[') || trimmed.startsWith('`')) {
-        handleMessage(text);
-        return;
+  ws.onmessage = (event) => {
+    if (event.data instanceof ArrayBuffer) {
+      // Binary ho sakta hai JSON ya PCM audio
+      try {
+        const txt = new TextDecoder().decode(event.data).trim();
+        if (txt.startsWith('{')) { handleJson(JSON.parse(txt)); return; }
+      } catch(e) {}
+      // PCM audio
+      if (currentMsgId) {
+        if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
+        msgAudioMap[currentMsgId].push(event.data.slice(0));
       }
-    } catch(e) {}
-
-    if (currentMsgId) {
-      if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-      msgAudioMap[currentMsgId].push(buffer.slice(0));
+      return;
+    }
+    if (typeof event.data === 'string') {
+      try { handleJson(JSON.parse(event.data)); } catch(e) {}
     }
   };
 
-  ws.onclose = (e) => {
-    console.log('WS closed:', e.code, e.reason);
+  ws.onclose = () => {
     setReady(false);
     setStatus('error', 'Disconnected. Reconnecting...');
     setTimeout(() => apiKey ? connectGemini() : fetchToken(), 3000);
@@ -542,35 +372,25 @@ function connectGemini() {
   ws.onerror = () => setStatus('error', 'Connection error.');
 }
 
-function handleMessage(raw) {
-  let msg;
-  try { msg = JSON.parse(raw); } catch(e) { return; }
-
-  if (msg.setupComplete !== undefined) {
-    console.log('Setup complete ✅');
-    setReady(true);
-    return;
-  }
-
-  if (msg.error) {
-    setStatus('error', '❌ ' + (msg.error.message || 'Gemini error'));
-    return;
-  }
+// ── HANDLE JSON ──
+function handleJson(msg) {
+  if (msg.setupComplete !== undefined) { setReady(true); return; }
+  if (msg.error) { setStatus('error', '❌ ' + (msg.error.message || 'Error')); return; }
 
   const parts = msg.serverContent?.modelTurn?.parts;
   if (parts) {
-    for (const part of parts) {
-      if (part.text) {
-        pendingText += part.text;
-      }
-      if (part.inlineData?.data) {
-        const bin = atob(part.inlineData.data);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const ab = bytes.buffer;
+    for (const p of parts) {
+      // Text collect karo
+      if (p.text) pendingText += p.text;
+
+      // base64 audio jo JSON mein aata hai
+      if (p.inlineData?.data) {
+        const bin = atob(p.inlineData.data);
+        const ab = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
         if (currentMsgId) {
           if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-          msgAudioMap[currentMsgId].push(ab);
+          msgAudioMap[currentMsgId].push(ab.buffer);
         }
       }
     }
@@ -578,49 +398,41 @@ function handleMessage(raw) {
 
   if (msg.serverContent?.turnComplete) {
     if (currentMsgId) {
-      let finalText = pendingText.trim();
+      // ── Text clean karo ──
+      let clean = pendingText.trim();
 
+      // JSON format mein answer aaya? Extract karo
       try {
-        if (finalText.startsWith('```')) {
-          finalText = finalText.replace(/^
-```json\s*/i, '').replace(/```$/, '').trim();
+        const jsonMatch = clean.match(/\{[\s\S]*"answer"\s*:\s*"([\s\S]*?)"\s*\}/);
+        if (jsonMatch) {
+          clean = jsonMatch[1].replace(/\\n/g, '\n').replace(/\\"/g, '"');
         }
-        
-        const parsedJson = JSON.parse(finalText);
-        if (parsedJson && parsedJson.answer) {
-          finalText = parsedJson.answer;
-        }
-      } catch (e) {
-        console.warn("JSON parse fail, applying basic fallback cleaning:", e);
-        // FIX: Regex ko perfectly balance kar diya hai yahan
-        finalText = finalText.replace(/\*\*[^\n*]+\*\*/g, '');
-        finalText = finalText.replace(/\*/g, '');
-        finalText = finalText.replace(/^.*(I've|I have|Now I|Okay|Let me|I'm going|I am going|My understanding|I will now|I need to|I should|As per my)[^\n]*\n?/gim, '');
-        finalText = finalText.replace(/\n{3,}/g, '\n\n').trim();
-      }
+      } catch(e) {}
 
-      if (finalText.length > 2) {
-        updateAiBubble(currentMsgId, finalText);
-      } else {
-        updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
-      }
+      // Thinking kachra saaf karo
+      clean = clean
+        .replace(/\*\*[^\n*]+\*\*/g, '')   // **bold** headers
+        .replace(/\*/g, '')                  // asterisks
+        .replace(/^.*(I've|I have|Now I|Okay, |Let me|I'm going|As per my|I will now|I've processed|I've formulated|I've tackled)[^\n]*\n?/gim, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+      updateAiBubble(currentMsgId, clean.length > 3 ? clean : 'Listen button dabao jawab sunne ke liye 🔊');
     }
-    setStatus('idle', 'Ready — ask your doubt!');
+    setStatus('idle', 'Ready — apna doubt poochho!');
     currentMsgId = null;
     pendingText  = '';
   }
 }
+
+// ── SEND ──
 function sendQuestion(q) {
   if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
   stopAudio();
-
   addUserBubble(q);
   currentMsgId = addThinkingBubble();
-  pendingText  = '';
-  msgAudioMap[currentMsgId] = [];
-
-  setStatus('thinking', 'AI is thinking...');
-
+  pendingText = ''; msgAudioMap[currentMsgId] = [];
+  setStatus('thinking', 'AI soch raha hai...');
   ws.send(JSON.stringify({
     client_content: {
       turns: [{ role: 'user', parts: [{ text: q }] }],
@@ -629,20 +441,18 @@ function sendQuestion(q) {
   }));
 }
 
+// ── STT ──
 function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    micBtn.title = 'Mic not supported';
-    micBtn.style.opacity = '0.3';
-    return;
+    micBtn.style.opacity = '0.3'; return;
   }
-  const SR    = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   recognition = new SR();
-  recognition.lang            = 'hi-IN';
-  recognition.continuous      = false;
-  recognition.interimResults  = false;
-
+  recognition.lang = 'hi-IN';
+  recognition.continuous = false;
+  recognition.interimResults = false;
   recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
-  recognition.onerror  = (e) => { console.warn('STT:', e.error); resetMic(); };
+  recognition.onerror  = () => resetMic();
   recognition.onend    = () => resetMic();
 }
 
@@ -650,22 +460,26 @@ function resetMic() {
   isListening = false;
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
-  if (isReady) setStatus('idle', 'Ready — ask your doubt!');
+  if (isReady) setStatus('idle', 'Ready — apna doubt poochho!');
 }
 
+// ── MIC TOGGLE (click = chalu, phir click = band) ──
 micBtn.addEventListener('click', () => {
   if (!isReady || !recognition) return;
   getCtx();
 
   if (!isListening) {
+    // CHALU
     isListening = true;
     micBtn.classList.add('listening');
-    micBtn.textContent = '⏺';
-    setStatus('listening', 'Listening... speak your doubt!');
+    micBtn.textContent = '⏹';
+    setStatus('listening', 'Sun raha hoon... bolo apna doubt!');
     stopAudio();
     try { recognition.start(); } catch(e) { resetMic(); }
   } else {
+    // BAND
     recognition.stop();
+    resetMic();
   }
 });
 
