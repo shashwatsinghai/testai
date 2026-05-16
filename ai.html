@@ -7,82 +7,82 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a14; --surface: #111120; --card: #16162a; --border: #252540;
-    --accent: #7c5cfc; --accent2: #fc5c7d; --green: #34d399;
-    --text: #e2e2f0; --muted: #5a5a7a; --user-bubble: #1e1e3a; --ai-bubble: #131328;
+    --bg:#0a0a14; --surface:#111120; --card:#16162a; --border:#252540;
+    --accent:#7c5cfc; --accent2:#fc5c7d; --green:#34d399;
+    --text:#e2e2f0; --muted:#5a5a7a; --user-bubble:#1e1e3a; --ai-bubble:#131328;
   }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-shrink:0; }
-  .topbar-left { display:flex; align-items:center; gap:10px; }
-  .logo-mark { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:white; font-family:'Space Mono',monospace; }
-  .topbar-title { font-size:0.95rem; font-weight:700; }
-  .topbar-sub { font-size:0.7rem; color:var(--muted); font-weight:500; }
-  .conn-pill { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; border:1px solid var(--border); font-size:0.68rem; font-weight:700; letter-spacing:0.5px; color:var(--muted); font-family:'Space Mono',monospace; text-transform:uppercase; }
-  .conn-pill .dot { width:6px; height:6px; border-radius:50%; background:var(--muted); transition:background 0.3s; }
-  .conn-pill .dot.on { background:var(--green); }
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+  .topbar-left{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;font-family:'Space Mono',monospace}
+  .topbar-title{font-size:0.95rem;font-weight:700}
+  .topbar-sub{font-size:0.7rem;color:var(--muted);font-weight:500}
+  .conn-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:0.68rem;font-weight:700;letter-spacing:0.5px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
+  .conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background 0.3s}
+  .conn-pill .dot.on{background:var(--green)}
 
-  .chat-area { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; scroll-behavior:smooth; }
-  .chat-area::-webkit-scrollbar { width:4px; }
-  .chat-area::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+  .chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .chat-area::-webkit-scrollbar{width:4px}
+  .chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 
-  .empty-state { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:40px 20px; text-align:center; }
-  .empty-icon { font-size:2.5rem; }
-  .empty-title { font-size:1rem; font-weight:700; }
-  .empty-sub { font-size:0.8rem; color:var(--muted); line-height:1.5; max-width:240px; }
+  .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
+  .empty-icon{font-size:2.5rem}
+  .empty-title{font-size:1rem;font-weight:700}
+  .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:240px}
 
-  .msg-row { display:flex; gap:8px; align-items:flex-end; animation:msgIn 0.2s ease-out; }
-  .msg-row.user { flex-direction:row-reverse; }
-  @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+  .msg-row{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease-out}
+  .msg-row.user{flex-direction:row-reverse}
+  @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-  .avatar { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; font-weight:700; }
-  .avatar.ai { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; }
-  .avatar.user { background:var(--user-bubble); color:var(--muted); border:1px solid var(--border); }
+  .avatar{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
+  .avatar.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}
+  .avatar.user{background:var(--user-bubble);color:var(--muted);border:1px solid var(--border)}
 
-  .bubble-wrap { display:flex; flex-direction:column; gap:4px; max-width:78%; }
-  .msg-row.user .bubble-wrap { align-items:flex-end; }
+  .bubble-wrap{display:flex;flex-direction:column;gap:4px;max-width:78%}
+  .msg-row.user .bubble-wrap{align-items:flex-end}
 
-  .bubble { padding:10px 14px; border-radius:12px; font-size:0.88rem; line-height:1.6; font-weight:500; }
-  .bubble.user { background:var(--user-bubble); border:1px solid var(--border); border-bottom-right-radius:4px; }
-  .bubble.ai { background:var(--ai-bubble); border:1px solid var(--border); border-bottom-left-radius:4px; }
+  .bubble{padding:10px 14px;border-radius:12px;font-size:0.88rem;line-height:1.6;font-weight:500}
+  .bubble.user{background:var(--user-bubble);border:1px solid var(--border);border-bottom-right-radius:4px}
+  .bubble.ai{background:var(--ai-bubble);border:1px solid var(--border);border-bottom-left-radius:4px}
 
-  .typing-dots { display:flex; gap:4px; align-items:center; padding:4px 0; }
-  .typing-dots span { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:dot 1.2s infinite; }
-  .typing-dots span:nth-child(2) { animation-delay:0.2s; }
-  .typing-dots span:nth-child(3) { animation-delay:0.4s; }
-  @keyframes dot { 0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)} }
+  .typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0}
+  .typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite}
+  .typing-dots span:nth-child(2){animation-delay:0.2s}
+  .typing-dots span:nth-child(3){animation-delay:0.4s}
+  @keyframes dot{0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)}}
 
-  .bubble-footer { display:flex; align-items:center; gap:6px; margin-top:2px; }
-  .voice-btn { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:8px; border:1px solid var(--border); background:rgba(124,92,252,0.1); color:var(--accent); font-size:0.7rem; font-weight:700; cursor:pointer; transition:all 0.15s; font-family:'Inter',sans-serif; }
-  .voice-btn:hover { background:rgba(124,92,252,0.2); }
-  .voice-btn.playing { background:rgba(252,92,125,0.15); color:var(--accent2); border-color:rgba(252,92,125,0.3); }
-  .voice-btn svg { width:11px; height:11px; }
-  .msg-time { font-size:0.65rem; color:var(--muted); }
+  .bubble-footer{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .voice-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,252,0.1);color:var(--accent);font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif}
+  .voice-btn:hover{background:rgba(124,92,252,0.2)}
+  .voice-btn.loading{opacity:0.6;cursor:wait}
+  .voice-btn.playing{background:rgba(252,92,125,0.15);color:var(--accent2);border-color:rgba(252,92,125,0.3)}
+  .msg-time{font-size:0.65rem;color:var(--muted)}
 
-  .status-bar { display:flex; align-items:center; gap:8px; padding:8px 16px; background:var(--surface); border-top:1px solid var(--border); font-size:0.75rem; color:var(--muted); font-weight:600; flex-shrink:0; min-height:36px; }
-  .status-orb { width:8px; height:8px; border-radius:50%; background:var(--muted); flex-shrink:0; }
-  .status-orb.connecting { background:#fbbf24; animation:pulse 1s infinite; }
-  .status-orb.listening  { background:var(--accent2); animation:pulse 0.8s infinite; }
-  .status-orb.thinking   { background:var(--accent); animation:pulse 0.6s infinite; }
-  .status-orb.speaking   { background:var(--green); animation:pulse 0.8s infinite; }
-  .status-orb.idle       { background:var(--green); }
-  .status-orb.error      { background:#f87171; }
-  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  .status-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:0.75rem;color:var(--muted);font-weight:600;flex-shrink:0;min-height:36px}
+  .s-orb{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+  .s-orb.connecting{background:#fbbf24;animation:pulse 1s infinite}
+  .s-orb.listening{background:var(--accent2);animation:pulse 0.8s infinite}
+  .s-orb.thinking{background:var(--accent);animation:pulse 0.6s infinite}
+  .s-orb.speaking{background:var(--green);animation:pulse 0.9s infinite}
+  .s-orb.idle{background:var(--green)}
+  .s-orb.error{background:#f87171}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
-  .input-area { padding:12px 16px; background:var(--surface); border-top:1px solid var(--border); display:flex; gap:8px; align-items:flex-end; flex-shrink:0; }
-  .mic-btn { width:44px; height:44px; border-radius:12px; border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; font-size:1.1rem; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:transform 0.15s,box-shadow 0.15s; }
-  .mic-btn:disabled { opacity:0.35; cursor:not-allowed; }
-  .mic-btn:hover:not(:disabled) { transform:scale(1.05); box-shadow:0 4px 16px rgba(124,92,252,0.35); }
-  .mic-btn.listening { animation:mic-pulse 1s infinite; background:linear-gradient(135deg,var(--accent2),#ff6b9d); }
-  @keyframes mic-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)} }
+  .input-area{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
+  .mic-btn{width:44px;height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,box-shadow 0.15s}
+  .mic-btn:disabled{opacity:0.35;cursor:not-allowed}
+  .mic-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 4px 16px rgba(124,92,252,0.35)}
+  .mic-btn.listening{animation:mic-pulse 1s infinite;background:linear-gradient(135deg,var(--accent2),#ff6b9d)}
+  @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)}}
 
-  .text-wrap { flex:1; position:relative; }
-  .text-input { width:100%; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:11px 42px 11px 14px; color:var(--text); font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:500; outline:none; transition:border-color 0.2s; resize:none; line-height:1.5; max-height:100px; overflow-y:auto; }
-  .text-input::placeholder { color:var(--muted); }
-  .text-input:focus { border-color:var(--accent); }
-  .send-btn { position:absolute; right:8px; bottom:8px; width:28px; height:28px; border-radius:8px; border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; font-size:0.8rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:opacity 0.2s; }
-  .send-btn:disabled { opacity:0.35; cursor:not-allowed; }
+  .text-wrap{flex:1;position:relative}
+  .text-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 42px 11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;transition:border-color 0.2s;resize:none;line-height:1.5;max-height:100px;overflow-y:auto}
+  .text-input::placeholder{color:var(--muted)}
+  .text-input:focus{border-color:var(--accent)}
+  .send-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s}
+  .send-btn:disabled{opacity:0.35;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@
   </div>
   <div class="conn-pill">
     <div class="dot" id="connDot"></div>
-    <span id="connText">Connecting</span>
+    <span id="connText">Ready</span>
   </div>
 </div>
 
@@ -110,31 +110,34 @@
 </div>
 
 <div class="status-bar">
-  <div class="status-orb connecting" id="statusOrb"></div>
-  <span id="statusText">Connecting to AI...</span>
+  <div class="s-orb idle" id="sOrb"></div>
+  <span id="sText">Ready — apna doubt poochho!</span>
 </div>
 
 <div class="input-area">
-  <button class="mic-btn" id="micBtn" disabled>🎤</button>
+  <button class="mic-btn" id="micBtn">🎤</button>
   <div class="text-wrap">
-    <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1" disabled></textarea>
-    <button class="send-btn" id="sendBtn" disabled>➤</button>
+    <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1"></textarea>
+    <button class="send-btn" id="sendBtn">➤</button>
   </div>
 </div>
 
 <script>
+// ── CONFIG ──
 const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
 const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 
-let ws = null, apiKey = null, systemPrompt = '';
+// ── STATE ──
+let apiKey = null;
 let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
-let recognition = null, isListening = false, isReady = false;
-let pendingText = '', currentMsgId = null, msgAudioMap = {};
+let recognition = null, isListening = false;
+let activeAudioMsgId = null; // kaunsa msg ka audio chal raha hai
 
+// ── ELEMENTS ──
 const chatArea   = document.getElementById('chatArea');
 const emptyState = document.getElementById('emptyState');
-const statusOrb  = document.getElementById('statusOrb');
-const statusText = document.getElementById('statusText');
+const sOrb       = document.getElementById('sOrb');
+const sText      = document.getElementById('sText');
 const connDot    = document.getElementById('connDot');
 const connText   = document.getElementById('connText');
 const micBtn     = document.getElementById('micBtn');
@@ -147,35 +150,35 @@ textInput.addEventListener('input', () => {
 });
 
 function setStatus(state, msg) {
-  statusOrb.className = `status-orb ${state}`;
-  statusText.textContent = msg;
-}
-
-function setReady(yes) {
-  isReady = yes;
-  connDot.className = `dot ${yes ? 'on' : ''}`;
-  connText.textContent = yes ? 'Connected' : 'Disconnected';
-  micBtn.disabled = !yes;
-  textInput.disabled = !yes;
-  sendBtn.disabled = !yes;
-  if (yes) setStatus('idle', 'Ready — apna doubt poochho!');
+  sOrb.className = `s-orb ${state}`;
+  sText.textContent = msg;
 }
 
 function getTime() {
   return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true });
 }
+function escapeHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function scrollBot() { setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50); }
 
-function escapeHtml(t) {
-  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// ── FETCH API KEY ON LOAD ──
+async function init() {
+  try {
+    const res = await fetch(`${WORKER_URL}/api/token`);
+    const data = await res.json();
+    if (data.token) {
+      apiKey = data.token;
+      connDot.className = 'dot on';
+      connText.textContent = 'Ready';
+      setStatus('idle', 'Ready — apna doubt poochho!');
+    }
+  } catch(e) {
+    setStatus('error', 'Server se connect nahi hua.');
+  }
 }
 
-function formatText(text) {
-  return escapeHtml(text).replace(/\n/g,'<br>');
-}
-
-function scrollBottom() {
-  setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50);
-}
+// ══════════════════════════════════════
+// STEP 1: Text Answer via REST API
+// ══════════════════════════════════════
 
 function addUserBubble(text) {
   emptyState.style.display = 'none';
@@ -188,11 +191,10 @@ function addUserBubble(text) {
       <div class="msg-time">${getTime()}</div>
     </div>`;
   chatArea.appendChild(row);
-  scrollBottom();
+  scrollBot();
 }
 
 function addThinkingBubble() {
-  emptyState.style.display = 'none';
   const id = 'msg-' + Date.now();
   const row = document.createElement('div');
   row.className = 'msg-row';
@@ -205,27 +207,54 @@ function addThinkingBubble() {
       </div>
     </div>`;
   chatArea.appendChild(row);
-  scrollBottom();
+  scrollBot();
   return id;
 }
 
-function updateAiBubble(id, text) {
+function showAnswer(id, text) {
   const row = document.getElementById(id);
   if (!row) return;
-  const hasAudio = msgAudioMap[id] && msgAudioMap[id].length > 0;
+  row.dataset.answerText = text; // Save for TTS later
   row.querySelector('.bubble-wrap').innerHTML = `
-    <div class="bubble ai">${formatText(text)}</div>
+    <div class="bubble ai">${escapeHtml(text).replace(/\n/g,'<br>')}</div>
     <div class="bubble-footer">
-      ${hasAudio ? `<button class="voice-btn" id="vbtn-${id}" onclick="toggleAudio('${id}')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-        Listen
-      </button>` : ''}
+      <button class="voice-btn" id="vbtn-${id}" onclick="speakAnswer('${id}')">
+        🔊 Listen
+      </button>
       <span class="msg-time">${getTime()}</span>
     </div>`;
-  scrollBottom();
+  scrollBot();
 }
 
-// ── AUDIO ──
+async function sendQuestion(q) {
+  if (!q.trim()) return;
+  stopAudio();
+  addUserBubble(q);
+  const msgId = addThinkingBubble();
+  setStatus('thinking', 'AI soch raha hai...');
+
+  try {
+    const res = await fetch(`${WORKER_URL}/api/solve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    showAnswer(msgId, data.answer);
+    setStatus('idle', 'Ready — apna doubt poochho!');
+  } catch(e) {
+    showAnswer(msgId, 'Error: ' + e.message);
+    setStatus('error', 'Kuch gadbad ho gayi.');
+  }
+}
+
+// ══════════════════════════════════════
+// STEP 2: Voice via Native Audio WebSocket
+// ══════════════════════════════════════
+
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -246,10 +275,12 @@ function playNext() {
   if (!audioQueue.length) {
     isPlaying = false; nextTime = 0;
     setStatus('idle', 'Ready — apna doubt poochho!');
-    document.querySelectorAll('.voice-btn.playing').forEach(b => {
-      b.classList.remove('playing');
-      b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
-    });
+    // Reset playing button
+    if (activeAudioMsgId) {
+      const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
+      activeAudioMsgId = null;
+    }
     return;
   }
   isPlaying = true;
@@ -265,68 +296,45 @@ function playNext() {
 function stopAudio() {
   audioQueue = []; isPlaying = false; nextTime = 0;
   if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
+  if (activeAudioMsgId) {
+    const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+    if (btn) { btn.classList.remove('playing'); btn.classList.remove('loading'); btn.textContent = '🔊 Listen'; }
+    activeAudioMsgId = null;
+  }
 }
 
-// ── TOGGLE AUDIO (chalu/band ek hi button se) ──
-function toggleAudio(id) {
-  const btn = document.getElementById('vbtn-' + id);
+// ── SPEAK ANSWER: Open WebSocket → Send text → Play audio → Close ──
+function speakAnswer(msgId) {
+  const btn = document.getElementById('vbtn-' + msgId);
   
-  // Agar yahi chal raha hai → BAND KARO
-  if (btn && btn.classList.contains('playing')) {
+  // Agar yahi chal raha hai → STOP
+  if (activeAudioMsgId === msgId && isPlaying) {
     stopAudio();
-    btn.classList.remove('playing');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
     setStatus('idle', 'Ready — apna doubt poochho!');
     return;
   }
 
-  const buffers = msgAudioMap[id];
-  if (!buffers || !buffers.length) return;
-
-  // Pehle se chal raha koi bhi band karo
+  // Pehle se kuch chal raha hai → band karo
   stopAudio();
-  document.querySelectorAll('.voice-btn.playing').forEach(b => {
-    b.classList.remove('playing');
-    b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Listen`;
-  });
 
-  // Ye wala CHALU karo
-  if (btn) {
-    btn.classList.add('playing');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Stop`;
-  }
+  const row = document.getElementById(msgId);
+  if (!row) return;
+  const answerText = row.dataset.answerText;
+  if (!answerText) return;
 
-  for (const ab of buffers) audioQueue.push(pcmToBuffer(ab));
-  setStatus('speaking', 'Audio chal raha hai... 🔊');
-  if (!isPlaying) playNext();
-}
+  if (!apiKey) { setStatus('error', 'API key nahi mili.'); return; }
 
-// ── FETCH TOKEN ──
-async function fetchToken() {
-  setStatus('connecting', 'Getting credentials...');
-  try {
-    const res = await fetch(`${WORKER_URL}/api/token`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!data.token) throw new Error('No token');
-    apiKey = data.token;
-    systemPrompt = data.systemPrompt || '';
-    connectGemini();
-  } catch(e) {
-    setStatus('error', 'Failed to connect. Retrying...');
-    setTimeout(fetchToken, 3000);
-  }
-}
+  getCtx();
+  activeAudioMsgId = msgId;
+  if (btn) { btn.classList.add('loading'); btn.textContent = '⏳ Loading...'; }
+  setStatus('speaking', 'Voice tayyar ho rahi hai...');
 
-// ── CONNECT GEMINI ──
-function connectGemini() {
-  setStatus('connecting', 'Connecting to Gemini...');
-  try { ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`); }
-  catch(e) { setStatus('error', 'Connection failed. Retrying...'); setTimeout(connectGemini, 3000); return; }
-
+  // Open fresh WebSocket to Gemini Native Audio
+  const ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
   ws.binaryType = 'arraybuffer';
 
   ws.onopen = () => {
+    // Setup
     ws.send(JSON.stringify({
       setup: {
         model: 'models/gemini-2.5-flash-native-audio-latest',
@@ -338,134 +346,113 @@ function connectGemini() {
             }
           }
         },
-        system_instruction: { parts: [{ text: systemPrompt }] }
+        system_instruction: {
+          parts: [{ text: 'Tujhe jo text diya jaye wahi padh ke sunana hai. Apni taraf se kuch add mat karna. Jaise diya waise padh. Friendly aur clear awaaz mein padh.' }]
+        }
       }
     }));
   };
 
+  let setupDone = false;
+
   ws.onmessage = (event) => {
     if (event.data instanceof ArrayBuffer) {
-      // Binary ho sakta hai JSON ya PCM audio
+      // Try JSON
       try {
         const txt = new TextDecoder().decode(event.data).trim();
-        if (txt.startsWith('{')) { handleJson(JSON.parse(txt)); return; }
-      } catch(e) {}
-      // PCM audio → save + turant play
-      if (currentMsgId) {
-        const buf = event.data.slice(0);
-        if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-        msgAudioMap[currentMsgId].push(buf);
-        // AUTO-PLAY turant
-        audioQueue.push(pcmToBuffer(buf));
-        if (!isPlaying) {
-          setStatus('speaking', 'AI bol raha hai... 🔊');
-          playNext();
+        if (txt.startsWith('{')) {
+          const msg = JSON.parse(txt);
+          if (msg.setupComplete !== undefined) {
+            setupDone = true;
+            // Ab text bhejo padhne ke liye
+            ws.send(JSON.stringify({
+              client_content: {
+                turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
+                turn_complete: true
+              }
+            }));
+            if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
+            setStatus('speaking', 'AI bol raha hai... 🔊');
+            return;
+          }
+          if (msg.serverContent?.turnComplete) {
+            ws.close();
+            return;
+          }
+          // Audio in JSON
+          const parts = msg.serverContent?.modelTurn?.parts;
+          if (parts) {
+            for (const p of parts) {
+              if (p.inlineData?.data) {
+                const bin = atob(p.inlineData.data);
+                const ab = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
+                audioQueue.push(pcmToBuffer(ab.buffer));
+                if (!isPlaying) playNext();
+              }
+            }
+          }
+          return;
         }
-      }
+      } catch(e) {}
+
+      // Raw PCM audio
+      audioQueue.push(pcmToBuffer(event.data));
+      if (!isPlaying) playNext();
       return;
     }
+
+    // String JSON
     if (typeof event.data === 'string') {
-      try { handleJson(JSON.parse(event.data)); } catch(e) {}
-    }
-  };
-
-  ws.onclose = (e) => {
-    console.log('WS CLOSED - Code:', e.code, 'Reason:', e.reason);
-    setReady(false);
-    setStatus('error', 'Disconnected (code:' + e.code + '). Reconnecting...');
-    setTimeout(() => apiKey ? connectGemini() : fetchToken(), 3000);
-  };
-
-  ws.onerror = (e) => {
-    console.error('WS ERROR:', e);
-    setStatus('error', 'Connection error.');
-  };
-}
-
-// ── HANDLE JSON ──
-function handleJson(msg) {
-  if (msg.setupComplete !== undefined) { setReady(true); return; }
-  if (msg.error) { setStatus('error', '❌ ' + (msg.error.message || 'Error')); return; }
-
-  const parts = msg.serverContent?.modelTurn?.parts;
-  if (parts) {
-    for (const p of parts) {
-      // Text collect karo (baad mein filter karenge)
-      if (p.text) pendingText += p.text;
-
-      // Audio → save + auto-play
-      if (p.inlineData?.data) {
-        const bin = atob(p.inlineData.data);
-        const ab = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
-        const buf = ab.buffer;
-        if (currentMsgId) {
-          if (!msgAudioMap[currentMsgId]) msgAudioMap[currentMsgId] = [];
-          msgAudioMap[currentMsgId].push(buf);
-          audioQueue.push(pcmToBuffer(buf));
-          if (!isPlaying) {
-            setStatus('speaking', 'AI bol raha hai... 🔊');
-            playNext();
+      try {
+        const msg = JSON.parse(event.data);
+        if (msg.setupComplete !== undefined) {
+          setupDone = true;
+          ws.send(JSON.stringify({
+            client_content: {
+              turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
+              turn_complete: true
+            }
+          }));
+          if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
+          setStatus('speaking', 'AI bol raha hai... 🔊');
+          return;
+        }
+        if (msg.serverContent?.turnComplete) {
+          ws.close();
+          return;
+        }
+        const parts = msg.serverContent?.modelTurn?.parts;
+        if (parts) {
+          for (const p of parts) {
+            if (p.inlineData?.data) {
+              const bin = atob(p.inlineData.data);
+              const ab = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
+              audioQueue.push(pcmToBuffer(ab.buffer));
+              if (!isPlaying) playNext();
+            }
           }
         }
-      }
+      } catch(e) {}
     }
-  }
+  };
 
-  if (msg.serverContent?.turnComplete) {
-    if (currentMsgId) {
-      // Thinking kachra filter karo
-      let clean = pendingText.trim()
-        .replace(/\*\*[^\n*]+\*\*/g, '')
-        .replace(/\*/g, '')
-        .replace(/```json[\s\S]*?```/g, '')
-        .replace(/```[\s\S]*?```/g, '')
-        .replace(/\{[\s\S]*?"answer"[\s\S]*?\}/g, '')
-        .replace(/^.*(I've |I have |Now I|Okay,? |Let me|I'm going|I am going|As per my|I will now|I need to|I should|My understanding|My primary goal|My goal|I acknowledge|I extend my|I've formulated|I've tackled|I've processed|I'm now |I'm focusing|I'm leveraging|I'm aiming|I'm simplifying|This determines|The response is|I've crafted|I found the)[^\n]*$/gim, '')
-        .replace(/\{"updates"[\s\S]*?\}/g, '')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+  ws.onclose = () => {
+    // Audio naturally khatam hone do — playNext handle karega
+  };
 
-      // Bubble update karo — text + Listen button hamesha dikhega
-      const hasAudio = msgAudioMap[currentMsgId] && msgAudioMap[currentMsgId].length > 0;
-      const row = document.getElementById(currentMsgId);
-      if (row) {
-        const displayText = clean.length > 5 ? formatText(clean) : 'Audio mein jawab diya hai 🔊';
-        row.querySelector('.bubble-wrap').innerHTML = `
-          <div class="bubble ai">${displayText}</div>
-          <div class="bubble-footer">
-            ${hasAudio ? `<button class="voice-btn" id="vbtn-${currentMsgId}" onclick="toggleAudio('${currentMsgId}')">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-              Listen
-            </button>` : ''}
-            <span class="msg-time">${getTime()}</span>
-          </div>`;
-        scrollBottom();
-      }
-    }
-    if (!isPlaying) setStatus('idle', 'Ready — apna doubt poochho!');
-    currentMsgId = null;
-    pendingText  = '';
-  }
+  ws.onerror = () => {
+    if (btn) { btn.classList.remove('loading'); btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
+    setStatus('error', 'Voice error. Dubara try karo.');
+    activeAudioMsgId = null;
+  };
 }
 
-// ── SEND ──
-function sendQuestion(q) {
-  if (!ws || ws.readyState !== WebSocket.OPEN || !q.trim()) return;
-  stopAudio();
-  addUserBubble(q);
-  currentMsgId = addThinkingBubble();
-  pendingText = ''; msgAudioMap[currentMsgId] = [];
-  setStatus('thinking', 'AI soch raha hai...');
-  ws.send(JSON.stringify({
-    client_content: {
-      turns: [{ role: 'user', parts: [{ text: q }] }],
-      turn_complete: true
-    }
-  }));
-}
+// ══════════════════════════════════════
+// SPEECH RECOGNITION (Mic → Text)
+// ══════════════════════════════════════
 
-// ── STT ──
 function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
     micBtn.style.opacity = '0.3'; return;
@@ -476,24 +463,21 @@ function setupSTT() {
   recognition.continuous = false;
   recognition.interimResults = false;
   recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
-  recognition.onerror  = () => resetMic();
-  recognition.onend    = () => resetMic();
+  recognition.onerror = () => resetMic();
+  recognition.onend = () => resetMic();
 }
 
 function resetMic() {
   isListening = false;
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
-  if (isReady) setStatus('idle', 'Ready — apna doubt poochho!');
+  setStatus('idle', 'Ready — apna doubt poochho!');
 }
 
-// ── MIC TOGGLE (click = chalu, phir click = band) ──
 micBtn.addEventListener('click', () => {
-  if (!isReady || !recognition) return;
+  if (!recognition) return;
   getCtx();
-
   if (!isListening) {
-    // CHALU
     isListening = true;
     micBtn.classList.add('listening');
     micBtn.textContent = '⏹';
@@ -501,14 +485,12 @@ micBtn.addEventListener('click', () => {
     stopAudio();
     try { recognition.start(); } catch(e) { resetMic(); }
   } else {
-    // BAND
     recognition.stop();
     resetMic();
   }
 });
 
 sendBtn.addEventListener('click', () => {
-  getCtx();
   const q = textInput.value.trim();
   if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
 });
@@ -516,14 +498,14 @@ sendBtn.addEventListener('click', () => {
 textInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
-    getCtx();
     const q = textInput.value.trim();
     if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
   }
 });
 
+// ── INIT ──
 setupSTT();
-fetchToken();
+init();
 </script>
 </body>
 </html>
