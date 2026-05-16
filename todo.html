@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTower - Build Your Success</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1a2332 50%, #0d1b2a 100%);
+            color: #e1e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon { font-size: 30px; }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: #4facfe;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            background: rgba(79,172,254,0.1);
+            transform: scale(1.05);
+        }
+
+        .login-btn {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* MAIN LAYOUT */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 25px;
+        }
+
+        /* TASKS - Primary Focus */
+        .tasks-section {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .greeting {
+            font-size: 15px;
+            color: #a0aec0;
+            margin-bottom: 5px;
+        }
+
+        .date-display {
+            font-size: 13px;
+            color: #6b7c93;
+            margin-bottom: 20px;
+        }
+
+        .add-task-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .task-input {
+            flex: 1;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #e1e8f0;
+            font-size: 14px;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .add-btn {
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .category-tab {
+            padding: 7px 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #a0aec0;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .task-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s;
+        }
+
+        .task-item:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(79,172,254,0.3);
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #4facfe;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox.checked {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .task-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-text {
+            font-size: 14px;
+            color: #e1e8f0;
+            margin-bottom: 4px;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #6b7c93;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .task-category-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            background: rgba(102, 126, 234, 0.15);
+            border-radius: 10px;
+            color: #8b9fff;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .task-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: 1px solid transparent;
+        }
+
+        .task-focus-btn {
+            background: rgba(56,239,125,0.1);
+            color: #38ef7d;
+            border-color: rgba(56,239,125,0.2);
+        }
+
+        .task-focus-btn:hover {
+            background: rgba(56,239,125,0.25);
+            transform: scale(1.1);
+        }
+
+        .task-delete-btn {
+            background: rgba(255,107,107,0.1);
+            color: #ff6b6b;
+            border-color: rgba(255,107,107,0.2);
+        }
+
+        .task-delete-btn:hover {
+            background: rgba(255,107,107,0.25);
+            transform: scale(1.1);
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .building-card,
+        .timer-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .building-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4facfe;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .building-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .building-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .building-stat strong {
+            color: #4facfe;
+            font-size: 14px;
+        }
+
+        .building-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(180deg, rgba(10,25,41,0.3) 0%, rgba(26,35,50,0.5) 100%);
+            border-radius: 12px;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .building-floor {
+            width: 75%;
+            height: 22px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+            margin-bottom: 2px;
+            position: relative;
+            animation: slideInFloor 0.5s ease-out;
+        }
+
+        .building-floor::before,
+        .building-floor::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 1px;
+        }
+
+        .building-floor::before { left: 12%; }
+        .building-floor::after { right: 12%; }
+
+        .building-floor.damaged {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            animation: shake 0.5s;
+        }
+
+        @keyframes slideInFloor {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        .empty-building {
+            color: #6b7c93;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .timer-mode-switch {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 8px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: #a0aec0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .timer-display {
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        .timer-time {
+            font-size: 44px;
+            font-weight: bold;
+            color: #4facfe;
+            font-family: 'Courier New', monospace;
+            line-height: 1;
+        }
+
+        .timer-status {
+            font-size: 11px;
+            color: #a0aec0;
+            margin-top: 6px;
+        }
+
+        .selected-task-display {
+            background: rgba(56,239,125,0.08);
+            border: 1px solid rgba(56,239,125,0.2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #38ef7d;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .selected-task-display.show {
+            display: flex;
+        }
+
+        .selected-task-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .clear-task-btn {
+            background: transparent;
+            border: none;
+            color: #38ef7d;
+            cursor: pointer;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .timer-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .timer-btn.start {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .timer-btn.pause {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background: rgba(255,255,255,0.08);
+            color: #e1e8f0;
+        }
+
+        .pomodoro-settings {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .setting-input {
+            width: 50px;
+            padding: 4px 8px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: #e1e8f0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* ========== FLOATING BOTTOM BAR ========== */
+        .floating-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            background: rgba(20, 30, 48, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 20px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 60px rgba(79, 172, 254, 0.15);
+            z-index: 3000;
+            min-width: 380px;
+            max-width: 90vw;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .floating-bar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .floating-bar-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .floating-bar-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #38ef7d;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-bar-dot.break {
+            background: #f5576c;
+        }
+
+        .floating-bar-dot.paused {
+            background: #a0aec0;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        .floating-bar-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .floating-bar-task {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .floating-bar-time {
+            font-size: 22px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #4facfe;
+            line-height: 1;
+        }
+
+        .floating-bar-time.break {
+            color: #f5576c;
+        }
+
+        .floating-bar-controls {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .floating-bar-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .floating-bar-btn.focus {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .floating-bar-btn.focus:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(79,172,254,0.5);
+        }
+
+        .floating-bar-btn.pause {
+            background: rgba(245, 87, 108, 0.15);
+            color: #f5576c;
+            border: 1px solid rgba(245, 87, 108, 0.3);
+        }
+
+        .floating-bar-btn.resume {
+            background: rgba(56, 239, 125, 0.15);
+            color: #38ef7d;
+            border: 1px solid rgba(56, 239, 125, 0.3);
+        }
+
+        .floating-bar-btn.stop {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .floating-bar-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ========== FOCUS MODE (FULLSCREEN) ========== */
+        .focus-mode {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0a1929 0%, #1a2332 50%, #0d1b2a 100%);
+            z-index: 5000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            animation: focusFadeIn 0.5s ease-out;
+        }
+
+        .focus-mode.active {
+            display: flex;
+        }
+
+        @keyframes focusFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .focus-exit {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .focus-exit:hover {
+            background: rgba(255,107,107,0.2);
+            color: #ff6b6b;
+            transform: rotate(90deg);
+        }
+
+        .focus-minimize {
+            position: absolute;
+            top: 30px;
+            right: 90px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .focus-minimize:hover {
+            background: rgba(79,172,254,0.2);
+            color: #4facfe;
+        }
+
+        .focus-task-label {
+            font-size: 13px;
+            color: #6b7c93;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .focus-task-name {
+            font-size: 28px;
+            color: #e1e8f0;
+            font-weight: 600;
+            margin-bottom: 50px;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.3;
+        }
+
+        .focus-timer-display {
+            font-size: 140px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Courier New', monospace;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 80px rgba(79,172,254,0.3);
+        }
+
+        .focus-mode-label {
+            font-size: 14px;
+            color: #a0aec0;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .focus-mode-label .dot {
+            width: 8px;
+            height: 8px;
+            background: #38ef7d;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .focus-mode-label.break .dot {
+            background: #f5576c;
+        }
+
+        .focus-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .focus-btn {
+            padding: 14px 26px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 110px;
+        }
+
+        .focus-btn.pause {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .focus-btn.resume {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .focus-btn.exit {
+            background: rgba(255,255,255,0.08);
+            color: #e1e8f0;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .focus-btn.complete {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .focus-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .focus-progress {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #6b7c93;
+        }
+
+        .focus-progress-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* TASK SELECT MODAL */
+        .task-select-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 30, 48, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            z-index: 6000;
+            width: 90%;
+            max-width: 450px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .task-select-modal.show {
+            display: block;
+        }
+
+        .task-select-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .task-select-subtitle {
+            font-size: 13px;
+            color: #a0aec0;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .task-select-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .task-select-item {
+            padding: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .task-select-item:hover {
+            background: rgba(79,172,254,0.1);
+            border-color: #4facfe;
+            transform: translateX(4px);
+        }
+
+        .task-select-item-emoji { font-size: 18px; }
+
+        .task-select-item-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .task-select-empty {
+            text-align: center;
+            color: #6b7c93;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .task-select-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn-secondary {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .modal-btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .modal-btn-primary {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ANALYTICS SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 480px;
+            height: 100vh;
+            background: rgba(10, 25, 41, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255,255,255,0.1);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 25, 41, 0.95);
+            z-index: 10;
+        }
+
+        .sidebar-title {
+            font-size: 22px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-btn {
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #e1e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,107,107,0.2);
+            color: #ff6b6b;
+            transform: rotate(90deg);
+        }
+
+        .sidebar-content { padding: 25px; }
+
+        .analytics-section { margin-bottom: 28px; }
+
+        .analytics-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a0aec0;
+            margin-bottom: 14px;
+        }
+
+        .stats-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-mini-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .stat-mini-label {
+            font-size: 11px;
+            color: #a0aec0;
+            margin-bottom: 6px;
+        }
+
+        .stat-mini-value {
+            font-size: 22px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-mini-change {
+            font-size: 10px;
+            margin-top: 4px;
+            color: #38ef7d;
+        }
+
+        .chart-container {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chart-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 5px;
+        }
+
+        .chart-tab {
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            font-size: 10px;
+            color: #a0aec0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-tab.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+
+        .month-nav-btn {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: #4facfe;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .month-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .month-nav-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 150px;
+            gap: 3px;
+            padding: 15px 0 8px 0;
+        }
+
+        .bar-item {
+            flex: 1;
+            min-width: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 4px 4px 0 0;
+            min-height: 2px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .bar.empty {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .bar:hover {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .bar-value {
+            font-size: 9px;
+            color: #4facfe;
+            font-weight: 600;
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .bar:hover .bar-value {
+            opacity: 1;
+        }
+
+        .bar-label {
+            font-size: 9px;
+            color: #a0aec0;
+        }
+
+        .heatmap-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            margin-bottom: 5px;
+        }
+
+        .heatmap-weekday {
+            font-size: 9px;
+            color: #6b7c93;
+            text-align: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.03);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #a0aec0;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .calendar-day.has-activity-1 { background: rgba(79, 172, 254, 0.2); color: #e1e8f0; }
+        .calendar-day.has-activity-2 { background: rgba(79, 172, 254, 0.4); color: #fff; }
+        .calendar-day.has-activity-3 { background: rgba(79, 172, 254, 0.7); color: #fff; }
+        .calendar-day.has-activity-4 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: #fff; font-weight: 600; }
+
+        .calendar-day.today { border: 2px solid #f5576c; }
+
+        .calendar-day:hover:not(.empty) {
+            transform: scale(1.15);
+        }
+
+        .heatmap-legend {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-top: 10px;
+            font-size: 9px;
+            color: #6b7c93;
+        }
+
+        .legend-box {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1999;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7c93;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .empty-subtext {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .achievement-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 16px 22px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 4000;
+            display: none;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .achievement-popup.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .achievement-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .achievement-text {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20,30,48,0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 36px;
+            border: 1px solid rgba(255,255,255,0.15);
+            z-index: 7000;
+            min-width: 380px;
+        }
+
+        .login-modal.show {
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .modal-subtitle {
+            font-size: 13px;
+            color: #a0aec0;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .modal-skip {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.03);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(79,172,254,0.3);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .focus-timer-display {
+                font-size: 90px;
+            }
+
+            .focus-task-name {
+                font-size: 22px;
+            }
+
+            .floating-bar {
+                min-width: 90vw;
+                padding: 12px 16px;
+            }
+
+            .floating-bar-time {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievementPopup">
+        <div class="achievement-title">🎉 Great Job!</div>
+        <div class="achievement-text">Keep going!</div>
+    </div>
+
+    <!-- FLOATING BOTTOM BAR -->
+    <div class="floating-bar" id="floatingBar">
+        <div class="floating-bar-status">
+            <div class="floating-bar-dot" id="floatingDot"></div>
+            <span id="floatingStatusText" style="font-size: 11px; color: #a0aec0; text-transform: uppercase; letter-spacing: 1px;">Focus</span>
+        </div>
+        <div class="floating-bar-info">
+            <div class="floating-bar-task" id="floatingTaskName">Free Session</div>
+            <div class="floating-bar-time" id="floatingTime">25:00</div>
+        </div>
+        <div class="floating-bar-controls">
+            <button class="floating-bar-btn focus" onclick="enterFocusMode()" title="Open Focus Mode">⛶</button>
+            <button class="floating-bar-btn pause" id="floatingPauseBtn" onclick="pauseTimer()" title="Pause">⏸</button>
+            <button class="floating-bar-btn resume" id="floatingResumeBtn" style="display:none;" onclick="startTimer()" title="Resume">▶</button>
+            <button class="floating-bar-btn stop" onclick="stopTimer()" title="Stop & Exit">✕</button>
+        </div>
+    </div>
+
+    <!-- FOCUS MODE -->
+    <div class="focus-mode" id="focusMode">
+        <button class="focus-minimize" onclick="exitFocusMode()" title="Minimize to floating bar">⊡</button>
+        <button class="focus-exit" onclick="stopTimer()" title="Stop timer">✕</button>
+        
+        <div class="focus-task-label">Focusing On</div>
+        <div class="focus-task-name" id="focusTaskName">No task selected</div>
+        
+        <div class="focus-timer-display" id="focusTimerDisplay">25:00</div>
+        <div class="focus-mode-label" id="focusModeLabel">
+            <span class="dot"></span>
+            <span id="focusModeLabelText">Work Session</span>
+        </div>
+        
+        <div class="focus-controls">
+            <button class="focus-btn pause" id="focusPauseBtn" onclick="pauseTimer()">Pause</button>
+            <button class="focus-btn resume" id="focusResumeBtn" style="display:none;" onclick="startTimer()">Resume</button>
+            <button class="focus-btn exit" onclick="exitFocusOnly()">Just Exit</button>
+            <button class="focus-btn complete" onclick="completeAndExit()">Mark Done & Exit</button>
+        </div>
+
+        <div class="focus-progress">
+            <div class="focus-progress-item">🍅 Round <span id="focusRound">1</span></div>
+            <div class="focus-progress-item">⚡ Today: <span id="focusTodayCount">0</span> rounds</div>
+        </div>
+    </div>
+
+    <!-- Task Selection Modal -->
+    <div class="task-select-modal" id="taskSelectModal">
+        <div class="task-select-title">🎯 Select Task to Focus</div>
+        <div class="task-select-subtitle">Pick what you want to work on, then start the timer</div>
+        
+        <div class="task-select-list" id="taskSelectList"></div>
+        
+        <div class="task-select-actions">
+            <button class="modal-btn-secondary" onclick="cancelTaskSelect()">Cancel</button>
+            <button class="modal-btn-primary" onclick="startWithoutTask()">Start Without Task</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="modal-title">🎓 Save Your Progress!</div>
+        <div class="modal-subtitle">Login to never lose your tower and streak</div>
+        <button class="modal-btn" onclick="handleLogin()">Login with Google</button>
+        <button class="modal-skip" onclick="closeLoginModal()">Maybe Later</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="handleOverlayClick()"></div>
+
+    <!-- Analytics Sidebar -->
+    <div class="sidebar" id="analyticsSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">📊 Analytics</div>
+            <button class="close-btn" onclick="closeSidebar()">✕</button>
+        </div>
+
+        <div class="sidebar-content">
+            <div class="analytics-section">
+                <div class="analytics-section-title">📈 Overview</div>
+                <div class="stats-mini-grid">
+                    <div class="stat-mini-card">
+                        <div class="stat-mini-label">Total Focus</div>
+                        <div class="stat-mini-value" id="analyticsFocusTime">0h</div>
+                        <div class="stat-mini-change">All time</div>
+                    </div>
+                    <div class="stat-mini-card">
+                        <div class="stat-mini-label">Tasks Today</div>
+                        <div class="stat-mini-value" id="analyticsTasksCompleted">0</div>
+                        <div class="stat-mini-change">Completed</div>
+                    </div>
+                    <div class="stat-mini-card">
+                        <div class="stat-mini-label">Streak</div>
+                        <div class="stat-mini-value" id="analyticsStreak">0</div>
+                        <div class="stat-mini-change">🔥 Days</div>
+                    </div>
+                    <div class="stat-mini-card">
+                        <div class="stat-mini-label">Tower</div>
+                        <div class="stat-mini-value" id="analyticsBuildingHeight">0</div>
+                        <div class="stat-mini-change">floors</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title">⏱️ Focus Time Trend</div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title" id="focusChartTitle">Last 7 Days</div>
+                        <div class="chart-tabs">
+                            <div class="chart-tab active" onclick="switchChartView('focus', 'week', this)">Week</div>
+                            <div class="chart-tab" onclick="switchChartView('focus', 'month', this)">Month</div>
+                        </div>
+                    </div>
+                    <div class="bar-chart" id="focusChart"></div>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title">✅ Tasks Completed</div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title" id="taskChartTitle">Last 7 Days</div>
+                        <div class="chart-tabs">
+                            <div class="chart-tab active" onclick="switchChartView('task', 'week', this)">Week</div>
+                            <div class="chart-tab" onclick="switchChartView('task', 'month', this)">Month</div>
+                        </div>
+                    </div>
+                    <div class="bar-chart" id="taskChart"></div>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title">🔥 Activity Heatmap</div>
+                <div class="chart-container">
+                    <div class="month-nav">
+                        <button class="month-nav-btn" onclick="changeHeatmapMonth(-1)">‹</button>
+                        <div class="month-nav-title" id="heatmapMonthTitle">May 2026</div>
+                        <button class="month-nav-btn" id="nextMonthBtn" onclick="changeHeatmapMonth(1)">›</button>
+                    </div>
+                    <div class="heatmap-weekdays">
+                        <div class="heatmap-weekday">Sun</div>
+                        <div class="heatmap-weekday">Mon</div>
+                        <div class="heatmap-weekday">Tue</div>
+                        <div class="heatmap-weekday">Wed</div>
+                        <div class="heatmap-weekday">Thu</div>
+                        <div class="heatmap-weekday">Fri</div>
+                        <div class="heatmap-weekday">Sat</div>
+                    </div>
+                    <div class="calendar-grid" id="activityHeatmap"></div>
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <div class="legend-box" style="background: rgba(255,255,255,0.03)"></div>
+                        <div class="legend-box" style="background: rgba(79, 172, 254, 0.2)"></div>
+                        <div class="legend-box" style="background: rgba(79, 172, 254, 0.4)"></div>
+                        <div class="legend-box" style="background: rgba(79, 172, 254, 0.7)"></div>
+                        <div class="legend-box" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN UI -->
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🏗️</span>
+                <span>StudyTower</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleSidebar()" title="Analytics">📊</button>
+                <button class="login-btn" onclick="showLoginModal()">Login</button>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="tasks-section">
+                <div class="greeting">Hey there! 👋</div>
+                <div class="date-display" id="dateDisplay">Loading...</div>
+                
+                <div class="section-title">📝 Your Tasks</div>
+
+                <div class="add-task-container">
+                    <input type="text" class="task-input" id="taskInput" placeholder="Add a new task...">
+                    <button class="add-btn" onclick="addTask()">+ Add</button>
+                </div>
+
+                <div class="category-tabs">
+                    <div class="category-tab active" data-category="all" onclick="filterTasks('all')">All</div>
+                    <div class="category-tab" data-category="study" onclick="filterTasks('study')">📖 Study</div>
+                    <div class="category-tab" data-category="homework" onclick="filterTasks('homework')">✏️ Homework</div>
+                    <div class="category-tab" data-category="revision" onclick="filterTasks('revision')">🔄 Revision</div>
+                    <div class="category-tab" data-category="practice" onclick="filterTasks('practice')">💪 Practice</div>
+                </div>
+
+                <div class="tasks-list" id="tasksList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <div class="empty-text">No tasks yet</div>
+                        <div class="empty-subtext">Add your first task above! 🚀</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="building-card">
+                    <div class="building-card-title">
+                        <span>🏗️ Your Tower</span>
+                        <div class="building-stats">
+                            <div class="building-stat">🔥 <strong id="streakNumber">0</strong></div>
+                            <div class="building-stat">🏢 <strong id="floorCount">0</strong></div>
+                        </div>
+                    </div>
+                    <div class="building-container" id="buildingContainer">
+                        <div class="empty-building">Complete tasks to build your tower!</div>
+                    </div>
+                </div>
+
+                <div class="timer-card">
+                    <div class="timer-mode-switch">
+                        <button class="mode-btn active" data-mode="pomodoro" onclick="switchMode('pomodoro')">🍅 Pomodoro</button>
+                        <button class="mode-btn" data-mode="normal" onclick="switchMode('normal')">⏱️ Stopwatch</button>
+                    </div>
+
+                    <div class="selected-task-display" id="selectedTaskDisplay">
+                        <span>🎯</span>
+                        <span class="selected-task-text" id="selectedTaskText"></span>
+                        <button class="clear-task-btn" onclick="clearSelectedTask()">✕</button>
+                    </div>
+
+                    <div class="timer-display">
+                        <div class="timer-time" id="timerDisplay">25:00</div>
+                        <div class="timer-status" id="timerStatus">Ready to focus</div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="timer-btn start" id="startBtn" onclick="initiateTimer()">Start</button>
+                        <button class="timer-btn reset" onclick="resetTimer()">Reset</button>
+                    </div>
+
+                    <div class="pomodoro-settings" id="pomodoroSettings">
+                        <div class="setting-row">
+                            <span>Work:</span>
+                            <span><input type="number" class="setting-input" id="workTime" value="25" min="1" max="60" onchange="updateSettings()"> min</span>
+                        </div>
+                        <div class="setting-row">
+                            <span>Break:</span>
+                            <span><input type="number" class="setting-input" id="breakTime" value="5" min="1" max="30" onchange="updateSettings()"> min</span>
+                        </div>
+                        <div class="setting-row">
+                            <span>Rounds today:</span>
+                            <span id="roundsCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dailyData = {};
+        let tasks = [];
+        let currentCategory = 'all';
+        let buildingHeight = 0;
+        let streak = 0;
+        let roundsCompleted = 0;
+        let selectedTaskId = null;
+        let focusChartView = 'week';
+        let taskChartView = 'week';
+        let heatmapDate = new Date();
+
+        let timerMode = 'pomodoro';
+        let timerRunning = false;
+        let timerInterval = null;
+        let timeLeft = 25 * 60;
+        let workTime = 25;
+        let breakTime = 5;
+        let isBreak = false;
+        let focusModeActive = false;
+
+        function getDateKey(date) {
+            const d = date || new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getTodayData() {
+            const key = getDateKey();
+            if (!dailyData[key]) {
+                dailyData[key] = { focus: 0, tasks: 0 };
+            }
+            return dailyData[key];
+        }
+
+        function updateDateDisplay() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // ============ TIMER FLOW ============
+        function initiateTimer() {
+            if (timerMode === 'normal') {
+                startTimer();
+                return;
+            }
+
+            const pendingTasks = tasks.filter(t => !t.completed);
+            
+            if (pendingTasks.length === 0) {
+                startTimer();
+                showFloatingBar();
+                return;
+            }
+
+            showTaskSelectModal();
+        }
+
+        function showTaskSelectModal() {
+            const modal = document.getElementById('taskSelectModal');
+            const overlay = document.getElementById('overlay');
+            const list = document.getElementById('taskSelectList');
+
+            const pendingTasks = tasks.filter(t => !t.completed);
+
+            if (pendingTasks.length === 0) {
+                list.innerHTML = `<div class="task-select-empty">No pending tasks. Add tasks first!</div>`;
+            } else {
+                list.innerHTML = pendingTasks.map(task => `
+                    <div class="task-select-item" onclick="selectTaskForFocus(${task.id})">
+                        <span class="task-select-item-emoji">${getCategoryEmoji(task.category)}</span>
+                        <span class="task-select-item-text">${escapeHtml(task.text)}</span>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.add('show');
+            overlay.classList.add('show');
+        }
+
+        function selectTaskForFocus(taskId) {
+            selectedTaskId = taskId;
+            const task = tasks.find(t => t.id === taskId);
+            
+            document.getElementById('selectedTaskDisplay').classList.add('show');
+            document.getElementById('selectedTaskText').textContent = task.text;
+            
+            cancelTaskSelect();
+            startTimer();
+            showFloatingBar();
+        }
+
+        function startWithoutTask() {
+            selectedTaskId = null;
+            cancelTaskSelect();
+            startTimer();
+            showFloatingBar();
+        }
+
+        function cancelTaskSelect() {
+            document.getElementById('taskSelectModal').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function clearSelectedTask() {
+            selectedTaskId = null;
+            document.getElementById('selectedTaskDisplay').classList.remove('show');
+        }
+
+        // ============ FLOATING BAR ============
+        function showFloatingBar() {
+            if (timerMode !== 'pomodoro') return;
+            document.getElementById('floatingBar').classList.add('show');
+            updateFloatingBar();
+        }
+
+        function hideFloatingBar() {
+            document.getElementById('floatingBar').classList.remove('show');
+        }
+
+        function updateFloatingBar() {
+            const minutes = Math.floor(Math.abs(timeLeft) / 60);
+            const seconds = Math.abs(timeLeft) % 60;
+            const timeStr = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            document.getElementById('floatingTime').textContent = timeStr;
+            
+            // Task name
+            if (selectedTaskId) {
+                const task = tasks.find(t => t.id === selectedTaskId);
+                document.getElementById('floatingTaskName').textContent = task ? task.text : 'Free Session';
+            } else {
+                document.getElementById('floatingTaskName').textContent = 'Free Focus Session';
+            }
+            
+            // Status
+            const dot = document.getElementById('floatingDot');
+            const statusText = document.getElementById('floatingStatusText');
+            const timeEl = document.getElementById('floatingTime');
+            
+            dot.classList.remove('break', 'paused');
+            timeEl.classList.remove('break');
+            
+            if (!timerRunning) {
+                dot.classList.add('paused');
+                statusText.textContent = 'Paused';
+            } else if (isBreak) {
+                dot.classList.add('break');
+                timeEl.classList.add('break');
+                statusText.textContent = 'Break';
+            } else {
+                statusText.textContent = 'Focus';
+            }
+            
+            // Buttons
+            if (timerRunning) {
+                document.getElementById('floatingPauseBtn').style.display = 'flex';
+                document.getElementById('floatingResumeBtn').style.display = 'none';
+            } else {
+                document.getElementById('floatingPauseBtn').style.display = 'none';
+                document.getElementById('floatingResumeBtn').style.display = 'flex';
+            }
+        }
+
+        // ============ FOCUS MODE ============
+        function enterFocusMode() {
+            if (timerMode !== 'pomodoro') return;
+            
+            focusModeActive = true;
+            document.getElementById('focusMode').classList.add('active');
+            updateFocusModeUI();
+        }
+
+        function exitFocusMode() {
+            focusModeActive = false;
+            document.getElementById('focusMode').classList.remove('active');
+        }
+
+        function exitFocusOnly() {
+            // Just exit fullscreen, timer keeps running with floating bar
+            exitFocusMode();
+        }
+
+        function updateFocusModeUI() {
+            if (!focusModeActive) return;
+
+            if (selectedTaskId) {
+                const task = tasks.find(t => t.id === selectedTaskId);
+                document.getElementById('focusTaskName').textContent = task ? task.text : 'Free Focus Session';
+            } else {
+                document.getElementById('focusTaskName').textContent = 'Free Focus Session';
+            }
+
+            const minutes = Math.floor(Math.abs(timeLeft) / 60);
+            const seconds = Math.abs(timeLeft) % 60;
+            document.getElementById('focusTimerDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            const label = document.getElementById('focusModeLabel');
+            const labelText = document.getElementById('focusModeLabelText');
+            if (isBreak) {
+                label.classList.add('break');
+                labelText.textContent = 'Break Time';
+            } else {
+                label.classList.remove('break');
+                labelText.textContent = 'Work Session';
+            }
+
+            document.getElementById('focusRound').textContent = roundsCompleted + 1;
+            document.getElementById('focusTodayCount').textContent = roundsCompleted;
+
+            if (timerRunning) {
+                document.getElementById('focusPauseBtn').style.display = 'block';
+                document.getElementById('focusResumeBtn').style.display = 'none';
+            } else {
+                document.getElementById('focusPauseBtn').style.display = 'none';
+                document.getElementById('focusResumeBtn').style.display = 'block';
+            }
+        }
+
+        function completeAndExit() {
+            if (selectedTaskId) {
+                const task = tasks.find(t => t.id === selectedTaskId);
+                if (task && !task.completed) {
+                    toggleTask(selectedTaskId);
+                }
+            }
+            stopTimer();
+        }
+
+        // ============ TIMER ============
+        function switchMode(mode) {
+            if (timerRunning) return;
+            
+            timerMode = mode;
+            
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.mode === mode) btn.classList.add('active');
+            });
+            
+            if (mode === 'pomodoro') {
+                document.getElementById('pomodoroSettings').style.display = 'block';
+                timeLeft = workTime * 60;
+                document.getElementById('timerStatus').textContent = 'Ready to focus';
+            } else {
+                document.getElementById('pomodoroSettings').style.display = 'none';
+                timeLeft = 0;
+                document.getElementById('timerStatus').textContent = 'Stopwatch mode';
+                clearSelectedTask();
+                hideFloatingBar();
+            }
+            
+            updateTimerDisplay();
+        }
+
+        function startTimer() {
+            timerRunning = true;
+            
+            document.getElementById('startBtn').textContent = 'Pause';
+            document.getElementById('startBtn').onclick = pauseTimer;
+            document.getElementById('startBtn').classList.remove('start');
+            document.getElementById('startBtn').classList.add('pause');
+            document.getElementById('timerStatus').textContent = isBreak ? '☕ Break time' : '🎯 Focus session';
+            
+            timerInterval = setInterval(() => {
+                if (timerMode === 'pomodoro') {
+                    timeLeft--;
+                    
+                    if (timeLeft <= 0) {
+                        if (!isBreak) {
+                            isBreak = true;
+                            timeLeft = breakTime * 60;
+                            roundsCompleted++;
+                            
+                            const today = getTodayData();
+                            today.focus += workTime;
+                            
+                            document.getElementById('roundsCount').textContent = roundsCompleted;
+                            showAchievement('🍅 Work Done!', 'Time for a break');
+                            saveData();
+                        } else {
+                            isBreak = false;
+                            timeLeft = workTime * 60;
+                            showAchievement('💪 Break Over', 'Back to focus!');
+                        }
+                    }
+                } else {
+                    timeLeft++;
+                    if (timeLeft % 60 === 0) {
+                        const today = getTodayData();
+                        today.focus += 1;
+                        saveData();
+                    }
+                }
+                
+                updateTimerDisplay();
+                updateFocusModeUI();
+                updateFloatingBar();
+            }, 1000);
+
+            updateFocusModeUI();
+            updateFloatingBar();
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('startBtn').textContent = 'Resume';
+            document.getElementById('startBtn').onclick = initiateTimer;
+            document.getElementById('startBtn').classList.add('start');
+            document.getElementById('startBtn').classList.remove('pause');
+            document.getElementById('timerStatus').textContent = 'Paused';
+            updateFocusModeUI();
+            updateFloatingBar();
+        }
+
+        function stopTimer() {
+            pauseTimer();
+            isBreak = false;
+            
+            if (timerMode === 'pomodoro') {
+                timeLeft = workTime * 60;
+            } else {
+                timeLeft = 0;
+            }
+            
+            document.getElementById('startBtn').textContent = 'Start';
+            document.getElementById('startBtn').onclick = initiateTimer;
+            document.getElementById('startBtn').classList.add('start');
+            document.getElementById('startBtn').classList.remove('pause');
+            document.getElementById('timerStatus').textContent = 'Ready to focus';
+            
+            clearSelectedTask();
+            exitFocusMode();
+            hideFloatingBar();
+            updateTimerDisplay();
+        }
+
+        function resetTimer() {
+            stopTimer();
+        }
+
+        function updateSettings() {
+            workTime = parseInt(document.getElementById('workTime').value);
+            breakTime = parseInt(document.getElementById('breakTime').value);
+            
+            if (!timerRunning && !isBreak) {
+                timeLeft = workTime * 60;
+                updateTimerDisplay();
+            }
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(Math.abs(timeLeft) / 60);
+            const seconds = Math.abs(timeLeft) % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // ============ TASKS ============
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            
+            if (text === '') return;
+            
+            let category = 'study';
+            const lower = text.toLowerCase();
+            if (lower.includes('homework') || lower.includes('hw')) category = 'homework';
+            else if (lower.includes('revision') || lower.includes('revise')) category = 'revision';
+            else if (lower.includes('practice') || lower.includes('question')) category = 'practice';
+            
+            tasks.unshift({
+                id: Date.now(),
+                text: text,
+                category: category,
+                completed: false,
+                createdAt: new Date().toISOString()
+            });
+            
+            input.value = '';
+            renderTasks();
+            saveData();
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+            
+            task.completed = !task.completed;
+            const today = getTodayData();
+            
+            if (task.completed) {
+                today.tasks++;
+                
+                if (today.tasks % 2 === 0) {
+                    addFloor();
+                }
+                
+                if (today.tasks === 5) {
+                    showAchievement('🎯 Daily Goal Hit!', 'Streak maintained');
+                }
+            } else {
+                today.tasks = Math.max(0, today.tasks - 1);
+            }
+            
+            renderTasks();
+            saveData();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            if (selectedTaskId === id) clearSelectedTask();
+            renderTasks();
+            saveData();
+        }
+
+        function focusOnTask(id) {
+            if (timerRunning) {
+                if (!confirm('Timer is already running. Switch to this task?')) return;
+                stopTimer();
+            }
+            
+            if (timerMode !== 'pomodoro') {
+                timerMode = 'pomodoro';
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.mode === 'pomodoro') btn.classList.add('active');
+                });
+                document.getElementById('pomodoroSettings').style.display = 'block';
+                timeLeft = workTime * 60;
+                updateTimerDisplay();
+            }
+            
+            selectTaskForFocus(id);
+        }
+
+        function filterTasks(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.category === category) tab.classList.add('active');
+            });
+            
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasksList');
+            const filtered = currentCategory === 'all' ? tasks : tasks.filter(t => t.category === currentCategory);
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <div class="empty-text">No tasks yet</div>
+                        <div class="empty-subtext">Add your first task above! 🚀</div>
+                    </div>
+                `;
+                updateBuildingStats();
+                return;
+            }
+            
+            container.innerHTML = filtered.map(task => `
+                <div class="task-item" data-id="${task.id}">
+                    <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="toggleTask(${task.id})"></div>
+                    <div class="task-content">
+                        <div class="task-text ${task.completed ? 'completed' : ''}">${escapeHtml(task.text)}</div>
+                        <div class="task-meta">
+                            <span class="task-category-badge">${getCategoryEmoji(task.category)} ${getCategoryName(task.category)}</span>
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        ${!task.completed ? `<button class="task-action-btn task-focus-btn" onclick="focusOnTask(${task.id})" title="Focus on this">🎯</button>` : ''}
+                        <button class="task-action-btn task-delete-btn" onclick="deleteTask(${task.id})" title="Delete">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateBuildingStats();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getCategoryEmoji(c) {
+            return { study: '📖', homework: '✏️', revision: '🔄', practice: '💪' }[c] || '📚';
+        }
+
+        function getCategoryName(c) {
+            return { study: 'Study', homework: 'Homework', revision: 'Revision', practice: 'Practice' }[c] || 'Study';
+        }
+
+        // ============ BUILDING ============
+        function addFloor() {
+            buildingHeight++;
+            const container = document.getElementById('buildingContainer');
+            
+            const emptyMsg = container.querySelector('.empty-building');
+            if (emptyMsg) emptyMsg.remove();
+            
+            const floor = document.createElement('div');
+            floor.className = 'building-floor';
+            container.appendChild(floor);
+            
+            showAchievement('🏗️ New Floor!', `Tower: ${buildingHeight} floors`);
+            saveData();
+            updateBuildingStats();
+        }
+
+        function damageBuilding() {
+            const container = document.getElementById('buildingContainer');
+            const floors = container.querySelectorAll('.building-floor');
+            
+            if (floors.length > 0) {
+                const lastFloor = floors[floors.length - 1];
+                lastFloor.classList.add('damaged');
+                
+                setTimeout(() => {
+                    lastFloor.remove();
+                    buildingHeight = Math.max(0, buildingHeight - 1);
+                    saveData();
+                    updateBuildingStats();
+                }, 500);
+                
+                showAchievement('💔 Streak Broken', 'Stay consistent!');
+            }
+        }
+
+        function renderBuilding() {
+            const container = document.getElementById('buildingContainer');
+            container.innerHTML = '';
+            
+            if (buildingHeight === 0) {
+                container.innerHTML = '<div class="empty-building">Complete tasks to build your tower!</div>';
+                return;
+            }
+            
+            for (let i = 0; i < buildingHeight; i++) {
+                const floor = document.createElement('div');
+                floor.className = 'building-floor';
+                container.appendChild(floor);
+            }
+        }
+
+        function updateBuildingStats() {
+            document.getElementById('streakNumber').textContent = streak;
+            document.getElementById('floorCount').textContent = buildingHeight;
+        }
+
+        // ============ SIDEBAR / ANALYTICS ============
+        function toggleSidebar() {
+            const sidebar = document.getElementById('analyticsSidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+            
+            if (sidebar.classList.contains('open')) {
+                updateAnalytics();
+            }
+        }
+
+        function closeSidebar() {
+            document.getElementById('analyticsSidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function handleOverlayClick() {
+            closeSidebar();
+            cancelTaskSelect();
+        }
+
+        function updateAnalytics() {
+            const today = getTodayData();
+            
+            let totalFocus = 0;
+            Object.values(dailyData).forEach(d => totalFocus += d.focus);
+            
+            const hours = Math.floor(totalFocus / 60);
+            const mins = Math.floor(totalFocus % 60);
+            
+            document.getElementById('analyticsFocusTime').textContent = `${hours}h ${mins}m`;
+            document.getElementById('analyticsTasksCompleted').textContent = today.tasks;
+            document.getElementById('analyticsStreak').textContent = streak;
+            document.getElementById('analyticsBuildingHeight').textContent = buildingHeight;
+
+            renderFocusChart();
+            renderTaskChart();
+            renderHeatmap();
+        }
+
+        function switchChartView(chartType, view, btn) {
+            const tabs = btn.parentElement.querySelectorAll('.chart-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            
+            if (chartType === 'focus') {
+                focusChartView = view;
+                document.getElementById('focusChartTitle').textContent = view === 'week' ? 'Last 7 Days' : 'Last 30 Days';
+                renderFocusChart();
+            } else {
+                taskChartView = view;
+                document.getElementById('taskChartTitle').textContent = view === 'week' ? 'Last 7 Days' : 'Last 30 Days';
+                renderTaskChart();
+            }
+        }
+
+        function getChartData(metric, days) {
+            const data = [], labels = [];
+            const today = new Date();
+            
+            for (let i = days - 1; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const key = getDateKey(date);
+                const value = dailyData[key] ? dailyData[key][metric] : 0;
+                data.push(Math.round(value));
+                
+                if (days === 7) {
+                    labels.push(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][date.getDay()]);
+                } else {
+                    labels.push(date.getDate().toString());
+                }
+            }
+            
+            return { data, labels };
+        }
+
+        function renderFocusChart() {
+            const chart = document.getElementById('focusChart');
+            const days = focusChartView === 'week' ? 7 : 30;
+            const { data, labels } = getChartData('focus', days);
+            const maxValue = Math.max(...data, 1);
+            
+            chart.innerHTML = data.map((value, index) => {
+                const height = value > 0 ? (value / maxValue) * 130 : 2;
+                const showLabel = days === 7 || index % 5 === 0 || index === days - 1;
+                return `
+                    <div class="bar-item">
+                        <div class="bar ${value === 0 ? 'empty' : ''}" style="height: ${height}px">
+                            <div class="bar-value">${value}m</div>
+                        </div>
+                        <div class="bar-label">${showLabel ? labels[index] : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTaskChart() {
+            const chart = document.getElementById('taskChart');
+            const days = taskChartView === 'week' ? 7 : 30;
+            const { data, labels } = getChartData('tasks', days);
+            const maxValue = Math.max(...data, 1);
+            
+            chart.innerHTML = data.map((value, index) => {
+                const height = value > 0 ? (value / maxValue) * 130 : 2;
+                const showLabel = days === 7 || index % 5 === 0 || index === days - 1;
+                return `
+                    <div class="bar-item">
+                        <div class="bar ${value === 0 ? 'empty' : ''}" style="height: ${height}px">
+                            <div class="bar-value">${value}</div>
+                        </div>
+                        <div class="bar-label">${showLabel ? labels[index] : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function changeHeatmapMonth(direction) {
+            heatmapDate.setMonth(heatmapDate.getMonth() + direction);
+            
+            const now = new Date();
+            if (heatmapDate.getFullYear() > now.getFullYear() || 
+                (heatmapDate.getFullYear() === now.getFullYear() && heatmapDate.getMonth() > now.getMonth())) {
+                heatmapDate.setMonth(now.getMonth());
+                heatmapDate.setFullYear(now.getFullYear());
+            }
+            
+            renderHeatmap();
+        }
+
+        function renderHeatmap() {
+            const heatmap = document.getElementById('activityHeatmap');
+            const monthTitle = document.getElementById('heatmapMonthTitle');
+            const nextBtn = document.getElementById('nextMonthBtn');
+            
+            const year = heatmapDate.getFullYear();
+            const month = heatmapDate.getMonth();
+            
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            monthTitle.textContent = `${monthNames[month]} ${year}`;
+            
+            const now = new Date();
+            nextBtn.disabled = year === now.getFullYear() && month === now.getMonth();
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const todayKey = getDateKey(new Date());
+            
+            let html = '';
+            
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = getDateKey(new Date(year, month, day));
+                const dayData = dailyData[dateKey];
+                const tasksCount = dayData ? dayData.tasks : 0;
+                
+                let activityClass = '';
+                if (tasksCount >= 8) activityClass = 'has-activity-4';
+                else if (tasksCount >= 5) activityClass = 'has-activity-3';
+                else if (tasksCount >= 3) activityClass = 'has-activity-2';
+                else if (tasksCount >= 1) activityClass = 'has-activity-1';
+                
+                const isToday = dateKey === todayKey ? 'today' : '';
+                const title = dayData ? `${dayData.tasks} tasks, ${Math.round(dayData.focus)}m focus` : 'No activity';
+                
+                html += `<div class="calendar-day ${activityClass} ${isToday}" title="${title}">${day}</div>`;
+            }
+            
+            heatmap.innerHTML = html;
+        }
+
+        function showAchievement(title, text) {
+            const popup = document.getElementById('achievementPopup');
+            popup.querySelector('.achievement-title').textContent = title;
+            popup.querySelector('.achievement-text').textContent = text;
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 3000);
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function handleLogin() {
+            alert('Google Login integration pending!');
+            closeLoginModal();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('studyTowerData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                tasks = data.tasks || [];
+                buildingHeight = data.buildingHeight || 0;
+                streak = data.streak || 0;
+                roundsCompleted = data.roundsCompleted || 0;
+                dailyData = data.dailyData || {};
+                
+                const lastVisit = data.lastVisit || new Date().toDateString();
+                const today = new Date().toDateString();
+                
+                if (lastVisit !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    
+                    const yesterdayKey = getDateKey(yesterday);
+                    const yesterdayData = dailyData[yesterdayKey];
+                    
+                    if (lastVisit === yesterday.toDateString() && yesterdayData && yesterdayData.tasks > 0) {
+                        streak++;
+                    } else if (lastVisit !== yesterday.toDateString()) {
+                        streak = 0;
+                        if (buildingHeight > 0) damageBuilding();
+                    }
+                    
+                    roundsCompleted = 0;
+                }
+                
+                document.getElementById('roundsCount').textContent = roundsCompleted;
+                renderBuilding();
+                renderTasks();
+                updateBuildingStats();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('studyTowerData', JSON.stringify({
+                tasks, buildingHeight, streak, roundsCompleted, dailyData,
+                lastVisit: new Date().toDateString()
+            }));
+        }
+
+        document.getElementById('taskInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+
+        updateDateDisplay();
+        loadData();
+        updateTimerDisplay();
+    </script>
+</body>
+</html>
