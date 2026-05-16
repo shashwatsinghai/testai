@@ -338,7 +338,6 @@ function connectGemini() {
             }
           }
         },
-        output_audio_transcription: {},
         system_instruction: { parts: [{ text: systemPrompt }] }
       }
     }));
@@ -388,21 +387,13 @@ function handleJson(msg) {
   if (msg.setupComplete !== undefined) { setReady(true); return; }
   if (msg.error) { setStatus('error', '❌ ' + (msg.error.message || 'Error')); return; }
 
-  // ✅ TRANSCRIPTION — ye hai actual text jo AI bol raha hai (thinking nahi)
-  if (msg.serverContent?.outputTranscription?.text) {
-    const transcript = msg.serverContent.outputTranscription.text;
-    if (currentMsgId && transcript.trim()) {
-      pendingText += transcript;
-      updateAiBubble(currentMsgId, pendingText);
-    }
-  }
-
-  // Audio parts handle karo
   const parts = msg.serverContent?.modelTurn?.parts;
   if (parts) {
     for (const p of parts) {
-      // modelTurn ka text = THINKING hai — IGNORE
-      // Sirf inlineData audio process karo
+      // Text collect karo (baad mein filter karenge)
+      if (p.text) pendingText += p.text;
+
+      // Audio → save + auto-play
       if (p.inlineData?.data) {
         const bin = atob(p.inlineData.data);
         const ab = new Uint8Array(bin.length);
@@ -423,10 +414,33 @@ function handleJson(msg) {
 
   if (msg.serverContent?.turnComplete) {
     if (currentMsgId) {
-      if (!pendingText.trim()) {
-        updateAiBubble(currentMsgId, 'Listen button dabao jawab sunne ke liye 🔊');
-      } else {
-        updateAiBubble(currentMsgId, pendingText.trim());
+      // Thinking kachra filter karo
+      let clean = pendingText.trim()
+        .replace(/\*\*[^\n*]+\*\*/g, '')
+        .replace(/\*/g, '')
+        .replace(/```json[\s\S]*?```/g, '')
+        .replace(/```[\s\S]*?```/g, '')
+        .replace(/\{[\s\S]*?"answer"[\s\S]*?\}/g, '')
+        .replace(/^.*(I've |I have |Now I|Okay,? |Let me|I'm going|I am going|As per my|I will now|I need to|I should|My understanding|My primary goal|My goal|I acknowledge|I extend my|I've formulated|I've tackled|I've processed|I'm now |I'm focusing|I'm leveraging|I'm aiming|I'm simplifying|This determines|The response is|I've crafted|I found the)[^\n]*$/gim, '')
+        .replace(/\{"updates"[\s\S]*?\}/g, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+      // Bubble update karo — text + Listen button hamesha dikhega
+      const hasAudio = msgAudioMap[currentMsgId] && msgAudioMap[currentMsgId].length > 0;
+      const row = document.getElementById(currentMsgId);
+      if (row) {
+        const displayText = clean.length > 5 ? formatText(clean) : 'Audio mein jawab diya hai 🔊';
+        row.querySelector('.bubble-wrap').innerHTML = `
+          <div class="bubble ai">${displayText}</div>
+          <div class="bubble-footer">
+            ${hasAudio ? `<button class="voice-btn" id="vbtn-${currentMsgId}" onclick="toggleAudio('${currentMsgId}')">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              Listen
+            </button>` : ''}
+            <span class="msg-time">${getTime()}</span>
+          </div>`;
+        scrollBottom();
       }
     }
     if (!isPlaying) setStatus('idle', 'Ready — apna doubt poochho!');
