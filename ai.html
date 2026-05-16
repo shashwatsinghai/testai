@@ -132,6 +132,8 @@ let apiKey = null;
 let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
 let recognition = null, isListening = false;
 let activeAudioMsgId = null; // kaunsa msg ka audio chal raha hai
+let lastQ = '';  // last question
+let lastA = '';  // last answer
 
 // ── ELEMENTS ──
 const chatArea   = document.getElementById('chatArea');
@@ -152,6 +154,43 @@ textInput.addEventListener('input', () => {
 function setStatus(state, msg) {
   sOrb.className = `s-orb ${state}`;
   sText.textContent = msg;
+}
+
+// ── USAGE LIMIT: 5 per hour, "bplove" to bypass ──
+const LIMIT = 5;
+const LIMIT_KEY = 'bp_usage';
+const BYPASS_CODE = 'bplove';
+
+function getUsage() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LIMIT_KEY) || '{}');
+    const now = Date.now();
+    // Reset if older than 1 hour
+    if (!data.start || now - data.start > 3600000) {
+      return { count: 0, start: now };
+    }
+    return data;
+  } catch(e) { return { count: 0, start: Date.now() }; }
+}
+
+function addUsage() {
+  const usage = getUsage();
+  usage.count++;
+  if (!usage.start) usage.start = Date.now();
+  localStorage.setItem(LIMIT_KEY, JSON.stringify(usage));
+}
+
+function checkLimit() {
+  const usage = getUsage();
+  if (usage.count >= LIMIT) {
+    const remaining = Math.ceil((3600000 - (Date.now() - usage.start)) / 60000);
+    return { allowed: false, remaining };
+  }
+  return { allowed: true };
+}
+
+function resetLimit() {
+  localStorage.setItem(LIMIT_KEY, JSON.stringify({ count: 0, start: Date.now() }));
 }
 
 function getTime() {
@@ -228,6 +267,27 @@ function showAnswer(id, text) {
 
 async function sendQuestion(q) {
   if (!q.trim()) return;
+
+  // Check bypass code
+  if (q.trim().toLowerCase() === BYPASS_CODE) {
+    resetLimit();
+    addUserBubble(q);
+    const id = addThinkingBubble();
+    showAnswer(id, '🔓 Limit reset ho gaya! Ab aur 5 questions pooch sakte ho. Chalo padhai karte hain! 🎓');
+    setStatus('idle', 'Ready — apna doubt poochho!');
+    return;
+  }
+
+  // Check usage limit
+  const limit = checkLimit();
+  if (!limit.allowed) {
+    addUserBubble(q);
+    const id = addThinkingBubble();
+    showAnswer(id, `⏳ Tumhare ${LIMIT} free questions is ghante ke liye khatam ho gaye! ${limit.remaining} minute baad dubara try karo.`);
+    setStatus('idle', 'Limit reached.');
+    return;
+  }
+
   stopAudio();
   addUserBubble(q);
   const msgId = addThinkingBubble();
@@ -237,13 +297,17 @@ async function sendQuestion(q) {
     const res = await fetch(`${WORKER_URL}/api/solve`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q })
+      body: JSON.stringify({ question: q, lastQ, lastA })
     });
 
     const data = await res.json();
     if (data.error) throw new Error(data.error);
 
     showAnswer(msgId, data.answer);
+    addUsage(); // Count this question
+    // Save for next question's context
+    lastQ = q;
+    lastA = data.answer;
     setStatus('idle', 'Ready — apna doubt poochho!');
   } catch(e) {
     showAnswer(msgId, 'Error: ' + e.message);
@@ -263,7 +327,10 @@ function getCtx() {
 
 function pcmToBuffer(ab) {
   const ctx = getCtx();
-  const i16 = new Int16Array(ab);
+  // Ensure even byte count for Int16Array
+  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
+  if (byteLen < 2) return null;
+  const i16 = new Int16Array(ab, 0, byteLen / 2);
   const f32 = new Float32Array(i16.length);
   for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
   const buf = ctx.createBuffer(1, f32.length, 24000);
@@ -271,11 +338,43 @@ function pcmToBuffer(ab) {
   return buf;
 }
 
+// Buffer small chunks together to avoid crackling
+let pendingPcm = new Int16Array(0);
+const MIN_SAMPLES = 4800; // 200ms minimum buffer at 24kHz
+
+function queueAudio(ab) {
+  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
+  if (byteLen < 2) return;
+  const newSamples = new Int16Array(ab, 0, byteLen / 2);
+  
+  // Merge with pending
+  const merged = new Int16Array(pendingPcm.length + newSamples.length);
+  merged.set(pendingPcm);
+  merged.set(newSamples, pendingPcm.length);
+  pendingPcm = merged;
+  
+  // Flush when we have enough
+  if (pendingPcm.length >= MIN_SAMPLES) {
+    flushAudio();
+  }
+}
+
+function flushAudio() {
+  if (pendingPcm.length === 0) return;
+  const ctx = getCtx();
+  const f32 = new Float32Array(pendingPcm.length);
+  for (let i = 0; i < pendingPcm.length; i++) f32[i] = pendingPcm[i] / 32768.0;
+  const buf = ctx.createBuffer(1, f32.length, 24000);
+  buf.copyToChannel(f32, 0);
+  audioQueue.push(buf);
+  pendingPcm = new Int16Array(0);
+  if (!isPlaying) playNext();
+}
+
 function playNext() {
   if (!audioQueue.length) {
     isPlaying = false; nextTime = 0;
     setStatus('idle', 'Ready — apna doubt poochho!');
-    // Reset playing button
     if (activeAudioMsgId) {
       const btn = document.getElementById('vbtn-' + activeAudioMsgId);
       if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
@@ -295,6 +394,7 @@ function playNext() {
 
 function stopAudio() {
   audioQueue = []; isPlaying = false; nextTime = 0;
+  pendingPcm = new Int16Array(0); // Reset buffer
   if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
   if (activeAudioMsgId) {
     const btn = document.getElementById('vbtn-' + activeAudioMsgId);
@@ -387,8 +487,7 @@ function speakAnswer(msgId) {
                 const bin = atob(p.inlineData.data);
                 const ab = new Uint8Array(bin.length);
                 for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
-                audioQueue.push(pcmToBuffer(ab.buffer));
-                if (!isPlaying) playNext();
+                queueAudio(ab.buffer);
               }
             }
           }
@@ -397,8 +496,7 @@ function speakAnswer(msgId) {
       } catch(e) {}
 
       // Raw PCM audio
-      audioQueue.push(pcmToBuffer(event.data));
-      if (!isPlaying) playNext();
+      queueAudio(event.data);
       return;
     }
 
@@ -429,8 +527,7 @@ function speakAnswer(msgId) {
               const bin = atob(p.inlineData.data);
               const ab = new Uint8Array(bin.length);
               for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
-              audioQueue.push(pcmToBuffer(ab.buffer));
-              if (!isPlaying) playNext();
+              queueAudio(ab.buffer);
             }
           }
         }
@@ -439,7 +536,8 @@ function speakAnswer(msgId) {
   };
 
   ws.onclose = () => {
-    // Audio naturally khatam hone do — playNext handle karega
+    // Flush any remaining buffered audio
+    flushAudio();
   };
 
   ws.onerror = () => {
