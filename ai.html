@@ -5,17 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Doubt Solver — BachelorPulse</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
   :root {
-    --bg:#0a0a14; --surface:#111120; --card:#16162a; --border:#252540;
-    --accent:#7c5cfc; --accent2:#fc5c7d; --green:#34d399;
-    --text:#e2e2f0; --muted:#5a5a7a; --user-bubble:#1e1e3a; --ai-bubble:#131328;
+    --bg:#0a0a14;--surface:#111120;--card:#16162a;--border:#252540;
+    --accent:#7c5cfc;--accent2:#fc5c7d;--green:#34d399;
+    --text:#e2e2f0;--muted:#5a5a7a;--user-bubble:#1e1e3a;--ai-bubble:#131328;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
   .topbar-left{display:flex;align-items:center;gap:10px}
   .logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;font-family:'Space Mono',monospace}
@@ -24,44 +21,35 @@
   .conn-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:0.68rem;font-weight:700;letter-spacing:0.5px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
   .conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background 0.3s}
   .conn-pill .dot.on{background:var(--green)}
-
   .chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
   .chat-area::-webkit-scrollbar{width:4px}
   .chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
-
   .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
   .empty-icon{font-size:2.5rem}
   .empty-title{font-size:1rem;font-weight:700}
   .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:240px}
-
   .msg-row{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease-out}
   .msg-row.user{flex-direction:row-reverse}
   @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
   .avatar{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
   .avatar.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}
   .avatar.user{background:var(--user-bubble);color:var(--muted);border:1px solid var(--border)}
-
   .bubble-wrap{display:flex;flex-direction:column;gap:4px;max-width:78%}
   .msg-row.user .bubble-wrap{align-items:flex-end}
-
   .bubble{padding:10px 14px;border-radius:12px;font-size:0.88rem;line-height:1.6;font-weight:500}
   .bubble.user{background:var(--user-bubble);border:1px solid var(--border);border-bottom-right-radius:4px}
   .bubble.ai{background:var(--ai-bubble);border:1px solid var(--border);border-bottom-left-radius:4px}
-
   .typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0}
   .typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite}
   .typing-dots span:nth-child(2){animation-delay:0.2s}
   .typing-dots span:nth-child(3){animation-delay:0.4s}
   @keyframes dot{0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)}}
-
   .bubble-footer{display:flex;align-items:center;gap:6px;margin-top:2px}
   .voice-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,252,0.1);color:var(--accent);font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif}
   .voice-btn:hover{background:rgba(124,92,252,0.2)}
   .voice-btn.loading{opacity:0.6;cursor:wait}
   .voice-btn.playing{background:rgba(252,92,125,0.15);color:var(--accent2);border-color:rgba(252,92,125,0.3)}
   .msg-time{font-size:0.65rem;color:var(--muted)}
-
   .status-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:0.75rem;color:var(--muted);font-weight:600;flex-shrink:0;min-height:36px}
   .s-orb{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
   .s-orb.connecting{background:#fbbf24;animation:pulse 1s infinite}
@@ -71,26 +59,31 @@
   .s-orb.idle{background:var(--green)}
   .s-orb.error{background:#f87171}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-
   .input-area{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
   .mic-btn{width:44px;height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,box-shadow 0.15s}
   .mic-btn:disabled{opacity:0.35;cursor:not-allowed}
   .mic-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 4px 16px rgba(124,92,252,0.35)}
   .mic-btn.listening{animation:mic-pulse 1s infinite;background:linear-gradient(135deg,var(--accent2),#ff6b9d)}
   @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)}}
-
   .text-wrap{flex:1;position:relative}
   .text-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 42px 11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;transition:border-color 0.2s;resize:none;line-height:1.5;max-height:100px;overflow-y:auto}
   .text-input::placeholder{color:var(--muted)}
   .text-input:focus{border-color:var(--accent)}
   .send-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s}
   .send-btn:disabled{opacity:0.35;cursor:not-allowed}
-  
-  /* KaTeX dark theme */
-  .katex { color: var(--text) !important; font-size: 1.1em !important; }
-  .katex .mfrac .frac-line { border-color: var(--text) !important; }
-  .katex .mord, .katex .mop, .katex .mbin, .katex .mrel { color: var(--text) !important; }
-
+  /* Fraction CSS */
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1}
+  .frac-num{border-bottom:1.5px solid var(--text);padding:1px 6px;font-size:0.85em;font-family:'Space Mono',monospace}
+  .frac-den{padding:1px 6px;font-size:0.85em;font-family:'Space Mono',monospace}
+  .formula-box{background:rgba(124,92,252,0.06);border-left:3px solid var(--accent);padding:8px 12px;margin:6px 0;font-family:'Space Mono',monospace;font-size:0.85rem;border-radius:0 8px 8px 0;overflow-x:auto}
+  /* Popup */
+  .popup-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+  .popup-overlay.show{display:flex}
+  .popup-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center}
+  .popup-box input{width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;text-align:center;letter-spacing:2px;margin-bottom:12px}
+  .popup-box .btn-primary{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;margin-bottom:10px}
+  .popup-box .btn-secondary{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer}
+  .popup-error{font-size:0.78rem;color:#f87171;display:none;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -103,10 +96,7 @@
       <div class="topbar-sub">Class 6–10 · All Subjects</div>
     </div>
   </div>
-  <div class="conn-pill">
-    <div class="dot" id="connDot"></div>
-    <span id="connText">Ready</span>
-  </div>
+  <div class="conn-pill"><div class="dot" id="connDot"></div><span id="connText">Ready</span></div>
 </div>
 
 <div class="chat-area" id="chatArea">
@@ -130,391 +120,295 @@
   </div>
 </div>
 
+<!-- Limit Popup -->
+<div class="popup-overlay" id="limitPopup">
+  <div class="popup-box">
+    <div style="font-size:2.5rem;margin-bottom:12px;">⏳</div>
+    <div style="font-size:1rem;font-weight:700;margin-bottom:6px;">Limit Reached!</div>
+    <div id="limitMsg" style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;"></div>
+    <input type="text" id="codeInput" placeholder="Code enter karo..."/>
+    <div class="popup-error" id="codeError">❌ Galat code!</div>
+    <button class="btn-primary" id="codeSubmitBtn">Submit Code</button>
+    <button class="btn-secondary" id="limitCloseBtn">Baad mein aaunga</button>
+  </div>
+</div>
+
 <script>
-// ── CONFIG ──
-const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
-const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+// ═══════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════
+var WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
+var GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+var LIMIT = 5;
+var LIMIT_KEY = 'bp_usage';
+var BYPASS_CODE = 'bplove';
 
-// ── STATE ──
-let apiKey = null;
-let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
-let recognition = null, isListening = false;
-let activeAudioMsgId = null; // kaunsa msg ka audio chal raha hai
-let lastQ = '';  // last question
-let lastA = '';  // last answer
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+var ws = null, apiKey = null;
+var audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
+var recognition = null, isListening = false;
+var activeAudioMsgId = null;
+var lastQ = '', lastA = '';
+var pendingPcm = [];
+var MIN_SAMPLES = 4800;
 
-// ── ELEMENTS ──
-const chatArea   = document.getElementById('chatArea');
-const emptyState = document.getElementById('emptyState');
-const sOrb       = document.getElementById('sOrb');
-const sText      = document.getElementById('sText');
-const connDot    = document.getElementById('connDot');
-const connText   = document.getElementById('connText');
-const micBtn     = document.getElementById('micBtn');
-const textInput  = document.getElementById('textInput');
-const sendBtn    = document.getElementById('sendBtn');
+// ═══════════════════════════════════════
+// ELEMENTS
+// ═══════════════════════════════════════
+var chatArea = document.getElementById('chatArea');
+var emptyState = document.getElementById('emptyState');
+var sOrb = document.getElementById('sOrb');
+var sText = document.getElementById('sText');
+var connDot = document.getElementById('connDot');
+var connText = document.getElementById('connText');
+var micBtn = document.getElementById('micBtn');
+var textInput = document.getElementById('textInput');
+var sendBtn = document.getElementById('sendBtn');
 
-textInput.addEventListener('input', () => {
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function setStatus(state, msg) { sOrb.className = 's-orb ' + state; sText.textContent = msg; }
+function getTime() { return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}); }
+function escHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function scrollBot() { setTimeout(function(){ chatArea.scrollTop = chatArea.scrollHeight; }, 50); }
+
+textInput.addEventListener('input', function() {
   textInput.style.height = 'auto';
   textInput.style.height = Math.min(textInput.scrollHeight, 100) + 'px';
 });
 
-function setStatus(state, msg) {
-  sOrb.className = `s-orb ${state}`;
-  sText.textContent = msg;
-}
-
-// ── USAGE LIMIT: 5 per hour, "bplove" to bypass ──
-const LIMIT = 5;
-const LIMIT_KEY = 'bp_usage';
-const BYPASS_CODE = 'bplove';
-
+// ═══════════════════════════════════════
+// USAGE LIMIT
+// ═══════════════════════════════════════
 function getUsage() {
   try {
-    const data = JSON.parse(localStorage.getItem(LIMIT_KEY) || '{}');
-    const now = Date.now();
-    // Reset if older than 1 hour
-    if (!data.start || now - data.start > 3600000) {
-      return { count: 0, start: now };
-    }
+    var data = JSON.parse(localStorage.getItem(LIMIT_KEY) || '{}');
+    if (!data.start || Date.now() - data.start > 3600000) return { count: 0, start: Date.now() };
     return data;
   } catch(e) { return { count: 0, start: Date.now() }; }
 }
-
 function addUsage() {
-  const usage = getUsage();
-  usage.count++;
-  if (!usage.start) usage.start = Date.now();
-  localStorage.setItem(LIMIT_KEY, JSON.stringify(usage));
+  var u = getUsage(); u.count++;
+  if (!u.start) u.start = Date.now();
+  localStorage.setItem(LIMIT_KEY, JSON.stringify(u));
 }
-
 function checkLimit() {
-  const usage = getUsage();
-  if (usage.count >= LIMIT) {
-    const remaining = Math.ceil((3600000 - (Date.now() - usage.start)) / 60000);
-    return { allowed: false, remaining };
-  }
+  var u = getUsage();
+  if (u.count >= LIMIT) return { allowed: false, remaining: Math.ceil((3600000-(Date.now()-u.start))/60000) };
   return { allowed: true };
 }
-
 function resetLimit() {
-  localStorage.setItem(LIMIT_KEY, JSON.stringify({ count: 0, start: Date.now() }));
+  localStorage.setItem(LIMIT_KEY, JSON.stringify({ count:0, start:Date.now() }));
 }
 
-function getTime() {
-  return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true });
+// ═══════════════════════════════════════
+// LIMIT POPUP
+// ═══════════════════════════════════════
+function showLimitPopup(remaining) {
+  document.getElementById('limitMsg').textContent = 'Tumhare ' + LIMIT + ' free questions is ghante ke liye khatam ho gaye! ' + remaining + ' minute baad dubara try karo ya code daalo.';
+  document.getElementById('codeError').style.display = 'none';
+  document.getElementById('codeInput').value = '';
+  document.getElementById('limitPopup').classList.add('show');
+  setTimeout(function(){ document.getElementById('codeInput').focus(); }, 100);
 }
-function escapeHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function scrollBot() { setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50); }
 
-// ── FETCH API KEY ON LOAD ──
-async function init() {
-  try {
-    const res = await fetch(`${WORKER_URL}/api/token`);
-    const data = await res.json();
-    if (data.token) {
-      apiKey = data.token;
-      connDot.className = 'dot on';
-      connText.textContent = 'Ready';
-      setStatus('idle', 'Ready — apna doubt poochho!');
-    }
-  } catch(e) {
-    setStatus('error', 'Server se connect nahi hua.');
+document.getElementById('codeSubmitBtn').addEventListener('click', function() {
+  var code = document.getElementById('codeInput').value.trim().toLowerCase();
+  if (code === BYPASS_CODE) {
+    resetLimit();
+    document.getElementById('limitPopup').classList.remove('show');
+    setStatus('idle', 'Ready — apna doubt poochho!');
+  } else {
+    document.getElementById('codeError').style.display = 'block';
+    document.getElementById('codeInput').value = '';
+    document.getElementById('codeInput').focus();
   }
+});
+
+document.getElementById('codeInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') document.getElementById('codeSubmitBtn').click();
+});
+
+document.getElementById('limitCloseBtn').addEventListener('click', function() {
+  document.getElementById('limitPopup').classList.remove('show');
+});
+
+// ═══════════════════════════════════════
+// INIT — fetch API key
+// ═══════════════════════════════════════
+function init() {
+  fetch(WORKER_URL + '/api/token')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.token) {
+        apiKey = d.token;
+        connDot.className = 'dot on';
+        connText.textContent = 'Ready';
+      }
+    })
+    .catch(function(){ setStatus('error', 'Server se connect nahi hua.'); });
 }
 
-// ══════════════════════════════════════
-// STEP 1: Text Answer via REST API
-// ══════════════════════════════════════
+// ═══════════════════════════════════════
+// FORMAT ANSWER TEXT
+// ═══════════════════════════════════════
+function formatAnswer(text) {
+  var html = escHtml(text);
 
+  // Fractions: (stuff)///(stuff)
+  html = html.replace(/([^\s\/][^\/]*?)\/\/\/([^\s\/][^\/\n]*)/g, function(m, num, den) {
+    return '<span class="frac"><span class="frac-num">' + num.trim() + '</span><span class="frac-den">' + den.trim() + '</span></span>';
+  });
+
+  // Tables
+  var lines = html.split('\n');
+  var inTable = false;
+  var result = [];
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (line.indexOf('|') !== -1 && line.split('|').length >= 3) {
+      var cells = line.split('|').map(function(c){ return c.trim(); }).filter(function(c){ return c; });
+      if (cells.every(function(c){ return /^[-:]+$/.test(c); })) continue;
+      if (!inTable) {
+        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
+        result.push('<tr>' + cells.map(function(c){ return '<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);font-weight:700;">' + c + '</th>'; }).join('') + '</tr>');
+        inTable = true;
+      } else {
+        result.push('<tr>' + cells.map(function(c){ return '<td style="padding:6px 10px;border:1px solid var(--border);">' + c + '</td>'; }).join('') + '</tr>');
+      }
+    } else {
+      if (inTable) { result.push('</table>'); inTable = false; }
+      result.push(line);
+    }
+  }
+  if (inTable) result.push('</table>');
+  html = result.join('\n');
+
+  // Numbered lists
+  html = html.replace(/^(\d+)\.\s+(.+)$/gm, '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
+  // Dash lists
+  html = html.replace(/^-\s+(.+)$/gm, '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
+  // Trick
+  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho)(:?\s*)/gi, '<span style="color:var(--accent2);font-weight:700;">💡 $1$2</span>');
+  // Exam tip
+  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein)(:?\s*)/gi, '<span style="color:var(--green);font-weight:700;">📝 $1$2</span>');
+  // Formula box
+  html = html.replace(/^(Formula:.+)$/gm, '<div class="formula-box">$1</div>');
+  // Newlines
+  html = html.replace(/\n/g, '<br>');
+  html = html.replace(/(<br>){3,}/g, '<br><br>');
+  return html;
+}
+
+// ═══════════════════════════════════════
+// CHAT UI
+// ═══════════════════════════════════════
 function addUserBubble(text) {
   emptyState.style.display = 'none';
-  const row = document.createElement('div');
+  var row = document.createElement('div');
   row.className = 'msg-row user';
-  row.innerHTML = `
-    <div class="avatar user">U</div>
-    <div class="bubble-wrap">
-      <div class="bubble user">${escapeHtml(text)}</div>
-      <div class="msg-time">${getTime()}</div>
-    </div>`;
+  row.innerHTML = '<div class="avatar user">U</div><div class="bubble-wrap"><div class="bubble user">' + escHtml(text) + '</div><div class="msg-time">' + getTime() + '</div></div>';
   chatArea.appendChild(row);
   scrollBot();
 }
 
 function addThinkingBubble() {
-  const id = 'msg-' + Date.now();
-  const row = document.createElement('div');
-  row.className = 'msg-row';
-  row.id = id;
-  row.innerHTML = `
-    <div class="avatar ai">AI</div>
-    <div class="bubble-wrap">
-      <div class="bubble ai">
-        <div class="typing-dots"><span></span><span></span><span></span></div>
-      </div>
-    </div>`;
+  emptyState.style.display = 'none';
+  var id = 'msg-' + Date.now();
+  var row = document.createElement('div');
+  row.className = 'msg-row'; row.id = id;
+  row.innerHTML = '<div class="avatar ai">AI</div><div class="bubble-wrap"><div class="bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>';
   chatArea.appendChild(row);
   scrollBot();
   return id;
 }
 
-function renderKatex(latex, displayMode) {
-  try {
-    return katex.renderToString(latex, { displayMode, throwOnError: false, trust: true });
-  } catch(e) {
-    return latex;
-  }
-}
-
-function formatAnswer(text) {
-  let html = escapeHtml(text);
-  
-  // ── BLOCK MATH: $$...$$ → centered KaTeX ──
-  html = html.replace(/\$\$([^$]+?)\$\$/g, (match, latex) => {
-    return `<div style="text-align:center;margin:12px 0;overflow-x:auto;">${renderKatex(latex.trim(), true)}</div>`;
-  });
-  
-  // ── INLINE MATH: $...$ → inline KaTeX ──
-  html = html.replace(/\$([^$]+?)\$/g, (match, latex) => {
-    return renderKatex(latex.trim(), false);
-  });
-  
-  // ── TABLES: lines with | separators ──
-  const lines = html.split('\n');
-  let inTable = false;
-  let result = [];
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    
-    if (line.includes('|') && line.split('|').length >= 3) {
-      const cells = line.split('|').map(c => c.trim()).filter(c => c);
-      if (cells.every(c => /^[-:]+$/.test(c))) continue;
-      
-      if (!inTable) {
-        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
-        result.push('<tr>' + cells.map(c => 
-          `<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);text-align:left;font-weight:700;">${c}</th>`
-        ).join('') + '</tr>');
-        inTable = true;
-      } else {
-        result.push('<tr>' + cells.map(c => 
-          `<td style="padding:6px 10px;border:1px solid var(--border);">${c}</td>`
-        ).join('') + '</tr>');
-      }
-    } else {
-      if (inTable) { result.push('</table>'); inTable = false; }
-      result.push(line);
-    }
-  }
-  if (inTable) result.push('</table>');
-  
-  html = result.join('\n');
-  
-  // ── NUMBERED LISTS: 1. 2. 3. ──
-  html = html.replace(/^(\d+)\.\s+(.+)$/gm, 
-    '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
-  
-  // ── DASH LISTS: - item ──
-  html = html.replace(/^-\s+(.+)$/gm, 
-    '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
-  
-  // ── TRICK HIGHLIGHT ──
-  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho)(:?\s*)/gi, 
-    '<span style="color:var(--accent2);font-weight:700;">💡 $1$2</span>');
-  
-  // ── EXAM TIP HIGHLIGHT ──
-  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein)(:?\s*)/gi, 
-    '<span style="color:var(--green);font-weight:700;">📝 $1$2</span>');
-  
-  // ── NEWLINES ──
-  html = html.replace(/\n/g, '<br>');
-  html = html.replace(/(<br>){3,}/g, '<br><br>');
-  
-  return html;
-}
-  
-  // Tables: lines with | separators
-  const lines = html.split('\n');
-  let inTable = false;
-  let result = [];
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    
-    if (line.includes('|') && line.split('|').length >= 3) {
-      const cells = line.split('|').map(c => c.trim()).filter(c => c);
-      // Skip separator rows like ---|---
-      if (cells.every(c => /^[-:]+$/.test(c))) continue;
-      
-      if (!inTable) {
-        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
-        // First table row = header
-        result.push('<tr>' + cells.map(c => 
-          `<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);text-align:left;font-weight:700;">${c}</th>`
-        ).join('') + '</tr>');
-        inTable = true;
-      } else {
-        result.push('<tr>' + cells.map(c => 
-          `<td style="padding:6px 10px;border:1px solid var(--border);">${c}</td>`
-        ).join('') + '</tr>');
-      }
-    } else {
-      if (inTable) { result.push('</table>'); inTable = false; }
-      result.push(line);
-    }
-  }
-  if (inTable) result.push('</table>');
-  
-  html = result.join('\n');
-  
-  // Numbered lists: 1. 2. 3.
-  html = html.replace(/^(\d+)\.\s+(.+)$/gm, 
-    '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
-  
-  // Dash lists: - item
-  html = html.replace(/^-\s+(.+)$/gm, 
-    '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
-  
-  // Formula lines: Formula: ... or anything with = sign on its own line
-  html = html.replace(/^(Formula:.+)$/gm, 
-    '<div style="background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.15);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:\'Space Mono\',monospace;font-size:0.85rem;">$1</div>');
-  
-  // Standalone equations (line with = and math chars)
-  html = html.replace(/^([A-Za-z\s]+=\s*[^<].{3,})$/gm, (match) => {
-    if (match.includes('<div')) return match; // skip already formatted
-    return `<div style="background:rgba(124,92,252,0.06);border-left:3px solid var(--accent);padding:6px 12px;margin:4px 0;font-family:'Space Mono',monospace;font-size:0.85rem;">${match}</div>`;
-  });
-  
-  // Trick/Mnemonic highlight
-  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho)(:?\s*)/gi, 
-    '<span style="color:var(--accent2);font-weight:700;">💡 $1$2</span>');
-  
-  // Exam tip highlight
-  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein)(:?\s*)/gi, 
-    '<span style="color:var(--green);font-weight:700;">📝 $1$2</span>');
-  
-  // Newlines to br
-  html = html.replace(/\n/g, '<br>');
-  
-  // Double br cleanup
-  html = html.replace(/(<br>){3,}/g, '<br><br>');
-  
-  return html;
-}
-
 function showAnswer(id, text) {
-  const row = document.getElementById(id);
+  var row = document.getElementById(id);
   if (!row) return;
   row.dataset.answerText = text;
-  row.querySelector('.bubble-wrap').innerHTML = `
-    <div class="bubble ai">${formatAnswer(text)}</div>
-    <div class="bubble-footer">
-      <button class="voice-btn" id="vbtn-${id}" onclick="speakAnswer('${id}')">
-        🔊 Listen
-      </button>
-      <span class="msg-time">${getTime()}</span>
-    </div>`;
+  row.querySelector('.bubble-wrap').innerHTML = '<div class="bubble ai">' + formatAnswer(text) + '</div><div class="bubble-footer"><button class="voice-btn" id="vbtn-' + id + '" onclick="speakAnswer(\'' + id + '\')">🔊 Listen</button><span class="msg-time">' + getTime() + '</span></div>';
   scrollBot();
 }
 
-async function sendQuestion(q) {
-  if (!q.trim()) return;
+// ═══════════════════════════════════════
+// SEND QUESTION (Text via REST API)
+// ═══════════════════════════════════════
+function sendQuestion(q) {
+  if (!q || !q.trim()) return;
 
-  // Check bypass code
+  // Bypass code check
   if (q.trim().toLowerCase() === BYPASS_CODE) {
     resetLimit();
     addUserBubble('🔓');
-    const id = addThinkingBubble();
-    showAnswer(id, '🔓 Limit reset ho gaya! Chalo padhai karte hain! 🎓');
+    var bid = addThinkingBubble();
+    showAnswer(bid, '🔓 Limit reset! Chalo padhai karte hain! 🎓');
     setStatus('idle', 'Ready — apna doubt poochho!');
     return;
   }
 
-  // Check usage limit
-  const limit = checkLimit();
-  if (!limit.allowed) {
-    showLimitPopup(limit.remaining);
+  // Limit check
+  var lim = checkLimit();
+  if (!lim.allowed) {
+    showLimitPopup(lim.remaining);
     return;
   }
 
   stopAudio();
   addUserBubble(q);
-  const msgId = addThinkingBubble();
+  var msgId = addThinkingBubble();
   setStatus('thinking', 'AI soch raha hai...');
 
-  try {
-    const res = await fetch(`${WORKER_URL}/api/solve`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q, lastQ, lastA })
-    });
-
-    const data = await res.json();
+  fetch(WORKER_URL + '/api/solve', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: q, lastQ: lastQ, lastA: lastA })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data) {
     if (data.error) throw new Error(data.error);
-
     showAnswer(msgId, data.answer);
-    addUsage(); // Count this question
-    // Save for next question's context
+    addUsage();
     lastQ = q;
     lastA = data.answer;
     setStatus('idle', 'Ready — apna doubt poochho!');
-  } catch(e) {
+  })
+  .catch(function(e) {
     showAnswer(msgId, 'Error: ' + e.message);
     setStatus('error', 'Kuch gadbad ho gayi.');
-  }
+  });
 }
 
-// ══════════════════════════════════════
-// STEP 2: Voice via Native Audio WebSocket
-// ══════════════════════════════════════
-
+// ═══════════════════════════════════════
+// AUDIO PLAYBACK
+// ═══════════════════════════════════════
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 
-function pcmToBuffer(ab) {
-  const ctx = getCtx();
-  // Ensure even byte count for Int16Array
-  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
-  if (byteLen < 2) return null;
-  const i16 = new Int16Array(ab, 0, byteLen / 2);
-  const f32 = new Float32Array(i16.length);
-  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
-  const buf = ctx.createBuffer(1, f32.length, 24000);
-  buf.copyToChannel(f32, 0);
-  return buf;
-}
-
-// Buffer small chunks together to avoid crackling
-let pendingPcm = new Int16Array(0);
-const MIN_SAMPLES = 4800; // 200ms minimum buffer at 24kHz
-
 function queueAudio(ab) {
-  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
+  var byteLen = ab.byteLength - (ab.byteLength % 2);
   if (byteLen < 2) return;
-  const newSamples = new Int16Array(ab, 0, byteLen / 2);
-  
+  var newSamples = new Int16Array(ab, 0, byteLen / 2);
   // Merge with pending
-  const merged = new Int16Array(pendingPcm.length + newSamples.length);
+  var merged = new Int16Array(pendingPcm.length + newSamples.length);
   merged.set(pendingPcm);
   merged.set(newSamples, pendingPcm.length);
   pendingPcm = merged;
-  
-  // Flush when we have enough
-  if (pendingPcm.length >= MIN_SAMPLES) {
-    flushAudio();
-  }
+  if (pendingPcm.length >= MIN_SAMPLES) flushAudio();
 }
 
 function flushAudio() {
   if (pendingPcm.length === 0) return;
-  const ctx = getCtx();
-  const f32 = new Float32Array(pendingPcm.length);
-  for (let i = 0; i < pendingPcm.length; i++) f32[i] = pendingPcm[i] / 32768.0;
-  const buf = ctx.createBuffer(1, f32.length, 24000);
+  var ctx = getCtx();
+  var f32 = new Float32Array(pendingPcm.length);
+  for (var i = 0; i < pendingPcm.length; i++) f32[i] = pendingPcm[i] / 32768.0;
+  var buf = ctx.createBuffer(1, f32.length, 24000);
   buf.copyToChannel(f32, 0);
   audioQueue.push(buf);
   pendingPcm = new Int16Array(0);
@@ -526,210 +420,164 @@ function playNext() {
     isPlaying = false; nextTime = 0;
     setStatus('idle', 'Ready — apna doubt poochho!');
     if (activeAudioMsgId) {
-      const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+      var btn = document.getElementById('vbtn-' + activeAudioMsgId);
       if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
       activeAudioMsgId = null;
     }
     return;
   }
   isPlaying = true;
-  const ctx = getCtx();
-  const buf = audioQueue.shift();
-  const src = ctx.createBufferSource();
+  var ctx = getCtx();
+  var buf = audioQueue.shift();
+  var src = ctx.createBufferSource();
   src.buffer = buf; src.connect(ctx.destination); curSource = src;
-  const start = Math.max(ctx.currentTime, nextTime);
+  var start = Math.max(ctx.currentTime, nextTime);
   src.start(start); nextTime = start + buf.duration;
   src.onended = playNext;
 }
 
 function stopAudio() {
   audioQueue = []; isPlaying = false; nextTime = 0;
-  pendingPcm = new Int16Array(0); // Reset buffer
+  pendingPcm = new Int16Array(0);
   if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
   if (activeAudioMsgId) {
-    const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+    var btn = document.getElementById('vbtn-' + activeAudioMsgId);
     if (btn) { btn.classList.remove('playing'); btn.classList.remove('loading'); btn.textContent = '🔊 Listen'; }
     activeAudioMsgId = null;
   }
 }
 
-// ── SPEAK ANSWER: Open WebSocket → Send text → Play audio → Close ──
+// ═══════════════════════════════════════
+// SPEAK ANSWER (Voice via Native Audio WS)
+// ═══════════════════════════════════════
 function speakAnswer(msgId) {
-  const btn = document.getElementById('vbtn-' + msgId);
-  
-  // Agar yahi chal raha hai → STOP
+  var btn = document.getElementById('vbtn-' + msgId);
+
+  // Toggle: already playing → stop
   if (activeAudioMsgId === msgId && isPlaying) {
     stopAudio();
     setStatus('idle', 'Ready — apna doubt poochho!');
     return;
   }
 
-  // Pehle se kuch chal raha hai → band karo
   stopAudio();
-
-  const row = document.getElementById(msgId);
-  if (!row) return;
-  const answerText = row.dataset.answerText;
-  if (!answerText) return;
-
-  if (!apiKey) { setStatus('error', 'API key nahi mili.'); return; }
+  var row = document.getElementById(msgId);
+  if (!row || !row.dataset.answerText || !apiKey) return;
+  var answerText = row.dataset.answerText;
 
   getCtx();
   activeAudioMsgId = msgId;
   if (btn) { btn.classList.add('loading'); btn.textContent = '⏳ Loading...'; }
   setStatus('speaking', 'Voice tayyar ho rahi hai...');
 
-  // Open fresh WebSocket to Gemini Native Audio
-  const ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
-  ws.binaryType = 'arraybuffer';
+  var ttsWs = new WebSocket(GEMINI_WS + '?key=' + apiKey);
+  ttsWs.binaryType = 'arraybuffer';
+  var setupDone = false;
 
-  ws.onopen = () => {
-    // Setup
-    ws.send(JSON.stringify({
+  ttsWs.onopen = function() {
+    ttsWs.send(JSON.stringify({
       setup: {
         model: 'models/gemini-2.5-flash-native-audio-latest',
         generation_config: {
           response_modalities: ['AUDIO'],
-          speech_config: {
-            voice_config: {
-              prebuilt_voice_config: { voice_name: 'Puck' }
-            }
-          }
+          speech_config: { voice_config: { prebuilt_voice_config: { voice_name: 'Puck' } } }
         },
-        system_instruction: {
-          parts: [{ text: 'Tujhe jo text diya jaye wahi padh ke sunana hai. Apni taraf se kuch add mat karna. Jaise diya waise padh. Friendly aur clear awaaz mein padh.' }]
-        }
+        system_instruction: { parts: [{ text: 'Jo text diya jaye wahi padh ke sunao. Apni taraf se kuch add mat karna. Friendly clear awaaz mein padho.' }] }
       }
     }));
   };
 
-  let setupDone = false;
-
-  ws.onmessage = (event) => {
+  ttsWs.onmessage = function(event) {
+    // Binary
     if (event.data instanceof ArrayBuffer) {
-      // Try JSON
       try {
-        const txt = new TextDecoder().decode(event.data).trim();
-        if (txt.startsWith('{')) {
-          const msg = JSON.parse(txt);
-          if (msg.setupComplete !== undefined) {
-            setupDone = true;
-            // Ab text bhejo padhne ke liye
-            ws.send(JSON.stringify({
-              client_content: {
-                turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
-                turn_complete: true
-              }
-            }));
-            if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
-            setStatus('speaking', 'AI bol raha hai... 🔊');
-            return;
-          }
-          if (msg.serverContent?.turnComplete) {
-            ws.close();
-            return;
-          }
-          // Audio in JSON
-          const parts = msg.serverContent?.modelTurn?.parts;
-          if (parts) {
-            for (const p of parts) {
-              if (p.inlineData?.data) {
-                const bin = atob(p.inlineData.data);
-                const ab = new Uint8Array(bin.length);
-                for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
-                queueAudio(ab.buffer);
-              }
-            }
-          }
+        var txt = new TextDecoder().decode(event.data).trim();
+        if (txt.charAt(0) === '{') {
+          handleTtsJson(JSON.parse(txt), ttsWs, answerText, btn);
           return;
         }
       } catch(e) {}
-
-      // Raw PCM audio
       queueAudio(event.data);
       return;
     }
-
-    // String JSON
+    // String
     if (typeof event.data === 'string') {
-      try {
-        const msg = JSON.parse(event.data);
-        if (msg.setupComplete !== undefined) {
-          setupDone = true;
-          ws.send(JSON.stringify({
-            client_content: {
-              turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
-              turn_complete: true
-            }
-          }));
-          if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
-          setStatus('speaking', 'AI bol raha hai... 🔊');
-          return;
-        }
-        if (msg.serverContent?.turnComplete) {
-          ws.close();
-          return;
-        }
-        const parts = msg.serverContent?.modelTurn?.parts;
-        if (parts) {
-          for (const p of parts) {
-            if (p.inlineData?.data) {
-              const bin = atob(p.inlineData.data);
-              const ab = new Uint8Array(bin.length);
-              for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
-              queueAudio(ab.buffer);
-            }
-          }
-        }
-      } catch(e) {}
+      try { handleTtsJson(JSON.parse(event.data), ttsWs, answerText, btn); } catch(e) {}
     }
   };
 
-  ws.onclose = () => {
-    // Flush any remaining buffered audio
-    flushAudio();
-  };
-
-  ws.onerror = () => {
+  ttsWs.onclose = function() { flushAudio(); };
+  ttsWs.onerror = function() {
     if (btn) { btn.classList.remove('loading'); btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
     setStatus('error', 'Voice error. Dubara try karo.');
     activeAudioMsgId = null;
   };
 }
 
-// ══════════════════════════════════════
-// SPEECH RECOGNITION (Mic → Text)
-// ══════════════════════════════════════
+function handleTtsJson(msg, ttsWs, answerText, btn) {
+  if (msg.setupComplete !== undefined) {
+    ttsWs.send(JSON.stringify({
+      client_content: {
+        turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
+        turn_complete: true
+      }
+    }));
+    if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
+    setStatus('speaking', 'AI bol raha hai... 🔊');
+    return;
+  }
+  if (msg.serverContent && msg.serverContent.turnComplete) {
+    ttsWs.close();
+    return;
+  }
+  var parts = msg.serverContent && msg.serverContent.modelTurn && msg.serverContent.modelTurn.parts;
+  if (parts) {
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].inlineData && parts[i].inlineData.data) {
+        var bin = atob(parts[i].inlineData.data);
+        var ab = new Uint8Array(bin.length);
+        for (var j = 0; j < bin.length; j++) ab[j] = bin.charCodeAt(j);
+        queueAudio(ab.buffer);
+      }
+    }
+  }
+}
 
+// ═══════════════════════════════════════
+// SPEECH RECOGNITION
+// ═══════════════════════════════════════
 function setupSTT() {
   if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    micBtn.style.opacity = '0.3'; return;
+    micBtn.style.opacity = '0.3';
+    return;
   }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   recognition = new SR();
   recognition.lang = 'hi-IN';
   recognition.continuous = false;
   recognition.interimResults = false;
-  recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
-  recognition.onerror = () => resetMic();
-  recognition.onend = () => resetMic();
+  recognition.onresult = function(e) { sendQuestion(e.results[0][0].transcript); };
+  recognition.onerror = function() { resetMic(); };
+  recognition.onend = function() { resetMic(); };
 }
 
 function resetMic() {
   isListening = false;
   micBtn.classList.remove('listening');
   micBtn.textContent = '🎤';
-  setStatus('idle', 'Ready — apna doubt poochho!');
 }
 
-micBtn.addEventListener('click', () => {
+// ═══════════════════════════════════════
+// EVENTS
+// ═══════════════════════════════════════
+micBtn.addEventListener('click', function() {
   if (!recognition) return;
   getCtx();
   if (!isListening) {
     isListening = true;
     micBtn.classList.add('listening');
     micBtn.textContent = '⏹';
-    setStatus('listening', 'Sun raha hoon... bolo apna doubt!');
+    setStatus('listening', 'Sun raha hoon... bolo!');
     stopAudio();
     try { recognition.start(); } catch(e) { resetMic(); }
   } else {
@@ -738,75 +586,24 @@ micBtn.addEventListener('click', () => {
   }
 });
 
-sendBtn.addEventListener('click', () => {
-  const q = textInput.value.trim();
+sendBtn.addEventListener('click', function() {
+  var q = textInput.value.trim();
   if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
 });
 
-textInput.addEventListener('keydown', (e) => {
+textInput.addEventListener('keydown', function(e) {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
-    const q = textInput.value.trim();
+    var q = textInput.value.trim();
     if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
   }
 });
 
-// ── INIT ──
+// ═══════════════════════════════════════
+// START
+// ═══════════════════════════════════════
 setupSTT();
 init();
-</script>
-
-<!-- LIMIT POPUP -->
-<div id="limitPopup" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
-  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center;">
-    <div style="font-size:2.5rem;margin-bottom:12px;">⏳</div>
-    <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px;">Limit Reached!</div>
-    <div id="limitMsg" style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;"></div>
-    <input type="text" id="codeInput" placeholder="Code enter karo..." 
-      style="width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;text-align:center;letter-spacing:2px;margin-bottom:12px;"
-    />
-    <div id="codeError" style="font-size:0.78rem;color:#f87171;display:none;margin-bottom:10px;">❌ Galat code!</div>
-    <button id="codeSubmitBtn" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;margin-bottom:10px;">
-      Submit Code
-    </button>
-    <button id="limitCloseBtn" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;">
-      Baad mein aaunga
-    </button>
-  </div>
-</div>
-
-<script>
-function showLimitPopup(remaining) {
-  const popup = document.getElementById('limitPopup');
-  document.getElementById('limitMsg').textContent = `Tumhare ${LIMIT} free questions is ghante ke liye khatam ho gaye! ${remaining} minute baad dubara try karo ya code daalo.`;
-  document.getElementById('codeError').style.display = 'none';
-  document.getElementById('codeInput').value = '';
-  popup.style.display = 'flex';
-  setTimeout(() => document.getElementById('codeInput').focus(), 100);
-}
-
-document.getElementById('codeSubmitBtn').addEventListener('click', () => {
-  const code = document.getElementById('codeInput').value.trim().toLowerCase();
-  if (code === BYPASS_CODE) {
-    resetLimit();
-    document.getElementById('limitPopup').style.display = 'none';
-    setStatus('idle', 'Ready — apna doubt poochho!');
-    const id = addThinkingBubble();
-    showAnswer(id, '🔓 Limit reset! Chalo padhai karte hain! 🎓');
-  } else {
-    document.getElementById('codeError').style.display = 'block';
-    document.getElementById('codeInput').value = '';
-    document.getElementById('codeInput').focus();
-  }
-});
-
-document.getElementById('codeInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') document.getElementById('codeSubmitBtn').click();
-});
-
-document.getElementById('limitCloseBtn').addEventListener('click', () => {
-  document.getElementById('limitPopup').style.display = 'none';
-});
 </script>
 </body>
 </html>
