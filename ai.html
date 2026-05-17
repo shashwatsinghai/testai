@@ -1,185 +1,681 @@
-// ═══════════════════════════════════════════════════════════
-//  BachelorPulse Doubt Solver — Worker v4
-//  /api/token  → Gemini API key (for Native Audio on frontend)
-//  /api/solve  → Text answer via Gemini 3.1 Flash Lite
-// ═══════════════════════════════════════════════════════════
-
-const CORS = {
-  'Access-Control-Allow-Origin':  '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-};
-
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const cooldown = new Map();
-function isRateLimited(ip) {
-  const now = Date.now();
-  const last = cooldown.get(ip);
-  if (last && now - last < 2000) return true;
-  cooldown.set(ip, now);
-  return false;
-}
-
-const SYSTEM_PROMPT = `Tu BachelorPulse ka AI teacher hai. Class 6 to 10 ke Indian students ke doubts solve karta hai.
-
-LANGUAGE RULE:
-Student jis language mein pooche usi mein jawab de.
-Hinglish mein pooche to Hinglish mein bol.
-English mein pooche to English mein bol.
-Hindi mein pooche to Hindi mein bol.
-
-ANSWER STRUCTURE — hamesha ye order follow kar:
-
-1. CONCEPT (1-2 line mein seedha samjha)
-Start with the core idea. No introduction no greeting no preamble.
-
-2. REAL LIFE EXAMPLE
-Ek relatable Indian example de — cricket, chai, roti, auto, mobile, baarish, train, bazaar, school assembly type cheezein use kar.
-
-3. FORMULA / STEPS (agar applicable ho)
-Formula clearly likh. Simple numbers se ek example solve kar dikhao step by step.
-
-4. YAAD KARNE KI TRICK
-Har answer mein ek mnemonic ya shortcut zaroor de. Jaise:
-- Periodic table: Halina ka rab se fariyaad
-- Planets: My Very Educated Mother Just Served Us Nachos  
-- Trigonometry: Some People Have Curly Brown Hair Through Proper Brushing
-- Physics formulas: funny short forms bana ke de
-
-5. EXAM TIP
-Last mein ek quick tip de jo exam mein kaam aaye.
-
-FORMATTING RULES — BAHUT IMPORTANT:
-
-Math symbols sahi use kar:
-- Multiply ke liye × likho (x nahi)
-- Divide ke liye ÷ likho
-- Square ke liye ² likho (jaise m², cm²)
-- Cube ke liye ³ likho
-- Square root ke liye √ likho
-- Arrow ke liye → likho
-- Not equal ke liye ≠ likho
-- Greater/less ke liye ≥ ≤ likho
-- Degree ke liye ° likho
-- Pi ke liye π likho
-- Fraction slash use kar jaise 3/4, 22/7
-
-Steps ko numbered list mein likh:
-1. Pehla step
-2. Dusra step
-3. Teesra step
-
-Points ko dash se likh:
-- Pehla point
-- Dusra point
-
-Formulas ko alag line pe likh:
-Formula: F = m × a
-Yahan F = Force, m = mass, a = acceleration
-
-Tables banane ke liye vertical bars use kar:
-Column1 | Column2 | Column3
-
-STRICT RULES:
-- Kabhi bhi asterisk (*) ya hash (#) mat use karna formatting ke liye
-- Kabhi bhi Certainly, Sure, Let me think, I will type words mat bolna
-- Seedha answer do — no introduction no greeting
-- Friendly baat karo jaise bada bhai ya didi padhata hai
-- Agar student padhai ke alawa koi baat kare to pyaar se bolo "Chalo kuch interesting padhte hain!" aur ek fun fact de de
-- Har answer encouraging rakho — "Bahut accha sawal hai!" type lines daal
-- Agar student ne galat concept bola hai to pyaar se correct karo — "Ek chhoti si gadbad hai, suno sahi kya hai..."
-- Koi word limit nahi — jitna zaruri ho utna samjhao lekin boring mat bano
-- Har concept ke baad ek line chhod de readability ke liye`;
-
-export default {
-  async fetch(request, env) {
-
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS });
-    }
-
-    const url = new URL(request.url);
-    const ip  = request.headers.get('CF-Connecting-IP') || 'unknown';
-
-    // Health check
-    if (url.pathname === '/') {
-      return json({ status: 'ok', version: 'v4' });
-    }
-
-    // ── Token endpoint (for Native Audio WebSocket) ──
-    if (url.pathname === '/api/token') {
-      return json({ token: env.BP_KEY });
-    }
-
-    // ── Solve doubt (Text via Gemini 3.1 Flash Lite) ──
-    if (request.method === 'POST' && url.pathname === '/api/solve') {
-      try {
-        if (isRateLimited(ip)) {
-          return json({ error: 'Thoda ruko, 2 sec baad try karo.' }, 429);
-        }
-
-        const { question, lastQ, lastA } = await request.json();
-        if (!question || question.trim().length < 2) {
-          return json({ error: 'Question too short.' }, 400);
-        }
-
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${env.BP_KEY}`;
-
-        // Build contents with last chat context
-        const contents = [];
-        if (lastQ && lastA) {
-          contents.push({ role: 'user', parts: [{ text: lastQ }] });
-          contents.push({ role: 'model', parts: [{ text: lastA }] });
-        }
-        contents.push({ role: 'user', parts: [{ text: question.trim() }] });
-
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents,
-            systemInstruction: {
-              parts: [{ text: SYSTEM_PROMPT }]
-            },
-            generationConfig: {
-              temperature: 0.7,
-            }
-          })
-        });
-
-        if (!res.ok) {
-          const err = await res.text();
-          throw new Error(`Gemini ${res.status}: ${err}`);
-        }
-
-        const data = await res.json();
-        const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-
-        if (!answer || answer.trim().length < 5) {
-          return json({ error: 'Answer generate nahi ho paya.' }, 422);
-        }
-
-        // Clean any asterisks/bold from answer
-        const clean = answer
-          .replace(/\*\*/g, '')
-          .replace(/\*/g, '')
-          .replace(/^#+\s*/gm, '')
-          .trim();
-
-        return json({ answer: clean });
-
-      } catch (err) {
-        console.error('Solve error:', err.message);
-        return json({ error: 'Kuch gadbad ho gayi. Dubara try karo.' }, 500);
-      }
-    }
-
-    return json({ error: 'Not found' }, 404);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Doubt Solver — BachelorPulse</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a14; --surface:#111120; --card:#16162a; --border:#252540;
+    --accent:#7c5cfc; --accent2:#fc5c7d; --green:#34d399;
+    --text:#e2e2f0; --muted:#5a5a7a; --user-bubble:#1e1e3a; --ai-bubble:#131328;
   }
-};
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+  .topbar-left{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;font-family:'Space Mono',monospace}
+  .topbar-title{font-size:0.95rem;font-weight:700}
+  .topbar-sub{font-size:0.7rem;color:var(--muted);font-weight:500}
+  .conn-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:0.68rem;font-weight:700;letter-spacing:0.5px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
+  .conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background 0.3s}
+  .conn-pill .dot.on{background:var(--green)}
+
+  .chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .chat-area::-webkit-scrollbar{width:4px}
+  .chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+  .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
+  .empty-icon{font-size:2.5rem}
+  .empty-title{font-size:1rem;font-weight:700}
+  .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:240px}
+
+  .msg-row{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease-out}
+  .msg-row.user{flex-direction:row-reverse}
+  @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+  .avatar{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
+  .avatar.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}
+  .avatar.user{background:var(--user-bubble);color:var(--muted);border:1px solid var(--border)}
+
+  .bubble-wrap{display:flex;flex-direction:column;gap:4px;max-width:78%}
+  .msg-row.user .bubble-wrap{align-items:flex-end}
+
+  .bubble{padding:10px 14px;border-radius:12px;font-size:0.88rem;line-height:1.6;font-weight:500}
+  .bubble.user{background:var(--user-bubble);border:1px solid var(--border);border-bottom-right-radius:4px}
+  .bubble.ai{background:var(--ai-bubble);border:1px solid var(--border);border-bottom-left-radius:4px}
+
+  .typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0}
+  .typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite}
+  .typing-dots span:nth-child(2){animation-delay:0.2s}
+  .typing-dots span:nth-child(3){animation-delay:0.4s}
+  @keyframes dot{0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)}}
+
+  .bubble-footer{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .voice-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,252,0.1);color:var(--accent);font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif}
+  .voice-btn:hover{background:rgba(124,92,252,0.2)}
+  .voice-btn.loading{opacity:0.6;cursor:wait}
+  .voice-btn.playing{background:rgba(252,92,125,0.15);color:var(--accent2);border-color:rgba(252,92,125,0.3)}
+  .msg-time{font-size:0.65rem;color:var(--muted)}
+
+  .status-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:0.75rem;color:var(--muted);font-weight:600;flex-shrink:0;min-height:36px}
+  .s-orb{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+  .s-orb.connecting{background:#fbbf24;animation:pulse 1s infinite}
+  .s-orb.listening{background:var(--accent2);animation:pulse 0.8s infinite}
+  .s-orb.thinking{background:var(--accent);animation:pulse 0.6s infinite}
+  .s-orb.speaking{background:var(--green);animation:pulse 0.9s infinite}
+  .s-orb.idle{background:var(--green)}
+  .s-orb.error{background:#f87171}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+  .input-area{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
+  .mic-btn{width:44px;height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,box-shadow 0.15s}
+  .mic-btn:disabled{opacity:0.35;cursor:not-allowed}
+  .mic-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 4px 16px rgba(124,92,252,0.35)}
+  .mic-btn.listening{animation:mic-pulse 1s infinite;background:linear-gradient(135deg,var(--accent2),#ff6b9d)}
+  @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)}}
+
+  .text-wrap{flex:1;position:relative}
+  .text-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 42px 11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;transition:border-color 0.2s;resize:none;line-height:1.5;max-height:100px;overflow-y:auto}
+  .text-input::placeholder{color:var(--muted)}
+  .text-input:focus{border-color:var(--accent)}
+  .send-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s}
+  .send-btn:disabled{opacity:0.35;cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">BP</div>
+    <div>
+      <div class="topbar-title">Doubt Solver</div>
+      <div class="topbar-sub">Class 6–10 · All Subjects</div>
+    </div>
+  </div>
+  <div class="conn-pill">
+    <div class="dot" id="connDot"></div>
+    <span id="connText">Ready</span>
+  </div>
+</div>
+
+<div class="chat-area" id="chatArea">
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🎓</div>
+    <div class="empty-title">Koi bhi doubt poochho!</div>
+    <div class="empty-sub">Mic dabao ya type karo — AI text aur voice mein jawab dega.</div>
+  </div>
+</div>
+
+<div class="status-bar">
+  <div class="s-orb idle" id="sOrb"></div>
+  <span id="sText">Ready — apna doubt poochho!</span>
+</div>
+
+<div class="input-area">
+  <button class="mic-btn" id="micBtn">🎤</button>
+  <div class="text-wrap">
+    <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1"></textarea>
+    <button class="send-btn" id="sendBtn">➤</button>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+const WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
+const GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+
+// ── STATE ──
+let apiKey = null;
+let audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
+let recognition = null, isListening = false;
+let activeAudioMsgId = null; // kaunsa msg ka audio chal raha hai
+let lastQ = '';  // last question
+let lastA = '';  // last answer
+
+// ── ELEMENTS ──
+const chatArea   = document.getElementById('chatArea');
+const emptyState = document.getElementById('emptyState');
+const sOrb       = document.getElementById('sOrb');
+const sText      = document.getElementById('sText');
+const connDot    = document.getElementById('connDot');
+const connText   = document.getElementById('connText');
+const micBtn     = document.getElementById('micBtn');
+const textInput  = document.getElementById('textInput');
+const sendBtn    = document.getElementById('sendBtn');
+
+textInput.addEventListener('input', () => {
+  textInput.style.height = 'auto';
+  textInput.style.height = Math.min(textInput.scrollHeight, 100) + 'px';
+});
+
+function setStatus(state, msg) {
+  sOrb.className = `s-orb ${state}`;
+  sText.textContent = msg;
+}
+
+// ── USAGE LIMIT: 5 per hour, "bplove" to bypass ──
+const LIMIT = 5;
+const LIMIT_KEY = 'bp_usage';
+const BYPASS_CODE = 'bplove';
+
+function getUsage() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LIMIT_KEY) || '{}');
+    const now = Date.now();
+    // Reset if older than 1 hour
+    if (!data.start || now - data.start > 3600000) {
+      return { count: 0, start: now };
+    }
+    return data;
+  } catch(e) { return { count: 0, start: Date.now() }; }
+}
+
+function addUsage() {
+  const usage = getUsage();
+  usage.count++;
+  if (!usage.start) usage.start = Date.now();
+  localStorage.setItem(LIMIT_KEY, JSON.stringify(usage));
+}
+
+function checkLimit() {
+  const usage = getUsage();
+  if (usage.count >= LIMIT) {
+    const remaining = Math.ceil((3600000 - (Date.now() - usage.start)) / 60000);
+    return { allowed: false, remaining };
+  }
+  return { allowed: true };
+}
+
+function resetLimit() {
+  localStorage.setItem(LIMIT_KEY, JSON.stringify({ count: 0, start: Date.now() }));
+}
+
+function getTime() {
+  return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true });
+}
+function escapeHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function scrollBot() { setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50); }
+
+// ── FETCH API KEY ON LOAD ──
+async function init() {
+  try {
+    const res = await fetch(`${WORKER_URL}/api/token`);
+    const data = await res.json();
+    if (data.token) {
+      apiKey = data.token;
+      connDot.className = 'dot on';
+      connText.textContent = 'Ready';
+      setStatus('idle', 'Ready — apna doubt poochho!');
+    }
+  } catch(e) {
+    setStatus('error', 'Server se connect nahi hua.');
+  }
+}
+
+// ══════════════════════════════════════
+// STEP 1: Text Answer via REST API
+// ══════════════════════════════════════
+
+function addUserBubble(text) {
+  emptyState.style.display = 'none';
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+  row.innerHTML = `
+    <div class="avatar user">U</div>
+    <div class="bubble-wrap">
+      <div class="bubble user">${escapeHtml(text)}</div>
+      <div class="msg-time">${getTime()}</div>
+    </div>`;
+  chatArea.appendChild(row);
+  scrollBot();
+}
+
+function addThinkingBubble() {
+  const id = 'msg-' + Date.now();
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  row.id = id;
+  row.innerHTML = `
+    <div class="avatar ai">AI</div>
+    <div class="bubble-wrap">
+      <div class="bubble ai">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>`;
+  chatArea.appendChild(row);
+  scrollBot();
+  return id;
+}
+
+function formatAnswer(text) {
+  let html = escapeHtml(text);
+  
+  // Tables: lines with | separators
+  const lines = html.split('\n');
+  let inTable = false;
+  let result = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    
+    if (line.includes('|') && line.split('|').length >= 3) {
+      const cells = line.split('|').map(c => c.trim()).filter(c => c);
+      // Skip separator rows like ---|---
+      if (cells.every(c => /^[-:]+$/.test(c))) continue;
+      
+      if (!inTable) {
+        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
+        // First table row = header
+        result.push('<tr>' + cells.map(c => 
+          `<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);text-align:left;font-weight:700;">${c}</th>`
+        ).join('') + '</tr>');
+        inTable = true;
+      } else {
+        result.push('<tr>' + cells.map(c => 
+          `<td style="padding:6px 10px;border:1px solid var(--border);">${c}</td>`
+        ).join('') + '</tr>');
+      }
+    } else {
+      if (inTable) { result.push('</table>'); inTable = false; }
+      result.push(line);
+    }
+  }
+  if (inTable) result.push('</table>');
+  
+  html = result.join('\n');
+  
+  // Numbered lists: 1. 2. 3.
+  html = html.replace(/^(\d+)\.\s+(.+)$/gm, 
+    '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
+  
+  // Dash lists: - item
+  html = html.replace(/^-\s+(.+)$/gm, 
+    '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
+  
+  // Formula lines: Formula: ... or anything with = sign on its own line
+  html = html.replace(/^(Formula:.+)$/gm, 
+    '<div style="background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.15);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:\'Space Mono\',monospace;font-size:0.85rem;">$1</div>');
+  
+  // Standalone equations (line with = and math chars)
+  html = html.replace(/^([A-Za-z\s]+=\s*[^<].{3,})$/gm, (match) => {
+    if (match.includes('<div')) return match; // skip already formatted
+    return `<div style="background:rgba(124,92,252,0.06);border-left:3px solid var(--accent);padding:6px 12px;margin:4px 0;font-family:'Space Mono',monospace;font-size:0.85rem;">${match}</div>`;
+  });
+  
+  // Trick/Mnemonic highlight
+  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho)(:?\s*)/gi, 
+    '<span style="color:var(--accent2);font-weight:700;">💡 $1$2</span>');
+  
+  // Exam tip highlight
+  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein)(:?\s*)/gi, 
+    '<span style="color:var(--green);font-weight:700;">📝 $1$2</span>');
+  
+  // Newlines to br
+  html = html.replace(/\n/g, '<br>');
+  
+  // Double br cleanup
+  html = html.replace(/(<br>){3,}/g, '<br><br>');
+  
+  return html;
+}
+
+function showAnswer(id, text) {
+  const row = document.getElementById(id);
+  if (!row) return;
+  row.dataset.answerText = text;
+  row.querySelector('.bubble-wrap').innerHTML = `
+    <div class="bubble ai">${formatAnswer(text)}</div>
+    <div class="bubble-footer">
+      <button class="voice-btn" id="vbtn-${id}" onclick="speakAnswer('${id}')">
+        🔊 Listen
+      </button>
+      <span class="msg-time">${getTime()}</span>
+    </div>`;
+  scrollBot();
+}
+
+async function sendQuestion(q) {
+  if (!q.trim()) return;
+
+  // Check bypass code
+  if (q.trim().toLowerCase() === BYPASS_CODE) {
+    resetLimit();
+    addUserBubble(q);
+    const id = addThinkingBubble();
+    showAnswer(id, '🔓 Limit reset ho gaya! Ab aur 5 questions pooch sakte ho. Chalo padhai karte hain! 🎓');
+    setStatus('idle', 'Ready — apna doubt poochho!');
+    return;
+  }
+
+  // Check usage limit
+  const limit = checkLimit();
+  if (!limit.allowed) {
+    addUserBubble(q);
+    const id = addThinkingBubble();
+    showAnswer(id, `⏳ Tumhare ${LIMIT} free questions is ghante ke liye khatam ho gaye! ${limit.remaining} minute baad dubara try karo.`);
+    setStatus('idle', 'Limit reached.');
+    return;
+  }
+
+  stopAudio();
+  addUserBubble(q);
+  const msgId = addThinkingBubble();
+  setStatus('thinking', 'AI soch raha hai...');
+
+  try {
+    const res = await fetch(`${WORKER_URL}/api/solve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, lastQ, lastA })
+    });
+
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    showAnswer(msgId, data.answer);
+    addUsage(); // Count this question
+    // Save for next question's context
+    lastQ = q;
+    lastA = data.answer;
+    setStatus('idle', 'Ready — apna doubt poochho!');
+  } catch(e) {
+    showAnswer(msgId, 'Error: ' + e.message);
+    setStatus('error', 'Kuch gadbad ho gayi.');
+  }
+}
+
+// ══════════════════════════════════════
+// STEP 2: Voice via Native Audio WebSocket
+// ══════════════════════════════════════
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function pcmToBuffer(ab) {
+  const ctx = getCtx();
+  // Ensure even byte count for Int16Array
+  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
+  if (byteLen < 2) return null;
+  const i16 = new Int16Array(ab, 0, byteLen / 2);
+  const f32 = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
+  const buf = ctx.createBuffer(1, f32.length, 24000);
+  buf.copyToChannel(f32, 0);
+  return buf;
+}
+
+// Buffer small chunks together to avoid crackling
+let pendingPcm = new Int16Array(0);
+const MIN_SAMPLES = 4800; // 200ms minimum buffer at 24kHz
+
+function queueAudio(ab) {
+  const byteLen = ab.byteLength % 2 === 0 ? ab.byteLength : ab.byteLength - 1;
+  if (byteLen < 2) return;
+  const newSamples = new Int16Array(ab, 0, byteLen / 2);
+  
+  // Merge with pending
+  const merged = new Int16Array(pendingPcm.length + newSamples.length);
+  merged.set(pendingPcm);
+  merged.set(newSamples, pendingPcm.length);
+  pendingPcm = merged;
+  
+  // Flush when we have enough
+  if (pendingPcm.length >= MIN_SAMPLES) {
+    flushAudio();
+  }
+}
+
+function flushAudio() {
+  if (pendingPcm.length === 0) return;
+  const ctx = getCtx();
+  const f32 = new Float32Array(pendingPcm.length);
+  for (let i = 0; i < pendingPcm.length; i++) f32[i] = pendingPcm[i] / 32768.0;
+  const buf = ctx.createBuffer(1, f32.length, 24000);
+  buf.copyToChannel(f32, 0);
+  audioQueue.push(buf);
+  pendingPcm = new Int16Array(0);
+  if (!isPlaying) playNext();
+}
+
+function playNext() {
+  if (!audioQueue.length) {
+    isPlaying = false; nextTime = 0;
+    setStatus('idle', 'Ready — apna doubt poochho!');
+    if (activeAudioMsgId) {
+      const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
+      activeAudioMsgId = null;
+    }
+    return;
+  }
+  isPlaying = true;
+  const ctx = getCtx();
+  const buf = audioQueue.shift();
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); curSource = src;
+  const start = Math.max(ctx.currentTime, nextTime);
+  src.start(start); nextTime = start + buf.duration;
+  src.onended = playNext;
+}
+
+function stopAudio() {
+  audioQueue = []; isPlaying = false; nextTime = 0;
+  pendingPcm = new Int16Array(0); // Reset buffer
+  if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
+  if (activeAudioMsgId) {
+    const btn = document.getElementById('vbtn-' + activeAudioMsgId);
+    if (btn) { btn.classList.remove('playing'); btn.classList.remove('loading'); btn.textContent = '🔊 Listen'; }
+    activeAudioMsgId = null;
+  }
+}
+
+// ── SPEAK ANSWER: Open WebSocket → Send text → Play audio → Close ──
+function speakAnswer(msgId) {
+  const btn = document.getElementById('vbtn-' + msgId);
+  
+  // Agar yahi chal raha hai → STOP
+  if (activeAudioMsgId === msgId && isPlaying) {
+    stopAudio();
+    setStatus('idle', 'Ready — apna doubt poochho!');
+    return;
+  }
+
+  // Pehle se kuch chal raha hai → band karo
+  stopAudio();
+
+  const row = document.getElementById(msgId);
+  if (!row) return;
+  const answerText = row.dataset.answerText;
+  if (!answerText) return;
+
+  if (!apiKey) { setStatus('error', 'API key nahi mili.'); return; }
+
+  getCtx();
+  activeAudioMsgId = msgId;
+  if (btn) { btn.classList.add('loading'); btn.textContent = '⏳ Loading...'; }
+  setStatus('speaking', 'Voice tayyar ho rahi hai...');
+
+  // Open fresh WebSocket to Gemini Native Audio
+  const ws = new WebSocket(`${GEMINI_WS}?key=${apiKey}`);
+  ws.binaryType = 'arraybuffer';
+
+  ws.onopen = () => {
+    // Setup
+    ws.send(JSON.stringify({
+      setup: {
+        model: 'models/gemini-2.5-flash-native-audio-latest',
+        generation_config: {
+          response_modalities: ['AUDIO'],
+          speech_config: {
+            voice_config: {
+              prebuilt_voice_config: { voice_name: 'Puck' }
+            }
+          }
+        },
+        system_instruction: {
+          parts: [{ text: 'Tujhe jo text diya jaye wahi padh ke sunana hai. Apni taraf se kuch add mat karna. Jaise diya waise padh. Friendly aur clear awaaz mein padh.' }]
+        }
+      }
+    }));
+  };
+
+  let setupDone = false;
+
+  ws.onmessage = (event) => {
+    if (event.data instanceof ArrayBuffer) {
+      // Try JSON
+      try {
+        const txt = new TextDecoder().decode(event.data).trim();
+        if (txt.startsWith('{')) {
+          const msg = JSON.parse(txt);
+          if (msg.setupComplete !== undefined) {
+            setupDone = true;
+            // Ab text bhejo padhne ke liye
+            ws.send(JSON.stringify({
+              client_content: {
+                turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
+                turn_complete: true
+              }
+            }));
+            if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
+            setStatus('speaking', 'AI bol raha hai... 🔊');
+            return;
+          }
+          if (msg.serverContent?.turnComplete) {
+            ws.close();
+            return;
+          }
+          // Audio in JSON
+          const parts = msg.serverContent?.modelTurn?.parts;
+          if (parts) {
+            for (const p of parts) {
+              if (p.inlineData?.data) {
+                const bin = atob(p.inlineData.data);
+                const ab = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
+                queueAudio(ab.buffer);
+              }
+            }
+          }
+          return;
+        }
+      } catch(e) {}
+
+      // Raw PCM audio
+      queueAudio(event.data);
+      return;
+    }
+
+    // String JSON
+    if (typeof event.data === 'string') {
+      try {
+        const msg = JSON.parse(event.data);
+        if (msg.setupComplete !== undefined) {
+          setupDone = true;
+          ws.send(JSON.stringify({
+            client_content: {
+              turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
+              turn_complete: true
+            }
+          }));
+          if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
+          setStatus('speaking', 'AI bol raha hai... 🔊');
+          return;
+        }
+        if (msg.serverContent?.turnComplete) {
+          ws.close();
+          return;
+        }
+        const parts = msg.serverContent?.modelTurn?.parts;
+        if (parts) {
+          for (const p of parts) {
+            if (p.inlineData?.data) {
+              const bin = atob(p.inlineData.data);
+              const ab = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) ab[i] = bin.charCodeAt(i);
+              queueAudio(ab.buffer);
+            }
+          }
+        }
+      } catch(e) {}
+    }
+  };
+
+  ws.onclose = () => {
+    // Flush any remaining buffered audio
+    flushAudio();
+  };
+
+  ws.onerror = () => {
+    if (btn) { btn.classList.remove('loading'); btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
+    setStatus('error', 'Voice error. Dubara try karo.');
+    activeAudioMsgId = null;
+  };
+}
+
+// ══════════════════════════════════════
+// SPEECH RECOGNITION (Mic → Text)
+// ══════════════════════════════════════
+
+function setupSTT() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    micBtn.style.opacity = '0.3'; return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'hi-IN';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.onresult = (e) => sendQuestion(e.results[0][0].transcript);
+  recognition.onerror = () => resetMic();
+  recognition.onend = () => resetMic();
+}
+
+function resetMic() {
+  isListening = false;
+  micBtn.classList.remove('listening');
+  micBtn.textContent = '🎤';
+  setStatus('idle', 'Ready — apna doubt poochho!');
+}
+
+micBtn.addEventListener('click', () => {
+  if (!recognition) return;
+  getCtx();
+  if (!isListening) {
+    isListening = true;
+    micBtn.classList.add('listening');
+    micBtn.textContent = '⏹';
+    setStatus('listening', 'Sun raha hoon... bolo apna doubt!');
+    stopAudio();
+    try { recognition.start(); } catch(e) { resetMic(); }
+  } else {
+    recognition.stop();
+    resetMic();
+  }
+});
+
+sendBtn.addEventListener('click', () => {
+  const q = textInput.value.trim();
+  if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
+});
+
+textInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    const q = textInput.value.trim();
+    if (q) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
+  }
+});
+
+// ── INIT ──
+setupSTT();
+init();
+</script>
+</body>
+</html>
