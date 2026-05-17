@@ -253,6 +253,14 @@ function addThinkingBubble() {
 function formatAnswer(text) {
   let html = escapeHtml(text);
   
+  // ── FRACTIONS: numerator///denominator → proper stacked fraction ──
+  html = html.replace(/([^\/\s][^\/]*?)\/\/\/([^\/\s][^\/\n]*)/g, (match, num, den) => {
+    return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1;">` +
+      `<span style="border-bottom:1.5px solid var(--text);padding:1px 6px;font-size:0.85em;">${num.trim()}</span>` +
+      `<span style="padding:1px 6px;font-size:0.85em;">${den.trim()}</span>` +
+      `</span>`;
+  });
+  
   // Tables: lines with | separators
   const lines = html.split('\n');
   let inTable = false;
