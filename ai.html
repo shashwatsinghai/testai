@@ -309,7 +309,17 @@ function formatAnswer(text) {
   html = html.replace(/^(Formula:.+)$/gm, '<div class="formula-box">$1</div>');
   // Newlines
   html = html.replace(/\n/g, '<br>');
-  html = html.replace(/(<br>){3,}/g, '<br><br>');
+  // Clean excessive breaks
+  html = html.replace(/(<br>){2,}/g, '<br>');
+  // Remove br right before or after div elements (cards, lists, tables)
+  html = html.replace(/<br>\s*(<div)/g, '$1');
+  html = html.replace(/(<\/div>)\s*<br>/g, '$1');
+  // Remove br right before or after table elements
+  html = html.replace(/<br>\s*(<table)/g, '$1');
+  html = html.replace(/(<\/table>)\s*<br>/g, '$1');
+  // Remove leading/trailing br
+  html = html.replace(/^(<br>)+/, '');
+  html = html.replace(/(<br>)+$/, '');
   return html;
 }
 
