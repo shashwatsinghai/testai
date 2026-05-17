@@ -14,34 +14,15 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 
-  /* ── LOGIN GATE ── */
-  .gate{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at top,#16162e,#08080f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
-  .gate.hidden{display:none}
-  .gate-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;font-family:'Space Mono',monospace;margin-bottom:20px;box-shadow:0 12px 40px rgba(124,92,252,0.4)}
-  .gate-title{font-size:1.5rem;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px}
-  .gate-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .gate-sub{font-size:0.85rem;color:var(--muted);line-height:1.6;max-width:280px;margin-bottom:32px}
-  .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;padding:14px 20px;border-radius:14px;border:1px solid var(--border);background:#fff;color:#1a1a1a;font-family:'Inter',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s}
-  .google-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
-  .google-btn:disabled{opacity:0.6;cursor:wait}
-  .google-btn svg{width:20px;height:20px;flex-shrink:0}
-  .gate-error{font-size:0.78rem;color:#f87171;margin-top:14px;min-height:18px}
-  .gate-feat{display:flex;gap:18px;margin-top:36px;flex-wrap:wrap;justify-content:center}
-  .gate-feat div{font-size:0.7rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
-  .gate-feat span{font-size:1.3rem}
-  .gate-loader{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
   /* ── TOPBAR ── */
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
   .topbar-left{display:flex;align-items:center;gap:9px}
   .logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;font-family:'Space Mono',monospace}
   .topbar-title{font-size:0.92rem;font-weight:800}
   .topbar-sub{font-size:0.66rem;color:var(--muted);font-weight:500}
-  .user-chip{display:flex;align-items:center;gap:7px;cursor:pointer;padding:3px 5px 3px 9px;border-radius:20px;border:1px solid var(--border);background:var(--card)}
-  .user-chip .uname{font-size:0.7rem;font-weight:700;color:var(--text);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .user-chip img,.user-chip .uava{width:24px;height:24px;border-radius:50%;object-fit:cover}
-  .user-chip .uava{background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+  .conn-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:0.66rem;font-weight:700;letter-spacing:0.5px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
+  .conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background 0.3s}
+  .conn-pill .dot.on{background:var(--green)}
 
   /* ── MODE SWITCHER ── */
   .mode-bar{display:flex;gap:6px;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
@@ -101,7 +82,7 @@
   .s-orb.error{background:#f87171}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
-  /* ── IMAGE PREVIEW STRIP ── */
+  /* ── IMAGE PREVIEW ── */
   .img-preview{display:none;padding:8px 14px 0;flex-shrink:0}
   .img-preview.show{display:block}
   .img-preview-inner{position:relative;display:inline-block}
@@ -131,7 +112,7 @@
   .frac-den{padding:1px 6px;font-size:0.85em;font-family:'Space Mono',monospace}
   .formula-box{background:rgba(124,92,252,0.06);border-left:3px solid var(--accent);padding:8px 12px;margin:6px 0;font-family:'Space Mono',monospace;font-size:0.85rem;border-radius:0 8px 8px 0;overflow-x:auto}
 
-  /* ── POPUP / MENU ── */
+  /* ── POPUP ── */
   .popup-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
   .popup-overlay.show{display:flex}
   .popup-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center}
@@ -139,32 +120,11 @@
   .popup-box .btn-primary{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;margin-bottom:10px}
   .popup-box .btn-secondary{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer}
   .popup-error{font-size:0.78rem;color:#f87171;display:none;margin-bottom:10px}
-
-  /* locked (pre-login) buttons */
-  .icon-btn.locked,.mic-btn.locked{position:relative;opacity:0.5}
-  .icon-btn.locked::after,.mic-btn.locked::after{content:"🔒";position:absolute;top:-4px;right:-4px;font-size:0.6rem;background:var(--surface);border-radius:50%;padding:1px}
 </style>
 </head>
 <body>
 
-<!-- ═══ LOGIN GATE (hidden until first free doubt is used) ═══ -->
-<div class="gate hidden" id="gate">
-  <div class="gate-logo">BP</div>
-  <div class="gate-title">Bachelor<span>Pulse</span></div>
-  <div class="gate-sub" id="gateSub">AI Doubt Solver — Class 6 se 10 tak har subject ka doubt, ek tap mein solve.</div>
-  <button class="google-btn" id="googleBtn">
-    <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.8-6.8C35.6 2.4 30.1 0 24 0 14.6 0 6.5 5.4 2.5 13.2l7.9 6.2C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7C43.6 38 46.5 31.9 46.5 24.5z"/><path fill="#FBBC05" d="M10.4 28.4c-.5-1.5-.8-3-.8-4.4s.3-3 .8-4.4l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.6l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.5l-7.3-5.7c-2 1.4-4.6 2.2-7.7 2.2-6.4 0-11.7-3.9-13.6-9.4l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
-    <span id="googleBtnText">Google se Sign In karo</span>
-  </button>
-  <div class="gate-error" id="gateError"></div>
-  <div class="gate-feat">
-    <div><span>🧠</span>Deep Dive</div>
-    <div><span>📸</span>Photo Solve</div>
-    <div><span>🔊</span>Voice Answer</div>
-  </div>
-</div>
-
-<!-- ═══ APP ═══ -->
+<!-- ═══ TOPBAR ═══ -->
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo-mark">BP</div>
@@ -173,13 +133,10 @@
       <div class="topbar-sub">Class 6–10 · All Subjects</div>
     </div>
   </div>
-  <div class="user-chip" id="userChip" style="visibility:hidden">
-    <span class="uname" id="userName">—</span>
-    <div class="uava" id="userAva">U</div>
-  </div>
+  <div class="conn-pill"><div class="dot" id="connDot"></div><span id="connText">Ready</span></div>
 </div>
 
-<!-- MODE SWITCHER -->
+<!-- ═══ MODE SWITCHER ═══ -->
 <div class="mode-bar">
   <button class="mode-btn active" data-mode="normal" id="modeNormal">
     <span class="m-ico">💬</span><span class="m-name">Normal</span><span class="m-desc">Quick solve</span>
@@ -195,8 +152,8 @@
 <div class="chat-area" id="chatArea">
   <div class="empty-state" id="emptyState">
     <div class="empty-icon">🎓</div>
-    <div class="empty-title">Pehla doubt bilkul free!</div>
-    <div class="empty-sub">Mode chuno aur apna doubt type karke bhejo — bina login. Voice aur photo ke liye baad mein ek baar sign in.</div>
+    <div class="empty-title">Koi bhi doubt poochho!</div>
+    <div class="empty-sub">Mode chuno, type karo, bolo ya photo bhejo — AI text aur voice mein jawab dega.</div>
   </div>
 </div>
 
@@ -205,7 +162,7 @@
   <span id="sText">Ready — apna doubt poochho!</span>
 </div>
 
-<!-- IMAGE PREVIEW -->
+<!-- ═══ IMAGE PREVIEW ═══ -->
 <div class="img-preview" id="imgPreview">
   <div class="img-preview-inner">
     <img id="imgPreviewEl" alt="preview"/>
@@ -213,10 +170,10 @@
   </div>
 </div>
 
-<!-- INPUT -->
+<!-- ═══ INPUT ═══ -->
 <div class="input-area">
-  <button class="icon-btn locked" id="camBtn" title="Photo se poochho">📷</button>
-  <button class="mic-btn locked" id="micBtn">🎤</button>
+  <button class="icon-btn" id="camBtn" title="Photo se poochho">📷</button>
+  <button class="mic-btn" id="micBtn">🎤</button>
   <div class="text-wrap">
     <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1"></textarea>
     <button class="send-btn" id="sendBtn">➤</button>
@@ -224,7 +181,7 @@
 </div>
 <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none"/>
 
-<!-- LIMIT POPUP -->
+<!-- ═══ LIMIT POPUP ═══ -->
 <div class="popup-overlay" id="limitPopup">
   <div class="popup-box">
     <div style="font-size:2.5rem;margin-bottom:12px;">⏳</div>
@@ -237,142 +194,20 @@
   </div>
 </div>
 
-<!-- LOGOUT POPUP -->
-<div class="popup-overlay" id="logoutPopup">
-  <div class="popup-box">
-    <div style="font-size:2.2rem;margin-bottom:10px;">👋</div>
-    <div style="font-size:1rem;font-weight:700;margin-bottom:6px;">Logout karna hai?</div>
-    <div style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;">Dubara use karne ke liye Google se phir sign in karna hoga.</div>
-    <button class="btn-primary" id="logoutConfirmBtn">Haan, Logout</button>
-    <button class="btn-secondary" id="logoutCancelBtn">Nahi, rehne do</button>
-  </div>
-</div>
-
-<script type="module">
-// ═══════════════════════════════════════
-// FIREBASE
-// ═══════════════════════════════════════
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js';
-import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
-} from 'https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js';
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDxBdOA6Fo7sEcI7IBKd-o1IHm8TZaB39s",
-  authDomain: "bachelorpulse19.firebaseapp.com",
-  projectId: "bachelorpulse19",
-  appId: "1:784421328477:web:dfdba9bd894de03a52dfb4"
-};
-const fbApp = initializeApp(firebaseConfig);
-const auth = getAuth(fbApp);
-const provider = new GoogleAuthProvider();
-
-let currentUser = null;
-
-const gate = document.getElementById('gate');
-const googleBtn = document.getElementById('googleBtn');
-const googleBtnText = document.getElementById('googleBtnText');
-const gateError = document.getElementById('gateError');
-
-googleBtn.addEventListener('click', async function() {
-  gateError.textContent = '';
-  googleBtn.disabled = true;
-  googleBtnText.textContent = 'Sign in ho raha hai...';
-  try {
-    await signInWithPopup(auth, provider);
-    // onAuthStateChanged will handle UI
-  } catch (e) {
-    googleBtn.disabled = false;
-    googleBtnText.textContent = 'Google se Sign In karo';
-    if (e.code === 'auth/popup-closed-by-user') {
-      gateError.textContent = 'Sign in cancel ho gaya. Dubara try karo.';
-    } else if (e.code === 'auth/network-request-failed') {
-      gateError.textContent = 'Internet check karo aur dubara try karo.';
-    } else {
-      gateError.textContent = 'Sign in fail hua. Dubara try karo.';
-    }
-  }
-});
-
-onAuthStateChanged(auth, function(user) {
-  if (user) {
-    // ── Logged in ──
-    currentUser = user;
-    gate.classList.add('hidden');
-    var first = (user.displayName || 'Student').split(' ')[0];
-    document.getElementById('userName').textContent = first;
-    var avaEl = document.getElementById('userAva');
-    if (user.photoURL) {
-      avaEl.outerHTML = '<img id="userAva" src="' + user.photoURL + '" alt="' + first + '" referrerpolicy="no-referrer"/>';
-    } else {
-      avaEl.textContent = first.charAt(0).toUpperCase();
-    }
-    document.getElementById('userChip').style.visibility = 'visible';
-    // per-user limit key
-    LIMIT_KEY = 'bp_usage_' + user.uid;
-    // unlock voice + photo
-    unlockProFeatures();
-    if (!appStarted) { appStarted = true; init(); }
-  } else {
-    // ── Not logged in: gate stays hidden, 1 free doubt allowed ──
-    currentUser = null;
-    gate.classList.add('hidden');
-    document.getElementById('userChip').style.visibility = 'hidden';
-    googleBtn.disabled = false;
-    googleBtnText.textContent = 'Google se Sign In karo';
-    // app still works for the 1 free text doubt
-    if (!appStarted) { appStarted = true; init(); }
-  }
-});
-
-// Voice + Photo unlock only after login
-function unlockProFeatures() {
-  micBtn.classList.remove('locked');
-  camBtn.classList.remove('locked');
-}
-
-// Show the login gate (called after first free doubt)
-function openGate(reason) {
-  var sub = document.getElementById('gateSub');
-  if (reason === 'voice') {
-    sub.textContent = 'Voice answer sunne ke liye ek baar Google se sign in karo — free hai!';
-  } else if (reason === 'photo') {
-    sub.textContent = 'Photo se doubt poochne ke liye ek baar Google se sign in karo — free hai!';
-  } else {
-    sub.textContent = 'Tumhara pehla doubt ho gaya! 🎉 Aage unlimited padhai ke liye ek baar Google se sign in karo.';
-  }
-  gate.classList.remove('hidden');
-  googleBtn.disabled = false;
-  googleBtnText.textContent = 'Google se Sign In karo';
-}
-
-// Logout
-const logoutPopup = document.getElementById('logoutPopup');
-document.getElementById('userChip').addEventListener('click', function() {
-  logoutPopup.classList.add('show');
-});
-document.getElementById('logoutCancelBtn').addEventListener('click', function() {
-  logoutPopup.classList.remove('show');
-});
-document.getElementById('logoutConfirmBtn').addEventListener('click', async function() {
-  logoutPopup.classList.remove('show');
-  await signOut(auth);
-});
-
+<script>
 // ═══════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════
 var WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
 var GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 var LIMIT = 5;
-var LIMIT_KEY = 'bp_usage';   // overwritten per-user on login
+var LIMIT_KEY = 'bp_usage';
 var BYPASS_CODE = 'bplove';
 
 // ═══════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════
-var appStarted = false;
-var ws = null, apiKey = null;
+var apiKey = null;
 var audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
 var recognition = null, isListening = false;
 var activeAudioMsgId = null;
@@ -382,11 +217,6 @@ var MIN_SAMPLES = 4800;
 var currentMode = 'normal';
 var pendingImage = null;   // { mimeType, data }
 
-// Free doubt (pre-login): 1 allowed, persisted so refresh can't bypass
-var FREE_KEY = 'bp_free_used';
-function freeDoubtUsed() { return localStorage.getItem(FREE_KEY) === '1'; }
-function markFreeDoubtUsed() { localStorage.setItem(FREE_KEY, '1'); }
-
 // ═══════════════════════════════════════
 // ELEMENTS
 // ═══════════════════════════════════════
@@ -394,6 +224,8 @@ var chatArea = document.getElementById('chatArea');
 var emptyState = document.getElementById('emptyState');
 var sOrb = document.getElementById('sOrb');
 var sText = document.getElementById('sText');
+var connDot = document.getElementById('connDot');
+var connText = document.getElementById('connText');
 var micBtn = document.getElementById('micBtn');
 var camBtn = document.getElementById('camBtn');
 var textInput = document.getElementById('textInput');
@@ -420,9 +252,9 @@ textInput.addEventListener('input', function() {
 // ═══════════════════════════════════════
 var modeBtns = document.querySelectorAll('.mode-btn');
 var modeMeta = {
-  normal: { ph: 'Apna doubt type karo...', emoji: '💬' },
-  deep:   { ph: 'Concept deep mein samajhna hai? Poochho...', emoji: '🧠' },
-  copy:   { ph: 'Question daalo — CBSE copy jaisa solution milega', emoji: '📝' }
+  normal: { ph: 'Apna doubt type karo...' },
+  deep:   { ph: 'Concept deep mein samajhna hai? Poochho...' },
+  copy:   { ph: 'Question daalo — CBSE copy jaisa solution milega' }
 };
 modeBtns.forEach(function(btn) {
   btn.addEventListener('click', function() {
@@ -434,7 +266,7 @@ modeBtns.forEach(function(btn) {
 });
 
 // ═══════════════════════════════════════
-// USAGE LIMIT  (per-user via LIMIT_KEY)
+// USAGE LIMIT
 // ═══════════════════════════════════════
 function getUsage() {
   try {
@@ -492,17 +324,20 @@ document.getElementById('limitCloseBtn').addEventListener('click', function() {
 function init() {
   fetch(WORKER_URL + '/api/token')
     .then(function(r){ return r.json(); })
-    .then(function(d){ if (d.token) apiKey = d.token; })
+    .then(function(d){
+      if (d.token) {
+        apiKey = d.token;
+        connDot.className = 'dot on';
+        connText.textContent = 'Ready';
+      }
+    })
     .catch(function(){ setStatus('error', 'Server se connect nahi hua.'); });
 }
 
 // ═══════════════════════════════════════
 // IMAGE HANDLING (camera/upload)
 // ═══════════════════════════════════════
-camBtn.addEventListener('click', function() {
-  if (!currentUser) { openGate('photo'); return; }
-  fileInput.click();
-});
+camBtn.addEventListener('click', function() { fileInput.click(); });
 
 fileInput.addEventListener('change', function(e) {
   var file = e.target.files && e.target.files[0];
@@ -664,9 +499,8 @@ function sendQuestion(q) {
 
   if (!q && !img) return;
 
-  // Bypass code (works only when logged in)
+  // Bypass code
   if (q.toLowerCase() === BYPASS_CODE) {
-    if (!currentUser) { openGate('default'); return; }
     resetLimit();
     addUserBubble('🔓');
     var bid = addThinkingBubble();
@@ -675,17 +509,9 @@ function sendQuestion(q) {
     return;
   }
 
-  // ── GATE LOGIC ──
-  if (currentUser) {
-    // Logged in → normal 5/hour limit
-    var lim = checkLimit();
-    if (!lim.allowed) { showLimitPopup(lim.remaining); return; }
-  } else {
-    // Not logged in
-    if (img) { openGate('photo'); return; }       // photo needs login
-    if (freeDoubtUsed()) { openGate('default'); return; }  // free doubt already spent
-    // else: this is the 1 free doubt — allow it through
-  }
+  // Limit check
+  var lim = checkLimit();
+  if (!lim.allowed) { showLimitPopup(lim.remaining); return; }
 
   stopAudio();
   var imgDataUrl = img ? imgPreviewEl.src : null;
@@ -696,7 +522,6 @@ function sendQuestion(q) {
 
   var msgId = addThinkingBubble();
   var modeAtSend = currentMode;
-  var wasFreeDoubt = !currentUser;
   setStatus('thinking', img ? 'Photo padh raha hoon...' : 'AI soch raha hai...');
 
   var payload = {
@@ -716,18 +541,10 @@ function sendQuestion(q) {
   .then(function(data) {
     if (data.error) throw new Error(data.error);
     showAnswer(msgId, data.answer, modeAtSend);
+    addUsage();
     lastQ = q || '[image question]';
     lastA = data.answer;
-
-    if (wasFreeDoubt) {
-      // Free doubt consumed — mark it and open the login gate
-      markFreeDoubtUsed();
-      setStatus('idle', 'Pehla doubt ho gaya! 🎉');
-      setTimeout(function(){ openGate('default'); }, 1400);
-    } else {
-      addUsage();
-      setStatus('idle', 'Ready — apna doubt poochho!');
-    }
+    setStatus('idle', 'Ready — apna doubt poochho!');
   })
   .catch(function(e) {
     showAnswer(msgId, 'Error: ' + e.message, null);
@@ -799,7 +616,6 @@ function stopAudio() {
 // SPEAK ANSWER (Native Audio WS)
 // ═══════════════════════════════════════
 function speakAnswer(msgId) {
-  if (!currentUser) { openGate('voice'); return; }
   var btn = document.getElementById('vbtn-' + msgId);
   if (activeAudioMsgId === msgId && isPlaying) {
     stopAudio();
@@ -904,7 +720,6 @@ function resetMic() {
 // EVENTS
 // ═══════════════════════════════════════
 micBtn.addEventListener('click', function() {
-  if (!currentUser) { openGate('voice'); return; }
   if (!recognition) return;
   getCtx();
   if (!isListening) {
@@ -933,9 +748,10 @@ textInput.addEventListener('keydown', function(e) {
 });
 
 // ═══════════════════════════════════════
-// START (STT can init before login; init() runs after login)
+// START
 // ═══════════════════════════════════════
 setupSTT();
+init();
 </script>
 </body>
 </html>
