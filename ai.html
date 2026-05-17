@@ -424,9 +424,9 @@ async function sendQuestion(q) {
   // Check bypass code
   if (q.trim().toLowerCase() === BYPASS_CODE) {
     resetLimit();
-    addUserBubble(q);
+    addUserBubble('🔓');
     const id = addThinkingBubble();
-    showAnswer(id, '🔓 Limit reset ho gaya! Ab aur 5 questions pooch sakte ho. Chalo padhai karte hain! 🎓');
+    showAnswer(id, '🔓 Limit reset ho gaya! Chalo padhai karte hain! 🎓');
     setStatus('idle', 'Ready — apna doubt poochho!');
     return;
   }
@@ -434,10 +434,7 @@ async function sendQuestion(q) {
   // Check usage limit
   const limit = checkLimit();
   if (!limit.allowed) {
-    addUserBubble(q);
-    const id = addThinkingBubble();
-    showAnswer(id, `⏳ Tumhare ${LIMIT} free questions is ghante ke liye khatam ho gaye! ${limit.remaining} minute baad dubara try karo.`);
-    setStatus('idle', 'Limit reached.');
+    showLimitPopup(limit.remaining);
     return;
   }
 
@@ -757,6 +754,59 @@ textInput.addEventListener('keydown', (e) => {
 // ── INIT ──
 setupSTT();
 init();
+</script>
+
+<!-- LIMIT POPUP -->
+<div id="limitPopup" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center;">
+    <div style="font-size:2.5rem;margin-bottom:12px;">⏳</div>
+    <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px;">Limit Reached!</div>
+    <div id="limitMsg" style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;"></div>
+    <input type="text" id="codeInput" placeholder="Code enter karo..." 
+      style="width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;text-align:center;letter-spacing:2px;margin-bottom:12px;"
+    />
+    <div id="codeError" style="font-size:0.78rem;color:#f87171;display:none;margin-bottom:10px;">❌ Galat code!</div>
+    <button id="codeSubmitBtn" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;margin-bottom:10px;">
+      Submit Code
+    </button>
+    <button id="limitCloseBtn" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;">
+      Baad mein aaunga
+    </button>
+  </div>
+</div>
+
+<script>
+function showLimitPopup(remaining) {
+  const popup = document.getElementById('limitPopup');
+  document.getElementById('limitMsg').textContent = `Tumhare ${LIMIT} free questions is ghante ke liye khatam ho gaye! ${remaining} minute baad dubara try karo ya code daalo.`;
+  document.getElementById('codeError').style.display = 'none';
+  document.getElementById('codeInput').value = '';
+  popup.style.display = 'flex';
+  setTimeout(() => document.getElementById('codeInput').focus(), 100);
+}
+
+document.getElementById('codeSubmitBtn').addEventListener('click', () => {
+  const code = document.getElementById('codeInput').value.trim().toLowerCase();
+  if (code === BYPASS_CODE) {
+    resetLimit();
+    document.getElementById('limitPopup').style.display = 'none';
+    setStatus('idle', 'Ready — apna doubt poochho!');
+    const id = addThinkingBubble();
+    showAnswer(id, '🔓 Limit reset! Chalo padhai karte hain! 🎓');
+  } else {
+    document.getElementById('codeError').style.display = 'block';
+    document.getElementById('codeInput').value = '';
+    document.getElementById('codeInput').focus();
+  }
+});
+
+document.getElementById('codeInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('codeSubmitBtn').click();
+});
+
+document.getElementById('limitCloseBtn').addEventListener('click', () => {
+  document.getElementById('limitPopup').style.display = 'none';
+});
 </script>
 </body>
 </html>
