@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Doubt Solver — BachelorPulse</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
   :root {
     --bg:#0a0a14; --surface:#111120; --card:#16162a; --border:#252540;
@@ -83,6 +85,12 @@
   .text-input:focus{border-color:var(--accent)}
   .send-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s}
   .send-btn:disabled{opacity:0.35;cursor:not-allowed}
+  
+  /* KaTeX dark theme */
+  .katex { color: var(--text) !important; font-size: 1.1em !important; }
+  .katex .mfrac .frac-line { border-color: var(--text) !important; }
+  .katex .mord, .katex .mop, .katex .mbin, .katex .mrel { color: var(--text) !important; }
+
 </style>
 </head>
 <body>
@@ -250,16 +258,81 @@ function addThinkingBubble() {
   return id;
 }
 
+function renderKatex(latex, displayMode) {
+  try {
+    return katex.renderToString(latex, { displayMode, throwOnError: false, trust: true });
+  } catch(e) {
+    return latex;
+  }
+}
+
 function formatAnswer(text) {
   let html = escapeHtml(text);
   
-  // ── FRACTIONS: numerator///denominator → proper stacked fraction ──
-  html = html.replace(/([^\/\s][^\/]*?)\/\/\/([^\/\s][^\/\n]*)/g, (match, num, den) => {
-    return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1;">` +
-      `<span style="border-bottom:1.5px solid var(--text);padding:1px 6px;font-size:0.85em;">${num.trim()}</span>` +
-      `<span style="padding:1px 6px;font-size:0.85em;">${den.trim()}</span>` +
-      `</span>`;
+  // ── BLOCK MATH: $$...$$ → centered KaTeX ──
+  html = html.replace(/\$\$([^$]+?)\$\$/g, (match, latex) => {
+    return `<div style="text-align:center;margin:12px 0;overflow-x:auto;">${renderKatex(latex.trim(), true)}</div>`;
   });
+  
+  // ── INLINE MATH: $...$ → inline KaTeX ──
+  html = html.replace(/\$([^$]+?)\$/g, (match, latex) => {
+    return renderKatex(latex.trim(), false);
+  });
+  
+  // ── TABLES: lines with | separators ──
+  const lines = html.split('\n');
+  let inTable = false;
+  let result = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    
+    if (line.includes('|') && line.split('|').length >= 3) {
+      const cells = line.split('|').map(c => c.trim()).filter(c => c);
+      if (cells.every(c => /^[-:]+$/.test(c))) continue;
+      
+      if (!inTable) {
+        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
+        result.push('<tr>' + cells.map(c => 
+          `<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);text-align:left;font-weight:700;">${c}</th>`
+        ).join('') + '</tr>');
+        inTable = true;
+      } else {
+        result.push('<tr>' + cells.map(c => 
+          `<td style="padding:6px 10px;border:1px solid var(--border);">${c}</td>`
+        ).join('') + '</tr>');
+      }
+    } else {
+      if (inTable) { result.push('</table>'); inTable = false; }
+      result.push(line);
+    }
+  }
+  if (inTable) result.push('</table>');
+  
+  html = result.join('\n');
+  
+  // ── NUMBERED LISTS: 1. 2. 3. ──
+  html = html.replace(/^(\d+)\.\s+(.+)$/gm, 
+    '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
+  
+  // ── DASH LISTS: - item ──
+  html = html.replace(/^-\s+(.+)$/gm, 
+    '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
+  
+  // ── TRICK HIGHLIGHT ──
+  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho)(:?\s*)/gi, 
+    '<span style="color:var(--accent2);font-weight:700;">💡 $1$2</span>');
+  
+  // ── EXAM TIP HIGHLIGHT ──
+  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein)(:?\s*)/gi, 
+    '<span style="color:var(--green);font-weight:700;">📝 $1$2</span>');
+  
+  // ── NEWLINES ──
+  html = html.replace(/\n/g, '<br>');
+  html = html.replace(/(<br>){3,}/g, '<br><br>');
+  
+  return html;
+}
   
   // Tables: lines with | separators
   const lines = html.split('\n');
