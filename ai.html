@@ -293,23 +293,17 @@ function formatAnswer(text) {
   // Dash lists
   html = html.replace(/^-\s+(.+)$/gm, '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
   
-  // TRICK — full highlighted card (pink/magenta)
-  html = html.replace(/(Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho|Memory Trick)(:?\s*)([\s\S]*?)(?=\n\n|\n(?:Exam|Quick|Formula|Example|CONCEPT|REAL|$))/gi, 
-    '<div style="background:rgba(252,92,125,0.1);border:1px solid rgba(252,92,125,0.25);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;">' +
-    '<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:4px;">💡 $1$2</div>' +
-    '<div style="font-size:0.86rem;line-height:1.6;">$3</div></div>');
+  // TRICK heading line — highlight just the heading
+  html = html.replace(/^(.*(?:Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho|Memory Trick).*)$/gim, 
+    '<div style="background:rgba(252,92,125,0.1);border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--accent2);font-weight:700;">💡 $1</div>');
   
-  // EXAM TIP — full highlighted card (green)
-  html = html.replace(/(Exam Tip|Quick Tip|Exam mein|Paper mein|Tip)(:?\s*)([\s\S]*?)(?=\n\n|\n(?:Trick|Yaad|Formula|Example|CONCEPT|REAL|$))/gi, 
-    '<div style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;">' +
-    '<div style="color:var(--green);font-weight:700;font-size:0.82rem;margin-bottom:4px;">📝 $1$2</div>' +
-    '<div style="font-size:0.86rem;line-height:1.6;">$3</div></div>');
+  // EXAM TIP heading line
+  html = html.replace(/^(.*(?:Exam Tip|Quick Tip|Exam mein|Paper mein).*)$/gim, 
+    '<div style="background:rgba(52,211,153,0.1);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--green);font-weight:700;">📝 $1</div>');
   
-  // EXAMPLE — full highlighted card (blue/accent)
-  html = html.replace(/(Example|Udaaharan|Jaise|Maano|Sochो)(:?\s*)([\s\S]*?)(?=\n\n|\n(?:Trick|Yaad|Exam|Quick|Formula|Tip|$))/gi, 
-    '<div style="background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.2);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;">' +
-    '<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:4px;">🔍 $1$2</div>' +
-    '<div style="font-size:0.86rem;line-height:1.6;">$3</div></div>');
+  // EXAMPLE heading line
+  html = html.replace(/^(.*(?:Example|Udaaharan|Real Life).*)$/gim, 
+    '<div style="background:rgba(124,92,252,0.08);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--accent);font-weight:700;">🔍 $1</div>');
   
   // Formula box
   html = html.replace(/^(Formula:.+)$/gm, '<div class="formula-box">$1</div>');
