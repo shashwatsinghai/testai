@@ -258,8 +258,8 @@ function init() {
 function formatAnswer(text) {
   var html = escHtml(text);
 
-  // Fractions: (stuff)///(stuff)
-  html = html.replace(/([^\s\/][^\/]*?)\/\/\/([^\s\/][^\/\n]*)/g, function(m, num, den) {
+  // Fractions: anything /// anything (with optional spaces)
+  html = html.replace(/(.+?)\s*\/\/\/\s*([^\n\/]+)/g, function(m, num, den) {
     return '<span class="frac"><span class="frac-num">' + num.trim() + '</span><span class="frac-den">' + den.trim() + '</span></span>';
   });
 
