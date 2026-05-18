@@ -26,7 +26,7 @@
 
   /* ── MODE SWITCHER ── */
   .mode-bar{display:flex;gap:6px;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
-  .mode-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:11px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all 0.18s}
+  .mode-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:11px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all 0.18s;position:relative}
   .mode-btn .m-ico{font-size:1rem}
   .mode-btn .m-name{font-size:0.68rem;font-weight:800;color:var(--muted);letter-spacing:0.2px}
   .mode-btn .m-desc{font-size:0.56rem;color:var(--muted);font-weight:500}
@@ -34,15 +34,22 @@
   .mode-btn.active .m-name{color:var(--text)}
   .mode-btn.active.deep{border-color:var(--green)}
   .mode-btn.active.copy{border-color:var(--amber)}
+  /* chat-history dot — shows a mode already has messages */
+  .mode-btn .m-hasdot{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--accent);display:none}
+  .mode-btn.has-chat .m-hasdot{display:block}
+  .mode-btn[data-mode="deep"].has-chat .m-hasdot{background:var(--green)}
+  .mode-btn[data-mode="copy"].has-chat .m-hasdot{background:var(--amber)}
 
   /* ── CHAT ── */
-  .chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .chat-wrap{flex:1;position:relative;overflow:hidden}
+  .chat-area{position:absolute;inset:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .chat-area.hidden{display:none}
   .chat-area::-webkit-scrollbar{width:4px}
   .chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
   .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
   .empty-icon{font-size:2.6rem}
   .empty-title{font-size:1.05rem;font-weight:800}
-  .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:250px}
+  .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:260px}
   .msg-row{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease-out}
   .msg-row.user{flex-direction:row-reverse}
   @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -139,21 +146,44 @@
 <!-- ═══ MODE SWITCHER ═══ -->
 <div class="mode-bar">
   <button class="mode-btn active" data-mode="normal" id="modeNormal">
+    <span class="m-hasdot"></span>
     <span class="m-ico">💬</span><span class="m-name">Normal</span><span class="m-desc">Quick solve</span>
   </button>
   <button class="mode-btn deep" data-mode="deep" id="modeDeep">
+    <span class="m-hasdot"></span>
     <span class="m-ico">🧠</span><span class="m-name">Deep Dive</span><span class="m-desc">Full concept</span>
   </button>
   <button class="mode-btn copy" data-mode="copy" id="modeCopy">
+    <span class="m-hasdot"></span>
     <span class="m-ico">📝</span><span class="m-name">Copy/Solve</span><span class="m-desc">Exam style</span>
   </button>
 </div>
 
-<div class="chat-area" id="chatArea">
-  <div class="empty-state" id="emptyState">
-    <div class="empty-icon">🎓</div>
-    <div class="empty-title">Koi bhi doubt poochho!</div>
-    <div class="empty-sub">Mode chuno, type karo, bolo ya photo bhejo — AI text aur voice mein jawab dega.</div>
+<!-- ═══ CHAT — ek wrapper, andar har mode ka apna alag chat container ═══ -->
+<div class="chat-wrap">
+  <!-- NORMAL -->
+  <div class="chat-area" id="chat-normal" data-mode="normal">
+    <div class="empty-state">
+      <div class="empty-icon">🎓</div>
+      <div class="empty-title">Koi bhi doubt poochho!</div>
+      <div class="empty-sub">Quick solve — seedha aur saaf jawab. Type karo, bolo ya photo bhejo.</div>
+    </div>
+  </div>
+  <!-- DEEP -->
+  <div class="chat-area hidden" id="chat-deep" data-mode="deep">
+    <div class="empty-state">
+      <div class="empty-icon">🧠</div>
+      <div class="empty-title">Deep Dive mode</div>
+      <div class="empty-sub">Concept ki asli, gehri samajh — JEE/NEET/Olympiad ke liye taiyaari bhi.</div>
+    </div>
+  </div>
+  <!-- COPY -->
+  <div class="chat-area hidden" id="chat-copy" data-mode="copy">
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <div class="empty-title">Copy/Solve mode</div>
+      <div class="empty-sub">CBSE copy jaisa clean solution — exam mein likhne ke liye.</div>
+    </div>
   </div>
 </div>
 
@@ -211,17 +241,22 @@ var apiKey = null;
 var audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
 var recognition = null, isListening = false;
 var activeAudioMsgId = null;
-var lastQ = '', lastA = '';
 var pendingPcm = [];
 var MIN_SAMPLES = 4800;
 var currentMode = 'normal';
 var pendingImage = null;   // { mimeType, data }
 
+// ── PER-MODE CONTEXT ──
+// Har mode ka apna lastQ/lastA. Ek mode ka context dusre mein kabhi nahi jaata.
+var modeContext = {
+  normal: { lastQ: '', lastA: '' },
+  deep:   { lastQ: '', lastA: '' },
+  copy:   { lastQ: '', lastA: '' }
+};
+
 // ═══════════════════════════════════════
 // ELEMENTS
 // ═══════════════════════════════════════
-var chatArea = document.getElementById('chatArea');
-var emptyState = document.getElementById('emptyState');
 var sOrb = document.getElementById('sOrb');
 var sText = document.getElementById('sText');
 var connDot = document.getElementById('connDot');
@@ -234,13 +269,35 @@ var fileInput = document.getElementById('fileInput');
 var imgPreview = document.getElementById('imgPreview');
 var imgPreviewEl = document.getElementById('imgPreviewEl');
 
+// Har mode ka chat container
+var chatPanels = {
+  normal: document.getElementById('chat-normal'),
+  deep:   document.getElementById('chat-deep'),
+  copy:   document.getElementById('chat-copy')
+};
+// abhi jis mode ka chat dikh raha hai uska container
+function activeChat() { return chatPanels[currentMode]; }
+
 // ═══════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════
 function setStatus(state, msg) { sOrb.className = 's-orb ' + state; sText.textContent = msg; }
 function getTime() { return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}); }
 function escHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function scrollBot() { setTimeout(function(){ chatArea.scrollTop = chatArea.scrollHeight; }, 50); }
+function scrollBot(panel) {
+  var p = panel || activeChat();
+  setTimeout(function(){ p.scrollTop = p.scrollHeight; }, 50);
+}
+// kisi panel mein asli message (empty-state ke alawa) hai ya nahi
+function panelHasChat(mode) {
+  return chatPanels[mode].querySelector('.msg-row') !== null;
+}
+// mode button pe chat-history dot update karo
+function refreshModeDots() {
+  document.querySelectorAll('.mode-btn').forEach(function(btn){
+    btn.classList.toggle('has-chat', panelHasChat(btn.dataset.mode));
+  });
+}
 
 textInput.addEventListener('input', function() {
   textInput.style.height = 'auto';
@@ -248,7 +305,7 @@ textInput.addEventListener('input', function() {
 });
 
 // ═══════════════════════════════════════
-// MODE SWITCHER
+// MODE SWITCHER — har mode ka chat alag dikhao
 // ═══════════════════════════════════════
 var modeBtns = document.querySelectorAll('.mode-btn');
 var modeMeta = {
@@ -258,10 +315,21 @@ var modeMeta = {
 };
 modeBtns.forEach(function(btn) {
   btn.addEventListener('click', function() {
-    currentMode = btn.dataset.mode;
+    var newMode = btn.dataset.mode;
+    if (currentMode === newMode) return;   // wahi mode — kuch mat karo
+    currentMode = newMode;
+
+    // button highlight
     modeBtns.forEach(function(b){ b.classList.remove('active'); });
     btn.classList.add('active');
-    textInput.placeholder = modeMeta[currentMode].ph;
+
+    // sirf is mode ka chat panel dikhao, baaki chhupa do
+    Object.keys(chatPanels).forEach(function(m){
+      chatPanels[m].classList.toggle('hidden', m !== newMode);
+    });
+
+    textInput.placeholder = modeMeta[newMode].ph;
+    scrollBot();   // naye panel ko niche tak scroll
   });
 });
 
@@ -451,10 +519,15 @@ function formatAnswer(text) {
 }
 
 // ═══════════════════════════════════════
-// CHAT UI
+// CHAT UI — har bubble jis mode ke panel mein bhejna hai usi mein jaata hai
 // ═══════════════════════════════════════
-function addUserBubble(text, imgDataUrl) {
-  emptyState.style.display = 'none';
+function hideEmptyState(panel) {
+  var es = panel.querySelector('.empty-state');
+  if (es) es.style.display = 'none';
+}
+
+function addUserBubble(panel, text, imgDataUrl) {
+  hideEmptyState(panel);
   var row = document.createElement('div');
   row.className = 'msg-row user';
   var inner = '';
@@ -462,18 +535,18 @@ function addUserBubble(text, imgDataUrl) {
   if (text) inner += escHtml(text);
   if (!text && imgDataUrl) inner += '<span style="color:var(--muted);font-size:0.8rem;">📷 Photo bheji</span>';
   row.innerHTML = '<div class="avatar user">U</div><div class="bubble-wrap"><div class="bubble user">' + inner + '</div><div class="msg-time">' + getTime() + '</div></div>';
-  chatArea.appendChild(row);
-  scrollBot();
+  panel.appendChild(row);
+  scrollBot(panel);
 }
 
-function addThinkingBubble() {
-  emptyState.style.display = 'none';
+function addThinkingBubble(panel) {
+  hideEmptyState(panel);
   var id = 'msg-' + Date.now();
   var row = document.createElement('div');
   row.className = 'msg-row'; row.id = id;
   row.innerHTML = '<div class="avatar ai">AI</div><div class="bubble-wrap"><div class="bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>';
-  chatArea.appendChild(row);
-  scrollBot();
+  panel.appendChild(row);
+  scrollBot(panel);
   return id;
 }
 
@@ -487,7 +560,9 @@ function showAnswer(id, text, mode) {
     '<div class="bubble-footer"><button class="voice-btn" id="vbtn-' + id + '">🔊 Listen</button><span class="msg-time">' + getTime() + '</span></div>';
   var vb = document.getElementById('vbtn-' + id);
   if (vb) vb.addEventListener('click', function(){ speakAnswer(id); });
-  scrollBot();
+  // jis panel mein ye row hai usi ko scroll karo
+  var parentPanel = row.closest('.chat-area');
+  if (parentPanel) scrollBot(parentPanel);
 }
 
 // ═══════════════════════════════════════
@@ -499,13 +574,21 @@ function sendQuestion(q) {
 
   if (!q && !img) return;
 
+  // jis mode mein abhi hain — uska panel aur context pakad lo
+  var modeAtSend = currentMode;
+  var panelAtSend = chatPanels[modeAtSend];
+
   // Bypass code
   if (q.toLowerCase() === BYPASS_CODE) {
     resetLimit();
-    addUserBubble('🔓');
-    var bid = addThinkingBubble();
+    addUserBubble(panelAtSend, '🔓');
+    var bid = addThinkingBubble(panelAtSend);
     showAnswer(bid, '🔓 Limit reset! Chalo padhai karte hain! 🎓', null);
     setStatus('idle', 'Ready — apna doubt poochho!');
+    // is mode ka context fresh — taaki agla asli sawaal saaf chale
+    modeContext[modeAtSend].lastQ = '';
+    modeContext[modeAtSend].lastA = '';
+    refreshModeDots();
     return;
   }
 
@@ -515,19 +598,21 @@ function sendQuestion(q) {
 
   stopAudio();
   var imgDataUrl = img ? imgPreviewEl.src : null;
-  addUserBubble(q, imgDataUrl);
+  addUserBubble(panelAtSend, q, imgDataUrl);
+  refreshModeDots();
 
   // clear pending image
   if (img) { pendingImage = null; imgPreview.classList.remove('show'); }
 
-  var msgId = addThinkingBubble();
-  var modeAtSend = currentMode;
+  var msgId = addThinkingBubble(panelAtSend);
   setStatus('thinking', img ? 'Photo padh raha hoon...' : 'AI soch raha hai...');
 
+  // is mode ka apna context — kisi aur mode ka nahi
+  var ctx = modeContext[modeAtSend];
   var payload = {
     question: q,
-    lastQ: lastQ,
-    lastA: lastA,
+    lastQ: ctx.lastQ,
+    lastA: ctx.lastA,
     mode: modeAtSend
   };
   if (img) payload.image = { mimeType: img.mimeType, data: img.data };
@@ -542,8 +627,9 @@ function sendQuestion(q) {
     if (data.error) throw new Error(data.error);
     showAnswer(msgId, data.answer, modeAtSend);
     addUsage();
-    lastQ = q || '[image question]';
-    lastA = data.answer;
+    // jawab usi mode ke context mein save hota hai jisme sawaal bheja gaya tha
+    modeContext[modeAtSend].lastQ = q || '[image question]';
+    modeContext[modeAtSend].lastA = data.answer;
     setStatus('idle', 'Ready — apna doubt poochho!');
   })
   .catch(function(e) {
