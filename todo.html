@@ -203,10 +203,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .month-nav button{width:28px;height:28px;background:transparent;border:none;border-radius:6px;color:var(--accent);cursor:pointer;font-size:14px;font-weight:700}
 .month-nav button:disabled{opacity:.3}
 .month-nav .title{font-size:13px;font-weight:600;color:var(--text)}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px;max-width:360px;margin-left:auto;margin-right:auto}
 .cal-weekday{font-size:9px;color:var(--text-3);text-align:center;font-weight:600}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.cal-day{aspect-ratio:1;background:rgba(139,178,255,.05);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-3);font-weight:500}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:360px;margin:0 auto}
+.cal-day{aspect-ratio:1;max-height:44px;background:rgba(139,178,255,.05);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-3);font-weight:500}
 .cal-day.empty{background:transparent}
 .cal-day.a1{background:rgba(88,166,255,.2);color:var(--text)}
 .cal-day.a2{background:rgba(88,166,255,.4);color:#fff}
@@ -502,7 +502,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
                     <button id="nextMonthBtn" onclick="changeMonth(1)">›</button>
                 </div>
                 <div class="cal-weekdays">
-                    <div class="cal-weekday">Sun</div><div class="cal-weekday">Mon</div><div class="cal-weekday">Tue</div><div class="cal-weekday">Wed</div><div class="cal-weekday">Thu</div><div class="cal-weekday">Fri</div><div class="cal-weekday">Sat</div>
+                    <div class="cal-weekday">Mon</div><div class="cal-weekday">Tue</div><div class="cal-weekday">Wed</div><div class="cal-weekday">Thu</div><div class="cal-weekday">Fri</div><div class="cal-weekday">Sat</div><div class="cal-weekday">Sun</div>
                 </div>
                 <div class="cal-grid" id="heatmapGrid"></div>
                 <div class="cal-legend">
@@ -890,7 +890,7 @@ function getChartData(metric,days){
 function renderFocusChart(){const c=document.getElementById('focusChart'),d=focusChartView==='week'?7:30,{data,labels}=getChartData('focus',d),max=Math.max(...data,1);c.innerHTML=data.map((v,i)=>{const h=v>0?(v/max)*120:2,sl=d===7||i%5===0||i===d-1;return `<div class="bar-col"><div class="bar ${v===0?'empty':''}" style="height:${h}px"><div class="bar-val">${v}m</div></div><div class="bar-lbl">${sl?labels[i]:''}</div></div>`}).join('')}
 function renderTaskChart(){const c=document.getElementById('taskChart'),d=taskChartView==='week'?7:30,{data,labels}=getChartData('tasks',d),max=Math.max(...data,1);c.innerHTML=data.map((v,i)=>{const h=v>0?(v/max)*120:2,sl=d===7||i%5===0||i===d-1;return `<div class="bar-col"><div class="bar ${v===0?'empty':''}" style="height:${h}px"><div class="bar-val">${v}</div></div><div class="bar-lbl">${sl?labels[i]:''}</div></div>`}).join('')}
 function changeMonth(dir){heatmapDate.setMonth(heatmapDate.getMonth()+dir);const now=new Date();if(heatmapDate.getFullYear()>now.getFullYear()||(heatmapDate.getFullYear()===now.getFullYear()&&heatmapDate.getMonth()>now.getMonth())){heatmapDate=new Date(now.getFullYear(),now.getMonth())}renderHeatmap()}
-function renderHeatmap(){const hm=document.getElementById('heatmapGrid'),title=document.getElementById('heatmapTitle'),nb=document.getElementById('nextMonthBtn');const y=heatmapDate.getFullYear(),m=heatmapDate.getMonth();const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];title.textContent=`${mn[m]} ${y}`;const now=new Date();nb.disabled=y===now.getFullYear()&&m===now.getMonth();const fd=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),tk=getTodayKey();let html='';for(let i=0;i<fd;i++)html+='<div class="cal-day empty"></div>';for(let d=1;d<=dim;d++){const k=getDateKey(new Date(y,m,d)),dd=dailyData[k],tc=dd?dd.tasks:0;let cls='';if(tc>=8)cls='a4';else if(tc>=5)cls='a3';else if(tc>=3)cls='a2';else if(tc>=1)cls='a1';const it=k===tk?'today':'',tt=dd?`${dd.tasks} tasks, ${Math.round(dd.focus)}m focus`:'No activity';html+=`<div class="cal-day ${cls} ${it}" title="${tt}">${d}</div>`}hm.innerHTML=html}
+function renderHeatmap(){const hm=document.getElementById('heatmapGrid'),title=document.getElementById('heatmapTitle'),nb=document.getElementById('nextMonthBtn');const y=heatmapDate.getFullYear(),m=heatmapDate.getMonth();const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];title.textContent=`${mn[m]} ${y}`;const now=new Date();nb.disabled=y===now.getFullYear()&&m===now.getMonth();const dayOfWeek=new Date(y,m,1).getDay();const fd=dayOfWeek===0?6:dayOfWeek-1;const dim=new Date(y,m+1,0).getDate(),tk=getTodayKey();let html='';for(let i=0;i<fd;i++)html+='<div class="cal-day empty"></div>';for(let d=1;d<=dim;d++){const k=getDateKey(new Date(y,m,d)),dd=dailyData[k],tc=dd?dd.tasks:0;let cls='';if(tc>=8)cls='a4';else if(tc>=5)cls='a3';else if(tc>=3)cls='a2';else if(tc>=1)cls='a1';const it=k===tk?'today':'',tt=dd?`${dd.tasks} tasks, ${Math.round(dd.focus)}m focus`:'No activity';html+=`<div class="cal-day ${cls} ${it}" title="${tt}">${d}</div>`}hm.innerHTML=html}
 
 // ============== TOAST ==============
 function toast(title,text){const p=document.getElementById('toast');p.querySelector('.toast-title').textContent=title;p.querySelector('.toast-text').textContent=text;p.classList.add('show');setTimeout(()=>p.classList.remove('show'),3000)}
