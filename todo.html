@@ -22,6 +22,7 @@
     --danger:#ff7575;
     --success:#3fb950;
     --priority:#f5b454;
+    --ai-grad:linear-gradient(135deg,#7c5cfc 0%,#fc5c7d 100%);
     --safe-top:env(safe-area-inset-top,0px);
     --safe-bottom:env(safe-area-inset-bottom,0px);
     --tab-h:64px;
@@ -46,7 +47,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .head-icon{width:38px;height:38px;background:transparent;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:18px;transition:all .2s}
 .head-icon:active{background:var(--bg-soft);transform:scale(.92)}
 
-/* ===== STATUS LINE - single subtle line ===== */
+/* ===== STATUS LINE ===== */
 .status-line{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg-soft);border-radius:14px;margin-bottom:24px;border:1px solid var(--line)}
 .status-cell{display:flex;align-items:center;gap:9px;min-width:0}
 .status-cell-1{flex-shrink:0}
@@ -88,12 +89,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .f-tab .num{font-size:11px;color:var(--text-3);font-weight:600}
 .f-tab.on .num{color:var(--accent)}
 
-/* ===== TASK LIST - flat, Things-style ===== */
+/* ===== TASK LIST ===== */
 .task-list{display:flex;flex-direction:column}
 .section-head{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin:24px 4px 10px;display:flex;align-items:center;gap:8px}
 .section-head:first-child{margin-top:8px}
 .section-head .count{background:var(--bg-soft);padding:2px 8px;border-radius:8px;font-size:10px;color:var(--text-2)}
 .section-head.over{color:var(--danger)}
+.section-head.done-sub{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.8px;margin:14px 4px 6px;opacity:.7;border-top:1px dashed var(--line);padding-top:10px;font-weight:600}
+.section-head.done-sub .count{background:transparent;color:var(--text-3);padding:0}
 
 .task{display:flex;align-items:flex-start;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;animation:taskIn .3s ease-out}
 @keyframes taskIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:translateX(0)}}
@@ -199,22 +202,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .bar-val{font-size:9px;color:var(--accent);font-weight:700;position:absolute;top:-13px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .2s}
 .bar:hover .bar-val{opacity:1}
 .bar-lbl{font-size:9px;color:var(--text-3);font-weight:500}
-.month-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:6px;background:rgba(139,178,255,.04);border-radius:9px}
+.month-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:6px;background:rgba(139,178,255,.04);border-radius:9px}
 .month-nav button{width:28px;height:28px;background:transparent;border:none;border-radius:6px;color:var(--accent);cursor:pointer;font-size:14px;font-weight:700}
 .month-nav button:disabled{opacity:.3}
 .month-nav .title{font-size:13px;font-weight:600;color:var(--text)}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px;max-width:360px;margin-left:auto;margin-right:auto}
-.cal-weekday{font-size:9px;color:var(--text-3);text-align:center;font-weight:600}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:360px;margin:0 auto}
-.cal-day{aspect-ratio:1;max-height:44px;background:rgba(139,178,255,.05);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-3);font-weight:500}
+
+/* ===== CALENDAR HEATMAP ===== */
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;width:100%;max-width:420px;margin-left:auto;margin-right:auto}
+.cal-weekday{font-size:10px;color:var(--text-3);text-align:center;font-weight:600;padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:38px;gap:4px;width:100%;max-width:420px;margin:0 auto}
+.cal-day{background:rgba(139,178,255,.05);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-3);font-weight:500;min-width:0;cursor:default;transition:transform .15s}
+.cal-day:not(.empty):hover{transform:scale(1.08)}
 .cal-day.empty{background:transparent}
 .cal-day.a1{background:rgba(88,166,255,.2);color:var(--text)}
 .cal-day.a2{background:rgba(88,166,255,.4);color:#fff}
 .cal-day.a3{background:rgba(88,166,255,.65);color:#fff}
 .cal-day.a4{background:var(--grad);color:#06141a;font-weight:700}
 .cal-day.today{box-shadow:0 0 0 2px var(--danger)}
-.cal-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:9px;color:var(--text-3);font-weight:600}
-.legend-box{width:10px;height:10px;border-radius:2px}
+.cal-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:12px;font-size:9px;color:var(--text-3);font-weight:600}
+.legend-box{width:12px;height:12px;border-radius:3px}
 
 /* ===== BOTTOM TAB BAR ===== */
 .tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(13,17,23,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--safe-bottom));display:flex;justify-content:space-around;z-index:100}
@@ -225,7 +231,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .tabbar-label{font-size:10px;font-weight:600;letter-spacing:.2px}
 .tabbar-item .badge{position:absolute;top:4px;right:50%;margin-right:-22px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;line-height:1.3;min-width:14px;text-align:center}
 
-/* ===== FLOATING BAR (focus active but on diff tab) ===== */
+/* ===== FLOATING TIMER BAR ===== */
 .floater{position:fixed;bottom:calc(var(--tab-h) + var(--safe-bottom) + 12px);left:12px;right:12px;background:var(--bg-input);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:99;animation:floatIn .4s cubic-bezier(.68,-.55,.265,1.55)}
 .floater.show{display:flex}
 @keyframes floatIn{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -243,12 +249,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .floater-btn.pause{background:rgba(245,87,108,.15);color:#f5576c}
 .floater-btn.stop{background:rgba(255,117,117,.15);color:var(--danger)}
 
-/* ===== MODALS ===== */
+/* ===== FLOATING AI BUTTON ===== */
+.ai-fab{position:fixed;right:18px;bottom:calc(var(--tab-h) + var(--safe-bottom) + 20px);width:56px;height:56px;border-radius:50%;background:var(--ai-grad);border:none;cursor:pointer;display:none;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;box-shadow:0 8px 24px rgba(124,92,252,.45),0 0 0 0 rgba(124,92,252,.5);z-index:98;transition:transform .15s;animation:aiPulse 2.4s infinite}
+.ai-fab.show{display:flex}
+.ai-fab.shift{bottom:calc(var(--tab-h) + var(--safe-bottom) + 92px)}
+.ai-fab:active{transform:scale(.92)}
+.ai-fab::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:var(--ai-grad);opacity:.5;filter:blur(8px);z-index:-1}
+@keyframes aiPulse{0%,100%{box-shadow:0 8px 24px rgba(124,92,252,.45),0 0 0 0 rgba(124,92,252,.5)}50%{box-shadow:0 8px 24px rgba(124,92,252,.45),0 0 0 12px rgba(124,92,252,0)}}
+
+/* ===== AI POPUP MODAL ===== */
+.ai-modal{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);animation:fadeIn .25s}
+.ai-modal.show{display:flex}
+.ai-modal-box{width:100%;max-width:540px;height:88vh;max-height:720px;background:var(--bg);border:1px solid var(--line-strong);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;animation:modalIn .35s ease-out;position:relative}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ai-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg-soft);border-bottom:1px solid var(--line);flex-shrink:0}
+.ai-modal-title{display:flex;align-items:center;gap:10px}
+.ai-modal-logo{width:32px;height:32px;border-radius:9px;background:var(--ai-grad);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.ai-modal-name{font-size:15px;font-weight:700;color:var(--text)}
+.ai-modal-sub{font-size:11px;color:var(--text-3);font-weight:500;margin-top:1px}
+.ai-modal-close{width:36px;height:36px;background:transparent;border:none;border-radius:10px;cursor:pointer;color:var(--text-2);font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.ai-modal-close:hover{background:var(--bg-input)}
+.ai-modal-body{flex:1;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.ai-iframe-wrap{flex:1;width:100%;display:flex}
+.ai-iframe-wrap iframe{flex:1;width:100%;border:none;background:transparent}
+
+/* ===== STANDARD MODALS ===== */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:200}
 .overlay.show{display:block;animation:fadeIn .2s}
 .modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-input);border-radius:18px;padding:24px;border:1px solid var(--line-strong);box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:201;width:calc(100vw - 32px);max-width:400px;max-height:80vh;overflow-y:auto}
-.modal.show{display:block;animation:modalIn .3s ease-out}
-@keyframes modalIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.modal.show{display:block;animation:modal2In .3s ease-out}
+@keyframes modal2In{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .modal-title{font-size:17px;font-weight:700;margin-bottom:5px;text-align:center;letter-spacing:-.3px}
 .modal-sub{font-size:12px;color:var(--text-3);text-align:center;margin-bottom:18px;line-height:1.5}
 .modal-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;max-height:50vh;overflow-y:auto}
@@ -286,6 +316,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     .focus-timer{font-size:78px;letter-spacing:-2px}
     .tower-stat-val{font-size:28px}
     .tower-build{height:280px}
+    .cal-grid{grid-auto-rows:32px;gap:3px}
+    .cal-day{font-size:10px;border-radius:5px}
+    .cal-weekday{font-size:9px}
+    .cal-weekdays{gap:3px}
+    .ai-fab{width:52px;height:52px;font-size:22px;right:14px}
+    .ai-modal-box{height:92vh}
 }
 @media (min-width:700px){
     .focus-timer{font-size:128px}
@@ -300,7 +336,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="toast-text"></div>
 </div>
 
-<!-- FLOATER -->
+<!-- FLOATER (timer) -->
 <div class="floater" id="floater">
     <div class="floater-dot" id="floaterDot"></div>
     <div class="floater-info">
@@ -312,6 +348,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <button class="floater-btn pause" id="floaterPause" onclick="pauseTimer()">⏸</button>
         <button class="floater-btn go" id="floaterResume" style="display:none" onclick="startTimer()">▶</button>
         <button class="floater-btn stop" onclick="stopTimer()">✕</button>
+    </div>
+</div>
+
+<!-- FLOATING AI BUTTON -->
+<button class="ai-fab" id="aiFab" onclick="openAiModal()" title="Ask AI">✨</button>
+
+<!-- AI POPUP MODAL -->
+<div class="ai-modal" id="aiModal">
+    <div class="ai-modal-box">
+        <div class="ai-modal-head">
+            <div class="ai-modal-title">
+                <div class="ai-modal-logo">BP</div>
+                <div>
+                    <div class="ai-modal-name">Doubt Solver</div>
+                    <div class="ai-modal-sub">Apna sawaal poochho — AI seedha jawab dega</div>
+                </div>
+            </div>
+            <button class="ai-modal-close" onclick="closeAiModal()">✕</button>
+        </div>
+        <div class="ai-modal-body">
+            <div class="ai-iframe-wrap" id="aiIframeWrap"></div>
+        </div>
     </div>
 </div>
 
@@ -348,7 +406,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <button class="status-edit" onclick="showWeeklyTarget()">Edit</button>
         </div>
 
-        <div class="add-bar">
+        <div class="add-bar" id="addBar">
             <input type="text" class="add-input" id="taskInput" placeholder="What needs to be done?" onfocus="showAddOptions()">
             <button class="add-submit" onclick="addTask()">+</button>
         </div>
@@ -590,6 +648,7 @@ function getDateKey(d){d=d||new Date();return `${d.getFullYear()}-${String(d.get
 function parseDateKey(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
 function getTodayKey(){return getDateKey(new Date())}
 function getTomorrowKey(){const d=new Date();d.setDate(d.getDate()+1);return getDateKey(d)}
+// Week range: Monday to Sunday
 function getWeekRange(date){const d=date?new Date(date):new Date();d.setHours(0,0,0,0);const day=d.getDay();const o=day===0?-6:1-day;const mon=new Date(d);mon.setDate(d.getDate()+o);const sun=new Date(mon);sun.setDate(mon.getDate()+6);return{start:mon,end:sun}}
 function isInThisWeek(k){const d=parseDateKey(k);const{start,end}=getWeekRange();return d>=start&&d<=end}
 function isPastDate(k){return parseDateKey(k)<parseDateKey(getTodayKey())}
@@ -605,19 +664,71 @@ function switchTab(tab){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     document.getElementById('screen'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
     window.scrollTo(0,0);
-    // Hide floater on focus tab (timer is visible there)
+    // floating timer bar visibility
     if(tab==='focus') document.getElementById('floater').classList.remove('show');
     else if(timerInterval) document.getElementById('floater').classList.add('show');
+    // AI FAB: show only on tasks + focus tabs
+    updateAiFab();
     if(tab==='stats') updateStats();
     if(tab==='tower') updateTowerScreen();
 }
 function goToFocus(){switchTab('focus')}
+
+// AI FAB visibility + position adjust (shift up if floater is visible)
+function updateAiFab(){
+    const fab=document.getElementById('aiFab');
+    const showOn=(currentTab==='tasks'||currentTab==='focus');
+    fab.classList.toggle('show',showOn);
+    // shift up only when floater is visible (tasks tab, timer running) so they don't overlap
+    const floaterVisible=document.getElementById('floater').classList.contains('show');
+    fab.classList.toggle('shift',floaterVisible);
+}
+
+// ============== AI MODAL ==============
+function openAiModal(){
+    const modal=document.getElementById('aiModal');
+    const wrap=document.getElementById('aiIframeWrap');
+    // Lazy-load iframe each time (so user gets fresh session)
+    if(!wrap.querySelector('iframe')){
+        const iframe=document.createElement('iframe');
+        iframe.src='https://bachelorpulse.in/ai';
+        iframe.setAttribute('allow','microphone; autoplay; clipboard-write');
+        iframe.setAttribute('loading','lazy');
+        wrap.appendChild(iframe);
+    }
+    modal.classList.add('show');
+    document.body.style.overflow='hidden';
+}
+function closeAiModal(){
+    document.getElementById('aiModal').classList.remove('show');
+    document.body.style.overflow='';
+}
+// Close on backdrop click
+document.getElementById('aiModal').addEventListener('click',function(e){
+    if(e.target===this) closeAiModal();
+});
+// ESC to close
+document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && document.getElementById('aiModal').classList.contains('show')) closeAiModal();
+});
 
 // ============== DATE DISPLAY ==============
 function updateDateDisplay(){document.getElementById('headDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
 
 // ============== ADD TASK ==============
 function showAddOptions(){document.getElementById('addOptions').classList.add('show')}
+function hideAddOptions(){
+    document.getElementById('addOptions').classList.remove('show');
+}
+// OUTSIDE CLICK to hide add-options
+document.addEventListener('click',function(e){
+    const opts=document.getElementById('addOptions');
+    const addBar=document.getElementById('addBar');
+    if(!opts.classList.contains('show'))return;
+    // if click is inside add bar or inside add options, do nothing
+    if(addBar.contains(e.target)||opts.contains(e.target))return;
+    hideAddOptions();
+});
 function setDue(el,val){document.querySelectorAll('.opt-chip:not(.star)').forEach(c=>c.classList.remove('on'));el.classList.add('on');newTaskDue=val;if(val!=='custom'){newTaskCustomDate=null;document.getElementById('customDate').value=''}}
 function setCustom(input){if(!input.value)return;newTaskCustomDate=input.value;newTaskDue='custom';document.querySelectorAll('.opt-chip:not(.star)').forEach(c=>c.classList.remove('on'));input.parentElement.classList.add('on')}
 function toggleStar(el){newTaskPriority=!newTaskPriority;el.classList.toggle('on',newTaskPriority)}
@@ -641,33 +752,112 @@ function _doFocusOnTask(id){
 
 function setFilter(f){currentFilter=f;document.querySelectorAll('.f-tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));renderTasks()}
 
-function getFiltered(){switch(currentFilter){case'overdue':return tasks.filter(t=>!t.completed&&isPastDate(t.dueDate));case'today':return tasks.filter(t=>!t.completed&&isToday(t.dueDate));case'week':return tasks.filter(t=>!t.completed&&isInThisWeek(t.dueDate));case'done':return tasks.filter(t=>t.completed);default:return tasks.filter(t=>!t.completed)}}
-function sortTasks(arr){return arr.slice().sort((a,b)=>{const aO=!a.completed&&isPastDate(a.dueDate),bO=!b.completed&&isPastDate(b.dueDate);if(aO&&!bO)return-1;if(!aO&&bO)return 1;if(a.priority&&!b.priority)return-1;if(!a.priority&&b.priority)return 1;return a.dueDate.localeCompare(b.dueDate)})}
+function sortPending(arr){
+    return arr.slice().sort((a,b)=>{
+        const aO=isPastDate(a.dueDate),bO=isPastDate(b.dueDate);
+        if(aO&&!bO)return-1;if(!aO&&bO)return 1;
+        if(a.priority&&!b.priority)return-1;if(!a.priority&&b.priority)return 1;
+        return a.dueDate.localeCompare(b.dueDate);
+    });
+}
+function sortDone(arr){
+    // recent done first
+    return arr.slice().sort((a,b)=>{
+        const aT=a.completedAt||a.createdAt||'';
+        const bT=b.completedAt||b.createdAt||'';
+        return bT.localeCompare(aT);
+    });
+}
 
 function renderTasks(){
     const c=document.getElementById('taskList');
-    const filtered=sortTasks(getFiltered());
     updateCounts();
-    if(filtered.length===0){
-        const msgs={overdue:{e:'✨',t:'No overdue tasks',s:'Great job staying on top!'},today:{e:'☀️',t:'Nothing for today',s:'Add a task or take a break'},week:{e:'🗓️',t:'No tasks this week',s:'Plan your week ahead'},done:{e:'🎯',t:'No completed tasks',s:'Get started!'},all:{e:'✨',t:'No tasks yet',s:'Add your first task above to get started'}};
+    let html='';
+
+    if(currentFilter==='done'){
+        // global done list, grouped by section the task BELONGED to (using dueDate)
+        const all=sortDone(tasks.filter(t=>t.completed));
+        if(all.length===0){
+            c.innerHTML=`<div class="empty"><div class="empty-emoji">🎯</div><div class="empty-title">No completed tasks</div><div class="empty-sub">Get started!</div></div>`;
+            return;
+        }
+        const todayD=all.filter(t=>isToday(t.dueDate));
+        const weekD=all.filter(t=>!isToday(t.dueDate)&&isInThisWeek(t.dueDate));
+        const laterD=all.filter(t=>!isToday(t.dueDate)&&!isInThisWeek(t.dueDate)&&!isPastDate(t.dueDate));
+        const overdueD=all.filter(t=>isPastDate(t.dueDate));
+        if(todayD.length)html+=`<div class="section-head">📅 Today done <span class="count">${todayD.length}</span></div>`+todayD.map(renderTask).join('');
+        if(weekD.length)html+=`<div class="section-head">🗓 This week done <span class="count">${weekD.length}</span></div>`+weekD.map(renderTask).join('');
+        if(laterD.length)html+=`<div class="section-head">📌 Later done <span class="count">${laterD.length}</span></div>`+laterD.map(renderTask).join('');
+        if(overdueD.length)html+=`<div class="section-head">⏰ Past dates done <span class="count">${overdueD.length}</span></div>`+overdueD.map(renderTask).join('');
+        c.innerHTML=html;
+        return;
+    }
+
+    // For other filters: build pending + done per section, done shown BELOW with partition
+    let pendingSets={over:[],today:[],week:[],later:[]};
+    let doneSets={over:[],today:[],week:[],later:[]};
+
+    function bucket(t){
+        if(isToday(t.dueDate))return'today';
+        if(isPastDate(t.dueDate))return'over';
+        if(isInThisWeek(t.dueDate))return'week';
+        return'later';
+    }
+
+    let pool;
+    if(currentFilter==='overdue'){
+        pool=tasks.filter(t=>isPastDate(t.dueDate));
+    }else if(currentFilter==='today'){
+        pool=tasks.filter(t=>isToday(t.dueDate));
+    }else if(currentFilter==='week'){
+        pool=tasks.filter(t=>isInThisWeek(t.dueDate));
+    }else{
+        // 'all'
+        pool=tasks.slice();
+    }
+
+    pool.forEach(t=>{
+        const b=bucket(t);
+        if(t.completed)doneSets[b].push(t);
+        else pendingSets[b].push(t);
+    });
+
+    Object.keys(pendingSets).forEach(k=>pendingSets[k]=sortPending(pendingSets[k]));
+    Object.keys(doneSets).forEach(k=>doneSets[k]=sortDone(doneSets[k]));
+
+    function emitSection(key,label,headClass){
+        const p=pendingSets[key],d=doneSets[key];
+        if(p.length===0 && d.length===0)return;
+        html+=`<div class="section-head ${headClass||''}">${label} <span class="count">${p.length}${d.length?` · ${d.length} ✓`:''}</span></div>`;
+        html+=p.map(renderTask).join('');
+        if(d.length){
+            html+=`<div class="section-head done-sub">✓ Done <span class="count">${d.length}</span></div>`;
+            html+=d.map(renderTask).join('');
+        }
+    }
+
+    if(currentFilter==='all'){
+        emitSection('over','⚠ Overdue','over');
+        emitSection('today','📅 Today');
+        emitSection('week','🗓 This week');
+        emitSection('later','📌 Later');
+    }else if(currentFilter==='overdue'){
+        emitSection('over','⚠ Overdue','over');
+    }else if(currentFilter==='today'){
+        emitSection('today','📅 Today');
+    }else if(currentFilter==='week'){
+        // week filter includes today (today is in this week)
+        emitSection('today','📅 Today');
+        emitSection('week','🗓 This week');
+    }
+
+    if(!html){
+        const msgs={overdue:{e:'✨',t:'No overdue tasks',s:'Great job staying on top!'},today:{e:'☀️',t:'Nothing for today',s:'Add a task or take a break'},week:{e:'🗓️',t:'No tasks this week',s:'Plan your week ahead'},all:{e:'✨',t:'No tasks yet',s:'Add your first task above to get started'}};
         const m=msgs[currentFilter]||msgs.all;
         c.innerHTML=`<div class="empty"><div class="empty-emoji">${m.e}</div><div class="empty-title">${m.t}</div><div class="empty-sub">${m.s}</div></div>`;
         return;
     }
-    if(currentFilter==='all'){
-        const over=filtered.filter(t=>isPastDate(t.dueDate));
-        const today=filtered.filter(t=>isToday(t.dueDate));
-        const week=filtered.filter(t=>!isPastDate(t.dueDate)&&!isToday(t.dueDate)&&isInThisWeek(t.dueDate));
-        const later=filtered.filter(t=>!isPastDate(t.dueDate)&&!isToday(t.dueDate)&&!isInThisWeek(t.dueDate));
-        let html='';
-        if(over.length)html+=`<div class="section-head over">⚠ Overdue <span class="count">${over.length}</span></div>`+over.map(renderTask).join('');
-        if(today.length)html+=`<div class="section-head">📅 Today <span class="count">${today.length}</span></div>`+today.map(renderTask).join('');
-        if(week.length)html+=`<div class="section-head">🗓 This week <span class="count">${week.length}</span></div>`+week.map(renderTask).join('');
-        if(later.length)html+=`<div class="section-head">📌 Later <span class="count">${later.length}</span></div>`+later.map(renderTask).join('');
-        c.innerHTML=html;
-    }else{
-        c.innerHTML=filtered.map(renderTask).join('');
-    }
+    c.innerHTML=html;
 }
 
 function renderTask(t){
@@ -692,7 +882,6 @@ function updateCounts(){
     document.getElementById('nToday').textContent=tasks.filter(t=>!t.completed&&isToday(t.dueDate)).length;
     document.getElementById('nWeek').textContent=tasks.filter(t=>!t.completed&&isInThisWeek(t.dueDate)).length;
     document.getElementById('nDone').textContent=tasks.filter(t=>t.completed).length;
-    // Badge on Tasks tab if overdue
     const badge=document.getElementById('badgeTasks');
     if(overdueN>0){badge.style.display='block';badge.textContent=overdueN}
     else badge.style.display='none';
@@ -730,7 +919,7 @@ function initiateTimer(){
 
 function showTaskSelectModal(){
     const list=document.getElementById('taskSelectList');
-    const p=sortTasks(tasks.filter(t=>!t.completed));
+    const p=sortPending(tasks.filter(t=>!t.completed));
     if(p.length===0){list.innerHTML='<div class="modal-empty">No pending tasks</div>'}
     else{list.innerHTML=p.slice(0,10).map(t=>{const ov=isPastDate(t.dueDate);return `<div class="modal-item" onclick="selectTaskForFocus(${t.id})"><div class="modal-item-text">${escapeHtml(t.text)} ${t.priority?'★':''}</div><div class="modal-item-sub" style="color:${ov?'var(--danger)':'var(--text-3)'}">${ov?'⚠ Overdue • ':''}${getDueLabel(t.dueDate)}</div></div>`}).join('')}
     document.getElementById('taskSelectModal').classList.add('show');
@@ -781,9 +970,9 @@ function startTimer(){
         updateTimerDisplay();
         updateFloater();
     },1000);
-    // Show floater on other tabs
     if(currentTab!=='focus' && timerMode==='pomodoro') document.getElementById('floater').classList.add('show');
     updateFloater();
+    updateAiFab();
 }
 
 function pauseTimer(){
@@ -809,6 +998,7 @@ function stopTimer(){
     clearSelTask();
     document.getElementById('floater').classList.remove('show');
     updateTimerDisplay();
+    updateAiFab();
 }
 
 function resetTimer(){stopTimer()}
@@ -884,13 +1074,52 @@ function switchChart(type,view,btn){
 }
 function getChartData(metric,days){
     const data=[],labels=[];const today=new Date();
-    for(let i=days-1;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=getDateKey(d);data.push(Math.round(dailyData[k]?dailyData[k][metric]:0));labels.push(days===7?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:d.getDate().toString())}
+    for(let i=days-1;i>=0;i--){
+        const d=new Date(today);
+        d.setDate(d.getDate()-i);
+        const k=getDateKey(d);
+        data.push(Math.round(dailyData[k]?dailyData[k][metric]:0));
+        labels.push(days===7?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]:d.getDate().toString());
+    }
     return{data,labels};
 }
 function renderFocusChart(){const c=document.getElementById('focusChart'),d=focusChartView==='week'?7:30,{data,labels}=getChartData('focus',d),max=Math.max(...data,1);c.innerHTML=data.map((v,i)=>{const h=v>0?(v/max)*120:2,sl=d===7||i%5===0||i===d-1;return `<div class="bar-col"><div class="bar ${v===0?'empty':''}" style="height:${h}px"><div class="bar-val">${v}m</div></div><div class="bar-lbl">${sl?labels[i]:''}</div></div>`}).join('')}
 function renderTaskChart(){const c=document.getElementById('taskChart'),d=taskChartView==='week'?7:30,{data,labels}=getChartData('tasks',d),max=Math.max(...data,1);c.innerHTML=data.map((v,i)=>{const h=v>0?(v/max)*120:2,sl=d===7||i%5===0||i===d-1;return `<div class="bar-col"><div class="bar ${v===0?'empty':''}" style="height:${h}px"><div class="bar-val">${v}</div></div><div class="bar-lbl">${sl?labels[i]:''}</div></div>`}).join('')}
 function changeMonth(dir){heatmapDate.setMonth(heatmapDate.getMonth()+dir);const now=new Date();if(heatmapDate.getFullYear()>now.getFullYear()||(heatmapDate.getFullYear()===now.getFullYear()&&heatmapDate.getMonth()>now.getMonth())){heatmapDate=new Date(now.getFullYear(),now.getMonth())}renderHeatmap()}
-function renderHeatmap(){const hm=document.getElementById('heatmapGrid'),title=document.getElementById('heatmapTitle'),nb=document.getElementById('nextMonthBtn');const y=heatmapDate.getFullYear(),m=heatmapDate.getMonth();const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];title.textContent=`${mn[m]} ${y}`;const now=new Date();nb.disabled=y===now.getFullYear()&&m===now.getMonth();const dayOfWeek=new Date(y,m,1).getDay();const fd=dayOfWeek===0?6:dayOfWeek-1;const dim=new Date(y,m+1,0).getDate(),tk=getTodayKey();let html='';for(let i=0;i<fd;i++)html+='<div class="cal-day empty"></div>';for(let d=1;d<=dim;d++){const k=getDateKey(new Date(y,m,d)),dd=dailyData[k],tc=dd?dd.tasks:0;let cls='';if(tc>=8)cls='a4';else if(tc>=5)cls='a3';else if(tc>=3)cls='a2';else if(tc>=1)cls='a1';const it=k===tk?'today':'',tt=dd?`${dd.tasks} tasks, ${Math.round(dd.focus)}m focus`:'No activity';html+=`<div class="cal-day ${cls} ${it}" title="${tt}">${d}</div>`}hm.innerHTML=html}
+
+function renderHeatmap(){
+    const hm=document.getElementById('heatmapGrid');
+    const title=document.getElementById('heatmapTitle');
+    const nb=document.getElementById('nextMonthBtn');
+    const y=heatmapDate.getFullYear();
+    const m=heatmapDate.getMonth();
+    const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    title.textContent=`${mn[m]} ${y}`;
+    const now=new Date();
+    nb.disabled=y===now.getFullYear()&&m===now.getMonth();
+
+    const firstDayJS=new Date(y,m,1).getDay();
+    const emptyCells=firstDayJS===0?6:firstDayJS-1;
+    const daysInMonth=new Date(y,m+1,0).getDate();
+    const todayKey=getTodayKey();
+
+    let html='';
+    for(let i=0;i<emptyCells;i++) html+='<div class="cal-day empty"></div>';
+    for(let d=1;d<=daysInMonth;d++){
+        const k=getDateKey(new Date(y,m,d));
+        const dd=dailyData[k];
+        const tc=dd?dd.tasks:0;
+        let cls='';
+        if(tc>=8)cls='a4';
+        else if(tc>=5)cls='a3';
+        else if(tc>=3)cls='a2';
+        else if(tc>=1)cls='a1';
+        const isTodayClass=k===todayKey?'today':'';
+        const tooltip=dd?`${dd.tasks} tasks, ${Math.round(dd.focus)}m focus`:'No activity';
+        html+=`<div class="cal-day ${cls} ${isTodayClass}" title="${tooltip}">${d}</div>`;
+    }
+    hm.innerHTML=html;
+}
 
 // ============== TOAST ==============
 function toast(title,text){const p=document.getElementById('toast');p.querySelector('.toast-title').textContent=title;p.querySelector('.toast-text').textContent=text;p.classList.add('show');setTimeout(()=>p.classList.remove('show'),3000)}
@@ -935,6 +1164,7 @@ document.addEventListener('click',()=>{if(!notifAsked&&'Notification' in window&
 updateDateDisplay();
 loadData();
 updateTimerDisplay();
+updateAiFab();
 </script>
 </body>
 </html>
