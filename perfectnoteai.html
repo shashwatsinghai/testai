@@ -178,6 +178,8 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .notes-output mark{background:rgba(245,158,11,.18);color:#fbbf24;font-weight:700;padding:1px 5px;border-radius:4px;border-bottom:1.5px solid rgba(245,158,11,.5);}
 .result-hint{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap;}
 .result-hint span{background:rgba(255,255,255,.06);border-radius:5px;padding:1px 6px;font-size:.68rem;color:#fbbf24;}
+.source-banner{display:none;align-items:center;gap:8px;margin-bottom:10px;padding:9px 14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;font-size:.78rem;color:#6ee7b7;line-height:1.4;}
+.source-banner.show{display:flex;}
 .bpai-watermark{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.12);border-radius:8px;font-size:.7rem;color:var(--muted);}
 .bpai-watermark img{width:16px;height:16px;border-radius:3px;}
 .bpai-watermark strong{color:#93c5fd;}
@@ -191,6 +193,7 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .correction-wrong{color:#fca5a5;text-decoration:line-through;font-weight:500;background:rgba(239,68,68,.08);padding:2px 7px;border-radius:5px;}
 .correction-arrow{color:var(--muted);font-size:.9rem;}
 .correction-right{color:#6ee7b7;font-weight:700;background:rgba(16,185,129,.1);padding:2px 7px;border-radius:5px;}
+.correction-type{font-size:.65rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:4px;padding:1px 5px;text-transform:uppercase;letter-spacing:.04em;}
 .no-corrections{text-align:center;padding:14px 0;color:#6ee7b7;font-size:.85rem;font-weight:600;}
 .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
 #pollCard{display:none;}
@@ -226,12 +229,8 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .poll-result-emoji{font-size:3rem;margin-bottom:8px;}
 .poll-result-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:4px;}
 .poll-result-score{font-size:.92rem;color:var(--muted);margin-bottom:16px;}
-
-/* REPORT BUTTON */
 .report-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid rgba(239,68,68,.35);background:rgba(239,68,68,.08);color:#fca5a5;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;border-radius:999px;cursor:pointer;transition:all .2s;}
 .report-btn:hover{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.65);color:#fff;}
-
-/* REPORT MODAL */
 .report-modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px;}
 .report-modal-overlay.open{display:flex;animation:popIn .3s ease both;}
 .report-modal{background:var(--card);border:1px solid rgba(239,68,68,.3);border-radius:24px;width:100%;max-width:440px;padding:28px;position:relative;}
@@ -250,7 +249,6 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .report-submit-btn{width:100%;padding:13px;background:linear-gradient(135deg,#ef4444,#dc2626);border:none;border-radius:12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s;}
 .report-submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(239,68,68,.4);}
 .report-submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
-
 .faq-section{margin-top:40px;margin-bottom:16px;}
 .faq-section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s;}
@@ -277,67 +275,32 @@ input,textarea,button,a,[contenteditable="true"],[role="button"],.notes-output{-
 .copy-flash{position:fixed;top:70px;right:16px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:999px;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;}
 .copy-flash.show{opacity:1;}
 @media(max-width:480px){
-  .hero h1{font-size:1.4rem;}
-  .result-actions{flex-direction:column;}
-  .preview-actions{flex-direction:column;}
-  .topbar-badge{display:none;}
-  .topbar-user-name{max-width:60px;}
-  .wrap{padding:16px 12px 80px;}
-  .card{padding:18px 16px;}
-  .btn{font-size:.85rem;padding:11px 16px;}
-  .poll-opt{padding:10px 12px;font-size:.84rem;}
+  .hero h1{font-size:1.4rem;}.result-actions{flex-direction:column;}.preview-actions{flex-direction:column;}
+  .topbar-badge{display:none;}.topbar-user-name{max-width:60px;}.wrap{padding:16px 12px 80px;}
+  .card{padding:18px 16px;}.btn{font-size:.85rem;padding:11px 16px;}.poll-opt{padding:10px 12px;font-size:.84rem;}
   .report-types{grid-template-columns:1fr;}
 }
 </style>
 
-<!-- SUPABASE -->
 <script>
-const SUPABASE_URL = 'https://lfmiaxzegsjappthzbly.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmbWlheHplZ3NqYXBwdGh6Ymx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDY5OTcsImV4cCI6MjA5NDA4Mjk5N30.STB0SvwJ4ZJEbk9UI8_M3bhByTv5LO-XewJLI3In6tw';
-
-async function saveToSupabase(userId, extractedText, mcqs, imageBase64, imageMime) {
-  try {
-    let imageUrl = 'perfectnote_scan';
-    if (imageBase64) {
-      const byteArr = Uint8Array.from(atob(imageBase64), c => c.charCodeAt(0));
-      const blob = new Blob([byteArr], { type: imageMime || 'image/jpeg' });
-      const fileName = `${userId}/${Date.now()}.jpg`;
-      const imgRes = await fetch(`${SUPABASE_URL}/storage/v1/object/notes-images/${fileName}`, {
-        method: 'POST',
-        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': imageMime || 'image/jpeg' },
-        body: blob
-      });
-      if (imgRes.ok) imageUrl = `${SUPABASE_URL}/storage/v1/object/public/notes-images/${fileName}`;
-    }
-    const uploadRes = await fetch(`${SUPABASE_URL}/rest/v1/uploads`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=representation' },
-      body: JSON.stringify({ user_id: userId, image_url: imageUrl, tool_name: 'perfectnote' })
-    });
-    const uploadData = await uploadRes.json();
-    const uploadId = uploadData[0]?.id;
-    if (!uploadId) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/ai_outputs`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
-      body: JSON.stringify({ upload_id: uploadId, user_id: userId, extracted_text: extractedText, generated_mcqs: mcqs || null, ai_response: extractedText })
-    });
-  } catch(err) { console.error('Supabase save failed:', err); }
+const SUPABASE_URL='https://lfmiaxzegsjappthzbly.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmbWlheHplZ3NqYXBwdGh6Ymx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDY5OTcsImV4cCI6MjA5NDA4Mjk5N30.STB0SvwJ4ZJEbk9UI8_M3bhByTv5LO-XewJLI3In6tw';
+async function saveToSupabase(userId,extractedText,mcqs,imageBase64,imageMime){
+  try{
+    let imageUrl='perfectnote_scan';
+    if(imageBase64){const byteArr=Uint8Array.from(atob(imageBase64),c=>c.charCodeAt(0));const blob=new Blob([byteArr],{type:imageMime||'image/jpeg'});const fileName=`${userId}/${Date.now()}.jpg`;const imgRes=await fetch(`${SUPABASE_URL}/storage/v1/object/notes-images/${fileName}`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':imageMime||'image/jpeg'},body:blob});if(imgRes.ok)imageUrl=`${SUPABASE_URL}/storage/v1/object/public/notes-images/${fileName}`;}
+    const uploadRes=await fetch(`${SUPABASE_URL}/rest/v1/uploads`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Prefer':'return=representation'},body:JSON.stringify({user_id:userId,image_url:imageUrl,tool_name:'perfectnote'})});
+    const uploadData=await uploadRes.json();const uploadId=uploadData[0]?.id;if(!uploadId)return;
+    await fetch(`${SUPABASE_URL}/rest/v1/ai_outputs`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`},body:JSON.stringify({upload_id:uploadId,user_id:userId,extracted_text:extractedText,generated_mcqs:mcqs||null,ai_response:extractedText})});
+  }catch(err){console.error('Supabase save failed:',err);}
 }
-
-async function submitReport(userId, reportType, description, pageContext) {
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/reports`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
-      body: JSON.stringify({ user_id: userId || 'anonymous', report_type: reportType, description: description || '', page_context: pageContext || 'PerfectNote AI' })
-    });
-  } catch(err) { console.error('Report submit failed:', err); }
+async function submitReport(userId,reportType,description,pageContext){
+  try{await fetch(`${SUPABASE_URL}/rest/v1/reports`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`},body:JSON.stringify({user_id:userId||'anonymous',report_type:reportType,description:description||'',page_context:pageContext||'PerfectNote AI'})});}
+  catch(err){console.error('Report submit failed:',err);}
 }
 </script>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-left">
     <img src="logo.webp" alt="BachelorPulse" class="topbar-logo"/>
@@ -355,7 +318,6 @@ async function submitReport(userId, reportType, description, pageContext) {
     <button class="topbar-signout" id="topbarSignout" style="display:none;" onclick="signOutUser()">Sign out</button>
   </div>
 </header>
-
 <div class="toast" id="toast"></div>
 <div class="copy-flash" id="copyFlash">&#10003; Copied!</div>
 
@@ -367,7 +329,7 @@ async function submitReport(userId, reportType, description, pageContext) {
     <div class="login-modal-title">Login to PerfectNote AI</div>
     <div class="login-modal-subtitle">Sign in with Google to use <strong>BP AI Engine</strong> and scan your notes for free!</div>
     <button class="google-btn-modal" id="googleSignInBtn" onclick="signInWithGoogle()">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
       Continue with Google
     </button>
     <div class="login-modal-terms">By signing in, you agree to our <a href="terms-and-conditions.html">Terms</a> &amp; <a href="privacy_policy.html">Privacy Policy</a></div>
@@ -400,20 +362,17 @@ async function submitReport(userId, reportType, description, pageContext) {
       <button class="report-type-btn" onclick="selectReportType(this,'Other')">&#128221; Other</button>
     </div>
     <textarea class="report-textarea" id="reportDescription" placeholder="Describe the issue here... (optional)"></textarea>
-    <div class="report-lang-hint">&#127760; You can write in any language — Hindi, English, or any other.</div>
+    <div class="report-lang-hint">&#127760; You can write in any language.</div>
     <button class="report-submit-btn" id="reportSubmitBtn" onclick="handleReportSubmit()">&#128681; Submit Report</button>
   </div>
 </div>
 
 <main class="wrap">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <a href="index.html">&#127968; BachelorPulse</a>
-    <span class="sep">&#9656;</span>
-    <a href="index.html">BP AI Tools</a>
-    <span class="sep">&#9656;</span>
+    <a href="index.html">&#127968; BachelorPulse</a><span class="sep">&#9656;</span>
+    <a href="index.html">BP AI Tools</a><span class="sep">&#9656;</span>
     <span class="current">PerfectNote AI</span>
   </nav>
-
   <div style="text-align:center;"><div class="bpai-badge"><img src="logo.webp" alt="BP AI"/><span>POWERED BY BP AI ENGINE</span></div></div>
   <div class="hero">
     <span class="hero-icon">&#128221;</span>
@@ -421,7 +380,6 @@ async function submitReport(userId, reportType, description, pageContext) {
     <p>Snap your notes &#8212; BP AI reads, cleans &amp; generates quiz questions instantly! &#127470;&#127475; Hindi &amp; English both supported!</p>
   </div>
   <div class="powered-strip"><img src="logo.webp" alt="BP AI"/><span>AI analysis by <strong>BP AI Engine</strong> &#8212; BachelorPulse&#8217;s own AI</span></div>
-
   <div class="steps-row">
     <div class="step-pill active" id="step1">1 &#183; Upload</div>
     <div class="step-pill" id="step2">2 &#183; BP AI Reads</div>
@@ -434,7 +392,7 @@ async function submitReport(userId, reportType, description, pageContext) {
       <div class="login-wall-title">Login Required</div>
       <div class="login-wall-desc">Sign in with your Google account to scan notes with BP AI Engine. It&#8217;s completely free!</div>
       <button class="google-signin-btn" onclick="openLoginModal()">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
         Sign in with Google &#8212; It&#8217;s Free!
       </button>
       <p class="login-wall-sub">No subscription. No spam. Just your Google account.</p>
@@ -477,6 +435,7 @@ async function submitReport(userId, reportType, description, pageContext) {
   <div class="card" id="resultCard">
     <div class="card-title">&#10003; Step 2 &#8212; BP AI Cleaned Notes</div>
     <div class="result-hint" id="resultHint">&#128218; Formatted by BP AI &#183; <span>Yellow</span> = mistakes fixed</div>
+    <div class="source-banner" id="sourceBanner"><span>&#128218;</span><span id="sourceBannerText"></span></div>
     <div class="notes-output" id="notesOutput"></div>
     <div class="bpai-watermark"><img src="logo.webp" alt="BP AI"/><span>Cleaned &amp; formatted by <strong>BP AI Engine</strong> &#8212; BachelorPulse</span></div>
     <div class="corrections-box" id="correctionsBox">
@@ -536,13 +495,13 @@ async function submitReport(userId, reportType, description, pageContext) {
 
   <section class="faq-section" aria-label="Frequently Asked Questions">
     <div class="faq-section-title">&#10067; Frequently Asked Questions</div>
-    <div class="faq-item" id="faq1"><button class="faq-q" onclick="toggleFaq('faq1')" aria-expanded="false">What is PerfectNote AI? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI is a free AI-powered notes scanner by BachelorPulse. Upload a photo of your handwritten or printed NCERT notes — BP AI Engine reads them, cleans spelling mistakes, auto-formats headings, bullet points and tables, and generates quiz questions instantly.</div></div>
-    <div class="faq-item" id="faq2"><button class="faq-q" onclick="toggleFaq('faq2')" aria-expanded="false">Is PerfectNote AI completely free? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! PerfectNote AI is 100% free for all CBSE students from Class 6 to Class 10. Just login with your Google account — no subscription, no hidden charges.</div></div>
-    <div class="faq-item" id="faq3"><button class="faq-q" onclick="toggleFaq('faq3')" aria-expanded="false">Does it support Hindi notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Haan bilkul! PerfectNote AI supports both Hindi and English handwritten notes. BP AI Engine can read and clean notes in either language accurately.</div></div>
-    <div class="faq-item" id="faq4"><button class="faq-q" onclick="toggleFaq('faq4')" aria-expanded="false">Why do I have to wait 5 seconds between scans? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">The 5-second wait ensures BP AI Engine gives accurate and thorough results for every student. This small break keeps the tool fast, stable and completely free for everyone.</div></div>
-    <div class="faq-item" id="faq5"><button class="faq-q" onclick="toggleFaq('faq5')" aria-expanded="false">How many photos can I upload at once? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">You can upload up to 2 photos at a time. Upload both pages together and BP AI will read and clean them as one combined output.</div></div>
-    <div class="faq-item" id="faq6"><button class="faq-q" onclick="toggleFaq('faq6')" aria-expanded="false">Which subjects and classes does it support? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI works for all NCERT subjects — Science, Mathematics and Social Science for Class 6, 7, 8, 9 and 10.</div></div>
-    <div class="faq-item" id="faq7"><button class="faq-q" onclick="toggleFaq('faq7')" aria-expanded="false">Can BP AI generate quiz questions from my notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! After BP AI cleans your notes, tap "Generate Quiz" and PerfectNote AI will instantly create multiple-choice questions based on your notes — with correct answers and explanations.</div></div>
+    <div class="faq-item" id="faq1"><button class="faq-q" onclick="toggleFaq('faq1')">What is PerfectNote AI? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI is a free AI-powered notes scanner by BachelorPulse. Upload a photo of your handwritten or printed NCERT notes — BP AI Engine reads them, cleans spelling mistakes, auto-formats headings, bullet points and tables, and generates quiz questions instantly.</div></div>
+    <div class="faq-item" id="faq2"><button class="faq-q" onclick="toggleFaq('faq2')">Is PerfectNote AI completely free? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! PerfectNote AI is 100% free for all CBSE students from Class 6 to Class 10. Just login with your Google account — no subscription, no hidden charges.</div></div>
+    <div class="faq-item" id="faq3"><button class="faq-q" onclick="toggleFaq('faq3')">Does it support Hindi notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Haan bilkul! PerfectNote AI supports both Hindi and English handwritten notes. BP AI Engine can read and clean notes in either language accurately.</div></div>
+    <div class="faq-item" id="faq4"><button class="faq-q" onclick="toggleFaq('faq4')">Why do I have to wait 5 seconds between scans? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">The 5-second wait ensures BP AI Engine gives accurate and thorough results for every student. This small break keeps the tool fast, stable and completely free for everyone.</div></div>
+    <div class="faq-item" id="faq5"><button class="faq-q" onclick="toggleFaq('faq5')">How many photos can I upload at once? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">You can upload up to 2 photos at a time. Upload both pages together and BP AI will read and clean them as one combined output.</div></div>
+    <div class="faq-item" id="faq6"><button class="faq-q" onclick="toggleFaq('faq6')">Which subjects and classes does it support? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">PerfectNote AI works for all NCERT subjects — Science, Mathematics and Social Science for Class 6, 7, 8, 9 and 10.</div></div>
+    <div class="faq-item" id="faq7"><button class="faq-q" onclick="toggleFaq('faq7')">Can BP AI generate quiz questions from my notes? <span class="faq-arrow">&#8964;</span></button><div class="faq-a">Yes! After BP AI cleans your notes, tap "Generate Quiz" and PerfectNote AI will instantly create multiple-choice questions based on your notes — with correct answers and explanations.</div></div>
   </section>
 </main>
 
@@ -557,28 +516,21 @@ async function submitReport(userId, reportType, description, pageContext) {
 </footer>
 
 <script type="module">
-const [appMod, authMod] = await Promise.all([
-  import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-  import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
-]);
-const app = appMod.initializeApp({
-  apiKey:"AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",authDomain:"bachelorpulse19.firebaseapp.com",
-  projectId:"bachelorpulse19",storageBucket:"bachelorpulse19.firebasestorage.app",
-  messagingSenderId:"784421328477",appId:"1:784421328477:web:dfdba9bd894de03a52dfb4"
-});
-const auth=authMod.getAuth(app), provider=new authMod.GoogleAuthProvider();
+const [appMod,authMod]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')]);
+const app=appMod.initializeApp({apiKey:"AIzaSyCI-9CiHyIYgVZ1F4N-7jcmTx3GdRSw8_0",authDomain:"bachelorpulse19.firebaseapp.com",projectId:"bachelorpulse19",storageBucket:"bachelorpulse19.firebasestorage.app",messagingSenderId:"784421328477",appId:"1:784421328477:web:dfdba9bd894de03a52dfb4"});
+const auth=authMod.getAuth(app),provider=new authMod.GoogleAuthProvider();
 
-authMod.onAuthStateChanged(auth,(user)=>{ if(user)showLoggedIn(user); else showLoggedOut(); });
+authMod.onAuthStateChanged(auth,user=>{if(user)showLoggedIn(user);else showLoggedOut();});
 
 function showLoggedIn(user){
   window._currentUserId=user.uid;
   document.getElementById('topbarLoginBtn').style.display='none';
   document.getElementById('topbarUser').style.display='flex';
   document.getElementById('topbarSignout').style.display='flex';
-  const firstName=(user.displayName||'Student').split(' ')[0];
-  document.getElementById('topbarUserName').textContent=firstName;
+  const fn=(user.displayName||'Student').split(' ')[0];
+  document.getElementById('topbarUserName').textContent=fn;
   if(user.photoURL){document.getElementById('userAvatarImg').src=user.photoURL;document.getElementById('userAvatarImg').style.display='block';document.getElementById('userAvatarPlaceholder').style.display='none';}
-  else{document.getElementById('userAvatarPlaceholder').textContent=firstName[0].toUpperCase();document.getElementById('userAvatarPlaceholder').style.display='flex';document.getElementById('userAvatarImg').style.display='none';}
+  else{document.getElementById('userAvatarPlaceholder').textContent=fn[0].toUpperCase();document.getElementById('userAvatarPlaceholder').style.display='flex';document.getElementById('userAvatarImg').style.display='none';}
   document.getElementById('loginWall').style.display='none';
   document.getElementById('uploadUI').style.display='block';
   closeLoginModal();
@@ -592,71 +544,48 @@ function showLoggedOut(){
   document.getElementById('uploadUI').style.display='none';
 }
 window.signInWithGoogle=async function(){
-  const btn=document.getElementById('googleSignInBtn');
-  btn.disabled=true;btn.textContent='Signing in...';
+  const btn=document.getElementById('googleSignInBtn');btn.disabled=true;btn.textContent='Signing in...';
   try{await authMod.signInWithPopup(auth,provider);}
   catch(err){console.error(err);showToast('Sign-in failed. Please try again.');btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google';}
 };
-window.signOutUser=async function(){try{await authMod.signOut(auth);resetAll();showToast('Signed out successfully.','green');}catch(err){showToast('Sign-out failed.');}};
+window.signOutUser=async function(){try{await authMod.signOut(auth);resetAll();showToast('Signed out successfully.','green');}catch{showToast('Sign-out failed.');}};
 
 const BACKEND='https://backend.bachelorpulse.workers.dev';
 const IS_MOBILE=/android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent);
 const COOLDOWN_MS=5000;
-
 window.addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('cameraBtnText');if(t)t.textContent=IS_MOBILE?'Open Camera':'Open Webcam';});
 
-let images=[],stream=null,allQuestions=[],currentQIdx=0,userScore=0,questionAnswered=false,rawCleanedText='',lastRequestTime=0,cooldownTimer=null;
+let images=[],stream=null,allQuestions=[],currentQIdx=0,userScore=0,questionAnswered=false,rawCleanedText='',lastRequestTime=0,cooldownTimer=null,_lastSource=null;
 let _reportContext='general',_selectedReportType='';
 
 window.openLoginModal=()=>document.getElementById('loginModal').classList.add('open');
 window.closeLoginModal=()=>document.getElementById('loginModal').classList.remove('open');
 document.getElementById('loginModal').addEventListener('click',function(e){if(e.target===this)closeLoginModal();});
 
-// Report Modal
-window.openReportModal=(context)=>{
-  _reportContext=context; _selectedReportType='';
-  document.getElementById('reportDescription').value='';
-  document.querySelectorAll('.report-type-btn').forEach(b=>b.classList.remove('selected'));
-  document.getElementById('reportModal').classList.add('open');
-  document.body.style.overflow='hidden';
-};
+window.openReportModal=(context)=>{_reportContext=context;_selectedReportType='';document.getElementById('reportDescription').value='';document.querySelectorAll('.report-type-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden';};
 window.closeReportModal=()=>{document.getElementById('reportModal').classList.remove('open');document.body.style.overflow='';};
 document.getElementById('reportModal').addEventListener('click',function(e){if(e.target===this)closeReportModal();});
 window.selectReportType=(btn,type)=>{document.querySelectorAll('.report-type-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');_selectedReportType=type;};
 window.handleReportSubmit=async()=>{
   if(!_selectedReportType){showToast('Please select a report type first.','amber');return;}
   const desc=document.getElementById('reportDescription').value.trim();
-  const submitBtn=document.getElementById('reportSubmitBtn');
-  submitBtn.disabled=true;submitBtn.textContent='Submitting...';
+  const submitBtn=document.getElementById('reportSubmitBtn');submitBtn.disabled=true;submitBtn.textContent='Submitting...';
   await submitReport(window._currentUserId,_selectedReportType,desc,`PerfectNote AI — ${_reportContext==='quiz'?'Quiz Section':'Notes Output'}`);
-  submitBtn.disabled=false;submitBtn.innerHTML='&#128681; Submit Report';
-  closeReportModal();
-  showToast('Report submitted. Thank you!','green');
+  submitBtn.disabled=false;submitBtn.innerHTML='&#128681; Submit Report';closeReportModal();showToast('Report submitted. Thank you!','green');
 };
 
-function showToast(msg,type='error'){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.className='toast show'+(type==='green'?' green':type==='amber'?' amber':'');
-  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3500);
-}
+function showToast(msg,type='error'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(type==='green'?' green':type==='amber'?' amber':'');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3500);}
 window.showToast=showToast;
-
 function setStep(n){[1,2,3].forEach(i=>{const el=document.getElementById('step'+i);el.classList.remove('active','done');if(i<n)el.classList.add('done');if(i===n)el.classList.add('active');});}
 
 const zone=document.getElementById('uploadZone');
-if(zone){
-  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover');});
-  zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));
-  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragover');[...e.dataTransfer.files].slice(0,2-images.length).forEach(f=>addImage(f));});
-}
-
+if(zone){zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover');});zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragover');[...e.dataTransfer.files].slice(0,2-images.length).forEach(f=>addImage(f));});}
 window.handleFile=(e)=>{[...e.target.files].slice(0,2-images.length).forEach(f=>addImage(f));e.target.value='';};
 
 async function compressToWebP(file){
   return new Promise((resolve,reject)=>{
     const img=new Image(),reader=new FileReader();
-    reader.onload=e=>{img.src=e.target.result;};
-    reader.onerror=()=>reject(new Error('Read failed'));
+    reader.onload=e=>{img.src=e.target.result;};reader.onerror=()=>reject(new Error('Read failed'));
     img.onload=()=>{
       const MAX=2000;let{width,height}=img;
       if(width>MAX||height>MAX){if(width>height){height=Math.round(height*(MAX/width));width=MAX;}else{width=Math.round(width*(MAX/height));height=MAX;}}
@@ -664,8 +593,44 @@ async function compressToWebP(file){
       const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,width,height);
       canvas.toBlob(blob=>{if(!blob){canvas.toBlob(j=>{if(!j)reject(new Error('Failed'));else resolve({blob:j,mime:'image/jpeg'});},'image/jpeg',0.92);}else resolve({blob,mime:'image/webp'});},'image/webp',0.92);
     };
-    img.onerror=()=>reject(new Error('Load failed'));
-    reader.readAsDataURL(file);
+    img.onerror=()=>reject(new Error('Load failed'));reader.readAsDataURL(file);
+  });
+}
+
+// ═══ AUTO CROP ═══
+// Trims white/light margins from notebook images before sending to AI
+// Improves accuracy: AI focuses only on text area, not blank borders/desk
+async function autoCropImage(base64Input,mimeType){
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const canvas=document.createElement('canvas');
+        canvas.width=img.width;canvas.height=img.height;
+        const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+        const{data,width,height}=ctx.getImageData(0,0,img.width,img.height);
+        // Near-white pixel = background (R,G,B all > 215)
+        const isBg=(r,g,b)=>r>215&&g>215&&b>215;
+        // Min non-bg pixels needed per row/col to count as "has content"
+        const THRESH=Math.min(width,height)*0.008;
+        let top=0,bottom=height-1,left=0,right=width-1;
+        outer:for(let y=0;y<height;y++){let n=0;for(let x=0;x<width;x++){const i=(y*width+x)*4;if(!isBg(data[i],data[i+1],data[i+2])&&++n>=THRESH){top=y;break outer;}}}
+        outer:for(let y=height-1;y>=0;y--){let n=0;for(let x=0;x<width;x++){const i=(y*width+x)*4;if(!isBg(data[i],data[i+1],data[i+2])&&++n>=THRESH){bottom=y;break outer;}}}
+        outer:for(let x=0;x<width;x++){let n=0;for(let y=0;y<height;y++){const i=(y*width+x)*4;if(!isBg(data[i],data[i+1],data[i+2])&&++n>=THRESH){left=x;break outer;}}}
+        outer:for(let x=width-1;x>=0;x--){let n=0;for(let y=0;y<height;y++){const i=(y*width+x)*4;if(!isBg(data[i],data[i+1],data[i+2])&&++n>=THRESH){right=x;break outer;}}}
+        const PAD=14;
+        top=Math.max(0,top-PAD);bottom=Math.min(height-1,bottom+PAD);
+        left=Math.max(0,left-PAD);right=Math.min(width-1,right+PAD);
+        const cropW=right-left,cropH=bottom-top;
+        // Safety: if crop result is tiny, return original unchanged
+        if(cropW<100||cropH<100){resolve(base64Input);return;}
+        const out=document.createElement('canvas');out.width=cropW;out.height=cropH;
+        out.getContext('2d').drawImage(canvas,left,top,cropW,cropH,0,0,cropW,cropH);
+        resolve(out.toDataURL(mimeType||'image/webp').split(',')[1]);
+      }catch{resolve(base64Input);}
+    };
+    img.onerror=()=>resolve(base64Input);
+    img.src=`data:${mimeType||'image/webp'};base64,${base64Input}`;
   });
 }
 
@@ -678,7 +643,6 @@ async function addImage(file){
   try{const{blob,mime}=await compressToWebP(file);const reader=new FileReader();reader.onload=()=>{images.push({base64:reader.result.split(',')[1],mime,previewSrc});renderPreviews();};reader.readAsDataURL(blob);}
   catch{const reader=new FileReader();reader.onload=ev=>{images.push({base64:ev.target.result.split(',')[1],mime:file.type,previewSrc});renderPreviews();};reader.readAsDataURL(file);}
 }
-
 window.removeImage=(idx)=>{URL.revokeObjectURL(images[idx].previewSrc);images.splice(idx,1);renderPreviews();};
 
 function renderPreviews(){
@@ -712,8 +676,14 @@ window.processImages=async()=>{
   if(images.length===0){showToast('Please select a photo first!');return;}
   const now=Date.now();
   if(now-lastRequestTime<COOLDOWN_MS){showToast(`Please wait ${Math.ceil((COOLDOWN_MS-(now-lastRequestTime))/1000)} seconds!`,'amber');return;}
-  lastRequestTime=now;
-  document.getElementById('uploadCard').style.display='none';document.getElementById('resultCard').style.display='none';document.getElementById('pollCard').style.display='none';document.getElementById('correctionsBox').classList.remove('show');document.getElementById('loadingCard').style.display='block';setStep(2);
+  lastRequestTime=now;_lastSource=null;
+  document.getElementById('uploadCard').style.display='none';
+  document.getElementById('resultCard').style.display='none';
+  document.getElementById('pollCard').style.display='none';
+  document.getElementById('correctionsBox').classList.remove('show');
+  document.getElementById('sourceBanner').classList.remove('show');
+  document.getElementById('loadingCard').style.display='block';
+  setStep(2);
   let pct=0;const bar=document.getElementById('loadingBar');
   const barInterval=setInterval(()=>{pct=Math.min(pct+Math.random()*8,88);bar.style.width=pct+'%';},300);
   const msgs=[['BP AI is reading your notes...','Analysing handwriting and structure'],['Detecting structure...','Finding headings, tables, lists'],['Smart formatting...','Almost ready!']];
@@ -722,12 +692,16 @@ window.processImages=async()=>{
     let combinedText='',combinedCorrections=[];
     for(let i=0;i<images.length;i++){
       const img=images[i];
-      const res=await fetch(`${BACKEND}/api/process-image`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:img.base64,mimeType:img.mime})});
+      // ✅ AUTO CROP — trim white borders before sending to Gemini
+      const croppedBase64=await autoCropImage(img.base64,img.mime);
+      const res=await fetch(`${BACKEND}/api/process-image`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:croppedBase64,mimeType:img.mime})});
       if(!res.ok){let e='Something went wrong';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';else if(res.status===500)e='BP AI is busy. Please try again.';throw new Error(e);}
       const data=await res.json();
       if(i>0)combinedText+='\n\n---\n\n';
       combinedText+=data.cleanedText;
       combinedCorrections=[...combinedCorrections,...(data.corrections||[])];
+      // Collect source from first identified result
+      if(data.source&&data.source.identified&&!_lastSource)_lastSource=data.source;
       if(i<images.length-1)await new Promise(r=>setTimeout(r,COOLDOWN_MS));
     }
     clearInterval(barInterval);clearInterval(msgInterval);bar.style.width='100%';
@@ -736,10 +710,12 @@ window.processImages=async()=>{
       document.getElementById('uploadCard').style.display='block';
       document.getElementById('resultCard').style.display='block';
       rawCleanedText=combinedText;
-      if(window._currentUserId){saveToSupabase(window._currentUserId,combinedText,null,images[0]?.base64,images[0]?.mime);}
-      let html=renderMarkdown(combinedText);html=highlightCorrectionsInHTML(html,combinedCorrections);
-      document.getElementById('notesOutput').innerHTML=html;
+      if(window._currentUserId)saveToSupabase(window._currentUserId,combinedText,null,images[0]?.base64,images[0]?.mime);
+      // Render: inline [wrong->correct] markers + corrections array highlights
+      const html=renderMarkdown(combinedText);
+      document.getElementById('notesOutput').innerHTML=highlightCorrectionsInHTML(html,combinedCorrections);
       renderCorrections(combinedCorrections);
+      renderSourceBanner(_lastSource);
       window.scrollTo({top:document.getElementById('resultCard').offsetTop-20,behavior:'smooth'});
     },400);
     startCooldown();
@@ -753,9 +729,18 @@ window.processImages=async()=>{
 function escapeHTML(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 
+// Parse [wrong→correct] inline markers from backend cleaned_text
+// Converts them to placeholder tokens safe for escapeHTML, then restores as <mark>
+function parseInlineCorrections(text){
+  return text.replace(/\[([^\]→]+)→([^\]→]+)\]/g,'||BPMARK||$2||BPEND||');
+}
+
 function renderMarkdown(text){
   if(!text)return'';
+  text=parseInlineCorrections(text);
   const lines=text.split('\n'),html=[];let inList=false,listType=null,i=0;
+  // Restore mark tokens after escapeHTML
+  const em=s=>escapeHTML(s).replace(/\|\|BPMARK\|\|(.*?)\|\|BPEND\|\|/g,'<mark>$1</mark>');
   while(i<lines.length){
     const trimmed=lines[i].trim();
     if(!trimmed){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}i++;continue;}
@@ -763,17 +748,17 @@ function renderMarkdown(text){
     if(trimmed.startsWith('|')&&i+1<lines.length&&/^\|[\s\-:|]+\|$/.test(lines[i+1].trim())){
       if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}
       const hc=trimmed.split('|').slice(1,-1).map(c=>c.trim());
-      html.push('<table><thead><tr>'+hc.map(c=>`<th>${escapeHTML(c)}</th>`).join('')+'</tr></thead><tbody>');
-      i+=2;while(i<lines.length&&lines[i].trim().startsWith('|')){const cells=lines[i].trim().split('|').slice(1,-1).map(c=>c.trim());html.push('<tr>'+cells.map(c=>`<td>${escapeHTML(c)}</td>`).join('')+'</tr>');i++;}
+      html.push('<table><thead><tr>'+hc.map(c=>`<th>${em(c)}</th>`).join('')+'</tr></thead><tbody>');
+      i+=2;while(i<lines.length&&lines[i].trim().startsWith('|')){const cells=lines[i].trim().split('|').slice(1,-1).map(c=>c.trim());html.push('<tr>'+cells.map(c=>`<td>${em(c)}</td>`).join('')+'</tr>');i++;}
       html.push('</tbody></table>');continue;
     }
-    if(/^###\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h3>${escapeHTML(trimmed.replace(/^###\s+/,''))}</h3>`);i++;continue;}
-    if(/^##\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h2>${escapeHTML(trimmed.replace(/^##\s+/,''))}</h2>`);i++;continue;}
-    if(/^#\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h2>${escapeHTML(trimmed.replace(/^#\s+/,''))}</h2>`);i++;continue;}
-    if(/^\d+\.\s/.test(trimmed)){if(!inList||listType!=='ol'){if(inList)html.push(listType==='ol'?'</ol>':'</ul>');html.push('<ol>');inList=true;listType='ol';}html.push(`<li>${escapeHTML(trimmed.replace(/^\d+\.\s+/,''))}</li>`);i++;continue;}
-    if(/^[-*]\s/.test(trimmed)){if(!inList||listType!=='ul'){if(inList)html.push(listType==='ol'?'</ol>':'</ul>');html.push('<ul>');inList=true;listType='ul';}html.push(`<li>${escapeHTML(trimmed.replace(/^[-*]\s+/,''))}</li>`);i++;continue;}
+    if(/^###\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h3>${em(trimmed.replace(/^###\s+/,''))}</h3>`);i++;continue;}
+    if(/^##\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h2>${em(trimmed.replace(/^##\s+/,''))}</h2>`);i++;continue;}
+    if(/^#\s/.test(trimmed)){if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}html.push(`<h2>${em(trimmed.replace(/^#\s+/,''))}</h2>`);i++;continue;}
+    if(/^\d+\.\s/.test(trimmed)){if(!inList||listType!=='ol'){if(inList)html.push(listType==='ol'?'</ol>':'</ul>');html.push('<ol>');inList=true;listType='ol';}html.push(`<li>${em(trimmed.replace(/^\d+\.\s+/,''))}</li>`);i++;continue;}
+    if(/^[-*]\s/.test(trimmed)){if(!inList||listType!=='ul'){if(inList)html.push(listType==='ol'?'</ol>':'</ul>');html.push('<ul>');inList=true;listType='ul';}html.push(`<li>${em(trimmed.replace(/^[-*]\s+/,''))}</li>`);i++;continue;}
     if(inList){html.push(listType==='ol'?'</ol>':'</ul>');inList=false;listType=null;}
-    html.push(`<p>${escapeHTML(trimmed)}</p>`);i++;
+    html.push(`<p>${em(trimmed)}</p>`);i++;
   }
   if(inList)html.push(listType==='ol'?'</ol>':'</ul>');
   return html.join('\n');
@@ -782,31 +767,44 @@ function renderMarkdown(text){
 function highlightCorrectionsInHTML(html,corrections){
   if(!corrections||!corrections.length)return html;
   const sorted=[...corrections].sort((a,b)=>(b.right||'').length-(a.right||'').length);
-  sorted.forEach(c=>{if(!c.right)return;const right=escapeHTML(c.right);const regex=new RegExp(`(?<!<[^>]*?)(?<![\\w])(${escapeRegex(right)})(?![\\w])(?![^<]*?>)`,('gi'));html=html.replace(regex,`<mark>$1</mark>`);});
+  sorted.forEach(c=>{if(!c.right)return;const right=escapeHTML(c.right);const regex=new RegExp(`(?<!<[^>]*?)(?<![\\w])(${escapeRegex(right)})(?![\\w])(?![^<]*?>)`,('gi'));html=html.replace(regex,'<mark>$1</mark>');});
   return html.replace(/<mark>(<mark>)+/g,'<mark>').replace(/(<\/mark>)+<\/mark>/g,'</mark>');
 }
 
 function renderCorrections(corrections){
   const box=document.getElementById('correctionsBox'),list=document.getElementById('correctionsList'),cnt=document.getElementById('correctionsCount'),hint=document.getElementById('resultHint');
-  if(!corrections||!corrections.length){list.innerHTML='<div class="no-corrections">No mistakes found - your notes are perfect!</div>';cnt.textContent='0';box.classList.add('show');hint.innerHTML='Formatted by BP AI';return;}
+  if(!corrections||!corrections.length){list.innerHTML='<div class="no-corrections">&#10003; No mistakes found — your notes look great!</div>';cnt.textContent='0';box.classList.add('show');hint.innerHTML='&#128218; Formatted by BP AI';return;}
   cnt.textContent=corrections.length;
-  list.innerHTML=corrections.map(c=>`<div class="correction-item"><span class="correction-wrong">${escapeHTML(c.wrong)}</span><span class="correction-arrow">&#8594;</span><span class="correction-right">${escapeHTML(c.right)}</span></div>`).join('');
-  box.classList.add('show');hint.innerHTML=`Formatted by BP AI &#183; <span>Yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
+  list.innerHTML=corrections.map(c=>{
+    const tl=c.type?`<span class="correction-type">${escapeHTML(c.type)}</span>`:'';
+    return `<div class="correction-item">${tl}<span class="correction-wrong">${escapeHTML(c.wrong)}</span><span class="correction-arrow">&#8594;</span><span class="correction-right">${escapeHTML(c.right)}</span></div>`;
+  }).join('');
+  box.classList.add('show');
+  hint.innerHTML=`&#128218; Formatted by BP AI &#183; <span>Yellow</span> = ${corrections.length} mistake${corrections.length>1?'s':''} fixed`;
+}
+
+// ✅ SOURCE BANNER — shows NCERT book/author identified from copy
+function renderSourceBanner(source){
+  const banner=document.getElementById('sourceBanner'),text=document.getElementById('sourceBannerText');
+  if(source&&source.identified&&source.confidence!=='low'&&source.source_name){
+    let label=source.source_name;
+    if(source.author)label+=` — ${source.author}`;
+    if(source.standard)label+=` &nbsp;·&nbsp; ${source.standard}`;
+    text.innerHTML=label;banner.classList.add('show');
+  }else{banner.classList.remove('show');}
 }
 
 window.openPollSection=()=>{document.getElementById('pollCard').style.display='block';setStep(3);window.scrollTo({top:document.getElementById('pollCard').offsetTop-20,behavior:'smooth'});generatePoll();};
 
 async function generatePoll(){
-  const notes=rawCleanedText.trim();
-  if(!notes||notes.length<20){showToast('Notes are too short.');return;}
+  const notes=rawCleanedText.trim();if(!notes||notes.length<20){showToast('Notes are too short.');return;}
   document.getElementById('pollLoading').style.display='flex';document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollError').style.display='none';
   try{
     const res=await fetch(`${BACKEND}/api/generate-poll`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes})});
     if(!res.ok){let e='Failed to generate questions';try{const err=await res.json();e=err.error||e;}catch{}if(res.status===429)e='Too many requests. Please wait.';throw new Error(e);}
-    const data=await res.json();
-    if(!data.questions||!data.questions.length)throw new Error('No questions returned');
+    const data=await res.json();if(!data.questions||!data.questions.length)throw new Error('No questions returned');
     allQuestions=data.questions;currentQIdx=0;userScore=0;showQuestion(0);
-    if(window._currentUserId){saveToSupabase(window._currentUserId,rawCleanedText,data.questions);}
+    if(window._currentUserId)saveToSupabase(window._currentUserId,rawCleanedText,data.questions);
     document.getElementById('pollLoading').style.display='none';document.getElementById('pollContent').style.display='block';
   }catch(err){document.getElementById('pollLoading').style.display='none';document.getElementById('pollError').style.display='block';showToast('Error: '+(err.message||'Please try again.'));}
 }
@@ -840,7 +838,6 @@ function showQuestion(idx){
 }
 
 window.nextQuestion=()=>{currentQIdx++;if(currentQIdx<allQuestions.length)showQuestion(currentQIdx);};
-
 window.finishQuiz=()=>{
   document.getElementById('pollContent').style.display='none';document.getElementById('pollResult').classList.add('show');document.getElementById('pollResult').style.display='block';
   const total=allQuestions.length,pct=Math.round((userScore/total)*100);
@@ -848,14 +845,14 @@ window.finishQuiz=()=>{
   if(pct===100){emoji='&#127942;';title='PERFECT SCORE!';}else if(pct>=80){emoji='&#127775;';title='Excellent Work!';}else if(pct>=60){emoji='&#128079;';title='Good Job!';}else if(pct>=40){emoji='&#128170;';title='Keep Learning!';}
   document.getElementById('pollResultEmoji').innerHTML=emoji;document.getElementById('pollResultTitle').textContent=title;document.getElementById('pollResultScore').textContent=`${userScore} / ${total} correct (${pct}%)`;
 };
-
 window.restartQuiz=()=>{document.getElementById('pollResult').style.display='none';document.getElementById('pollResult').classList.remove('show');document.getElementById('pollContent').style.display='block';currentQIdx=0;userScore=0;showQuestion(0);};
 
 window.copyNotes=async()=>{try{await navigator.clipboard.writeText(document.getElementById('notesOutput').innerText);const f=document.getElementById('copyFlash');f.classList.add('show');setTimeout(()=>f.classList.remove('show'),2000);}catch{showToast('Could not copy. Please copy manually.');}};
 
 window.resetAll=()=>{
-  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));images=[];rawCleanedText='';allQuestions=[];currentQIdx=0;userScore=0;clearInterval(cooldownTimer);
-  document.getElementById('previewWrap').style.display='none';document.getElementById('previewGrid').innerHTML='';document.getElementById('notesOutput').innerHTML='';document.getElementById('correctionsBox').classList.remove('show');
+  images.forEach(img=>URL.revokeObjectURL(img.previewSrc));images=[];rawCleanedText='';allQuestions=[];currentQIdx=0;userScore=0;_lastSource=null;clearInterval(cooldownTimer);
+  document.getElementById('previewWrap').style.display='none';document.getElementById('previewGrid').innerHTML='';document.getElementById('notesOutput').innerHTML='';
+  document.getElementById('correctionsBox').classList.remove('show');document.getElementById('sourceBanner').classList.remove('show');
   document.getElementById('uploadCard').style.display='block';document.getElementById('loadingCard').style.display='none';document.getElementById('resultCard').style.display='none';document.getElementById('pollCard').style.display='none';document.getElementById('loadingBar').style.width='0%';
   const btn=document.getElementById('scanBtn');if(btn){btn.disabled=false;btn.innerHTML='✨ Scan with BP AI';}
   document.getElementById('cooldownBar').classList.remove('show');document.getElementById('cooldownMsg').classList.remove('show');
@@ -863,7 +860,6 @@ window.resetAll=()=>{
 };
 
 window.toggleFaq=(id)=>{const item=document.getElementById(id);const isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));if(!isOpen)item.classList.add('open');};
-
 document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
 </script>
 </body>
