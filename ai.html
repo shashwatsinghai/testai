@@ -574,70 +574,65 @@ function sendQuestion(q) {
 
   if (!q && !img) return;
 
-  // jis mode mein abhi hain — uska panel aur context pakad lo
   var modeAtSend = currentMode;
   var panelAtSend = chatPanels[modeAtSend];
 
-  // Bypass code
   if (q.toLowerCase() === BYPASS_CODE) {
     resetLimit();
     addUserBubble(panelAtSend, '🔓');
     var bid = addThinkingBubble(panelAtSend);
-    showAnswer(bid, '🔓 Limit reset! Chalo padhai karte hain! 🎓', null);
-    setStatus('idle', 'Ready — apna doubt poochho!');
-    // is mode ka context fresh — taaki agla asli sawaal saaf chale
-    modeContext[modeAtSend].lastQ = '';
-    modeContext[modeAtSend].lastA = '';
-    refreshModeDots();
+    showAnswer(bid, '🔓 Limit reset!', null);
     return;
   }
 
-  // Limit check
   var lim = checkLimit();
   if (!lim.allowed) { showLimitPopup(lim.remaining); return; }
 
   stopAudio();
-  var imgDataUrl = img ? imgPreviewEl.src : null;
-  addUserBubble(panelAtSend, q, imgDataUrl);
+  addUserBubble(panelAtSend, q, img ? imgPreviewEl.src : null);
   refreshModeDots();
 
-  // clear pending image
   if (img) { pendingImage = null; imgPreview.classList.remove('show'); }
 
   var msgId = addThinkingBubble(panelAtSend);
-  setStatus('thinking', img ? 'Photo padh raha hoon...' : 'AI soch raha hai...');
+  setStatus('thinking', 'Vertex AI sochna shuru kar raha hai...');
 
-  // is mode ka apna context — kisi aur mode ka nahi
-  var ctx = modeContext[modeAtSend];
+  // Vertex AI ka specific payload structure
   var payload = {
-    question: q,
-    lastQ: ctx.lastQ,
-    lastA: ctx.lastA,
-    mode: modeAtSend
+    contents: [{
+      role: "user",
+      parts: [
+        { text: (q || "Analyze this image") }
+      ]
+    }]
   };
-  if (img) payload.image = { mimeType: img.mimeType, data: img.data };
+  
+  if (img) {
+    payload.contents[0].parts.push({
+      inlineData: { mimeType: img.mimeType, data: img.data }
+    });
+  }
 
   fetch(WORKER_URL + '/api/solve', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   })
-  .then(function(r){ return r.json(); })
+  .then(function(r) { 
+    if (!r.ok) throw new Error('Server status: ' + r.status);
+    return r.json(); 
+  })
   .then(function(data) {
-    if (data.error) throw new Error(data.error);
-    showAnswer(msgId, data.answer, modeAtSend);
+    var answer = data.candidates && data.candidates[0].content.parts[0].text;
+    showAnswer(msgId, answer, modeAtSend);
     addUsage();
-    // jawab usi mode ke context mein save hota hai jisme sawaal bheja gaya tha
-    modeContext[modeAtSend].lastQ = q || '[image question]';
-    modeContext[modeAtSend].lastA = data.answer;
     setStatus('idle', 'Ready — apna doubt poochho!');
   })
   .catch(function(e) {
-    showAnswer(msgId, 'Error: ' + e.message, null);
-    setStatus('error', 'Kuch gadbad ho gayi.');
+    showAnswer(msgId, 'Vertex Error: ' + e.message, null);
+    setStatus('error', 'Backend se connection nahi ho pa raha.');
   });
 }
-
 // ═══════════════════════════════════════
 // AUDIO PLAYBACK
 // ═══════════════════════════════════════
