@@ -1,838 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Doubt Solver — BachelorPulse</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg:#08080f;--surface:#101020;--card:#16162a;--card2:#1c1c36;--border:#262642;
-    --accent:#7c5cfc;--accent2:#fc5c7d;--green:#34d399;--amber:#fbbf24;
-    --text:#e6e6f2;--muted:#6a6a8c;--user-bubble:#1f1f3c;--ai-bubble:#13132a;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BachelorPulse AI</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #131314;
+            --chat-bg: #1e1f20;
+            --text-main: #e3e3e3;
+            --text-muted: #c4c7c5;
+            --user-msg-bg: #282a2c;
+            --ai-msg-bg: transparent;
+            --border-color: #444746;
+            --accent: #a8c7fa;
+            --input-bg: #1e1f20;
+        }
 
-  /* ── TOPBAR ── */
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
-  .topbar-left{display:flex;align-items:center;gap:9px}
-  .logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;font-family:'Space Mono',monospace}
-  .topbar-title{font-size:0.92rem;font-weight:800}
-  .topbar-sub{font-size:0.66rem;color:var(--muted);font-weight:500}
-  .conn-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:0.66rem;font-weight:700;letter-spacing:0.5px;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase}
-  .conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background 0.3s}
-  .conn-pill .dot.on{background:var(--green)}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  /* ── MODE SWITCHER ── */
-  .mode-bar{display:flex;gap:6px;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
-  .mode-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:11px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all 0.18s;position:relative}
-  .mode-btn .m-ico{font-size:1rem}
-  .mode-btn .m-name{font-size:0.68rem;font-weight:800;color:var(--muted);letter-spacing:0.2px}
-  .mode-btn .m-desc{font-size:0.56rem;color:var(--muted);font-weight:500}
-  .mode-btn.active{background:linear-gradient(135deg,rgba(124,92,252,0.18),rgba(252,92,125,0.14));border-color:var(--accent)}
-  .mode-btn.active .m-name{color:var(--text)}
-  .mode-btn.active.deep{border-color:var(--green)}
-  .mode-btn.active.copy{border-color:var(--amber)}
-  /* chat-history dot — shows a mode already has messages */
-  .mode-btn .m-hasdot{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--accent);display:none}
-  .mode-btn.has-chat .m-hasdot{display:block}
-  .mode-btn[data-mode="deep"].has-chat .m-hasdot{background:var(--green)}
-  .mode-btn[data-mode="copy"].has-chat .m-hasdot{background:var(--amber)}
+        body, html {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
 
-  /* ── CHAT ── */
-  .chat-wrap{flex:1;position:relative;overflow:hidden}
-  .chat-area{position:absolute;inset:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
-  .chat-area.hidden{display:none}
-  .chat-area::-webkit-scrollbar{width:4px}
-  .chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
-  .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
-  .empty-icon{font-size:2.6rem}
-  .empty-title{font-size:1.05rem;font-weight:800}
-  .empty-sub{font-size:0.8rem;color:var(--muted);line-height:1.5;max-width:260px}
-  .msg-row{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease-out}
-  .msg-row.user{flex-direction:row-reverse}
-  @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  .avatar{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
-  .avatar.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}
-  .avatar.user{background:var(--user-bubble);color:var(--muted);border:1px solid var(--border)}
-  .bubble-wrap{display:flex;flex-direction:column;gap:4px;max-width:80%}
-  .msg-row.user .bubble-wrap{align-items:flex-end}
-  .bubble{padding:10px 14px;border-radius:13px;font-size:0.88rem;line-height:1.6;font-weight:500}
-  .bubble.user{background:var(--user-bubble);border:1px solid var(--border);border-bottom-right-radius:4px}
-  .bubble.ai{background:var(--ai-bubble);border:1px solid var(--border);border-bottom-left-radius:4px}
-  .bubble img.q-img{max-width:180px;border-radius:9px;display:block;margin-bottom:6px;border:1px solid var(--border)}
-  .mode-tag{display:inline-block;font-size:0.58rem;font-weight:800;letter-spacing:0.4px;padding:2px 7px;border-radius:6px;margin-bottom:5px;text-transform:uppercase;font-family:'Space Mono',monospace}
-  .mode-tag.normal{background:rgba(124,92,252,0.16);color:var(--accent)}
-  .mode-tag.deep{background:rgba(52,211,153,0.16);color:var(--green)}
-  .mode-tag.copy{background:rgba(251,191,36,0.16);color:var(--amber)}
-  .typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0}
-  .typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite}
-  .typing-dots span:nth-child(2){animation-delay:0.2s}
-  .typing-dots span:nth-child(3){animation-delay:0.4s}
-  @keyframes dot{0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)}}
-  .bubble-footer{display:flex;align-items:center;gap:6px;margin-top:2px}
-  .voice-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,252,0.1);color:var(--accent);font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif}
-  .voice-btn:hover{background:rgba(124,92,252,0.2)}
-  .voice-btn.loading{opacity:0.6;cursor:wait}
-  .voice-btn.playing{background:rgba(252,92,125,0.15);color:var(--accent2);border-color:rgba(252,92,125,0.3)}
-  .msg-time{font-size:0.65rem;color:var(--muted)}
+        /* Header */
+        header {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
 
-  /* ── STATUS ── */
-  .status-bar{display:flex;align-items:center;gap:8px;padding:7px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:0.74rem;color:var(--muted);font-weight:600;flex-shrink:0;min-height:34px}
-  .s-orb{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
-  .s-orb.connecting{background:var(--amber);animation:pulse 1s infinite}
-  .s-orb.listening{background:var(--accent2);animation:pulse 0.8s infinite}
-  .s-orb.thinking{background:var(--accent);animation:pulse 0.6s infinite}
-  .s-orb.speaking{background:var(--green);animation:pulse 0.9s infinite}
-  .s-orb.idle{background:var(--green)}
-  .s-orb.error{background:#f87171}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+        header .logo {
+            margin-right: 12px;
+            font-size: 1.5rem;
+        }
 
-  /* ── IMAGE PREVIEW ── */
-  .img-preview{display:none;padding:8px 14px 0;flex-shrink:0}
-  .img-preview.show{display:block}
-  .img-preview-inner{position:relative;display:inline-block}
-  .img-preview img{height:56px;border-radius:9px;border:1px solid var(--border);display:block}
-  .img-remove{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:#fff;border:2px solid var(--bg);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800}
+        /* Chat Area */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            scroll-behavior: smooth;
+        }
 
-  /* ── INPUT ── */
-  .input-area{padding:10px 14px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:7px;align-items:flex-end;flex-shrink:0}
-  .icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,background 0.15s}
-  .icon-btn:hover:not(:disabled){transform:scale(1.05);background:var(--card2)}
-  .icon-btn:disabled{opacity:0.35;cursor:not-allowed}
-  .mic-btn{width:42px;height:42px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:1.05rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,box-shadow 0.15s}
-  .mic-btn:disabled{opacity:0.35;cursor:not-allowed}
-  .mic-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 4px 16px rgba(124,92,252,0.35)}
-  .mic-btn.listening{animation:mic-pulse 1s infinite;background:linear-gradient(135deg,var(--accent2),#ff6b9d)}
-  @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(252,92,125,0.5)}70%{box-shadow:0 0 0 12px rgba(252,92,125,0)}}
-  .text-wrap{flex:1;position:relative}
-  .text-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 42px 11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;outline:none;transition:border-color 0.2s;resize:none;line-height:1.5;max-height:100px;overflow-y:auto}
-  .text-input::placeholder{color:var(--muted)}
-  .text-input:focus{border-color:var(--accent)}
-  .send-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s}
-  .send-btn:disabled{opacity:0.35;cursor:not-allowed}
+        .chat-wrapper {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            padding-bottom: 20px;
+        }
 
-  /* ── FRACTIONS / FORMULA ── */
-  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1}
-  .frac-num{border-bottom:1.5px solid var(--text);padding:1px 6px;font-size:0.85em;font-family:'Space Mono',monospace}
-  .frac-den{padding:1px 6px;font-size:0.85em;font-family:'Space Mono',monospace}
-  .formula-box{background:rgba(124,92,252,0.06);border-left:3px solid var(--accent);padding:8px 12px;margin:6px 0;font-family:'Space Mono',monospace;font-size:0.85rem;border-radius:0 8px 8px 0;overflow-x:auto}
+        .message {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
 
-  /* ── POPUP ── */
-  .popup-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
-  .popup-overlay.show{display:flex}
-  .popup-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:100%;text-align:center}
-  .popup-box input{width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;text-align:center;letter-spacing:2px;margin-bottom:12px}
-  .popup-box .btn-primary{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;margin-bottom:10px}
-  .popup-box .btn-secondary{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer}
-  .popup-error{font-size:0.78rem;color:#f87171;display:none;margin-bottom:10px}
-</style>
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .user .avatar {
+            background-color: #444746;
+        }
+
+        .ai .avatar {
+            background-color: transparent;
+            font-size: 1.5rem;
+        }
+
+        .message-content {
+            max-width: 85%;
+            line-height: 1.6;
+            font-size: 1rem;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .user .message-content {
+            background-color: var(--user-msg-bg);
+            padding: 12px 16px;
+            border-radius: 24px 4px 24px 24px;
+        }
+
+        .ai .message-content {
+            padding: 6px 0;
+        }
+
+        /* Markdown Styles in AI message */
+        .ai .message-content p { margin-bottom: 16px; }
+        .ai .message-content p:last-child { margin-bottom: 0; }
+        .ai .message-content code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #ff9d2e;
+        }
+        .ai .message-content pre {
+            background: #1e1f20;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+        .ai .message-content pre code {
+            background: transparent;
+            padding: 0;
+            color: var(--text-main);
+        }
+        .ai .message-content a { color: var(--accent); }
+        .ai .message-content ul, .ai .message-content ol { padding-left: 20px; margin-bottom: 16px; }
+
+        /* Input Area */
+        .input-container {
+            width: 100%;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 20px 24px 20px;
+        }
+
+        .input-box {
+            background-color: var(--input-bg);
+            border-radius: 24px;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px 16px;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-box:focus-within {
+            background-color: #282a2c;
+            box-shadow: 0 0 0 1px var(--border-color);
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            padding: 8px;
+            max-height: 200px;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .send-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: color 0.2s, background-color 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .send-btn:hover {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text-main);
+        }
+
+        .send-btn.active {
+            color: var(--text-main);
+            background-color: #444746;
+        }
+
+        /* Loading Dots */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            transition: color 0.2s;
+            padding: 6px 12px;
+            border-radius: 16px;
+        }
+        .copy-btn:hover {
+            color: var(--text-main);
+            background: #282a2c;
+        }
+
+        /* Empty state */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            text-align: center;
+        }
+        .empty-state h1 {
+            font-size: 3rem;
+            background: linear-gradient(74deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body>
 
-<!-- ═══ TOPBAR ═══ -->
-<div class="topbar">
-  <div class="topbar-left">
-    <div class="logo-mark">BP</div>
-    <div>
-      <div class="topbar-title">Doubt Solver</div>
-      <div class="topbar-sub">Class 6–10 · All Subjects</div>
+    <header>
+        <div class="logo">✨</div>
+        BachelorPulse
+    </header>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-wrapper" id="chatWrapper">
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState">
+                <h1>Hello, Student</h1>
+                <p style="color: var(--text-muted); font-size: 1.2rem;">What do you want to ask your AI today?</p>
+            </div>
+        </div>
     </div>
-  </div>
-  <div class="conn-pill"><div class="dot" id="connDot"></div><span id="connText">Ready</span></div>
-</div>
 
-<!-- ═══ MODE SWITCHER ═══ -->
-<div class="mode-bar">
-  <button class="mode-btn active" data-mode="normal" id="modeNormal">
-    <span class="m-hasdot"></span>
-    <span class="m-ico">💬</span><span class="m-name">Normal</span><span class="m-desc">Quick solve</span>
-  </button>
-  <button class="mode-btn deep" data-mode="deep" id="modeDeep">
-    <span class="m-hasdot"></span>
-    <span class="m-ico">🧠</span><span class="m-name">Deep Dive</span><span class="m-desc">Full concept</span>
-  </button>
-  <button class="mode-btn copy" data-mode="copy" id="modeCopy">
-    <span class="m-hasdot"></span>
-    <span class="m-ico">📝</span><span class="m-name">Copy/Solve</span><span class="m-desc">Exam style</span>
-  </button>
-</div>
-
-<!-- ═══ CHAT — ek wrapper, andar har mode ka apna alag chat container ═══ -->
-<div class="chat-wrap">
-  <!-- NORMAL -->
-  <div class="chat-area" id="chat-normal" data-mode="normal">
-    <div class="empty-state">
-      <div class="empty-icon">🎓</div>
-      <div class="empty-title">Koi bhi doubt poochho!</div>
-      <div class="empty-sub">Quick solve — seedha aur saaf jawab. Type karo, bolo ya photo bhejo.</div>
+    <div class="input-container">
+        <div class="input-box">
+            <textarea 
+                id="promptInput" 
+                rows="1" 
+                placeholder="Message BachelorPulse AI..." 
+                oninput="autoResize(this)"
+                onkeydown="handleKeyDown(event)"></textarea>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
     </div>
-  </div>
-  <!-- DEEP -->
-  <div class="chat-area hidden" id="chat-deep" data-mode="deep">
-    <div class="empty-state">
-      <div class="empty-icon">🧠</div>
-      <div class="empty-title">Deep Dive mode</div>
-      <div class="empty-sub">Concept ki asli, gehri samajh — JEE/NEET/Olympiad ke liye taiyaari bhi.</div>
-    </div>
-  </div>
-  <!-- COPY -->
-  <div class="chat-area hidden" id="chat-copy" data-mode="copy">
-    <div class="empty-state">
-      <div class="empty-icon">📝</div>
-      <div class="empty-title">Copy/Solve mode</div>
-      <div class="empty-sub">CBSE copy jaisa clean solution — exam mein likhne ke liye.</div>
-    </div>
-  </div>
-</div>
 
-<div class="status-bar">
-  <div class="s-orb idle" id="sOrb"></div>
-  <span id="sText">Ready — apna doubt poochho!</span>
-</div>
+    <script>
+        const chatWrapper = document.getElementById('chatWrapper');
+        const emptyState = document.getElementById('emptyState');
+        const chatContainer = document.getElementById('chatContainer');
+        const promptInput = document.getElementById('promptInput');
+        const sendBtn = document.getElementById('sendBtn');
 
-<!-- ═══ IMAGE PREVIEW ═══ -->
-<div class="img-preview" id="imgPreview">
-  <div class="img-preview-inner">
-    <img id="imgPreviewEl" alt="preview"/>
-    <button class="img-remove" id="imgRemoveBtn">✕</button>
-  </div>
-</div>
+        // Textarea ko automatically resize karne ke liye
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 200) + 'px';
+            if(textarea.value.trim().length > 0) {
+                sendBtn.classList.add('active');
+            } else {
+                sendBtn.classList.remove('active');
+            }
+        }
 
-<!-- ═══ INPUT ═══ -->
-<div class="input-area">
-  <button class="icon-btn" id="camBtn" title="Photo se poochho">📷</button>
-  <button class="mic-btn" id="micBtn">🎤</button>
-  <div class="text-wrap">
-    <textarea class="text-input" id="textInput" placeholder="Apna doubt type karo..." rows="1"></textarea>
-    <button class="send-btn" id="sendBtn">➤</button>
-  </div>
-</div>
-<input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none"/>
+        // Enter marne se send, Shift+Enter se naya line
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
 
-<!-- ═══ LIMIT POPUP ═══ -->
-<div class="popup-overlay" id="limitPopup">
-  <div class="popup-box">
-    <div style="font-size:2.5rem;margin-bottom:12px;">⏳</div>
-    <div style="font-size:1rem;font-weight:700;margin-bottom:6px;">Limit Reached!</div>
-    <div id="limitMsg" style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;"></div>
-    <input type="text" id="codeInput" placeholder="Code enter karo..."/>
-    <div class="popup-error" id="codeError">❌ Galat code!</div>
-    <button class="btn-primary" id="codeSubmitBtn">Submit Code</button>
-    <button class="btn-secondary" id="limitCloseBtn">Baad mein aaunga</button>
-  </div>
-</div>
+        function appendUserMessage(text) {
+            emptyState.style.display = 'none';
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message user';
+            msgDiv.innerHTML = `
+                <div class="avatar">👤</div>
+                <div class="message-content">${escapeHTML(text).replace(/\n/g, '<br>')}</div>
+            `;
+            chatWrapper.appendChild(msgDiv);
+            scrollToBottom();
+        }
 
-<script>
-// ═══════════════════════════════════════
-// CONFIG
-// ═══════════════════════════════════════
-var WORKER_URL = 'https://bpaidaoubt.bachelorpulse.workers.dev';
-var GEMINI_WS  = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
-var LIMIT = 5;
-var LIMIT_KEY = 'bp_usage';
-var BYPASS_CODE = 'bplove';
+        function appendAILoading() {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message ai';
+            msgDiv.id = 'aiLoading';
+            msgDiv.innerHTML = `
+                <div class="avatar">✨</div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            `;
+            chatWrapper.appendChild(msgDiv);
+            scrollToBottom();
+            return msgDiv;
+        }
 
-// ═══════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════
-var apiKey = null;
-var audioCtx = null, audioQueue = [], isPlaying = false, nextTime = 0, curSource = null;
-var recognition = null, isListening = false;
-var activeAudioMsgId = null;
-var pendingPcm = [];
-var MIN_SAMPLES = 4800;
-var currentMode = 'normal';
-var pendingImage = null;   // { mimeType, data }
+        function replaceAILoading(msgDiv, text, isError = false) {
+            const rawText = text;
+            const parsedHTML = isError ? `<span style="color: #ff5470;">${text}</span>` : marked.parse(text);
+            
+            msgDiv.innerHTML = `
+                <div class="avatar">✨</div>
+                <div class="message-content">
+                    ${parsedHTML}
+                    ${!isError ? `<button class="copy-btn" onclick="copyText(this, \`${encodeURIComponent(rawText)}\`)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy</button>` : ''}
+                </div>
+            `;
+            msgDiv.id = ''; // remove ID
+            scrollToBottom();
+        }
 
-// ── PER-MODE CONTEXT ──
-// Har mode ka apna lastQ/lastA. Ek mode ka context dusre mein kabhi nahi jaata.
-var modeContext = {
-  normal: { lastQ: '', lastA: '' },
-  deep:   { lastQ: '', lastA: '' },
-  copy:   { lastQ: '', lastA: '' }
-};
+        function scrollToBottom() {
+            setTimeout(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 50);
+        }
 
-// ═══════════════════════════════════════
-// ELEMENTS
-// ═══════════════════════════════════════
-var sOrb = document.getElementById('sOrb');
-var sText = document.getElementById('sText');
-var connDot = document.getElementById('connDot');
-var connText = document.getElementById('connText');
-var micBtn = document.getElementById('micBtn');
-var camBtn = document.getElementById('camBtn');
-var textInput = document.getElementById('textInput');
-var sendBtn = document.getElementById('sendBtn');
-var fileInput = document.getElementById('fileInput');
-var imgPreview = document.getElementById('imgPreview');
-var imgPreviewEl = document.getElementById('imgPreviewEl');
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag])
+            );
+        }
 
-// Har mode ka chat container
-var chatPanels = {
-  normal: document.getElementById('chat-normal'),
-  deep:   document.getElementById('chat-deep'),
-  copy:   document.getElementById('chat-copy')
-};
-// abhi jis mode ka chat dikh raha hai uska container
-function activeChat() { return chatPanels[currentMode]; }
+        function copyText(btn, encodedText) {
+            const text = decodeURIComponent(encodedText);
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '✅ Copied';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
 
-// ═══════════════════════════════════════
-// HELPERS
-// ═══════════════════════════════════════
-function setStatus(state, msg) { sOrb.className = 's-orb ' + state; sText.textContent = msg; }
-function getTime() { return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}); }
-function escHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function scrollBot(panel) {
-  var p = panel || activeChat();
-  setTimeout(function(){ p.scrollTop = p.scrollHeight; }, 50);
-}
-// kisi panel mein asli message (empty-state ke alawa) hai ya nahi
-function panelHasChat(mode) {
-  return chatPanels[mode].querySelector('.msg-row') !== null;
-}
-// mode button pe chat-history dot update karo
-function refreshModeDots() {
-  document.querySelectorAll('.mode-btn').forEach(function(btn){
-    btn.classList.toggle('has-chat', panelHasChat(btn.dataset.mode));
-  });
-}
+        async function sendMessage() {
+            const question = promptInput.value.trim();
+            if (!question) return;
 
-textInput.addEventListener('input', function() {
-  textInput.style.height = 'auto';
-  textInput.style.height = Math.min(textInput.scrollHeight, 100) + 'px';
-});
+            // Clear input box
+            promptInput.value = '';
+            promptInput.style.height = 'auto';
+            sendBtn.classList.remove('active');
 
-// ═══════════════════════════════════════
-// MODE SWITCHER — har mode ka chat alag dikhao
-// ═══════════════════════════════════════
-var modeBtns = document.querySelectorAll('.mode-btn');
-var modeMeta = {
-  normal: { ph: 'Apna doubt type karo...' },
-  deep:   { ph: 'Concept deep mein samajhna hai? Poochho...' },
-  copy:   { ph: 'Question daalo — CBSE copy jaisa solution milega' }
-};
-modeBtns.forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var newMode = btn.dataset.mode;
-    if (currentMode === newMode) return;   // wahi mode — kuch mat karo
-    currentMode = newMode;
+            // Tumhara message screen pe dikhayega
+            appendUserMessage(question);
 
-    // button highlight
-    modeBtns.forEach(function(b){ b.classList.remove('active'); });
-    btn.classList.add('active');
+            // AI ka loading indicator
+            const loadingDiv = appendAILoading();
 
-    // sirf is mode ka chat panel dikhao, baaki chhupa do
-    Object.keys(chatPanels).forEach(function(m){
-      chatPanels[m].classList.toggle('hidden', m !== newMode);
-    });
+            // ⚠️ APNA FIREBASE TRIGGER URL YAHAN HAI
+            const FIREBASE_URL = "https://solvedoubt-54gftsnapa-uc.a.run.app";
 
-    textInput.placeholder = modeMeta[newMode].ph;
-    scrollBot();   // naye panel ko niche tak scroll
-  });
-});
+            try {
+                const response = await fetch(FIREBASE_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        prompt: question
+                    })
+                });
 
-// ═══════════════════════════════════════
-// USAGE LIMIT
-// ═══════════════════════════════════════
-function getUsage() {
-  try {
-    var data = JSON.parse(localStorage.getItem(LIMIT_KEY) || '{}');
-    if (!data.start || Date.now() - data.start > 3600000) return { count: 0, start: Date.now() };
-    return data;
-  } catch(e) { return { count: 0, start: Date.now() }; }
-}
-function addUsage() {
-  var u = getUsage(); u.count++;
-  if (!u.start) u.start = Date.now();
-  localStorage.setItem(LIMIT_KEY, JSON.stringify(u));
-}
-function checkLimit() {
-  var u = getUsage();
-  if (u.count >= LIMIT) return { allowed: false, remaining: Math.ceil((3600000-(Date.now()-u.start))/60000) };
-  return { allowed: true };
-}
-function resetLimit() {
-  localStorage.setItem(LIMIT_KEY, JSON.stringify({ count:0, start:Date.now() }));
-}
-
-// ═══════════════════════════════════════
-// LIMIT POPUP
-// ═══════════════════════════════════════
-function showLimitPopup(remaining) {
-  document.getElementById('limitMsg').textContent = 'Tumhare ' + LIMIT + ' free questions is ghante ke liye khatam ho gaye! ' + remaining + ' minute baad dubara try karo ya code daalo.';
-  document.getElementById('codeError').style.display = 'none';
-  document.getElementById('codeInput').value = '';
-  document.getElementById('limitPopup').classList.add('show');
-  setTimeout(function(){ document.getElementById('codeInput').focus(); }, 100);
-}
-document.getElementById('codeSubmitBtn').addEventListener('click', function() {
-  var code = document.getElementById('codeInput').value.trim().toLowerCase();
-  if (code === BYPASS_CODE) {
-    resetLimit();
-    document.getElementById('limitPopup').classList.remove('show');
-    setStatus('idle', 'Ready — apna doubt poochho!');
-  } else {
-    document.getElementById('codeError').style.display = 'block';
-    document.getElementById('codeInput').value = '';
-    document.getElementById('codeInput').focus();
-  }
-});
-document.getElementById('codeInput').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') document.getElementById('codeSubmitBtn').click();
-});
-document.getElementById('limitCloseBtn').addEventListener('click', function() {
-  document.getElementById('limitPopup').classList.remove('show');
-});
-
-// ═══════════════════════════════════════
-// INIT — fetch API key
-// ═══════════════════════════════════════
-function init() {
-  fetch(WORKER_URL + '/api/token')
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if (d.token) {
-        apiKey = d.token;
-        connDot.className = 'dot on';
-        connText.textContent = 'Ready';
-      }
-    })
-    .catch(function(){ setStatus('error', 'Server se connect nahi hua.'); });
-}
-
-// ═══════════════════════════════════════
-// IMAGE HANDLING (camera/upload)
-// ═══════════════════════════════════════
-camBtn.addEventListener('click', function() { fileInput.click(); });
-
-fileInput.addEventListener('change', function(e) {
-  var file = e.target.files && e.target.files[0];
-  if (!file) return;
-  if (file.size > 6 * 1024 * 1024) {
-    setStatus('error', 'Photo bahut badi hai (6MB se kam bhejo).');
-    fileInput.value = '';
-    return;
-  }
-  resizeImage(file, function(mimeType, base64, dataUrl) {
-    pendingImage = { mimeType: mimeType, data: base64 };
-    imgPreviewEl.src = dataUrl;
-    imgPreview.classList.add('show');
-    setStatus('idle', 'Photo lagi! Ab sawaal type karo ya seedha bhejo.');
-  });
-  fileInput.value = '';
-});
-
-document.getElementById('imgRemoveBtn').addEventListener('click', function() {
-  pendingImage = null;
-  imgPreview.classList.remove('show');
-  imgPreviewEl.src = '';
-});
-
-// Resize/compress image so worker payload stays small
-function resizeImage(file, cb) {
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    var img = new Image();
-    img.onload = function() {
-      var maxDim = 1280;
-      var w = img.width, h = img.height;
-      if (w > h && w > maxDim) { h = h * maxDim / w; w = maxDim; }
-      else if (h >= w && h > maxDim) { w = w * maxDim / h; h = maxDim; }
-      var canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-      var base64 = dataUrl.split(',')[1];
-      cb('image/jpeg', base64, dataUrl);
-    };
-    img.onerror = function(){ setStatus('error', 'Photo load nahi hui.'); };
-    img.src = ev.target.result;
-  };
-  reader.onerror = function(){ setStatus('error', 'Photo padh nahi paaye.'); };
-  reader.readAsDataURL(file);
-}
-
-// ═══════════════════════════════════════
-// FORMAT ANSWER TEXT
-// ═══════════════════════════════════════
-function formatAnswer(text) {
-  var html = escHtml(text);
-
-  // Fractions: X///Y → stacked fraction
-  html = html.replace(/(\([^)]+\)|[\w²³°]+(?:\s*[+\-×]\s*[\w²³°]+)*)\s*\/\/\/\s*(\([^)]+\)|[\w²³°]+(?:\s*[+\-×]\s*[\w²³°]+)*)/g, function(m, num, den) {
-    return '<span class="frac"><span class="frac-num">' + num.trim() + '</span><span class="frac-den">' + den.trim() + '</span></span>';
-  });
-
-  // Tables
-  var lines = html.split('\n');
-  var inTable = false;
-  var result = [];
-  for (var i = 0; i < lines.length; i++) {
-    var line = lines[i].trim();
-    if (line.indexOf('|') !== -1 && line.split('|').length >= 3) {
-      var cells = line.split('|').map(function(c){ return c.trim(); }).filter(function(c){ return c; });
-      if (cells.every(function(c){ return /^[-:]+$/.test(c); })) continue;
-      if (!inTable) {
-        result.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">');
-        result.push('<tr>' + cells.map(function(c){ return '<th style="padding:6px 10px;border:1px solid var(--border);background:rgba(124,92,252,0.1);font-weight:700;">' + c + '</th>'; }).join('') + '</tr>');
-        inTable = true;
-      } else {
-        result.push('<tr>' + cells.map(function(c){ return '<td style="padding:6px 10px;border:1px solid var(--border);">' + c + '</td>'; }).join('') + '</tr>');
-      }
-    } else {
-      if (inTable) { result.push('</table>'); inTable = false; }
-      result.push(line);
-    }
-  }
-  if (inTable) result.push('</table>');
-  html = result.join('\n');
-
-  // Numbered lists
-  html = html.replace(/^(\d+)\.\s+(.+)$/gm, '<div style="display:flex;gap:8px;margin:4px 0;"><span style="color:var(--accent);font-weight:700;min-width:20px;">$1.</span><span>$2</span></div>');
-  // Dash lists
-  html = html.replace(/^-\s+(.+)$/gm, '<div style="display:flex;gap:8px;margin:3px 0;"><span style="color:var(--accent);">●</span><span>$1</span></div>');
-
-  // TRICK heading
-  html = html.replace(/^(.*(?:Trick|Yaad karne ki trick|Mnemonic|Shortcut|Yaad rakho|Memory Trick).*)$/gim,
-    '<div style="background:rgba(252,92,125,0.1);border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--accent2);font-weight:700;">💡 $1</div>');
-  // EXAM TIP heading
-  html = html.replace(/^(.*(?:Exam Tip|Quick Tip|Exam mein|Paper mein).*)$/gim,
-    '<div style="background:rgba(52,211,153,0.1);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--green);font-weight:700;">📝 $1</div>');
-  // EXAMPLE heading
-  html = html.replace(/^(.*(?:Example|Udaaharan|Real Life).*)$/gim,
-    '<div style="background:rgba(124,92,252,0.08);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;color:var(--accent);font-weight:700;">🔍 $1</div>');
-  // Formula box
-  html = html.replace(/^(Formula:.+)$/gm, '<div class="formula-box">$1</div>');
-
-  // Newlines
-  html = html.replace(/\n/g, '<br>');
-  html = html.replace(/(<br>){2,}/g, '<br>');
-  html = html.replace(/<br>\s*(<div)/g, '$1');
-  html = html.replace(/(<\/div>)\s*<br>/g, '$1');
-  html = html.replace(/<br>\s*(<table)/g, '$1');
-  html = html.replace(/(<\/table>)\s*<br>/g, '$1');
-  html = html.replace(/^(<br>)+/, '');
-  html = html.replace(/(<br>)+$/, '');
-  return html;
-}
-
-// ═══════════════════════════════════════
-// CHAT UI — har bubble jis mode ke panel mein bhejna hai usi mein jaata hai
-// ═══════════════════════════════════════
-function hideEmptyState(panel) {
-  var es = panel.querySelector('.empty-state');
-  if (es) es.style.display = 'none';
-}
-
-function addUserBubble(panel, text, imgDataUrl) {
-  hideEmptyState(panel);
-  var row = document.createElement('div');
-  row.className = 'msg-row user';
-  var inner = '';
-  if (imgDataUrl) inner += '<img class="q-img" src="' + imgDataUrl + '"/>';
-  if (text) inner += escHtml(text);
-  if (!text && imgDataUrl) inner += '<span style="color:var(--muted);font-size:0.8rem;">📷 Photo bheji</span>';
-  row.innerHTML = '<div class="avatar user">U</div><div class="bubble-wrap"><div class="bubble user">' + inner + '</div><div class="msg-time">' + getTime() + '</div></div>';
-  panel.appendChild(row);
-  scrollBot(panel);
-}
-
-function addThinkingBubble(panel) {
-  hideEmptyState(panel);
-  var id = 'msg-' + Date.now();
-  var row = document.createElement('div');
-  row.className = 'msg-row'; row.id = id;
-  row.innerHTML = '<div class="avatar ai">AI</div><div class="bubble-wrap"><div class="bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>';
-  panel.appendChild(row);
-  scrollBot(panel);
-  return id;
-}
-
-function showAnswer(id, text, mode) {
-  var row = document.getElementById(id);
-  if (!row) return;
-  row.dataset.answerText = text;
-  var tag = mode ? '<span class="mode-tag ' + mode + '">' + mode + '</span><br>' : '';
-  row.querySelector('.bubble-wrap').innerHTML =
-    '<div class="bubble ai">' + tag + formatAnswer(text) + '</div>' +
-    '<div class="bubble-footer"><button class="voice-btn" id="vbtn-' + id + '">🔊 Listen</button><span class="msg-time">' + getTime() + '</span></div>';
-  var vb = document.getElementById('vbtn-' + id);
-  if (vb) vb.addEventListener('click', function(){ speakAnswer(id); });
-  // jis panel mein ye row hai usi ko scroll karo
-  var parentPanel = row.closest('.chat-area');
-  if (parentPanel) scrollBot(parentPanel);
-}
-
-// ═══════════════════════════════════════
-// SEND QUESTION
-// ═══════════════════════════════════════
-function sendQuestion(q) {
-  q = (q || '').trim();
-  var img = pendingImage;
-
-  if (!q && !img) return;
-
-  var modeAtSend = currentMode;
-  var panelAtSend = chatPanels[modeAtSend];
-
-  if (q.toLowerCase() === BYPASS_CODE) {
-    resetLimit();
-    addUserBubble(panelAtSend, '🔓');
-    var bid = addThinkingBubble(panelAtSend);
-    showAnswer(bid, '🔓 Limit reset!', null);
-    return;
-  }
-
-  var lim = checkLimit();
-  if (!lim.allowed) { showLimitPopup(lim.remaining); return; }
-
-  stopAudio();
-  addUserBubble(panelAtSend, q, img ? imgPreviewEl.src : null);
-  refreshModeDots();
-
-  if (img) { pendingImage = null; imgPreview.classList.remove('show'); }
-
-  var msgId = addThinkingBubble(panelAtSend);
-  setStatus('thinking', 'Vertex AI sochna shuru kar raha hai...');
-
-  // Vertex AI ka specific payload structure
-  var payload = {
-    contents: [{
-      role: "user",
-      parts: [
-        { text: (q || "Analyze this image") }
-      ]
-    }]
-  };
-  
-  if (img) {
-    payload.contents[0].parts.push({
-      inlineData: { mimeType: img.mimeType, data: img.data }
-    });
-  }
-
-  fetch(WORKER_URL + '/api/solve', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-  .then(function(r) { 
-    if (!r.ok) throw new Error('Server status: ' + r.status);
-    return r.json(); 
-  })
-  .then(function(data) {
-    var answer = data.candidates && data.candidates[0].content.parts[0].text;
-    showAnswer(msgId, answer, modeAtSend);
-    addUsage();
-    setStatus('idle', 'Ready — apna doubt poochho!');
-  })
-  .catch(function(e) {
-    showAnswer(msgId, 'Vertex Error: ' + e.message, null);
-    setStatus('error', 'Backend se connection nahi ho pa raha.');
-  });
-}
-// ═══════════════════════════════════════
-// AUDIO PLAYBACK
-// ═══════════════════════════════════════
-function getCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
-}
-function queueAudio(ab) {
-  var byteLen = ab.byteLength - (ab.byteLength % 2);
-  if (byteLen < 2) return;
-  var newSamples = new Int16Array(ab, 0, byteLen / 2);
-  var merged = new Int16Array(pendingPcm.length + newSamples.length);
-  merged.set(pendingPcm);
-  merged.set(newSamples, pendingPcm.length);
-  pendingPcm = merged;
-  if (pendingPcm.length >= MIN_SAMPLES) flushAudio();
-}
-function flushAudio() {
-  if (pendingPcm.length === 0) return;
-  var ctx = getCtx();
-  var f32 = new Float32Array(pendingPcm.length);
-  for (var i = 0; i < pendingPcm.length; i++) f32[i] = pendingPcm[i] / 32768.0;
-  var buf = ctx.createBuffer(1, f32.length, 24000);
-  buf.copyToChannel(f32, 0);
-  audioQueue.push(buf);
-  pendingPcm = new Int16Array(0);
-  if (!isPlaying) playNext();
-}
-function playNext() {
-  if (!audioQueue.length) {
-    isPlaying = false; nextTime = 0;
-    setStatus('idle', 'Ready — apna doubt poochho!');
-    if (activeAudioMsgId) {
-      var btn = document.getElementById('vbtn-' + activeAudioMsgId);
-      if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
-      activeAudioMsgId = null;
-    }
-    return;
-  }
-  isPlaying = true;
-  var ctx = getCtx();
-  var buf = audioQueue.shift();
-  var src = ctx.createBufferSource();
-  src.buffer = buf; src.connect(ctx.destination); curSource = src;
-  var start = Math.max(ctx.currentTime, nextTime);
-  src.start(start); nextTime = start + buf.duration;
-  src.onended = playNext;
-}
-function stopAudio() {
-  audioQueue = []; isPlaying = false; nextTime = 0;
-  pendingPcm = new Int16Array(0);
-  if (curSource) { try { curSource.stop(); } catch(e){} curSource = null; }
-  if (activeAudioMsgId) {
-    var btn = document.getElementById('vbtn-' + activeAudioMsgId);
-    if (btn) { btn.classList.remove('playing'); btn.classList.remove('loading'); btn.textContent = '🔊 Listen'; }
-    activeAudioMsgId = null;
-  }
-}
-
-// ═══════════════════════════════════════
-// SPEAK ANSWER (Native Audio WS)
-// ═══════════════════════════════════════
-function speakAnswer(msgId) {
-  var btn = document.getElementById('vbtn-' + msgId);
-  if (activeAudioMsgId === msgId && isPlaying) {
-    stopAudio();
-    setStatus('idle', 'Ready — apna doubt poochho!');
-    return;
-  }
-  stopAudio();
-  var row = document.getElementById(msgId);
-  if (!row || !row.dataset.answerText || !apiKey) return;
-  var answerText = row.dataset.answerText;
-
-  getCtx();
-  activeAudioMsgId = msgId;
-  if (btn) { btn.classList.add('loading'); btn.textContent = '⏳ Loading...'; }
-  setStatus('speaking', 'Voice tayyar ho rahi hai...');
-
-  var ttsWs = new WebSocket(GEMINI_WS + '?key=' + apiKey);
-  ttsWs.binaryType = 'arraybuffer';
-
-  ttsWs.onopen = function() {
-    ttsWs.send(JSON.stringify({
-      setup: {
-        model: 'models/gemini-2.5-flash-native-audio-latest',
-        generation_config: {
-          response_modalities: ['AUDIO'],
-          speech_config: { voice_config: { prebuilt_voice_config: { voice_name: 'Puck' } } }
-        },
-        system_instruction: { parts: [{ text: 'Jo text diya jaye wahi padh ke sunao. Apni taraf se kuch add mat karna. Friendly clear awaaz mein padho.' }] }
-      }
-    }));
-  };
-  ttsWs.onmessage = function(event) {
-    if (event.data instanceof ArrayBuffer) {
-      try {
-        var txt = new TextDecoder().decode(event.data).trim();
-        if (txt.charAt(0) === '{') { handleTtsJson(JSON.parse(txt), ttsWs, answerText, btn); return; }
-      } catch(e) {}
-      queueAudio(event.data);
-      return;
-    }
-    if (typeof event.data === 'string') {
-      try { handleTtsJson(JSON.parse(event.data), ttsWs, answerText, btn); } catch(e) {}
-    }
-  };
-  ttsWs.onclose = function() { flushAudio(); };
-  ttsWs.onerror = function() {
-    if (btn) { btn.classList.remove('loading'); btn.classList.remove('playing'); btn.textContent = '🔊 Listen'; }
-    setStatus('error', 'Voice error. Dubara try karo.');
-    activeAudioMsgId = null;
-  };
-}
-function handleTtsJson(msg, ttsWs, answerText, btn) {
-  if (msg.setupComplete !== undefined) {
-    ttsWs.send(JSON.stringify({
-      client_content: {
-        turns: [{ role: 'user', parts: [{ text: 'Ye padh ke sunao: ' + answerText }] }],
-        turn_complete: true
-      }
-    }));
-    if (btn) { btn.classList.remove('loading'); btn.classList.add('playing'); btn.textContent = '⏹ Stop'; }
-    setStatus('speaking', 'AI bol raha hai... 🔊');
-    return;
-  }
-  if (msg.serverContent && msg.serverContent.turnComplete) { ttsWs.close(); return; }
-  var parts = msg.serverContent && msg.serverContent.modelTurn && msg.serverContent.modelTurn.parts;
-  if (parts) {
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i].inlineData && parts[i].inlineData.data) {
-        var bin = atob(parts[i].inlineData.data);
-        var ab = new Uint8Array(bin.length);
-        for (var j = 0; j < bin.length; j++) ab[j] = bin.charCodeAt(j);
-        queueAudio(ab.buffer);
-      }
-    }
-  }
-}
-
-// ═══════════════════════════════════════
-// SPEECH RECOGNITION
-// ═══════════════════════════════════════
-function setupSTT() {
-  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    micBtn.style.opacity = '0.3';
-    return;
-  }
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  recognition = new SR();
-  recognition.lang = 'hi-IN';
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.onresult = function(e) { sendQuestion(e.results[0][0].transcript); };
-  recognition.onerror = function() { resetMic(); };
-  recognition.onend = function() { resetMic(); };
-}
-function resetMic() {
-  isListening = false;
-  micBtn.classList.remove('listening');
-  micBtn.textContent = '🎤';
-}
-
-// ═══════════════════════════════════════
-// EVENTS
-// ═══════════════════════════════════════
-micBtn.addEventListener('click', function() {
-  if (!recognition) return;
-  getCtx();
-  if (!isListening) {
-    isListening = true;
-    micBtn.classList.add('listening');
-    micBtn.textContent = '⏹';
-    setStatus('listening', 'Sun raha hoon... bolo!');
-    stopAudio();
-    try { recognition.start(); } catch(e) { resetMic(); }
-  } else {
-    recognition.stop();
-    resetMic();
-  }
-});
-
-sendBtn.addEventListener('click', function() {
-  var q = textInput.value.trim();
-  if (q || pendingImage) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
-});
-textInput.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    var q = textInput.value.trim();
-    if (q || pendingImage) { sendQuestion(q); textInput.value = ''; textInput.style.height = 'auto'; }
-  }
-});
-
-// ═══════════════════════════════════════
-// START
-// ═══════════════════════════════════════
-setupSTT();
-init();
-</script>
+                const data = await response.json();
+                
+                if(data.success) {
+                    replaceAILoading(loadingDiv, data.text);
+                } else {
+                    replaceAILoading(loadingDiv, "Backend Error: " + data.error, true);
+                }
+            } catch (error) {
+                replaceAILoading(loadingDiv, "Connection Error: " + error.message, true);
+            }
+        }
+    </script>
 </body>
 </html>
