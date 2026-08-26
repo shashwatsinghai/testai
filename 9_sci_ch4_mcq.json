@@ -486,12 +486,6 @@
     "sol": "Velocity is not just speed — it includes direction. As the child circles, direction of motion changes continuously, even at constant speed. Changing direction means changing velocity, making the reasoning incorrect."
   },
   {
-    "q": "In Activity 4.5, when a marble rotating inside a ring is freed by lifting the ring, it moves in a straight line. What does this tell us about the marble's velocity at the instant of release?",
-    "o": ["The marble had zero velocity at the instant of release, so it simply fell", "The marble was always directed toward the centre of the ring", "The marble continued in exactly the direction it was moving at the instant the ring was removed", "Circular motion always converts into backward motion when guidance is removed"],
-    "a": 2,
-    "sol": "The marble's velocity at any instant is tangential to the circle — the direction it was heading at that exact moment. When the ring is removed, nothing changes that velocity, so the marble continues in that straight-line direction. This shows that velocity in circular motion is always tangential."
-  },
-  {
     "q": "Neha checks her car's speedometer while turning at a roundabout — it reads 60 km/h. She says, 'My velocity is exactly 60 km/h.' Her friend says this is incomplete. Why?",
     "o": ["The speedometer directly measures velocity including direction, so Neha is fully correct", "The speedometer shows displacement per time, which is velocity", "Velocity and speed are always identical, so Neha is right", "The speedometer gives approximately the magnitude of velocity, but velocity also requires direction — and at a roundabout, direction is continuously changing"],
     "a": 3,
