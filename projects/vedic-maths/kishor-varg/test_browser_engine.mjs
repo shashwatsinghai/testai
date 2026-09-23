@@ -103,7 +103,10 @@ for (const type of engine.types) {
       assert.equal(terms.length,4);
       assert.ok(terms.every(([a,b]) => a >= 1 && a <= 5 && Math.abs(b) >= 1 && Math.abs(b) <= 5));
       const [[a,b],[c,d],[e,f],[g,h]] = terms;
-      assert.equal(q.answer,[a*c+e*g,a*d+b*c+e*h+f*g,b*d+f*h].join(","));
+      const answer = q.answer.match(/^(-?\d+)x\^2 ([+-]) (\d+)x ([+-]) (\d+)$/);
+      assert.ok(answer);
+      assert.deepEqual([Number(answer[1]),Number(answer[3])*(answer[2] === "-" ? -1 : 1),Number(answer[5])*(answer[4] === "-" ? -1 : 1)],[a*c+e*g,a*d+b*c+e*h+f*g,b*d+f*h]);
+      assert.equal(q.answer_mode,"polynomial");
     }
     if (type === "divisibility") {
       assert.equal(nums.length,2);
@@ -112,8 +115,9 @@ for (const type of engine.types) {
       let finalNumber = nums[0];
       const osculator = (nums[1]+1)/10;
       while (finalNumber >= 100) finalNumber = Math.floor(finalNumber/10) + osculator*(finalNumber%10);
-      assert.equal(q.answer,String(finalNumber));
-      assert.equal(q.answer_mode,"number");
+      const decision = finalNumber%nums[1] === 0 ? "विभाज्य" : "अविभाज्य";
+      assert.equal(q.answer,`${finalNumber},${decision}`);
+      assert.equal(q.answer_mode,"verdict");
       assert.equal(nums[0]%nums[1] === 0,finalNumber%nums[1] === 0);
       assert.ok(q.display_answer.includes(`अंतिम संख्या ${finalNumber}`));
     }
@@ -143,11 +147,19 @@ for (const type of engine.types) {
 }
 
 const algebra = engine.generate("algebra");
-assert.equal(engine.checkAnswer(algebra.answer.replace(",",",,"),algebra),false,"empty tuple components must fail");
-assert.equal(engine.checkAnswer(algebra.answer.replace(",",",x,"),algebra),false,"non-numeric tuple components must fail");
+assert.equal(engine.checkAnswer(algebra.answer.replace("x^2","x²"),algebra),true,"superscript notation should work");
+assert.equal(engine.checkAnswer(algebra.answer.replace("x^2","x^3"),algebra),false,"higher powers must fail");
+assert.equal(engine.checkAnswer("10,4,-14",algebra),false,"coefficient list is not a polynomial answer");
+const simplePolynomial = {...algebra,answer:"1x^2 + 1x - 3"};
+assert.equal(engine.checkAnswer("x²+x-3",simplePolynomial),true,"implicit unit coefficients should work");
+assert.equal(engine.checkAnswer("-3+x+x^2",simplePolynomial),true,"equivalent term order should work");
 const devanagari = algebra.answer.replace(/\d/g,digit => String.fromCharCode(0x0966 + Number(digit)));
 assert.equal(engine.checkAnswer(devanagari,algebra),true,"Hindi digits should be accepted");
 assert.equal(engine.checkAnswer(algebra.answer.replace(/-/g,"−"),algebra),true,"mathematical minus sign should be accepted");
+const verdict = engine.generate("divisibility");
+const [finalText,decisionText] = verdict.answer.split(",");
+assert.equal(engine.checkAnswer(`${finalText} ${decisionText} है`,verdict),true,"the verdict can be written in words");
+assert.equal(engine.checkAnswer(`${finalText},${decisionText === "विभाज्य" ? "अविभाज्य" : "विभाज्य"}`,verdict),false,"wrong written verdict must fail");
 
 const waitForUI = () => new Promise(resolve => setImmediate(resolve));
 const main = getElement("mainBtn");
@@ -176,6 +188,8 @@ assert.equal(pending.length,2,"changing category while loading must request its 
 pending[1]({ok:true,json:async () => engine.generate("algebra")});
 await waitForUI();
 assert.ok(questionText.textContent.includes("x"),"new category must be shown");
+assert.equal(getElement("directionBlock").hidden,true,"polynomial answers should use normal text entry");
+assert.equal(answerInput.inputMode,"text");
 pending[0]({ok:true,json:async () => engine.generate("square3")});
 await waitForUI();
 assert.ok(questionText.textContent.includes("x"),"stale question must not replace the new one");
@@ -196,19 +210,21 @@ fetchQuestion = async () => { failedRequests += 1; throw new Error("static site"
 questionType.value = "divisibility";
 questionType.dispatch("change");
 await waitForUI();
-assert.equal(getElement("divisibilityChoice").hidden,false,"divisibility needs a decision input");
+assert.equal(getElement("directionBlock").hidden,true,"written verdicts should use normal text entry");
+assert.equal(answerInput.inputMode,"text");
 const [number,divisor] = (questionText.textContent.match(/\d+/g) || []).map(Number);
 let finalNumber = number;
 while (finalNumber >= 100) finalNumber = Math.floor(finalNumber/10) + ((divisor+1)/10)*(finalNumber%10);
 answerInput.value = String(finalNumber);
 main.dispatch("click");
-assert.ok(getElement("feedback").textContent.includes("निर्णय भी चुनिए"),"the final number alone is not a full answer");
-getElement(finalNumber%divisor === 0 ? "divisibleBtn" : "notDivisibleBtn").dispatch("click");
+assert.ok(getElement("feedback").textContent.includes("शब्द लिखें"),"the final number alone is not a full answer");
+answerInput.value = `${finalNumber},${finalNumber%divisor === 0 ? "विभाज्य" : "अविभाज्य"}`;
 main.dispatch("click");
-assert.ok(getElement("feedback").textContent.includes("सही!"),"the final number and decision should be accepted");
+assert.ok(getElement("feedback").textContent.includes("सही!"),"the final number and written verdict should be accepted");
 questionType.value = "division";
 questionType.dispatch("change");
 await waitForUI();
+assert.equal(getElement("directionBlock").hidden,false,"number entry should restore direction controls");
 questionType.value = "sqrt6";
 questionType.dispatch("change");
 await waitForUI();

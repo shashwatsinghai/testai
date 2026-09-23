@@ -49,7 +49,11 @@ class RuleAlignmentTests(unittest.TestCase):
             self.assertTrue(all(1 <= a <= 5 and 1 <= abs(b) <= 5 for a, b in pairs))
             (a,b),(c,d),(e,f),(g,h) = pairs
             expected = (a*c + e*g, a*d + b*c + e*h + f*g, b*d + f*h)
-            self.assertEqual(tuple(map(int, q["answer"].split(","))), expected)
+            answer = re.fullmatch(r"(-?\d+)x\^2 ([+-]) (\d+)x ([+-]) (\d+)", q["answer"])
+            self.assertIsNotNone(answer)
+            coefficients = (int(answer[1]), int(answer[3]) * (1 if answer[2] == "+" else -1), int(answer[5]) * (1 if answer[4] == "+" else -1))
+            self.assertEqual(coefficients, expected)
+            self.assertEqual(q["answer_mode"], "polynomial")
 
     def test_divisibility_uses_six_digits_allowed_divisors_and_final_number(self):
         for q in self.samples("divisibility"):
@@ -60,8 +64,9 @@ class RuleAlignmentTests(unittest.TestCase):
             final_number = number
             while final_number >= 100:
                 final_number = final_number // 10 + osculator * (final_number % 10)
-            self.assertEqual(q["answer"], str(final_number))
-            self.assertEqual(q["answer_mode"], "number")
+            decision = "विभाज्य" if final_number % divisor == 0 else "अविभाज्य"
+            self.assertEqual(q["answer"], f"{final_number},{decision}")
+            self.assertEqual(q["answer_mode"], "verdict")
             self.assertEqual(number % divisor == 0, final_number % divisor == 0)
             self.assertIn(f"अंतिम संख्या {final_number}", q["display_answer"])
 

@@ -15,8 +15,8 @@ TYPE_META = {
     "sum_squares": ("चक्र 6 · दो वर्गों का योग", 30, "number"),
     "nikhilam3": ("चक्र 7 · निखिलम गुणा", 30, "number"),
     "triple2": ("चक्र 8 · ऊर्ध्वतिर्यग्भ्याम्", 30, "number"),
-    "algebra": ("चक्र 9 · बीजगणितीय गुणा", 30, "tuple"),
-    "divisibility": ("चक्र 10 · विभाज्यता", 30, "number"),
+    "algebra": ("चक्र 9 · बीजगणितीय गुणा", 30, "polynomial"),
+    "divisibility": ("चक्र 10 · विभाज्यता", 30, "verdict"),
     "multiply4": ("लिखित 1 · 4 अंक × 4 अंक", 60, "number"),
     "sqrt6": ("लिखित 2 · वर्गमूल", 60, "decimal"),
     "division": ("लिखित 3 · ध्वजांक भाग", 60, "decimal"),
@@ -94,9 +94,9 @@ def generate_question(kind: str = "mixed", rng: random.Random | None = None) -> 
         coef_b = a * d + b * c + e * h + f * g
         coef_c = b * d + f * h
         prompt = f"{_binomial(a,b)}{_binomial(c,d)} + {_binomial(e,f)}{_binomial(g,h)}"
-        answer = f"{coef_a},{coef_b},{coef_c}"
+        answer = f"{coef_a}x^2 {_signed(coef_b)}x {_signed(coef_c)}"
         display = f"{coef_a}x² {_signed(coef_b)}x {_signed(coef_c)}"
-        question = _question(kind, prompt, answer, display, "Ax² + Bx + C के गुणांक A,B,C लिखें — जैसे 10,4,-14")
+        question = _question(kind, prompt, answer, display, "पूरा सरल व्यंजक लिखें — जैसे 10x^2+4x-14 (x² भी मान्य)।")
 
     elif kind == "divisibility":
         divisor = rng.choice(DIVISORS)
@@ -111,9 +111,9 @@ def generate_question(kind: str = "mixed", rng: random.Random | None = None) -> 
         question = _question(
             kind,
             f"{number} की {divisor} से विभाज्यता जाँचिए",
-            str(final_number),
+            f"{final_number},{decision}",
             f"अंतिम संख्या {final_number} — {divisor} से {decision}",
-            "आश्लेषण में पहली बार 100 से छोटी संख्या लिखें और विभाज्यता का निर्णय चुनें।",
+            "अंतिम संख्या और निर्णय लिखें — जैसे 57,विभाज्य या 57,अविभाज्य।",
         )
 
     elif kind == "multiply4":
