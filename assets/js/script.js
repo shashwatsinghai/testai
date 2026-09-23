@@ -2507,12 +2507,15 @@ return { open, close, recordClick };
     btn.disabled = true;
     btn.style.opacity = '0.5';
     var ctx = getPageContext();
+    var reporterEmail = window.BPAuth?.getEmail?.() || '';
     var message =
       'BachelorPulse — Problem Report\n' +
       '================================\n\n' +
       'Page Title : ' + ctx.pageTitle    + '\n' +
       'Page URL   : ' + ctx.pageUrl      + '\n' +
-      'Screen     : ' + ctx.activeScreen + '\n\n' +
+      'Screen     : ' + ctx.activeScreen + '\n' +
+      (reporterEmail ? 'Reporter Email: ' + reporterEmail + '\n' : '') +
+      '\n' +
       '--- Reported Question ---\n' +
       'Class      : ' + ctx.className      + '\n' +
       'Subject    : ' + ctx.subjectName    + '\n' +
@@ -2551,6 +2554,7 @@ return { open, close, recordClick };
       'Viewport': ctx.viewport,
       message:    message
     };
+    if (reporterEmail) payload['Reporter Email'] = reporterEmail;
     fetch('https://api.web3forms.com/submit', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -3067,6 +3071,7 @@ $('bpLoginOverlay')?.addEventListener('click', e => {
   if (e.target === $('bpLoginOverlay')) closeLogin();
 });
 window.BPAuth = {
+  getEmail: () => _authModule?.auth?.currentUser?.email || '',
   loginOrProfile,
   closeLogin,
   signInGoogle,
