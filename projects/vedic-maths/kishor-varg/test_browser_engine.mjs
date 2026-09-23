@@ -109,7 +109,13 @@ for (const type of engine.types) {
       assert.equal(nums.length,2);
       assert.ok(nums[0] >= 100000 && nums[0] <= 999999);
       assert.ok(allowedDivisors.has(nums[1]));
-      assert.equal(q.answer,`${Math.floor(nums[0]/nums[1])},${nums[0]%nums[1]}`);
+      let finalNumber = nums[0];
+      const osculator = (nums[1]+1)/10;
+      while (finalNumber >= 100) finalNumber = Math.floor(finalNumber/10) + osculator*(finalNumber%10);
+      assert.equal(q.answer,String(finalNumber));
+      assert.equal(q.answer_mode,"number");
+      assert.equal(nums[0]%nums[1] === 0,finalNumber%nums[1] === 0);
+      assert.ok(q.display_answer.includes(`अंतिम संख्या ${finalNumber}`));
     }
     if (type === "multiply4") {
       assert.equal(nums.length,2);
@@ -187,6 +193,19 @@ assert.ok(getElement("solutionSteps").children.length >= 2);
 
 let failedRequests = 0;
 fetchQuestion = async () => { failedRequests += 1; throw new Error("static site"); };
+questionType.value = "divisibility";
+questionType.dispatch("change");
+await waitForUI();
+assert.equal(getElement("divisibilityChoice").hidden,false,"divisibility needs a decision input");
+const [number,divisor] = (questionText.textContent.match(/\d+/g) || []).map(Number);
+let finalNumber = number;
+while (finalNumber >= 100) finalNumber = Math.floor(finalNumber/10) + ((divisor+1)/10)*(finalNumber%10);
+answerInput.value = String(finalNumber);
+main.dispatch("click");
+assert.ok(getElement("feedback").textContent.includes("निर्णय भी चुनिए"),"the final number alone is not a full answer");
+getElement(finalNumber%divisor === 0 ? "divisibleBtn" : "notDivisibleBtn").dispatch("click");
+main.dispatch("click");
+assert.ok(getElement("feedback").textContent.includes("सही!"),"the final number and decision should be accepted");
 questionType.value = "division";
 questionType.dispatch("change");
 await waitForUI();

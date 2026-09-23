@@ -271,6 +271,13 @@
     }
     #answerInput:disabled { opacity:.62; cursor:not-allowed; }
     .typing-preview { min-height:22px; margin-top:8px; color:#93c5fd; font-size:.76rem; font-weight:800; }
+    .divisibility-choice { margin-top:12px; text-align:left; }
+    .divisibility-choice[hidden] { display:none; }
+    .divisibility-choice > span { display:block; margin-bottom:7px; color:#cbd5e1; font-size:.8rem; font-weight:800; }
+    .decision-buttons { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .decision-btn { min-height:44px; padding:8px; border:1px solid var(--line); border-radius:11px; background:#0a1829; color:#d8e2ef; cursor:pointer; font-weight:850; }
+    .decision-btn.active { border-color:var(--cyan); background:rgba(34,211,238,.15); color:#a5f3fc; }
+    .decision-btn:disabled { cursor:not-allowed; }
 
     .action-row { display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:14px; }
     .main-btn,.skip-btn,.reset-btn {
@@ -500,6 +507,13 @@
           <p class="answer-format" id="answerFormat">Category चुनकर अभ्यास शुरू करें।</p>
           <input id="answerInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="उत्तर" disabled aria-label="अपना उत्तर लिखें">
           <div class="typing-preview" id="typingPreview">पीछे से mode में नया अंक बाईं ओर जुड़ेगा।</div>
+          <div class="divisibility-choice" id="divisibilityChoice" hidden>
+            <span>अंतिम संख्या के आधार पर निर्णय चुनें</span>
+            <div class="decision-buttons" role="group" aria-label="विभाज्यता का निर्णय">
+              <button class="decision-btn" id="divisibleBtn" type="button" aria-pressed="false">विभाज्य है</button>
+              <button class="decision-btn" id="notDivisibleBtn" type="button" aria-pressed="false">विभाज्य नहीं है</button>
+            </div>
+          </div>
 
           <div class="action-row">
             <button class="main-btn" id="mainBtn" type="button">अभ्यास शुरू करें</button>
@@ -558,8 +572,8 @@
         sum_squares:  { label:"चक्र 6 · दो वर्गों का योग", seconds:30, mode:"number", rule:"दो 2-अंकीय संख्याएँ; प्रत्येक अंक 0–9।" },
         nikhilam3:    { label:"चक्र 7 · निखिलम गुणा", seconds:30, mode:"number", rule:"तीन संख्याएँ; आधार 1000; धनात्मक विचलन 1–10।" },
         triple2:      { label:"चक्र 8 · ऊर्ध्वतिर्यग्भ्याम्", seconds:30, mode:"number", rule:"तीन 2-अंकीय संख्याएँ; हर अंक 0–5।" },
-        algebra:      { label:"चक्र 9 · बीजगणितीय गुणा", seconds:30, mode:"tuple", rule:"दो गुणनफलों का योग; एक चर, घात अधिकतम 1; गुणांक और अचर पद -5 से 5।" },
-        divisibility: { label:"चक्र 10 · विभाज्यता", seconds:30, mode:"tuple", rule:"6-अंकीय संख्या; भाजक 19, 29, 39 … 99; भागफल और शेष सहित उत्तर।" },
+        algebra:      { label:"चक्र 9 · बीजगणितीय गुणा", seconds:30, mode:"tuple", rule:"दो गुणनफलों का योग; हर मूल द्विपद में x की घात अधिकतम 1 और गुणांक तथा अचर पद का परिमाण अधिकतम 5। गुणा करने पर x² आ सकता है।" },
+        divisibility: { label:"चक्र 10 · विभाज्यता", seconds:30, mode:"number", rule:"6-अंकीय संख्या; भाजक 19, 29, 39 … 99; आश्लेषण में 100 से छोटी पहली संख्या और विभाज्यता का निर्णय दें।" },
         multiply4:    { label:"लिखित 1 · 4 अंक × 4 अंक", seconds:60, mode:"number", rule:"दो 4-अंकीय संख्याएँ; प्रत्येक अंक 0–9।" },
         sqrt6:        { label:"लिखित 2 · वर्गमूल", seconds:60, mode:"decimal", rule:"6-अंकीय अपूर्ण वर्ग संख्या; उत्तर दशमलव के दो स्थानों तक।" },
         division:     { label:"लिखित 3 · ध्वजांक भाग", seconds:60, mode:"decimal", rule:"6-अंकीय भाज्य; 2-अंकीय भाजक; ध्वजांक 5 से बड़ा; उत्तर दशमलव के दो स्थानों तक।" }
@@ -584,6 +598,9 @@
       const answerFormat = el("answerFormat");
       const answerInput = el("answerInput");
       const typingPreview = el("typingPreview");
+      const divisibilityChoice = el("divisibilityChoice");
+      const divisibleBtn = el("divisibleBtn");
+      const notDivisibleBtn = el("notDivisibleBtn");
       const mainBtn = el("mainBtn");
       const skipBtn = el("skipBtn");
       const feedback = el("feedback");
@@ -614,7 +631,8 @@
         totalTime:0,
         streak:0,
         best:0,
-        history:[]
+        history:[],
+        decision:null
       };
 
       const randomInt = (min,max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -622,6 +640,13 @@
       const signed = value => value >= 0 ? `+ ${value}` : `- ${Math.abs(value)}`;
       const binomial = (a,b) => `(${a === 1 ? "" : a}x ${signed(b)})`;
       const actualType = selected => selected === "mixed" ? pick(TYPES) : selected;
+      const osculatorFor = divisor => (divisor + 1) / 10;
+
+      function finalDivisibilityNumber(number,divisor) {
+        const osculator = osculatorFor(divisor);
+        while (number >= 100) number = Math.floor(number / 10) + osculator * (number % 10);
+        return number;
+      }
 
       function solutionFor(question) {
         const numbers = (question.prompt.match(/\d+/g) || []).map(Number);
@@ -649,8 +674,16 @@
           ];
         }
         if (question.type === "divisibility") {
-          const quotient = Math.floor(a/b), remainder = a % b;
-          return [`${a} = ${b} × ${quotient} + ${remainder}`, remainder === 0 ? `शेष 0 है, इसलिए ${a} विभाज्य है।` : `शेष ${remainder} है, इसलिए ${a} विभाज्य नहीं है।`, `भागफल,शेष: ${question.answer}`];
+          const steps = [`${b} का आश्लेषक ${osculatorFor(b)} है: अंतिम अंक को इससे गुणा करके बाकी संख्या में जोड़ें।`];
+          let value = a;
+          while (value >= 100) {
+            const rest = Math.floor(value / 10), last = value % 10;
+            const next = rest + osculatorFor(b) * last;
+            steps.push(`${value} → ${rest} + ${osculatorFor(b)} × ${last} = ${next}`);
+            value = next;
+          }
+          steps.push(`${question.display_answer}।`);
+          return steps;
         }
         if (question.type === "multiply4") {
           const places = [1000,100,10,1].filter(place => Math.floor(b/place)%10);
@@ -728,11 +761,12 @@
           } else {
             number = randomInt(100000,999999);
           }
-          const q = Math.floor(number/divisor), r = number % divisor;
+          const finalNumber = finalDivisibilityNumber(number,divisor);
+          const decision = finalNumber % divisor === 0 ? "विभाज्य" : "अविभाज्य";
           prompt = `${number} की ${divisor} से विभाज्यता जाँचिए`;
-          answer = `${q},${r}`;
-          displayAnswer = `भागफल ${q}, शेष ${r}`;
-          format = "भागफल,शेष लिखें — जैसे 25618,16";
+          answer = String(finalNumber);
+          displayAnswer = `अंतिम संख्या ${finalNumber} — ${divisor} से ${decision}`;
+          format = "आश्लेषण में पहली बार 100 से छोटी संख्या लिखें और विभाज्यता का निर्णय चुनें।";
         } else if (type === "multiply4") {
           const a = randomInt(1000,9999), b = randomInt(1000,9999);
           prompt = `${a} × ${b} = ?`;
@@ -845,14 +879,20 @@
         if (!answerInput.disabled) answerInput.focus();
       }
 
+      function setDivisibilityDecision(decision) {
+        state.decision = decision;
+        for (const [button,value] of [[divisibleBtn,true],[notDivisibleBtn,false]]) {
+          button.classList.toggle("active",decision === value);
+          button.setAttribute("aria-pressed",String(decision === value));
+        }
+      }
+
       function updateTypingHint() {
         const reverse = state.direction === "reverse";
         const kind = state.current?.type || questionType.value;
-        if (kind === "algebra" || kind === "divisibility") {
-          const last = kind === "algebra" ? "C" : "शेष";
-          const order = kind === "algebra" ? "A,B,C" : "भागफल,शेष";
-          directionExample.textContent = reverse ? `${last} के अंतिम अंक से शुरू करें` : `${order} क्रम से लिखें`;
-          typingPreview.textContent = reverse ? `पीछे से ${last} लिखें, फिर अल्पविराम; हर अक्षर बाईं ओर जुड़ेगा।` : `${order} क्रम से लिखें; हर अक्षर दाईं ओर जुड़ेगा।`;
+        if (kind === "algebra") {
+          directionExample.textContent = reverse ? "C के अंतिम अंक से शुरू करें" : "A,B,C क्रम से लिखें";
+          typingPreview.textContent = reverse ? "पीछे से C लिखें, फिर अल्पविराम; हर अक्षर बाईं ओर जुड़ेगा।" : "A,B,C क्रम से लिखें; हर अक्षर दाईं ओर जुड़ेगा।";
         } else {
           directionExample.textContent = reverse ? "उदाहरण: 2 → 1 → 5 = 512" : "उदाहरण: 5 → 1 → 2 = 512";
           typingPreview.textContent = reverse ? "पीछे से mode में नया अंक बाईं ओर जुड़ेगा।" : "आगे से mode में नया अंक दाईं ओर जुड़ेगा।";
@@ -915,6 +955,8 @@
         state.answered = true;
         answerInput.disabled = true;
         skipBtn.disabled = true;
+        divisibleBtn.disabled = true;
+        notDivisibleBtn.disabled = true;
         const elapsed = state.duration === 0
           ? (performance.now()-state.startedAt)/1000
           : Math.min(state.duration,(performance.now()-state.startedAt)/1000);
@@ -926,7 +968,7 @@
           state.streak += 1;
           state.best = Math.max(state.best,state.streak);
           feedback.className = "feedback correct";
-          feedback.textContent = `✅ सही! ${elapsed.toFixed(1)} सेकंड में।`;
+          feedback.textContent = `✅ सही! ${elapsed.toFixed(1)} सेकंड में।${state.current.type === "divisibility" ? ` ${state.current.display_answer}` : ""}`;
         } else {
           state.wrong += 1;
           state.streak = 0;
@@ -957,6 +999,7 @@
         feedback.textContent = "एक क्षण…";
         solutionPanel.hidden = true;
         solutionPanel.open = false;
+        divisibilityChoice.hidden = true;
 
         const question = await getQuestion(questionType.value,requestId);
         if (requestId !== state.requestId) return;
@@ -970,8 +1013,12 @@
         questionText.textContent = question.prompt;
         answerFormat.textContent = question.format;
         answerInput.value = "";
-        answerInput.placeholder = question.type === "algebra" ? "A,B,C" : question.type === "divisibility" ? "भागफल,शेष" : "उत्तर";
+        answerInput.placeholder = question.type === "algebra" ? "A,B,C" : question.type === "divisibility" ? "अंतिम संख्या" : "उत्तर";
         answerInput.inputMode = question.answer_mode === "tuple" ? "text" : question.answer_mode === "decimal" ? "decimal" : "numeric";
+        divisibilityChoice.hidden = question.type !== "divisibility";
+        setDivisibilityDecision(null);
+        divisibleBtn.disabled = question.type !== "divisibility";
+        notDivisibleBtn.disabled = question.type !== "divisibility";
         updateTypingHint();
         answerInput.disabled = false;
         skipBtn.disabled = false;
@@ -1001,7 +1048,14 @@
           answerInput.focus();
           return;
         }
-        finishAttempt(isCorrect(value,state.current));
+        if (state.current.type === "divisibility" && state.decision === null) {
+          feedback.className = "feedback wrong";
+          feedback.textContent = "विभाज्यता का निर्णय भी चुनिए।";
+          return;
+        }
+        const divisor = state.current.type === "divisibility" ? Number(state.current.prompt.match(/की (\d+) से/)[1]) : null;
+        const correctDecision = divisor === null || state.decision === (Number(state.current.answer) % divisor === 0);
+        finishAttempt(isCorrect(value,state.current) && correctDecision);
       }
 
       answerInput.addEventListener("beforeinput",event => {
@@ -1035,6 +1089,8 @@
 
       reverseBtn.addEventListener("click",() => setDirection("reverse"));
       normalBtn.addEventListener("click",() => setDirection("normal"));
+      divisibleBtn.addEventListener("click",() => setDivisibilityDecision(true));
+      notDivisibleBtn.addEventListener("click",() => setDivisibilityDecision(false));
       mainBtn.addEventListener("click",submitCurrent);
       skipBtn.addEventListener("click",() => finishAttempt(false,false,true));
       questionType.addEventListener("change",() => {
@@ -1048,13 +1104,17 @@
       resetBtn.addEventListener("click",() => {
         state.requestId += 1;
         stopTimer();
-        Object.assign(state,{current:null,active:false,answered:false,correct:0,wrong:0,attempts:0,totalTime:0,streak:0,best:0,history:[]});
+        Object.assign(state,{current:null,active:false,answered:false,correct:0,wrong:0,attempts:0,totalTime:0,streak:0,best:0,history:[],decision:null});
         questionTag.textContent = "अभ्यास तैयार है";
         questionText.textContent = "Start दबाइए";
         answerFormat.textContent = "Category चुनकर अभ्यास शुरू करें।";
         answerInput.value = "";
         answerInput.disabled = true;
         skipBtn.disabled = true;
+        divisibleBtn.disabled = true;
+        notDivisibleBtn.disabled = true;
+        divisibilityChoice.hidden = true;
+        setDivisibilityDecision(null);
         mainBtn.disabled = false;
         mainBtn.textContent = "अभ्यास शुरू करें";
         feedback.className = "feedback";

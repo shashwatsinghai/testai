@@ -51,12 +51,19 @@ class RuleAlignmentTests(unittest.TestCase):
             expected = (a*c + e*g, a*d + b*c + e*h + f*g, b*d + f*h)
             self.assertEqual(tuple(map(int, q["answer"].split(","))), expected)
 
-    def test_divisibility_uses_six_digits_and_allowed_divisors(self):
+    def test_divisibility_uses_six_digits_allowed_divisors_and_final_number(self):
         for q in self.samples("divisibility"):
             number, divisor = map(int, re.findall(r"\d+", q["prompt"]))
             self.assertTrue(100000 <= number <= 999999)
             self.assertIn(divisor, DIVISORS)
-            self.assertEqual(tuple(map(int, q["answer"].split(","))), divmod(number, divisor))
+            osculator = (divisor + 1) // 10
+            final_number = number
+            while final_number >= 100:
+                final_number = final_number // 10 + osculator * (final_number % 10)
+            self.assertEqual(q["answer"], str(final_number))
+            self.assertEqual(q["answer_mode"], "number")
+            self.assertEqual(number % divisor == 0, final_number % divisor == 0)
+            self.assertIn(f"अंतिम संख्या {final_number}", q["display_answer"])
 
     def test_written_four_by_four_multiplication(self):
         for q in self.samples("multiply4"):

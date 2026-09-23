@@ -16,12 +16,20 @@ TYPE_META = {
     "nikhilam3": ("चक्र 7 · निखिलम गुणा", 30, "number"),
     "triple2": ("चक्र 8 · ऊर्ध्वतिर्यग्भ्याम्", 30, "number"),
     "algebra": ("चक्र 9 · बीजगणितीय गुणा", 30, "tuple"),
-    "divisibility": ("चक्र 10 · विभाज्यता", 30, "tuple"),
+    "divisibility": ("चक्र 10 · विभाज्यता", 30, "number"),
     "multiply4": ("लिखित 1 · 4 अंक × 4 अंक", 60, "number"),
     "sqrt6": ("लिखित 2 · वर्गमूल", 60, "decimal"),
     "division": ("लिखित 3 · ध्वजांक भाग", 60, "decimal"),
 }
 DIVISORS = (19, 29, 39, 49, 59, 69, 79, 89, 99)
+
+
+def final_divisibility_number(number: int, divisor: int) -> int:
+    """Reduce a number by positive osculation until at most two digits remain."""
+    osculator = (divisor + 1) // 10
+    while number >= 100:
+        number = number // 10 + osculator * (number % 10)
+    return number
 
 
 @dataclass(frozen=True)
@@ -98,13 +106,14 @@ def generate_question(kind: str = "mixed", rng: random.Random | None = None) -> 
             number = rng.randint(min_q, max_q) * divisor
         else:
             number = rng.randint(100000, 999999)
-        quotient, remainder = divmod(number, divisor)
+        final_number = final_divisibility_number(number, divisor)
+        decision = "विभाज्य" if final_number % divisor == 0 else "अविभाज्य"
         question = _question(
             kind,
             f"{number} की {divisor} से विभाज्यता जाँचिए",
-            f"{quotient},{remainder}",
-            f"भागफल {quotient}, शेष {remainder}",
-            "भागफल,शेष लिखें — जैसे 25618,16",
+            str(final_number),
+            f"अंतिम संख्या {final_number} — {divisor} से {decision}",
+            "आश्लेषण में पहली बार 100 से छोटी संख्या लिखें और विभाज्यता का निर्णय चुनें।",
         )
 
     elif kind == "multiply4":
