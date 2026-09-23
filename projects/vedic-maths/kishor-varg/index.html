@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="theme-color" content="#07111f">
-  <meta name="description" content="किशोर वर्ग कक्षा 9-10 के लिए समयबद्ध वैदिक गणित अभ्यास। Random प्रश्न, आगे या पीछे से उत्तर लिखने का विकल्प और live score.">
+  <meta name="description" content="किशोर वर्ग कक्षा 9-10 के लिए समयबद्ध वैदिक गणित अभ्यास। Random प्रश्न, आगे या पीछे से उत्तर, live score और कदम-दर-कदम समाधान।">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://bachelorpulse.in/projects/vedic-maths/kishor-varg/">
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
@@ -304,6 +304,11 @@
     }
     .feedback.correct { color:#bbf7d0; background:rgba(34,197,94,.11); border:1px solid rgba(34,197,94,.2); }
     .feedback.wrong { color:#fecdd3; background:rgba(251,113,133,.1); border:1px solid rgba(251,113,133,.2); }
+    .solution-panel { margin-top:12px; padding:13px 16px; border:1px solid rgba(34,211,238,.25); border-radius:13px; background:rgba(34,211,238,.055); text-align:left; }
+    .solution-panel[hidden] { display:none; }
+    .solution-panel summary { color:#a5f3fc; cursor:pointer; font-weight:900; }
+    .solution-panel ol { margin:11px 0 0; padding-left:23px; color:#d7e6f2; font-size:.86rem; line-height:1.65; }
+    .solution-panel li + li { margin-top:7px; }
 
     .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
     .stat-box { padding:13px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.025); }
@@ -431,6 +436,7 @@
         <span class="rule-pill">⏱️ 30s / 60s Timer</span>
         <span class="rule-pill">↔️ आगे या पीछे से</span>
         <span class="rule-pill">📊 Live Score</span>
+        <span class="rule-pill">🧩 समाधान देखें</span>
       </div>
     </section>
 
@@ -492,7 +498,7 @@
 
           <div class="question-text" id="questionText">Start दबाइए</div>
           <p class="answer-format" id="answerFormat">Category चुनकर अभ्यास शुरू करें।</p>
-          <input id="answerInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="उत्तर" disabled aria-label="अपना उत्तर लिखें">
+          <input id="answerInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="उत्तर" disabled aria-label="अपना उत्तर लिखें">
           <div class="typing-preview" id="typingPreview">पीछे से mode में नया अंक बाईं ओर जुड़ेगा।</div>
 
           <div class="action-row">
@@ -500,6 +506,10 @@
             <button class="skip-btn" id="skipBtn" type="button" disabled>छोड़ें</button>
           </div>
           <div class="feedback" id="feedback" role="status" aria-live="polite">तैयार? Timer सवाल खुलते ही शुरू होगा।</div>
+          <details class="solution-panel" id="solutionPanel" hidden>
+            <summary>कदम-दर-कदम समाधान देखें</summary>
+            <ol id="solutionSteps"></ol>
+          </details>
         </div>
       </section>
 
@@ -556,6 +566,7 @@
       };
       const TYPES = Object.keys(TYPE_META);
       const divisors = [19,29,39,49,59,69,79,89,99];
+      let apiUnavailable = false;
 
       const el = id => document.getElementById(id);
       const questionType = el("questionType");
@@ -576,6 +587,8 @@
       const mainBtn = el("mainBtn");
       const skipBtn = el("skipBtn");
       const feedback = el("feedback");
+      const solutionPanel = el("solutionPanel");
+      const solutionSteps = el("solutionSteps");
       const correctCount = el("correctCount");
       const wrongCount = el("wrongCount");
       const bestStreak = el("bestStreak");
@@ -610,6 +623,60 @@
       const binomial = (a,b) => `(${a === 1 ? "" : a}x ${signed(b)})`;
       const actualType = selected => selected === "mixed" ? pick(TYPES) : selected;
 
+      function solutionFor(question) {
+        const numbers = (question.prompt.match(/\d+/g) || []).map(Number);
+        const [a,b,c] = numbers;
+        if (question.type === "square3") {
+          const base = Math.floor(a / 100) * 100, rest = a - base;
+          return [`${a} = ${base} + ${rest}`, `(${base} + ${rest})² = ${base}² + 2 × ${base} × ${rest} + ${rest}²`, `सभी पद जोड़ें: ${question.display_answer}`];
+        }
+        if (question.type === "sum_squares") return [`${a}² = ${a*a}`, `${b}² = ${b*b}`, `${a*a} + ${b*b} = ${question.display_answer}`];
+        if (question.type === "nikhilam3") {
+          const p = a - 1000, q = b - 1000;
+          return [`पहले दो: (1000 + ${p})(1000 + ${q}) = 1000 × (1000 + ${p} + ${q}) + ${p*q} = ${a*b}`, `अब तीसरी संख्या से गुणा: ${a*b} × ${c} = ${question.display_answer}`];
+        }
+        if (question.type === "triple2") return [`पहले दो: ${a} × ${b} = ${a*b}`, `फिर तीसरी से गुणा: ${a*b} × ${c} = ${question.display_answer}`];
+        if (question.type === "algebra") {
+          const terms = [...question.prompt.matchAll(/\((\d*)x ([+-]) (\d+)\)/g)]
+            .map(match => [Number(match[1] || 1), Number(match[3]) * (match[2] === "-" ? -1 : 1)]);
+          if (terms.length !== 4) return [`सही उत्तर: ${question.display_answer}`];
+          const [[p,q],[r,s],[t,u],[v,w]] = terms;
+          const first = [p*r,p*s+q*r,q*s], second = [t*v,t*w+u*v,u*w];
+          return [
+            `पहला गुणनफल: x² का गुणांक ${p}×${r}=${first[0]}, x का गुणांक ${p}×(${s}) + (${q})×${r}=${first[1]}, अचर पद (${q})×(${s})=${first[2]}.`,
+            `दूसरा गुणनफल: x² का गुणांक ${t}×${v}=${second[0]}, x का गुणांक ${t}×(${w}) + (${u})×${v}=${second[1]}, अचर पद (${u})×(${w})=${second[2]}.`,
+            `समान पद जोड़ें: A=${first[0]}+(${second[0]})=${first[0]+second[0]}, B=${first[1]}+(${second[1]})=${first[1]+second[1]}, C=${first[2]}+(${second[2]})=${first[2]+second[2]}. उत्तर: ${question.display_answer}`
+          ];
+        }
+        if (question.type === "divisibility") {
+          const quotient = Math.floor(a/b), remainder = a % b;
+          return [`${a} = ${b} × ${quotient} + ${remainder}`, remainder === 0 ? `शेष 0 है, इसलिए ${a} विभाज्य है।` : `शेष ${remainder} है, इसलिए ${a} विभाज्य नहीं है।`, `भागफल,शेष: ${question.answer}`];
+        }
+        if (question.type === "multiply4") {
+          const places = [1000,100,10,1].filter(place => Math.floor(b/place)%10);
+          return [`${b} को स्थानीय मान में बाँटें: ${places.map(place => Math.floor(b/place)%10*place).join(" + ")}`, ...places.map(place => `${a} × ${Math.floor(b/place)%10*place} = ${a*(Math.floor(b/place)%10*place)}`), `इन गुणनफलों का योग = ${question.display_answer}`];
+        }
+        if (question.type === "sqrt6") {
+          const lower = Math.floor(Math.sqrt(a));
+          return [`${lower}² = ${lower*lower} और ${lower+1}² = ${(lower+1)**2}; इसलिए वर्गमूल ${lower} और ${lower+1} के बीच है।`, `√${a} ≈ ${question.display_answer} (दो दशमलव स्थान तक)।`];
+        }
+        if (question.type === "division") {
+          const quotient = Math.floor(a/b), remainder = a%b;
+          return [`${a} = ${b} × ${quotient} + ${remainder}`, `${a} ÷ ${b} = ${quotient} + ${remainder}/${b}`, `दो दशमलव स्थान तक: ${question.display_answer}`];
+        }
+        return [`सही उत्तर: ${question.display_answer}`];
+      }
+
+      function showSolution(question) {
+        solutionSteps.replaceChildren();
+        for (const step of solutionFor(question)) {
+          const item = document.createElement("li");
+          item.textContent = step;
+          solutionSteps.append(item);
+        }
+        solutionPanel.hidden = false;
+      }
+
       function makeBrowserQuestion(selected) {
         const type = actualType(selected);
         const meta = TYPE_META[type];
@@ -641,10 +708,7 @@
           displayAnswer = answer;
         } else if (type === "algebra") {
           const nonZero = () => randomInt(1,5);
-          const constant = () => {
-            const x = randomInt(-5,5);
-            return x === 0 ? 1 : x;
-          };
+          const constant = () => pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
           const a=nonZero(), b=constant(), c=nonZero(), d=constant();
           const e=nonZero(), f=constant(), g=nonZero(), h=constant();
           const A = a*c + e*g;
@@ -694,9 +758,13 @@
         return { type, label:meta.label, time_limit:meta.seconds, answer_mode:meta.mode, prompt, answer, display_answer:displayAnswer, format };
       }
 
-      window.KishorQuestionEngine = Object.freeze({ generate:makeBrowserQuestion, types:[...TYPES] });
+      window.KishorQuestionEngine = Object.freeze({ generate:makeBrowserQuestion, explain:solutionFor, checkAnswer:isCorrect, types:[...TYPES] });
 
-      async function getQuestion(selected) {
+      async function getQuestion(selected,requestId) {
+        if (apiUnavailable) {
+          if (requestId === state.requestId) engineTag.textContent = "🎲 Random Engine";
+          return makeBrowserQuestion(selected);
+        }
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 700);
         try {
@@ -707,11 +775,12 @@
           });
           if (!response.ok) throw new Error("Python API unavailable");
           const data = await response.json();
-          if (!data || !TYPE_META[data.type] || typeof data.prompt !== "string") throw new Error("Invalid question");
-          engineTag.textContent = "🐍 Python Random Engine";
+          if (!data || !TYPE_META[data.type] || (selected !== "mixed" && data.type !== selected) || typeof data.prompt !== "string" || typeof data.answer !== "string" || typeof data.display_answer !== "string") throw new Error("Invalid question");
+          if (requestId === state.requestId) engineTag.textContent = "🐍 Python Random Engine";
           return data;
         } catch (_) {
-          engineTag.textContent = "🎲 Random Engine";
+          apiUnavailable = true;
+          if (requestId === state.requestId) engineTag.textContent = "🎲 Random Engine";
           return makeBrowserQuestion(selected);
         } finally {
           clearTimeout(timeout);
@@ -754,6 +823,17 @@
         if (state.duration > 0) state.timerFrame = requestAnimationFrame(timerTick);
       }
 
+      function updateTimerLimit() {
+        stopTimer();
+        state.duration = selectedSeconds(state.current);
+        state.deadline = state.startedAt + state.duration*1000;
+        if (state.duration === 0) {
+          paintTimer(0,1);
+        } else {
+          timerTick(performance.now());
+        }
+      }
+
       function setDirection(direction) {
         state.direction = direction;
         const reverse = direction === "reverse";
@@ -761,9 +841,22 @@
         normalBtn.classList.toggle("active",!reverse);
         reverseBtn.setAttribute("aria-pressed",String(reverse));
         normalBtn.setAttribute("aria-pressed",String(!reverse));
-        directionExample.textContent = reverse ? "उदाहरण: 2 → 1 → 5 = 512" : "उदाहरण: 5 → 1 → 2 = 512";
-        typingPreview.textContent = reverse ? "पीछे से mode में नया अंक बाईं ओर जुड़ेगा।" : "आगे से mode में नया अंक दाईं ओर जुड़ेगा।";
+        updateTypingHint();
         if (!answerInput.disabled) answerInput.focus();
+      }
+
+      function updateTypingHint() {
+        const reverse = state.direction === "reverse";
+        const kind = state.current?.type || questionType.value;
+        if (kind === "algebra" || kind === "divisibility") {
+          const last = kind === "algebra" ? "C" : "शेष";
+          const order = kind === "algebra" ? "A,B,C" : "भागफल,शेष";
+          directionExample.textContent = reverse ? `${last} के अंतिम अंक से शुरू करें` : `${order} क्रम से लिखें`;
+          typingPreview.textContent = reverse ? `पीछे से ${last} लिखें, फिर अल्पविराम; हर अक्षर बाईं ओर जुड़ेगा।` : `${order} क्रम से लिखें; हर अक्षर दाईं ओर जुड़ेगा।`;
+        } else {
+          directionExample.textContent = reverse ? "उदाहरण: 2 → 1 → 5 = 512" : "उदाहरण: 5 → 1 → 2 = 512";
+          typingPreview.textContent = reverse ? "पीछे से mode में नया अंक बाईं ओर जुड़ेगा।" : "आगे से mode में नया अंक दाईं ओर जुड़ेगा।";
+        }
       }
 
       function updateRuleHint(type=questionType.value) {
@@ -772,13 +865,21 @@
           : `इस अभ्यास का नियम: ${TYPE_META[type].rule}`;
       }
 
-      function normalizeTuple(value) {
-        return value.trim().replace(/\s+/g,"").split(/[,;|]+/).filter(Boolean).map(x => String(Number(x))).join(",");
+      const asciiDigits = value => value.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966)).replace(/[−–]/g,"-");
+
+      function parseTuple(value) {
+        const parts = asciiDigits(value).trim().split(/[,;|]/).map(part => part.trim());
+        return parts.every(part => /^[+-]?\d+$/.test(part)) ? parts.map(Number) : null;
       }
 
       function isCorrect(value,question) {
-        if (question.answer_mode === "tuple") return normalizeTuple(value) === normalizeTuple(question.answer);
-        const entered = Number(value.replace(/,/g,"").trim());
+        if (question.answer_mode === "tuple") {
+          const entered = parseTuple(value), expected = parseTuple(question.answer);
+          return entered !== null && expected !== null && entered.length === expected.length && entered.every((number,index) => number === expected[index]);
+        }
+        const clean = asciiDigits(value).trim();
+        if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(clean)) return false;
+        const entered = Number(clean.replace(/,/g,""));
         const expected = Number(String(question.answer).replace(/,/g,""));
         if (!Number.isFinite(entered)) return false;
         return question.answer_mode === "decimal" ? Math.abs(entered-expected) < .005 : entered === expected;
@@ -798,10 +899,11 @@
           historyList.innerHTML = '<p class="history-empty">आपके हल किए हुए अंतिम पाँच सवाल यहाँ दिखेंगे।</p>';
           return;
         }
+        const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[char]);
         historyList.innerHTML = state.history.map(item => `
           <div class="history-item">
             <span class="history-icon">${item.correct ? "✅" : "❌"}</span>
-            <span class="history-question" title="${item.prompt.replace(/"/g,"&quot;")}">${item.prompt}</span>
+            <span class="history-question" title="${escapeHTML(item.prompt)}">${escapeHTML(item.prompt)}</span>
             <span class="history-time">${item.time.toFixed(1)}s</span>
           </div>`).join("");
       }
@@ -835,6 +937,7 @@
         state.history.unshift({prompt:state.current.prompt,correct,time:timedOut ? state.duration : elapsed});
         state.history = state.history.slice(0,5);
         mainBtn.textContent = state.attempts % 10 === 0 ? "नया Sprint शुरू करें" : "अगला Random सवाल";
+        showSolution(state.current);
         updateStats();
         renderHistory();
       }
@@ -852,8 +955,10 @@
         answerFormat.textContent = "Random question तैयार किया जा रहा है।";
         feedback.className = "feedback";
         feedback.textContent = "एक क्षण…";
+        solutionPanel.hidden = true;
+        solutionPanel.open = false;
 
-        const question = await getQuestion(questionType.value);
+        const question = await getQuestion(questionType.value,requestId);
         if (requestId !== state.requestId) return;
         state.current = question;
         state.duration = selectedSeconds(question);
@@ -865,7 +970,9 @@
         questionText.textContent = question.prompt;
         answerFormat.textContent = question.format;
         answerInput.value = "";
-        answerInput.placeholder = question.answer_mode === "tuple" ? "A,B,C या भागफल,शेष" : "उत्तर";
+        answerInput.placeholder = question.type === "algebra" ? "A,B,C" : question.type === "divisibility" ? "भागफल,शेष" : "उत्तर";
+        answerInput.inputMode = question.answer_mode === "tuple" ? "text" : question.answer_mode === "decimal" ? "decimal" : "numeric";
+        updateTypingHint();
         answerInput.disabled = false;
         skipBtn.disabled = false;
         mainBtn.disabled = false;
@@ -881,6 +988,10 @@
       function submitCurrent() {
         if (!state.active) {
           newQuestion();
+          return;
+        }
+        if (state.duration > 0 && performance.now() >= state.deadline) {
+          finishAttempt(false,true);
           return;
         }
         const value = answerInput.value.trim();
@@ -901,7 +1012,7 @@
           return;
         }
         if (event.inputType.startsWith("insert") && event.data) {
-          const data = event.data.replace(/[^0-9.,+\-]/g,"");
+          const data = asciiDigits(event.data).replace(/[^0-9.,+\-]/g,"");
           if (!data) {
             event.preventDefault();
             return;
@@ -913,7 +1024,7 @@
       });
 
       answerInput.addEventListener("input",() => {
-        answerInput.value = answerInput.value.replace(/[^0-9.,+\-]/g,"");
+        answerInput.value = asciiDigits(answerInput.value).replace(/[^0-9.,+\-]/g,"");
       });
       answerInput.addEventListener("keydown",event => {
         if (event.key === "Enter") {
@@ -928,15 +1039,14 @@
       skipBtn.addEventListener("click",() => finishAttempt(false,false,true));
       questionType.addEventListener("change",() => {
         updateRuleHint();
-        if (state.active || state.answered) newQuestion();
+        if (!state.active && !state.answered) updateTypingHint();
+        if (state.active || state.answered || mainBtn.disabled) newQuestion();
       });
       timeMode.addEventListener("change",() => {
-        if (state.active) {
-          state.duration = selectedSeconds(state.current);
-          startTimer();
-        }
+        if (state.active) updateTimerLimit();
       });
       resetBtn.addEventListener("click",() => {
+        state.requestId += 1;
         stopTimer();
         Object.assign(state,{current:null,active:false,answered:false,correct:0,wrong:0,attempts:0,totalTime:0,streak:0,best:0,history:[]});
         questionTag.textContent = "अभ्यास तैयार है";
@@ -949,9 +1059,12 @@
         mainBtn.textContent = "अभ्यास शुरू करें";
         feedback.className = "feedback";
         feedback.textContent = "तैयार? Timer सवाल खुलते ही शुरू होगा।";
+        solutionPanel.hidden = true;
+        solutionPanel.open = false;
         state.duration = 30;
         paintTimer(30,1);
         updateRuleHint();
+        updateTypingHint();
         updateStats();
         renderHistory();
       });

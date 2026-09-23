@@ -14,9 +14,16 @@ function stubElement() {
     textContent:"",
     placeholder:"",
     className:"",
+    hidden:false,
+    open:false,
+    children:[],
+    listeners:{},
     style:{ setProperty(){}, width:"" },
     classList:{ add(){}, remove(){}, toggle(){} },
-    addEventListener(){},
+    addEventListener(type,handler){ this.listeners[type] = handler; },
+    dispatch(type,event={}){ return this.listeners[type]?.(event); },
+    replaceChildren(){ this.children = []; },
+    append(child){ this.children.push(child); },
     setAttribute(){},
     setSelectionRange(){},
     focus(){},
@@ -35,19 +42,23 @@ getElement("timeMode").value = "auto";
 const windowObject = {
   matchMedia:() => ({matches:false}),
 };
+let now = 0;
+let fetchQuestion = async () => { throw new Error("static hosting"); };
 const sandbox = {
   window:windowObject,
   document:{
     getElementById:getElement,
     querySelector:stubElement,
+    createElement:stubElement,
   },
   console,
-  fetch:async () => { throw new Error("not used by generator audit"); },
-  performance:{now:() => 0},
+  fetch:(...args) => fetchQuestion(...args),
+  performance:{now:() => now},
   requestAnimationFrame:() => 0,
   cancelAnimationFrame(){},
   setTimeout,
   clearTimeout,
+  AbortController,
   Math,
   Number,
   String,
@@ -118,7 +129,71 @@ for (const type of engine.types) {
       assert.ok(nums[1] % 10 > 5);
       assert.equal(q.answer,(nums[0]/nums[1]).toFixed(2));
     }
+    const explanation = engine.explain(q);
+    assert.ok(explanation.length >= 2, `${type} should have solution steps`);
+    assert.ok(explanation.at(-1).includes(q.display_answer) || explanation.at(-1).includes(q.answer));
+    assert.equal(engine.checkAnswer(q.answer,q),true,`${type} should accept its answer`);
   }
 }
 
+const algebra = engine.generate("algebra");
+assert.equal(engine.checkAnswer(algebra.answer.replace(",",",,"),algebra),false,"empty tuple components must fail");
+assert.equal(engine.checkAnswer(algebra.answer.replace(",",",x,"),algebra),false,"non-numeric tuple components must fail");
+const devanagari = algebra.answer.replace(/\d/g,digit => String.fromCharCode(0x0966 + Number(digit)));
+assert.equal(engine.checkAnswer(devanagari,algebra),true,"Hindi digits should be accepted");
+assert.equal(engine.checkAnswer(algebra.answer.replace(/-/g,"−"),algebra),true,"mathematical minus sign should be accepted");
+
+const waitForUI = () => new Promise(resolve => setImmediate(resolve));
+const main = getElement("mainBtn");
+const reset = getElement("resetBtn");
+const questionType = getElement("questionType");
+const questionText = getElement("questionText");
+const timeMode = getElement("timeMode");
+const answerInput = getElement("answerInput");
+const solutionPanel = getElement("solutionPanel");
+
+let resolveFirst;
+fetchQuestion = () => new Promise(resolve => { resolveFirst = resolve; });
+main.dispatch("click");
+reset.dispatch("click");
+resolveFirst({ok:true,json:async () => engine.generate("square3")});
+await waitForUI();
+assert.equal(questionText.textContent,"Start दबाइए","reset must discard an in-flight question");
+
+const pending = [];
+fetchQuestion = () => new Promise(resolve => pending.push(resolve));
+questionType.value = "square3";
+main.dispatch("click");
+questionType.value = "algebra";
+questionType.dispatch("change");
+assert.equal(pending.length,2,"changing category while loading must request its question");
+pending[1]({ok:true,json:async () => engine.generate("algebra")});
+await waitForUI();
+assert.ok(questionText.textContent.includes("x"),"new category must be shown");
+pending[0]({ok:true,json:async () => engine.generate("square3")});
+await waitForUI();
+assert.ok(questionText.textContent.includes("x"),"stale question must not replace the new one");
+
+now = 10000;
+timeMode.value = "30";
+timeMode.dispatch("change");
+assert.equal(getElement("timerValue").textContent,"20.0","changing the limit must preserve elapsed time");
+now = 31000;
+answerInput.value = "1,2,3";
+main.dispatch("click");
+assert.ok(getElement("feedback").textContent.includes("समय पूरा"),"late answer must count as timeout");
+assert.equal(solutionPanel.hidden,false,"solution should appear after the attempt");
+assert.ok(getElement("solutionSteps").children.length >= 2);
+
+let failedRequests = 0;
+fetchQuestion = async () => { failedRequests += 1; throw new Error("static site"); };
+questionType.value = "division";
+questionType.dispatch("change");
+await waitForUI();
+questionType.value = "sqrt6";
+questionType.dispatch("change");
+await waitForUI();
+assert.equal(failedRequests,1,"after an unavailable API, later questions should use the browser engine directly");
+
 console.log(`Browser generator audit passed: ${engine.types.length * 500} random questions`);
+console.log("Practice flow audit passed: reset, category race, timer, deadline, solutions, answer parsing");
