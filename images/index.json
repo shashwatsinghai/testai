@@ -41,12 +41,26 @@
     "chapter": 6,
     "sha256": "1ea0b6c4b37e40aa76a125eb2d861901eedb249d25fb35d567308a07572118b3"
   },
+  "img_09049797506b77818df0": {
+    "path": "images/extracted/ch08_p19_ex3_table_09049797.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "09049797506b77818df08e124b4905b67ba64f98c24f3fb942710e06b0b217c4"
+  },
   "img_0a6082d2a223a997a8ae": {
     "path": "images/extracted/ch07_p15_7_24_0a6082d2.png",
     "kind": "question_figure",
     "source": "extracted",
     "chapter": 7,
     "sha256": "0a6082d2a223a997a8ae59dfab8a6a07202cbb488c1ef3ac4d823c8caeacaf71"
+  },
+  "img_0ab3425dc2b57ed08bf9": {
+    "path": "images/extracted/ch08_p05_8_5_0ab3425d.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "0ab3425dc2b57ed08bf9aa2860f0bb6864aa1da675c61725c7f897d1ab16911c"
   },
   "img_0b18089a073882426a2f": {
     "path": "images/extracted/ch05_p16_5_22_0b18089a.png",
@@ -68,6 +82,13 @@
     "source": "extracted",
     "chapter": 6,
     "sha256": "4c3bd6b7620e2861587542eeaab454e426df65f882e35c24e9e6e4b44ce6a3f7"
+  },
+  "img_0d0bc363a94dd1db3d84": {
+    "path": "images/extracted/ch08_p06_8_6_0d0bc363.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "0d0bc363a94dd1db3d847334de4e8be024a4010792c0c1b537612201ef931ab4"
   },
   "img_0e51eb5f76f95ae05955": {
     "path": "images/extracted/ch05_p04_5_4_0e51eb5f.png",
@@ -97,6 +118,13 @@
     "chapter": 7,
     "sha256": "13c44871803e3708ae38acb3ef7ebdf7f9d7e9b1b173aaa741e90ce079d113d3"
   },
+  "img_16b2f2e9de3403283604": {
+    "path": "images/extracted/ch08_p08_table8_1_16b2f2e9.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "16b2f2e9de34032836047590497b972ba90481bbf84b208c7465c16fb98a0ad2"
+  },
   "img_1a80a0113d1aaf430eab": {
     "path": "images/extracted/ch06_p20_6_39_1a80a011.png",
     "kind": "question_figure",
@@ -118,12 +146,33 @@
     "chapter": 5,
     "sha256": "4d005d66dccc696a19e259a61a4dd2a7eaf2a683a0ad1aed4ea719c97cd7e28b"
   },
+  "img_1eee2210318ed660368b": {
+    "path": "images/extracted/ch08_p11_8_10_1eee2210.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "1eee2210318ed660368b14db92988f52079689b68b012891882e7f6cbf7b26f7"
+  },
   "img_232102791830024822a0": {
     "path": "images/extracted/ch07_p14_7_22_23210279.png",
     "kind": "question_figure",
     "source": "extracted",
     "chapter": 7,
     "sha256": "232102791830024822a0bc39606e48c3c49c68aeed9709a30afe5a1dcad6bfdb"
+  },
+  "img_25d533bdc9e91a35bdd0": {
+    "path": "images/extracted/ch08_p20_8_17_25d533bd.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "25d533bdc9e91a35bdd013d701b7e13853fab53471e39cc56689a4718e27163a"
+  },
+  "img_25dd861d7df340e43ce0": {
+    "path": "images/extracted/ch08_p03_8_1_25dd861d.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "25dd861d7df340e43ce038127d368eb6188c232d44592682ce2de40606ef1e61"
   },
   "img_2900c0ec2a8114a157b5": {
     "path": "images/extracted/ch07_p02_7_2_2900c0ec.png",
@@ -244,6 +293,13 @@
     "chapter": 5,
     "sha256": "de4749e6f0021c21fe603fd31aa79768f497f7c63c6969c5d12753773ff3d5a6"
   },
+  "img_45b4fe468715ee49ba49": {
+    "path": "images/extracted/ch08_p17_8_15_45b4fe46.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "45b4fe468715ee49ba492864220bf74a8cea84586ae8e14db27e389e0965e994"
+  },
   "img_4c15c85646daa6915a7e": {
     "path": "images/extracted/ch07_p23_7_38_4c15c856.png",
     "kind": "question_figure",
@@ -349,6 +405,13 @@
     "chapter": 5,
     "sha256": "e659d01268015f456ed1adf7d8fe62164aacbe48ec481f0d0cd5787099ca7293"
   },
+  "img_691fd4e78a9687dcf702": {
+    "path": "images/extracted/ch08_p18_8_16_691fd4e7.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "691fd4e78a9687dcf70296d41f2d7c698516f92c60a778727d9619d040534675"
+  },
   "img_6982ce1d653ee9b5d958": {
     "path": "images/extracted/ch05_p02_5_1_6982ce1d.png",
     "kind": "question_figure",
@@ -391,12 +454,26 @@
     "chapter": 6,
     "sha256": "5119439b72a3e5427126ceaa3f37ede2be4044207d7aac2d290041ff3609c20f"
   },
+  "img_745c5bc7e9543b691377": {
+    "path": "images/generated/ch08_p00_graph_745c5bc7.svg",
+    "kind": "solution_graph",
+    "source": "generated",
+    "chapter": 8,
+    "sha256": "45b58a9ce7f1c61465cd0904f3a4141107499e14db1aceabacb4ed07cb2771fe"
+  },
   "img_75a2fe9e3bc1fe8fe7e8": {
     "path": "images/extracted/ch05_p17_5_24_75a2fe9e.png",
     "kind": "question_figure",
     "source": "extracted",
     "chapter": 5,
     "sha256": "30b553933840a3a4b5f3190f6231ae1fd1cfadbd9ffc175c03274a76a12ec60c"
+  },
+  "img_777ec8610813c12460f2": {
+    "path": "images/extracted/ch08_p11_atom_notation_777ec861.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "777ec8610813c12460f22ac8a23b63dcc573c0991f7f9b9ab09ff790fd34e713"
   },
   "img_77d4ad03199d6598a3e0": {
     "path": "images/extracted/ch07_p09_7_15_77d4ad03.png",
@@ -447,6 +524,13 @@
     "chapter": 7,
     "sha256": "852d75baa1ca2e5d3f9422f78bf15723e4a8328780d300b90e1ba44555c06327"
   },
+  "img_8a2263e20dc58367136c": {
+    "path": "images/extracted/ch08_p12_8_11_8a2263e2.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "8a2263e20dc58367136c0ac93065decb48837f5971ee36cc85bf32544aee40d0"
+  },
   "img_8a473eceb358b3ee17e2": {
     "path": "images/extracted/ch07_p06_7_10_8a473ece.png",
     "kind": "question_figure",
@@ -467,6 +551,13 @@
     "source": "extracted",
     "chapter": 6,
     "sha256": "c9d8b2cb2e21e22efbd97b5241d247ccdd0aa9af1242823b52c97d6c3d2cbbe4"
+  },
+  "img_97a8a597eab8d1d9f855": {
+    "path": "images/extracted/ch08_p11_carbon_notation_97a8a597.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "97a8a597eab8d1d9f85553f9aa583fd51aaf0a8a0ce245e33233de00722ac104"
   },
   "img_98296cc34845630f4680": {
     "path": "images/extracted/ch07_p23_7_39_98296cc3.png",
@@ -489,12 +580,26 @@
     "chapter": 6,
     "sha256": "652bdae260a52b5037d8f21200514d37051749742d8a45b635385af56f7c1e5c"
   },
+  "img_9996652274f0f5aca344": {
+    "path": "images/extracted/ch08_p15_8_12_99966522.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "9996652274f0f5aca3446c63934a69377da7d4dca39e3eab444a02ff172f6c58"
+  },
   "img_9ab58c23dd68a10de323": {
     "path": "images/extracted/ch06_p13_6_21_9ab58c23.png",
     "kind": "question_figure",
     "source": "extracted",
     "chapter": 6,
     "sha256": "3d8d4777d2476a2ada8cd700c75b2626cfb1392daf30a4d03d72b11860578bdf"
+  },
+  "img_9c3ddfbec1ab0423a55f": {
+    "path": "images/extracted/ch08_p09_8_8_9c3ddfbe.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "9c3ddfbec1ab0423a55fe554cf335c5b5b27d3760f658afda3daf68c0665b619"
   },
   "img_9e922d5a9f0549190675": {
     "path": "images/extracted/ch06_p02_6_3a_9e922d5a.png",
@@ -545,6 +650,13 @@
     "chapter": 7,
     "sha256": "af94dd5e1b3a54df60b42dfdaafd0aaf77577df7e4c519a2d93468b4ce875d16"
   },
+  "img_b0a0b89beb4ad513da2c": {
+    "path": "images/extracted/ch08_p15_8_13_b0a0b89b.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "b0a0b89beb4ad513da2c8c3396276e34229720f6c0d8dc037df32d4cf2daff7d"
+  },
   "img_b268cddb1d566154d36c": {
     "path": "images/extracted/ch05_p10_5_13_b268cddb.png",
     "kind": "question_figure",
@@ -558,6 +670,13 @@
     "source": "extracted",
     "chapter": 7,
     "sha256": "b673fe85382d7b18f108c43c12364286ceb223c5851d20a2f9cef71ca77f63ba"
+  },
+  "img_b8dd03a4c1c8d7ab7d9a": {
+    "path": "images/extracted/ch08_p04_8_4_b8dd03a4.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "b8dd03a4c1c8d7ab7d9a61b285619ed1774b834aad63b1af73d70225c399b678"
   },
   "img_b9557e9adc8beccb67fa": {
     "path": "images/extracted/ch07_p04_7_7_b9557e9a.png",
@@ -615,6 +734,13 @@
     "chapter": 7,
     "sha256": "c351104df820f1572a946b49b113bdea349acefc402805c3d526a9d682507297"
   },
+  "img_c47c336dcad12bfd5dd8": {
+    "path": "images/extracted/ch08_p11_table8_3_c47c336d.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "c47c336dcad12bfd5dd81e6ee59565c19de8720fd926f4237695b07da53a299f"
+  },
   "img_c4dcbb17eb144452ddc2": {
     "path": "images/extracted/ch06_p14_6_24_c4dcbb17.png",
     "kind": "question_figure",
@@ -643,6 +769,20 @@
     "chapter": 5,
     "sha256": "0b321137efc1e4c35aca09c918c440c479abeab4391e0fead522a634f379027e"
   },
+  "img_cf377fb44ea905b4ea61": {
+    "path": "images/extracted/ch08_p03_8_3_cf377fb4.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "cf377fb44ea905b4ea614d78833049ef2152b5ababbb9d268449cfb9f7183553"
+  },
+  "img_cfecc0c1bfec00eb3a49": {
+    "path": "images/extracted/ch08_p16_8_14_cfecc0c1.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "cfecc0c1bfec00eb3a49f8e111f4b35bfa4966e2c97118958ddd31ad65488554"
+  },
   "img_d1fce0c92311fa63424f": {
     "path": "images/extracted/ch07_p15_7_25_d1fce0c9.png",
     "kind": "question_figure",
@@ -656,6 +796,13 @@
     "source": "extracted",
     "chapter": 5,
     "sha256": "007e9c1433f7ac87e4b12de0fb24329eecefcdd0d0a9fbf5263fc881527a215b"
+  },
+  "img_d696a01372256cfd3525": {
+    "path": "images/extracted/ch08_p03_8_2_d696a013.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "d696a01372256cfd3525aa331501f7b8bd5390cee71e0658cd55f7d2729e6c24"
   },
   "img_d71b362c43bf99c47a2d": {
     "path": "images/extracted/ch05_p15_5_21_d71b362c.png",
@@ -685,6 +832,13 @@
     "chapter": 6,
     "sha256": "33d9259736454b9a3072129a8b5e73569920ae75a787cf5568a3476ab4250b58"
   },
+  "img_de08638c9e17fff41709": {
+    "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+    "kind": "solution_diagram",
+    "source": "generated",
+    "chapter": 8,
+    "sha256": "1d4eaf17647805a31513f3c4ce86a4440a54df784ddd3112cb0c21995354ef46"
+  },
   "img_e062892aadb7f549c64d": {
     "path": "images/extracted/ch07_p17_7_28_e062892a.png",
     "kind": "question_figure",
@@ -706,12 +860,26 @@
     "chapter": 6,
     "sha256": "68bcbfb7797afd947d15ff621e77acb3c135842674e7fefa03d609653d79fab2"
   },
+  "img_e293db5f5a332a52f0c3": {
+    "path": "images/extracted/ch08_p09_8_9_e293db5f.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "e293db5f5a332a52f0c38ff6f711419e61990960ee4a82df9b65d9348379cde1"
+  },
   "img_e4c51017f3a43bc7b2e2": {
     "path": "images/extracted/ch07_p03_7_6_e4c51017.png",
     "kind": "question_figure",
     "source": "extracted",
     "chapter": 7,
     "sha256": "e4c51017f3a43bc7b2e2a18a2072e1d8ac0cf61bb4bca81a97bc87b51cbc1ff7"
+  },
+  "img_e4e864cbb35851f3ae27": {
+    "path": "images/extracted/ch08_p21_table8_5_e4e864cb.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "e4e864cbb35851f3ae273ed69746146ddf96bcb1d07a447e30e09fb09c5bd206"
   },
   "img_e5fd7f8857e01322a3f3": {
     "path": "images/extracted/ch05_p08_5_9_e5fd7f88.png",
@@ -769,6 +937,13 @@
     "chapter": 6,
     "sha256": "8a1e410b31ac97bd48f4c5bf471d04f818f809ea12dd264aeaa81e820e1cf239"
   },
+  "img_ed9826968a47a0edb02e": {
+    "path": "images/extracted/ch08_p13_table8_4_ed982696.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "ed9826968a47a0edb02ea39b94fa37d7c7deb15936639e0b7013288916f85eb5"
+  },
   "img_ef12ea0d3c27846895af": {
     "path": "images/extracted/ch06_p01_6_1_ef12ea0d.png",
     "kind": "question_figure",
@@ -789,6 +964,13 @@
     "source": "extracted",
     "chapter": 7,
     "sha256": "f139c11684ced39f8fba04f27c069ad57247052137a5d2886e363a9edc3514d8"
+  },
+  "img_f1de4e47eb4dac5bb3b7": {
+    "path": "images/extracted/ch08_p07_8_7_f1de4e47.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "f1de4e47eb4dac5bb3b79bd8fcadbe71193b5bcdbb48fdd63bc1e742f55489e6"
   },
   "img_f1dede686d3c37613bba": {
     "path": "images/generated/ch06_p00_graph_f1dede68.svg",
@@ -824,6 +1006,20 @@
     "source": "extracted",
     "chapter": 7,
     "sha256": "f9adf3ca767ce20f232ad3cd35571981d9cfa60b4cc05cbdbb5d8696269fb7f3"
+  },
+  "img_fdd829582f0e3d7fa49e": {
+    "path": "images/extracted/ch08_p01_intro_atoms_fdd82958.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "fdd829582f0e3d7fa49ef8a30ba9107651d5c0c815315502e115f881d487b7a9"
+  },
+  "img_fe5af3a808b62aaa44c1": {
+    "path": "images/extracted/ch08_p10_table8_2_fe5af3a8.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 8,
+    "sha256": "fe5af3a808b62aaa44c119130485e50c88a35def7185f998d01fe3a39291bc28"
   },
   "img_ff1315329eb60f81d2b5": {
     "path": "images/extracted/ch06_p03_6_6_ff131532.png",

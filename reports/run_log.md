@@ -110,3 +110,24 @@
 - 2026-10-02T09:16:14.638211+05:30 | chapter 7 | batch 19 | Checkpoint: 91/91 questions; 17 flagged.
 - 2026-10-02T09:30:32.226374+05:30 | chapter 7 | batch retry1 | Applied only9listed prompt/crop corrections; every answer and all82unlisted records preserved.
 - 2026-10-02T13:03:52.383145+05:30 | chapter 7 | batch check | Independent retry review complete; exact-SHA semantic evidence submitted to own-process watcher.
+- 2026-10-02T13:24:36.481761+05:30 | chapter 8 | batch registry | All 22 source pages inspected. Registered 17 numbered figures, 5 numbered tables, the exercise 3 table, introductory hierarchy and 2 atom-notation panels before solutions.
+- 2026-10-02T13:32:21.860029+05:30 | chapter 8 | batch 1 | Checkpoint: 5/81 questions; 0 flagged.
+- 2026-10-02T13:32:21.887994+05:30 | chapter 8 | batch 2 | Checkpoint: 10/81 questions; 0 flagged.
+- 2026-10-02T13:32:21.906911+05:30 | chapter 8 | batch 3 | Checkpoint: 15/81 questions; 0 flagged.
+- 2026-10-02T13:32:21.925143+05:30 | chapter 8 | batch 4 | Checkpoint: 20/81 questions; 1 flagged.
+- 2026-10-02T13:32:21.942991+05:30 | chapter 8 | batch 5 | Checkpoint: 25/81 questions; 1 flagged.
+- 2026-10-02T13:32:21.960893+05:30 | chapter 8 | batch 6 | Checkpoint: 30/81 questions; 1 flagged.
+- 2026-10-02T13:32:21.982687+05:30 | chapter 8 | batch 7 | Checkpoint: 35/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.003040+05:30 | chapter 8 | batch 8 | Checkpoint: 40/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.021459+05:30 | chapter 8 | batch 9 | Checkpoint: 45/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.039153+05:30 | chapter 8 | batch 10 | Checkpoint: 50/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.058231+05:30 | chapter 8 | batch 11 | Checkpoint: 55/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.075158+05:30 | chapter 8 | batch 12 | Checkpoint: 60/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.096667+05:30 | chapter 8 | batch 13 | Checkpoint: 65/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.122424+05:30 | chapter 8 | batch 14 | Checkpoint: 70/81 questions; 1 flagged.
+- 2026-10-02T13:32:22.149743+05:30 | chapter 8 | batch 15 | Checkpoint: 75/81 questions; 2 flagged.
+- 2026-10-02T13:32:22.173531+05:30 | chapter 8 | batch 16 | Checkpoint: 80/81 questions; 5 flagged.
+- 2026-10-02T13:32:22.195386+05:30 | chapter 8 | batch 17 | Checkpoint: 81/81 questions; 5 flagged.
+- 2026-10-02T13:55:55.648167+05:30 | chapter 8 | batch retry1 | Applied only 17 independently listed qid corrections: prompt spans/givens/OCR and 2 SVG layouts. All 81 answers and 64 unlisted records unchanged; retired 19 accidental links with append-only history and preserved image IDs.
+- 2026-10-02T14:08:04.247940+05:30 | chapter 8 | batch independent-recheck | All 17 corrections resolved for exact current SHA; submitted final snapshot to separate-process watcher. Five source-limited tasks remain explicit.
+- 2026-10-02T14:11:23.525348+05:30 | chapter 8 | batch checkpoint | Science chapters 5–8 complete: 398 records, 54 explicitly flagged, 1 pending source image, 149 registered assets, 44 verification tests passed. All four independent checker reports passed; ready for final commit and authorised GitHub push.

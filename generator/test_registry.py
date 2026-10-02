@@ -23,4 +23,22 @@ class RegistryTests(unittest.TestCase):
         spec={'type':'line','series':[{'x':[0,1,2],'y':[0,1,4]}],'axes':{'x':'Time (s)','y':'Distance (m)'}}
         first=registry.graph(6,'q1',spec);second=registry.graph(6,'q2',dict(reversed(list(spec.items()))));self.assertEqual(first,second)
         db=registry.connection();row=db.execute('select path,source,spec_hash from images').fetchone();self.assertTrue(row[0].endswith('.svg'));self.assertEqual(row[1],'generated');self.assertTrue(row[2]);self.assertEqual(db.execute('select count(*) from image_links').fetchone()[0],2);db.close()
+    def test_retired_link_keeps_history_and_other_active_uses(self):
+        im=self.raster();buf=io.BytesIO();im.save(buf,format='PNG')
+        iid=registry.register(buf.getvalue(),im,ch=8,page=1,figure='a',qids=['wrong','right'],bbox=[0,0,150,100])
+        registry.link(iid,8,'wrong','solution')
+        registry.retire_link(iid,8,'wrong','question','Source anchor collision corrected.')
+        db=registry.connection()
+        self.assertEqual(registry.active_question_links(db,'wrong'),[])
+        self.assertEqual(registry.active_question_links(db,'right'),[iid])
+        self.assertEqual(db.execute('SELECT count(*) FROM image_links').fetchone()[0],3)
+        self.assertEqual(db.execute('SELECT count(*) FROM retired_image_links').fetchone()[0],1)
+        self.assertEqual(db.execute('SELECT count(*) FROM images').fetchone()[0],1)
+        db.close()
+    def test_unknown_link_cannot_be_retired(self):
+        with self.assertRaisesRegex(ValueError,'existing link'):
+            registry.retire_link('missing',8,'wrong','question','Missing row.')
+        db=registry.connection()
+        self.assertEqual(db.execute('SELECT count(*) FROM retired_image_links').fetchone()[0],0)
+        db.close()
 if __name__=='__main__':unittest.main()

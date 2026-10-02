@@ -1,0 +1,3378 @@
+{
+  "chapter": 8,
+  "reviewer": "fresh independent Chapter 8 checker",
+  "source_policy": "supplied raw text and page images only",
+  "source_sha256": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39",
+  "solutions_sha256": "bd47738339ffaba83d9af70d896daecba7014117d42ada3584c0e999ad650c2c",
+  "derived_before_output_read": true,
+  "reviewed_at": "2026-10-02T08:36:24.837969+00:00",
+  "sampled_qids": [
+    "ch08_think_1",
+    "ch08_think_2",
+    "ch08_think_3",
+    "ch08_intext_1",
+    "ch08_intext_2",
+    "ch08_intext_3",
+    "ch08_intext_4",
+    "ch08_intext_5",
+    "ch08_intext_6",
+    "ch08_intext_7",
+    "ch08_intext_8",
+    "ch08_intext_9",
+    "ch08_intext_10",
+    "ch08_intext_11",
+    "ch08_intext_12",
+    "ch08_intext_13",
+    "ch08_intext_14",
+    "ch08_intext_15",
+    "ch08_intext_16",
+    "ch08_intext_17",
+    "ch08_intext_18",
+    "ch08_intext_19",
+    "ch08_intext_20",
+    "ch08_intext_21",
+    "ch08_intext_22",
+    "ch08_intext_23",
+    "ch08_intext_24",
+    "ch08_intext_25",
+    "ch08_intext_26",
+    "ch08_intext_27",
+    "ch08_intext_28",
+    "ch08_intext_29",
+    "ch08_intext_30",
+    "ch08_intext_31",
+    "ch08_intext_32",
+    "ch08_intext_33",
+    "ch08_intext_34",
+    "ch08_pp_1",
+    "ch08_pp_2",
+    "ch08_pp_3",
+    "ch08_pp_4",
+    "ch08_pp_5",
+    "ch08_pp_6",
+    "ch08_pp_7",
+    "ch08_pp_8",
+    "ch08_pp_9",
+    "ch08_pp_10",
+    "ch08_pp_11",
+    "ch08_pp_12",
+    "ch08_pp_13",
+    "ch08_pp_14",
+    "ch08_pp_15",
+    "ch08_pp_16",
+    "ch08_pp_17",
+    "ch08_pp_18",
+    "ch08_ready_1",
+    "ch08_scientist_1",
+    "ch08_whatif_1",
+    "ch08_ex_1",
+    "ch08_ex_2",
+    "ch08_ex_3",
+    "ch08_ex_4",
+    "ch08_ex_5",
+    "ch08_ex_6",
+    "ch08_ex_7",
+    "ch08_ex_8",
+    "ch08_ex_9",
+    "ch08_ex_10",
+    "ch08_ex_11",
+    "ch08_ex_12",
+    "ch08_ex_13",
+    "ch08_ex_14",
+    "ch08_ex_15",
+    "ch08_beyond_1",
+    "ch08_beyond_2",
+    "ch08_beyond_3",
+    "ch08_beyond_4",
+    "ch08_beyond_5",
+    "ch08_beyond_6",
+    "ch08_beyond_7",
+    "ch08_quest_1"
+  ],
+  "numerical_graph_qids": [
+    "ch08_beyond_1",
+    "ch08_beyond_6",
+    "ch08_ex_11",
+    "ch08_ex_12",
+    "ch08_ex_13",
+    "ch08_ex_14",
+    "ch08_ex_15",
+    "ch08_ex_3",
+    "ch08_ex_8",
+    "ch08_ex_9",
+    "ch08_intext_14",
+    "ch08_intext_18",
+    "ch08_intext_19",
+    "ch08_intext_20",
+    "ch08_intext_21",
+    "ch08_intext_22",
+    "ch08_intext_23",
+    "ch08_intext_25",
+    "ch08_intext_27",
+    "ch08_intext_29",
+    "ch08_intext_30",
+    "ch08_intext_31",
+    "ch08_intext_32",
+    "ch08_pp_10",
+    "ch08_pp_11",
+    "ch08_pp_12",
+    "ch08_pp_13",
+    "ch08_pp_14",
+    "ch08_pp_15",
+    "ch08_pp_16",
+    "ch08_pp_17",
+    "ch08_pp_18",
+    "ch08_ready_1"
+  ],
+  "independent_answers": [
+    {
+      "qid": "ch08_think_1",
+      "answer": "No. Atoms have smaller subatomic components: electrons, protons and neutrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "think1"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              41,
+              43
+            ],
+            "support": "Pages 3, 6 and 8."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_think_2",
+      "answer": "According to Bohr, electrons in allowed stationary shells keep a definite energy and do not radiate energy in that shell, so they do not spiral into the nucleus.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "think2"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              45,
+              50
+            ],
+            "support": "Page 7, raw lines 345–375, compared with Rutherford limitation on page 6."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_think_3",
+      "answer": "New experiments revealed evidence that previous models could not explain; models were modified to fit observations, including scattering and atomic stability.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "think3"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              52,
+              54
+            ],
+            "support": "Page 2 lines 95–101; pages 4–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_1",
+      "answer": "Both living bodies and a non-living house are composed of atoms. The diagram traces house → room → wall → brick → silicates → atoms and body → organ → tissue → cell → protein → atoms.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "intro_observe"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              7,
+              10
+            ],
+            "support": "Both living bodies and a non-living house are composed of atoms. The diagram traces house → room → wall → brick → silicates → atoms and body → organ → tissue → cell → protein → atoms."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_2",
+      "answer": "An atom can be divided into subatomic components: electrons, protons and neutrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "intro_divisible"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              12,
+              13
+            ],
+            "support": "Pages 3, 6 and 8 identify electrons, protons and neutrons; page 3 explains that radioactivity and electron discovery refuted indivisibility."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_3",
+      "answer": "Protons and neutrons are in the small central nucleus; electrons are arranged around it in energy levels in the Bohr model. The later description uses electron clouds.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "intro_constituents"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              1
+            ],
+            "prompt_raw_lines": [
+              14,
+              15
+            ],
+            "support": "Pages 6–8, 11 and 17 describe positive nucleus, neutrons, shells and modern electron clouds."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_4",
+      "answer": "Matter is made of atoms, described historically as parmanus or atomos; combinations form substances.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "everything_made"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              2
+            ],
+            "prompt_raw_lines": [
+              63,
+              64
+            ],
+            "support": "Page 2 lines 65–86."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_5",
+      "answer": "The indivisible atom idea developed into Thomson’s positive sphere with electrons, Rutherford’s concentrated nucleus, Bohr’s fixed energy shells and later the quantum mechanical electron-cloud model.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "dalton_evolution"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              2
+            ],
+            "prompt_raw_lines": [
+              87,
+              88
+            ],
+            "support": "Pages 2–7 and 17–18 trace these developments."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_6",
+      "answer": "Atoms contain electrons, protons and neutrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "atoms_made"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              2
+            ],
+            "prompt_raw_lines": [
+              91,
+              91
+            ],
+            "support": "Pages 3, 6 and 8."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_7",
+      "answer": "A model has a tiny nucleus with electrons around it; atoms are mainly empty space. Modern models show probable electron regions rather than definite paths, and diagram colours are illustrative.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "atoms_appearance"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              2
+            ],
+            "prompt_raw_lines": [
+              92,
+              92
+            ],
+            "support": "Pages 3, 5, 7 and 17."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_8",
+      "answer": "The number of protons, called atomic number Z, identifies the element; a neutral atom has the same number of electrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "element_difference"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              2
+            ],
+            "prompt_raw_lines": [
+              93,
+              94
+            ],
+            "support": "Pages 10–11."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_9",
+      "answer": "In Thomson’s model, positive charge is spread throughout a sphere with electrons embedded in it.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "positive_charge"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              3
+            ],
+            "prompt_raw_lines": [
+              125,
+              129
+            ],
+            "support": "Page 3 lines 125–139."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_10",
+      "answer": "Cathode rays travel from negative cathode to positive anode and consist of negatively charged subatomic electrons. The source labels high-voltage supply and vacuum pump.",
+      "source_evidence": {
+        "source_pages": [
+          3
+        ],
+        "raw_lines": [
+          144,
+          152
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_11",
+      "answer": "Bohr postulated stationary states: electrons in allowed fixed shells keep a constant energy rather than losing it in a continuous spiral.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "bohr_stability"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              7
+            ],
+            "prompt_raw_lines": [
+              368,
+              371
+            ],
+            "support": "Page 7 lines 372–375 and allowed-shell rules 349–366."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_12",
+      "answer": "Charles Barkla used K for the first observed X-ray series, leaving room for an earlier series; Bohr adopted this lettering for shells.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "shell_names"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              7
+            ],
+            "prompt_raw_lines": [
+              376,
+              376
+            ],
+            "support": "Page 7 lines 377–381."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_13",
+      "answer": "Most atomic mass comes from protons and neutrons in the nucleus; electron mass is negligible in this chapter’s ordinary mass calculation.",
+      "source_evidence": {
+        "source_pages": [
+          8
+        ],
+        "raw_lines": [
+          424,
+          445
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_14",
+      "answer": "Neutrons add mass without electrical charge. Helium’s nucleus has two protons and two neutrons, which accounts for about four proton masses.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "extra_nuclear_mass"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              8
+            ],
+            "prompt_raw_lines": [
+              429,
+              434
+            ],
+            "support": "Page 8 lines 435–445, and page 11 Table 8.3."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_15",
+      "answer": "Positive protons repel, but the nuclear force binds nuclear particles. The chapter explains that neutrons contribute to this binding and heavier nuclei need more neutrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "nuclear_binding"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              8
+            ],
+            "prompt_raw_lines": [
+              468,
+              470
+            ],
+            "support": "Page 8 lines 471–477."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_16",
+      "answer": "The supplied source says BARC in Mumbai uses reactors such as Dhruva for neutron-scattering research into superconductors, battery electrodes and drug molecules. Further Dhruva research is not supplied.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "dhruva_research"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              9
+            ],
+            "prompt_raw_lines": [
+              528,
+              554
+            ],
+            "support": "The supplied source says BARC in Mumbai uses reactors such as Dhruva for neutron-scattering research into superconductors, battery electrodes and drug molecules. Further Dhruva research is not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_17",
+      "answer": "The supplied source dates Dalton’s pictorial symbols to 1803 and Berzelius’s alphabetic symbols to 1813. First symbol letter is capital, second is lowercase; standard approved symbols enable communication across languages.",
+      "source_evidence": {
+        "source_pages": [
+          9,
+          10
+        ],
+        "raw_lines": [
+          562,
+          676
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_18",
+      "answer": "Yes. Different atomic numbers mean different proton counts and therefore different elements; Z uniquely identifies the element. Lithium has 3 protons and 4 neutrons, so Z = 3 and A = 7.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "atomic_identity",
+          "lithium_counts"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              698,
+              700
+            ],
+            "support": "Page 10 lines 684–689 and page 11 lines 693–697."
+          },
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              700,
+              702
+            ],
+            "support": "Figure 8.10 on page 11, confirmed by Table 8.3."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_19",
+      "answer": "For ¹²₆C, A = 12 and Z = 6: p = e = 6, n = 12 − 6 = 6. The source diagram puts mass number upper left and atomic number lower left.",
+      "source_evidence": {
+        "source_pages": [
+          11
+        ],
+        "raw_lines": [
+          733,
+          743
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_20",
+      "answer": "Shell capacities from 2n² are K 2, L 8, M 18; outermost shell holds at most 8, except K at most 2. The source describes filling from inner shells outward.",
+      "source_evidence": {
+        "source_pages": [
+          12
+        ],
+        "raw_lines": [
+          790,
+          808
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_21",
+      "answer": "Both helium electrons occupy the K shell, whose capacity is two; electronic configuration is 2.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "helium_shell"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              12
+            ],
+            "prompt_raw_lines": [
+              806,
+              808
+            ],
+            "support": "Page 12 2n² shell rule and Figure 8.11; Table 8.4 page 13."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_22",
+      "answer": "The first 18 2-D Bohr schematics have shell populations: H 1; He 2; Li 2,1; Be 2,2; B 2,3; C 2,4; N 2,5; O 2,6; F 2,7; Ne 2,8; Na 2,8,1; Mg 2,8,2; Al 2,8,3; Si 2,8,4; P 2,8,5; S 2,8,6; Cl 2,8,7; Ar 2,8,8.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "build_atoms"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              12
+            ],
+            "prompt_raw_lines": [
+              810,
+              816
+            ],
+            "support": "Page 12 Figure 8.11 and page 13 Table 8.4. A required set of schematics must use these counts."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_23",
+      "answer": "In NH₃, nitrogen combines with 3 hydrogen atoms, so its combining capacity is 3. In MgCl₂, magnesium combines with 2 chlorine atoms, so its capacity is 2.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "combining_capacity"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              14
+            ],
+            "prompt_raw_lines": [
+              1054,
+              1057
+            ],
+            "support": "Page 14 definition, hydrogen and chlorine each have capacity one."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_24",
+      "answer": "Atoms with a full outer octet, or a full two-electron first shell, are largely stable and unreactive and generally do not gain or lose electrons to complete that shell.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "full_octet"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              14
+            ],
+            "prompt_raw_lines": [
+              1085,
+              1088
+            ],
+            "support": "Page 14 lines 1065–1083."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_25",
+      "answer": "Common valencies in the table order: H 1; He 0; Li 1; Be 2; B 3; C 4; N 3; O 2; F 1; Ne 0; Na 1; Mg 2; Al 3; Si 4; P 3; S 2; Cl 1; Ar 0.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "valency_column"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              14
+            ],
+            "prompt_raw_lines": [
+              1089,
+              1090
+            ],
+            "support": "Page 13 Table 8.4 and page 14 octet/duplet valency rule."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_26",
+      "answer": "No. The same element can have different neutron counts, producing isotopes with different mass numbers. Their chemical properties remain similar because their electron configurations are the same, while physical properties can differ.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "neutron_variation"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              14
+            ],
+            "prompt_raw_lines": [
+              1091,
+              1096
+            ],
+            "support": "Page 15 lines 1108–1134."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_27",
+      "answer": "Each neutral hydrogen isotope has one electron, because each has one proton. Protium, deuterium and tritium respectively have 0, 1 and 2 neutrons.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "hydrogen_isotope_electrons"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              15
+            ],
+            "prompt_raw_lines": [
+              1121,
+              1123
+            ],
+            "support": "Page 15 Figure 8.12; neutral-atom rule page 11."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_28",
+      "answer": "Isotopes have the same number of electrons and the same electronic configuration, including valence electrons, so their chemical properties are similar.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "isotope_chemical_properties"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              15
+            ],
+            "prompt_raw_lines": [
+              1128,
+              1134
+            ],
+            "support": "Page 15 lines 1128–1146."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_29",
+      "answer": "Carbon isotopes ¹²₆C, ¹³₆C and ¹⁴₆C all have p = e = 6, and respectively n = 12 − 6 = 6, 13 − 6 = 7, 14 − 6 = 8.",
+      "source_evidence": {
+        "source_pages": [
+          15
+        ],
+        "raw_lines": [
+          1135,
+          1150
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_30",
+      "answer": "The source explicitly assigns U-235 to nuclear-reactor fuel, Co-60 to cancer radiation treatment, I-131 to goitre/thyroid cancer treatment, and C-14 to dating fossils and artefacts. No added use is needed.",
+      "source_evidence": {
+        "source_pages": [
+          16
+        ],
+        "raw_lines": [
+          1172,
+          1190
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_31",
+      "answer": "An individual chlorine atom is one isotope (35 u or 37 u); for the natural mixture in a 3:1 ratio, weighted average = (3 × 35 + 1 × 37)/4 = 35.5 u. The equal-weight arithmetic mean 36 u ignores the unequal abundance.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "chlorine_average"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              16
+            ],
+            "prompt_raw_lines": [
+              1194,
+              1197
+            ],
+            "support": "Page 16 formula and page 17 lines 1275–1284 distinguish individual atoms from average."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_32",
+      "answer": "They are isobars: different elements with equal mass number but different atomic numbers. The source gives calcium, potassium and argon with A = 40.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "isobars_prompt"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              17
+            ],
+            "prompt_raw_lines": [
+              1297,
+              1301
+            ],
+            "support": "Page 17 lines 1302–1310."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_intext_33",
+      "answer": "The supplied microscope exposition associates STM images with surface atomic detail and TEM images with internal atomic arrangements in very thin samples.",
+      "source_evidence": {
+        "source_pages": [
+          17
+        ],
+        "raw_lines": [
+          1323,
+          1338
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_intext_34",
+      "answer": "The supplied later-model description uses electron clouds/probable regions instead of well-defined Bohr paths and says atomic exploration continues.",
+      "source_evidence": {
+        "source_pages": [
+          17,
+          18
+        ],
+        "raw_lines": [
+          1311,
+          1322
+        ],
+        "provenance": "Supplemental output record is exposition from pages visually read before output; source facts checked directly against the sealed raw/page baseline."
+      }
+    },
+    {
+      "qid": "ch08_pp_1",
+      "answer": "(i) The model has a net negative charge because the total negative charge exceeds the positive charge. (ii) Negative clay would add negative charge and would not represent Thomson’s neutral atom; neutrality requires equal opposite totals.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp1"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              4
+            ],
+            "prompt_raw_lines": [
+              191,
+              196
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_2",
+      "answer": "Seeds in pulp resemble electrons embedded in a positive sphere, so an orange or lemon is a partial analogy. It does not literally carry the required positive and negative charges or represent their equality and actual atomic structure.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp2"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              4
+            ],
+            "prompt_raw_lines": [
+              197,
+              198
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_3",
+      "answer": "The properties of cathode rays did not depend on the cathode material or gas, so electrons were a common component of all atoms.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp3"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              4
+            ],
+            "prompt_raw_lines": [
+              199,
+              199
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_4",
+      "answer": "Negative particles would be attracted toward the positive nucleus instead of repelled away as alpha particles are; paths near a nucleus would bend toward it. The supplied source does not fix their masses, energies or exact scattering counts.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp4"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              5
+            ],
+            "prompt_raw_lines": [
+              258,
+              259
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_5",
+      "answer": "Large-angle scattering and backscattering require a very small dense region of concentrated positive charge and mass. A diffuse positive sphere cannot explain those rare sharp deflections.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp5"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              5
+            ],
+            "prompt_raw_lines": [
+              260,
+              262
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_6",
+      "answer": "One suitable question is: How can electrons remain around the nucleus without losing energy and collapsing into it?",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp6"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              5
+            ],
+            "prompt_raw_lines": [
+              263,
+              263
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_7",
+      "answer": "(ii). Both statements are true, but Thomson’s description is not the explanation of Rutherford’s concentration-of-mass conclusion; the scattering evidence is.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp7"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              6
+            ],
+            "prompt_raw_lines": [
+              305,
+              315
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_8",
+      "answer": "A personal hypothetical example can be Anshium, symbol An: the first letter is capital and the second lowercase, using the name’s initial letters. This illustrates the chapter’s writing rules; an imagined classroom name is not an officially approved element.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp8"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              10
+            ],
+            "prompt_raw_lines": [
+              677,
+              679
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_9",
+      "answer": "Different symbols for the same element would cause confusion and communication errors between scientists; common internationally recognised symbols avoid language barriers.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp9"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              10
+            ],
+            "prompt_raw_lines": [
+              680,
+              681
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_10",
+      "answer": "Z = 26 and A = 56. Protons = 26; electrons = 26 for the neutral atom; neutrons = 56 − 26 = 30.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp10"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              762,
+              768
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_11",
+      "answer": "Neutrons = A − protons = 41 − 20 = 21.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp11"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              769,
+              773
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_12",
+      "answer": "A = protons + neutrons = 17 + 18 = 35.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp12"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              774,
+              777
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_13",
+      "answer": "The superscript 23 is mass number. A neutral atom with 11 electrons has 11 protons; neutrons = 23 − 11 = 12.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp13"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              11
+            ],
+            "prompt_raw_lines": [
+              778,
+              786
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_14",
+      "answer": "(i) Carbon: 2,4, so 4 outermost electrons. (ii) Fluorine: 2,7, so 7. (iii) Silicon: 2,8,4, so 4.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp14"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              13
+            ],
+            "prompt_raw_lines": [
+              1027,
+              1038
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_15",
+      "answer": "Z = 12: 2,8,2; Z = 16: 2,8,6; Z = 18: 2,8,8.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp15"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              13
+            ],
+            "prompt_raw_lines": [
+              1039,
+              1040
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_16",
+      "answer": "The atom is sodium (Na), Z = 11, with 23 − 11 = 12 neutrons. A source-supported example riddle is: I have atomic number 8 and mass number 16; my electrons fill two shells. Who am I? Oxygen, with 8 neutrons and configuration 2,6.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp16"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              13
+            ],
+            "prompt_raw_lines": [
+              1041,
+              1043
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_17",
+      "answer": "Both have Z = 11, so they are the same element. Their mass numbers are 11 + 12 = 23 and 11 + 13 = 24; they are isotopes.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp17"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              17
+            ],
+            "prompt_raw_lines": [
+              1285,
+              1288
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_pp_18",
+      "answer": "Weighted average = 79 × 0.497 + 81 × 0.503 = 39.263 + 40.743 = 80.006 u (about 80.01 u).",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "pp18"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              17
+            ],
+            "prompt_raw_lines": [
+              1289,
+              1295
+            ],
+            "support": "Chapter definitions: Z = protons = electrons for neutral atoms; A = protons + neutrons (page 11); shells and Table 8.4 (pages 12–14); isotope weighted average method (pages 16–17). The non-numerical model answers follow pages 3–10."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ready_1",
+      "answer": "0.1 mm = 10⁻⁴ m. Across the thickness, 10⁻⁴ ÷ 10⁻¹⁰ = 10⁶ atoms, about one million atoms in a single stack. This is not a count for the whole sheet area.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "paper_atoms"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              5
+            ],
+            "prompt_raw_lines": [
+              242,
+              245
+            ],
+            "support": "0.1 mm = 10⁻⁴ m. Across the thickness, 10⁻⁴ ÷ 10⁻¹⁰ = 10⁶ atoms, about one million atoms in a single stack. This is not a count for the whole sheet area."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_scientist_1",
+      "answer": "A thicker foil gives particles more opportunities to encounter nuclei: expect a larger fraction deflected or backscattered and fewer undeflected transmissions. A qualitative side-by-side diagram should show the increased nuclear layers and more bent/backward paths, without inventing exact percentages.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "thick_foil"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              5
+            ],
+            "prompt_raw_lines": [
+              252,
+              256
+            ],
+            "support": "Page 4 scattering observations and page 5 hint explicitly relating thickness to chances of hitting a nucleus."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_whatif_1",
+      "answer": "Objects would become vastly smaller and more compact if the atomic empty space were removed; most atomic space is outside the tiny nucleus.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "no_empty_space"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              8
+            ],
+            "prompt_raw_lines": [
+              520,
+              524
+            ],
+            "support": "Page 5: atomic diameter about 10⁻¹⁰ m versus nuclear diameter about 10⁻¹⁵ m; most atom is empty space."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_1",
+      "answer": "Correct: (ii), (iii). (i) is incorrect because the experiment established the concentrated positive nucleus, not neutrons; Chadwick discovered neutrons later. (iv) is incorrect as an experimental inference: alpha deflections did not show electron motion.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex1"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              19
+            ],
+            "prompt_raw_lines": [
+              1423,
+              1434
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_2",
+      "answer": "(i) Incorrect: allowed stationary orbits do not lose energy. (ii) Incorrect: shells have definite energies and electrons cannot be anywhere. (iii) Correct: fixed-energy orbits without loss of energy are Bohr’s postulate. (iv) Incorrect: electrons cannot occupy positions between allowed shells in this model.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex2"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              19
+            ],
+            "prompt_raw_lines": [
+              1435,
+              1444
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_3",
+      "answer": "X: Z = 18, A = 18 + 19 = 37. Y: Z = 17, A = 17 + 18 = 35. Z: Z = 17, A = 17 + 20 = 37. (i) Y and Z are isotopes. (ii) Z and X are isobars.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex3"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              19
+            ],
+            "prompt_raw_lines": [
+              1445,
+              1461
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_4",
+      "answer": "The positive part is a tiny dense central nucleus containing all the positive charge and most of the atom’s mass.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex4"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              19
+            ],
+            "prompt_raw_lines": [
+              1462,
+              1465
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_5",
+      "answer": "(iv) Dalton → (ii) Thomson → (iii) Rutherford → (i) Bohr. Indivisible particle → electrons embedded in positive sphere → dense nucleus → definite-energy shells.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex5"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              20
+            ],
+            "prompt_raw_lines": [
+              1470,
+              1479
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_6",
+      "answer": "The negatively charged electrons are attracted to the positively charged protons in the nucleus by electrical attraction between opposite charges.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex6"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              20
+            ],
+            "prompt_raw_lines": [
+              1480,
+              1481
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_7",
+      "answer": "(ii). Both A and R are true for a neutral atom, but electron–proton equality explains electrical neutrality rather than why discovering subatomic particles advanced atomic structure.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex7"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              20
+            ],
+            "prompt_raw_lines": [
+              1482,
+              1492
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_8",
+      "answer": "(i) Protons = 12. (ii) Neutrons = 24 − 12 = 12. (iii) Electrons = 12. Shell arrangement K = 2, L = 8, M = 2; an illustration must show those shell counts.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex8"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              20
+            ],
+            "prompt_raw_lines": [
+              1493,
+              1497
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_9",
+      "answer": "(a) Lithium, Li, 3 total electrons, 1 valence electron, valency 1, 3 protons, Z = 3. (b) Nitrogen, N, 7 electrons, 5 valence electrons, valency 3, 7 protons, Z = 7. (c) Aluminium, Al, 13 electrons, 3 valence electrons, valency 3, 13 protons, Z = 13. (d) Fluorine, F, 9 electrons, 7 valence electrons, valency 1, 9 protons, Z = 9.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex9"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              20
+            ],
+            "prompt_raw_lines": [
+              1498,
+              1510
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_10",
+      "answer": "Rutherford’s orbiting accelerating electron should radiate energy, spiral inward and collapse the atom; Bohr postulated allowed stationary shells in which electron energy does not change and no energy is lost.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex10"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1514,
+              1516
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_11",
+      "answer": "A = 70; 31 electrons imply 31 protons in a neutral atom. Neutrons = 70 − 31 = 39.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex11"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1517,
+              1518
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_12",
+      "answer": "(i) Neutrons = 197 − 79 = 118. (ii) Electrons = protons = 79 in a neutral atom.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex12"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1519,
+              1520
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_13",
+      "answer": "Table rows (Z, A, neutrons, protons, electrons, name): (5,11,6,5,5,Boron); (7,14,7,7,7,Nitrogen); (12,24,12,12,12,Magnesium); (15,31,16,15,15,Phosphorus); (1,1,0,1,1,Hydrogen).",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex13"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1521,
+              1564
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_14",
+      "answer": "(i) Protons = 35 − 18 = 17 and electrons = 17. (ii) Z = 17. (iii) Chlorine, Cl. (iv) 2,8,7. (v) 7 valence electrons. (vi) New A = 37. (vii) The old and new atoms are isotopes of chlorine because Z remains 17 and their mass numbers differ.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex14"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1565,
+              1583
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_ex_15",
+      "answer": "(i) Z stays 12 because proton count is unchanged. (ii) Total atomic mass increases: if original electron mass is mₑ, the 12 replacements contribute 12 × 500mₑ instead of 12mₑ, so the increase is 5988mₑ; the atom itself is not 500 times heavier. (iii) A remains 24 since protons and neutrons are unchanged. (iv) Net charge stays zero if the neutral atom’s 12 electrons are replaced by 12 particles with the same charge.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "ex15"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              21
+            ],
+            "prompt_raw_lines": [
+              1584,
+              1595
+            ],
+            "support": "Independently applied the source’s Z, A, neutral-atom, shell and isotope definitions; page 20 Figure 8.17 was counted visually, and page 21 Table 8.5 was read visually. Model evidence is on pages 3–7."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_1",
+      "answer": "A source-supported game can use clue cards such as Z = 11, A = 23, p = 11, e = 11, n = 12, shells 2,8,1, valency 1; answer sodium. Players identify an element, complete missing counts using n = A − Z and score only internally consistent cards.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond1"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1599,
+              1601
+            ],
+            "support": "Page 13 Table 8.4 and pages 11–14 definitions provide the card data and rules."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "answer": "The source supports healthcare examples (cobalt-60 cancer treatment; iodine-131 thyroid treatment), uranium-235 electricity generation, carbon-14 dating and BARC materials/drug/battery research. A complete report covering agriculture requires additional evidence not supplied.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond2"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1602,
+              1604
+            ],
+            "support": "The source supports healthcare examples (cobalt-60 cancer treatment; iodine-131 thyroid treatment), uranium-235 electricity generation, carbon-14 dating and BARC materials/drug/battery research. A complete report covering agriculture requires additional evidence not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_3",
+      "answer": "A source-supported role-play can progress from Dalton’s indivisible atom, to Thomson’s electrons in a positive sphere, Rutherford’s foil-scattering nucleus and proton, Bohr’s stationary shells, and Chadwick’s neutron, ending with the source’s electron-cloud model.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond3"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1605,
+              1607
+            ],
+            "support": "Chapter historical narrative and timeline Figure 8.16."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "answer": "A plan can animate Thomson’s embedded electrons, Rutherford’s scattering and nucleus, and Bohr’s fixed shells; retain the limitations in the chapter. Actually creating a digital simulation and sharing it with classmates requires an external software/session artifact.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond4"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1608,
+              1609
+            ],
+            "support": "A plan can animate Thomson’s embedded electrons, Rutherford’s scattering and nucleus, and Bohr’s fixed shells; retain the limitations in the chapter. Actually creating a digital simulation and sharing it with classmates requires an external software/session artifact."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "answer": "The four report answers depend on the actual film: identify its title/topic; what it taught about structure/models; named scientists and contributions; the viewer’s favourite part and remaining question. No film was supplied or watched, so these cannot be invented.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond5"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1610,
+              1623
+            ],
+            "support": "The four report answers depend on the actual film: identify its title/topic; what it taught about structure/models; named scientists and contributions; the viewer’s favourite part and remaining question. No film was supplied or watched, so these cannot be invented."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_6",
+      "answer": "One valid choice is Na, Mg and Al. With energy levels K, L, M on the horizontal axis and electron counts on the vertical axis, plot grouped bars Na (2,8,1), Mg (2,8,2), Al (2,8,3), with a labelled legend. Other three-element choices are valid if their counts match Table 8.4.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond6"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1624,
+              1625
+            ],
+            "support": "Table 8.4 page 13 is the supplied numerical data; graph must preserve the selected element names and counts."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "answer": "The chapter lists the Rutherford scattering and isotope/atomic-mass PhET links. Exploring the external simulations requires access beyond the supplied source; retain both supplied URLs without claiming external results.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "beyond7"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1626,
+              1630
+            ],
+            "support": "The chapter lists the Rutherford scattering and isotope/atomic-mass PhET links. Exploring the external simulations requires access beyond the supplied source; retain both supplied URLs without claiming external results."
+          }
+        ]
+      }
+    },
+    {
+      "qid": "ch08_quest_1",
+      "answer": "Our understanding develops as new observations refine models. The source says atomic structure is still being explored and future discoveries remain; it does not support a claim that everything inside an atom is fully understood.",
+      "source_evidence": {
+        "frozen_source_ids": [
+          "quest"
+        ],
+        "frozen_derivations": [
+          {
+            "source_pages": [
+              22
+            ],
+            "prompt_raw_lines": [
+              1632,
+              1633
+            ],
+            "support": "Page 17 lines 1311–1322; timeline on page 18 ends “Still being discovered”."
+          }
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "qid": "ch08_think_1",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_think_2",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_think_3",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_1",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_2",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_3",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_4",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_5",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_6",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_intext_7",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_intext_8",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_9",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_10",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_11",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_12",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_13",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_14",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_15",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_16",
+      "assessment": "deferred",
+      "reason": "The page names Dhruva and its BARC neutron-scattering uses but supplies no further reactor research details.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": "The page names Dhruva and its BARC neutron-scattering uses but supplies no further reactor research details."
+    },
+    {
+      "qid": "ch08_intext_17",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_intext_18",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_19",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_20",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_21",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_22",
+      "assessment": "match",
+      "reason": "The reused Figure 8.11 is a pixel-identical source crop with all eighteen labelled shell diagrams; its Mg panel has 2,8,2, and its linked solution role supplies the required illustration without duplicate assets.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_23",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_24",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_25",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_26",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_27",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_intext_28",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_29",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_30",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_intext_31",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_32",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_33",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_intext_34",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_1",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_2",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_3",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_4",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_5",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_6",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_7",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_8",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_9",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_10",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_11",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_12",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_13",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_14",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_15",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_16",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_17",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_pp_18",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ready_1",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_scientist_1",
+      "assessment": "match",
+      "reason": "Actual SVG was independently rendered and inspected: repulsive bends start before the nearest nucleus, all rays clear every red disk, and thicker foil has more illustrative deflection. Labels and qualitative/non-measurement caveat remain readable.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_whatif_1",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_1",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_2",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_3",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_4",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_5",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_6",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_7",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_ex_8",
+      "assessment": "match",
+      "reason": "The reused Figure 8.11 is a pixel-identical source crop with all eighteen labelled shell diagrams; its Mg panel has 2,8,2, and its linked solution role supplies the required illustration without duplicate assets.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_9",
+      "assessment": "match",
+      "reason": "Independently counted source Figure 8.17: (a) 2,1; (b) 2,5; (c) 2,8,3; (d) 2,7. All seven requested quantities match Li, N, Al and F; (a)–(d) are preserved in the linked source crop.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_10",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_11",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_12",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_ex_13",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_14",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_ex_15",
+      "assessment": "match",
+      "reason": "The replacement preserves Z = 12, A = 24 and net zero charge, while total atomic mass increases. The output correctly avoids claiming the whole atom becomes 500 times heavier; the source supplies no electron-mass value for a numerical u increment.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    },
+    {
+      "qid": "ch08_beyond_1",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "assessment": "deferred",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged. Source limitation remains explicitly flagged: Healthcare, energy and technology examples are supplied, but the agriculture mention lacks a detailed application required for the complete report.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": "Healthcare, energy and technology examples are supplied, but the agriculture mention lacks a detailed application required for the complete report.",
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_3",
+      "assessment": "match",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "assessment": "deferred",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged. Source limitation remains explicitly flagged: The source asks for a selected-software animation and classroom sharing but supplies no completed digital artifact, selected program or sharing evidence.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": "The source asks for a selected-software animation and classroom sharing but supplies no completed digital artifact, selected program or sharing evidence.",
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "assessment": "deferred",
+      "reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged. Source limitation remains explicitly flagged: No film, transcript or viewing observations are supplied; the four film-specific report answers must not be fabricated.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": "No film, transcript or viewing observations are supplied; the four film-specific report answers must not be fabricated.",
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_6",
+      "assessment": "match",
+      "reason": "The source prompt has no trailing OCR bullet; the independently rendered graph has its legend above the axes and all values, including Argon M = 8, fully readable. C (2,4,0), Na (2,8,1), Ar (2,8,8) match source Table 8.4.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null,
+      "correction_resolved": true
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "assessment": "deferred",
+      "reason": "The source supplies two external simulation URLs, not a simulation session or results. No external scientific source was used.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": "The source supplies two external simulation URLs, not a simulation session or results. No external scientific source was used."
+    },
+    {
+      "qid": "ch08_quest_1",
+      "assessment": "match",
+      "reason": "The complete prompt, solution steps and final answer agree with the independent source-supported derivation and the relevant original figure/table labels. No numerical result or scientific label differs.",
+      "source_supported_answer_matches": true,
+      "deferred_source_limitation": null
+    }
+  ],
+  "mismatches": [],
+  "correction_qids": [],
+  "human_review": [
+    {
+      "qid": "ch08_intext_16",
+      "reason": "The page names Dhruva and its BARC neutron-scattering uses but supplies no further reactor research details.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 9,
+        "raw_lines": [
+          528,
+          554
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "reason": "Healthcare, energy and technology examples are supplied, but the agriculture mention lacks a detailed application required for the complete report.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_pages": [
+          9,
+          16,
+          17,
+          22
+        ],
+        "raw_lines": [
+          [
+            1172,
+            1190
+          ],
+          [
+            1339,
+            1360
+          ],
+          [
+            1602,
+            1604
+          ]
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "reason": "The source asks for a selected-software animation and classroom sharing but supplies no completed digital artifact, selected program or sharing evidence.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1608,
+          1609
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "reason": "No film, transcript or viewing observations are supplied; the four film-specific report answers must not be fabricated.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1610,
+          1623
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "reason": "The source supplies two external simulation URLs, not a simulation session or results. No external scientific source was used.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1626,
+          1630
+        ]
+      }
+    }
+  ],
+  "status": "completed",
+  "coverage_summary": {
+    "output_records_reviewed": 81,
+    "frozen_source_prompts": 73,
+    "resolved_source_supported_records": 76,
+    "minimum_resolved_records": 25,
+    "numerical_graph_records_reviewed": 33,
+    "numerical_graph_coverage": "100%; includes all 29 frozen numerical sources plus four extra quantitative/isotope-label exposition records",
+    "subpart_review": "All pp/ex options and subparts visually compared; four documentary subprompts retained; ex9 panel labels reside in its verified source crop."
+  },
+  "asset_review": {
+    "chapter8_extracted_crops_visually_inspected": 26,
+    "chapter8_occurrence_pixels_independently_verified": 26,
+    "source_crop_occurrence_evidence": "All 26 current original-page/bbox crops reverified pixel-identically; current contact sheets visually reinspected against the unchanged, sealed source pages.",
+    "actual_generated_svg_files_visually_inspected": [
+      "images/generated/ch08_p00_thick_foil_de08638c.svg",
+      "images/generated/ch08_p00_graph_745c5bc7.svg"
+    ],
+    "answer_diagram_reuse": "Figure 8.11 is linked to build-up and magnesium solution roles and verified as one shared source asset.",
+    "verification_warnings": [
+      {
+        "code": "svg_phash_raster_basis_difference",
+        "image_id": "img_de08638c9e17fff41709",
+        "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+        "registered_phash": "a3c82c26857b3e6d",
+        "independently_recomputed_svg_phash": "a3c80c26857f3e6d",
+        "hamming_distance": 2,
+        "renderer": "sharp SVG raster at150dpi",
+        "registry_basis": "Generator reports matplotlib savefig PNG at150dpi; direct SVG raster is an alternate basis. Exact registered PNG-basis hash is not claimed verified."
+      }
+    ],
+    "registry_all_row_verification": {
+      "registry_images": 149,
+      "registry_links": 306,
+      "registry_links_retained_including_retired": 325,
+      "retired_image_links": 19,
+      "extraction_occurrences": 145,
+      "generated_specs": 4,
+      "svg_rasters_independently_rendered": 4,
+      "perceptual_hashes_independently_recomputed": 149,
+      "source_occurrences_pixel_verified": 26
+    },
+    "retirement_scope": "Exactly 19 accidental question-role links for exercises 7 and 12 retired; all original links retained, no other chapter/qid/role retirement, active scope/integrity verified.",
+    "revised_generated_asset_evidence": {
+      "img_de08638c9e17fff41709": {
+        "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+        "sha256": "1d4eaf17647805a31513f3c4ce86a4440a54df784ddd3112cb0c21995354ef46",
+        "spec_hash": "0a3ae93de49fac4eaa621f6aba493ac5138908a4e235252930151574a0c4fb9d",
+        "registered_phash": "a3c82c26857b3e6d",
+        "independently_rendered_svg_phash": "a3c80c26857f3e6d",
+        "phash_distance": 2,
+        "spec": {
+          "avoid_nucleus_crossings": true,
+          "comparison": [
+            "thin foil",
+            "thicker foil"
+          ],
+          "note": "Paths are illustrative, not measured counts.",
+          "nucleus_rows": {
+            "thick": [
+              [
+                0.9,
+                1.9
+              ],
+              [
+                0.62,
+                1.9
+              ],
+              [
+                0.9,
+                1.9
+              ]
+            ],
+            "thin": [
+              [
+                0.9,
+                1.9
+              ]
+            ]
+          },
+          "prediction": "Greater thickness increases the chance of an encounter with a nucleus.",
+          "qualitative": true,
+          "source_figure": "8.4",
+          "type": "thick_foil"
+        },
+        "visually_inspected_actual_svg": true
+      },
+      "img_745c5bc7e9543b691377": {
+        "path": "images/generated/ch08_p00_graph_745c5bc7.svg",
+        "sha256": "45b58a9ce7f1c61465cd0904f3a4141107499e14db1aceabacb4ed07cb2771fe",
+        "spec_hash": "4e172a4f32ed2b83c51a01d0c2cef655cb168a217a492121759f62c140c23efd",
+        "registered_phash": "e6c99b76c036e11a",
+        "independently_rendered_svg_phash": "e6c99b76c036e11a",
+        "phash_distance": 0,
+        "spec": {
+          "axes": {
+            "x": "Shell",
+            "y": "Number of electrons"
+          },
+          "categories": [
+            "K",
+            "L",
+            "M"
+          ],
+          "legend_layout": "above_axes",
+          "missing_shell_value": 0,
+          "series": [
+            {
+              "label": "Carbon (C)",
+              "values": [
+                2,
+                4,
+                0
+              ]
+            },
+            {
+              "label": "Sodium (Na)",
+              "values": [
+                2,
+                8,
+                1
+              ]
+            },
+            {
+              "label": "Argon (Ar)",
+              "values": [
+                2,
+                8,
+                8
+              ]
+            }
+          ],
+          "source_table": "8.4",
+          "title": "Electron distribution: carbon, sodium and argon",
+          "type": "grouped_bar"
+        },
+        "visually_inspected_actual_svg": true
+      }
+    }
+  },
+  "metadata_clarifications": "checker/ch08_inventory_clarifications.json audits visually printed Unicode isotopes, source prompt/worked-answer boundary, OCR source bullets and picture-panel labels. Sealed originals remain unchanged.",
+  "generator_retries_observed": 1,
+  "max_generator_retries": 2,
+  "resolved_correction_qids": [
+    "ch08_beyond_1",
+    "ch08_beyond_2",
+    "ch08_beyond_3",
+    "ch08_beyond_4",
+    "ch08_beyond_5",
+    "ch08_beyond_6",
+    "ch08_ex_12",
+    "ch08_ex_7",
+    "ch08_intext_17",
+    "ch08_intext_27",
+    "ch08_intext_30",
+    "ch08_intext_6",
+    "ch08_intext_7",
+    "ch08_ready_1",
+    "ch08_scientist_1",
+    "ch08_think_1",
+    "ch08_think_2"
+  ],
+  "resolution_history": [
+    {
+      "qid": "ch08_ex_7",
+      "before": {
+        "question_text": "7. Assertion (A): Rutherford concluded that most of the mass of an atom is concentrated in a small region at the centre called the nucleus. Reason (R): According to Thomson’s model, electrons are embedded in a uniformly distributed positive charge sphere. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true. Pause and Ponder Fig. 8.6: Spiral path followed by a charged particle on losing energy Born in New Zealand, Ernest Rutherford moved to Cambridge to work with J. J. Thomson and later became known as the Father of Nuclear Physics. He discovered the atomic nucleus and explained how some elements naturally break down, for which he won the 1908 Nobel Prize in Chemistry. In 1911, he proposed the nuclear model of the atom. His portrait now appears on New Zealand’s $100 banknote. Meet a Scientist  8.2.3 Bohr’s model of the atom To explain why atoms are stable, Niels Bohr proposed a new model of the atom in 1913. According to Bohr: y Electrons do not move randomly around the nucleus but follow fixed circular paths called stationary states, orbits, or shells. In each shell, an electron has a definite amount of energy, so these shells are also called energy levels. y These shells are represented by the letters K, L, M, N, ... or by the numbers n = 1, 2, 3, 4, ... (Fig. 8.7). y Electrons can revolve only in these allowed shells, and not in between them. While moving in a fixed shell, an electron does not lose energy. y The first energy level K (n = 1) is the one closest to the nucleus (Fig. 8.7) and has the least energy. y The energy of these levels increases as we move away from the nucleus. That is, the energy of an electron in the L-shell (n = 2) is more than that of an electron in the K-shell (n = 1). The farther away a shell is from the nucleus, the higher is its energy. y An electron can move to another shell by absorbing or releasing a fixed amount of energy equal to the difference between the energies of the two levels. y Each shell can hold only a certain number of electrons. You may be wondering, how does Bohr’s model explain stability? In Bohr’s model, electrons also move in circular paths around the positively charged nucleus, as in Rutherford’s model. But why don’t they lose energy while doing so? Bohr addressed this by introducing the concept of stationary states as a postulate. In a stationary state, the energy of an electron remains constant, even though it is in motion around the nucleus. Bohr’s model could explain many experimental observations and marked a major step in understanding the atomic structure. Why are Bohr’s shells called K, L, M, N... and not, A, B, C, D? The naming came from early X‑ray experiments by the physicist, Charles Barkla, who called the first observed X-ray line K. He didn’t start naming from A to leave room for possible discovery of a series earlier than the K series, although none were ever found. Bohr adopted the same notation for atomic shells. Threads of Curiosity Later, even Bohr’s model was found to have limitations, and yet another model, the quantum mechanical model, was proposed. You will learn about it in higher grades. Next Level Up Fig. 8.7: Energy levels in an atom K-shell (n=1) Nucleus L-shell (n=2) M-shell (n=3) N-shell (n=4) Meet a Scientist Niels Bohr was a professor of physics at Copenhagen University, Denmark. He was curious about how atoms exist because the old models could not explain why electrons stay around the nucleus without collapsing. His explanation of the atomic structure provided more clarity. Niels Bohr received the Nobel Prize in 1922, for his work on the structure of the atom.  8.3 What Components Contribute to the Mass of an Atom? Rutherford’s model showed that most of the mass of an atom is concentrated in its nucleus. Electrons that revolve around the nucleus are so light that their mass can be ignored. However, something puzzling appeared early in the 20th century. For instance, a hydrogen atom has one proton, whereas a helium atom has two protons, yet the mass of a helium atom is about four times that of a hydrogen atom, not double. This led scientists to wonder whether besides protons, is there something else in the nucleus adding mass without affecting its charge? 8.3.1 Discovery of the Neutron In 1932, this problem was solved by James Chadwick (a student of Ernest Rutherford). He discovered a new subatomic particle with a mass nearly equal to that of a proton but no electrical charge. This neutral particle was named as neutron and is usually represented by the symbol ‘n’. The neutrons are found in the nucleus of all atoms except hydrogen. Thus, the mass of an atom comes mainly from its protons and neutrons packed tightly in the nucleus. This also explains why atoms are heavier than the mass of their total number of protons. Table 8.1 shows the symbols and relative charges of subatomic particles. Table 8.1: Symbols and relative charges of subatomic particles S.No. Subatomic particle Symbol Relative charge 1. Electron e – –1 2. Proton p+ +1 3. Neutron n0 0 Lighter atoms often have an equal number of protons and neutrons (like carbon with six each or oxygen with eight each). However, as atoms get heavier, their nuclei have many more neutrons than protons. Iron has 26 protons and 30 neutrons, and by the time we reach uranium, the nucleus has 92 protons and 146 neutrons. You may wonder that since all the protons with like charges are squished together in a nucleus why do they not push each other away? Think of it this way — every proton inside the nucleus repels every other proton because they all carry positive charge. Neutrons being neutral help reduce this repulsion by intervening and increasing the distance between protons, and also by strengthening the force, called the nuclear force, that binds all particles together. So, heavier atoms need many more neutrons to hold everything in the nucleus tightly bound. Threads of Curiosity Meet a Scientist James Chadwick, working under Rutherford at the famous Cavendish Laboratory at the University of Cambridge, solved a key puzzle in 1932, when he discovered the neutron. This breakthrough explained atomic mass and earned him the Nobel Prize in Physics in 1935. The neutron immediately transformed research, enabling scientists to probe nuclear secrets, and sparked a chain of discoveries in understanding and harnessing atomic energy. Ready to Go Beyond The discovery of the neutron opened a new era in atomic physics. Neutrons, being uncharged, can easily penetrate nuclei, leading to breakthroughs, such as the creation of artificial radioactive elements and the splitting of uranium atoms. This gave birth to the ʻatomic ageʼ, allowing the development of both nuclear power and nuclear weapons. What if ... an atom had no empty space? How would this have affected the size of various objects?  The Bhabha Atomic Research Centre (BARC, Fig. 8.8), Mumbai, leads advanced neutron-scattering experiments using reactors, such as Dhruva. This has revealed key insights into materials like superconductors, battery electrodes, and drug molecules, helping develop better medicines, energy storage, and industrial alloys right here in India. Research and explore more about Dhruva! India's Scientific Contributions Fig. 8.8: Bhabha Atomic Research Centre By 1869, scientists knew about 69 elements, most of which were found naturally on the Earth. Today, we know about 118 unique chemical elements. Some of these are artificially made, and the search for even more continues. Now, let us explore how elements began to be represented for the sake of simplicity. 8.4 Symbols of Elements John Dalton realised the need for a standard way to represent elements and compounds to make the study of chemistry easier. In 1803, he introduced the first pictorial symbols to represent the known elements. The Fig. 8.9 shows some of the symbols. Fig. 8.9: Symbols of some elements given by Dalton Hydrogen Phosphorus Carbon Oxygen Copper Sulphur Lead Iron Gold Platina Silver Mercury In 1813, Berzelius suggested that the symbols of elements should be derived from their Latin names. Thus, came alphabetic chemical symbols. Nowadays, the International Union of Pure and Applied Chemistry (IUPAC), an international scientific organisation, approves the names and symbols of elements. Some of the norms of writing these symbols are: y Many symbols are the first letter or the first two letters of the name of the element. y The first letter of a symbol is always written as a capital letter (uppercase) while the second letter (if there is one) is written as a small letter (lowercase). For example, hydrogen, H; aluminium, Al (not AL); cobalt, Co (not CO), etc. y Symbols of some elements are formed from the first letter of the name and a letter other than the second letter in the name. For example, chlorine, Cl; zinc, Zn, etc.  y Symbols of some elements come from their Latin, Greek, or German names rather than English. For example, the symbol for iron is Fe (from Latin ferrum), for mercury is Hg (from Greek hydrargyros), and for tungsten is W (from German wolfram). y Names and symbols of some commonly used elements are given in Table 8.2. Table 8.2: Names of some common elements and their symbols Name of the element Symbol Name of the element Symbol Name of the element Symbol Aluminium Al Copper (Cuprum) Cu Nitrogen N Argon Ar Fluorine F Oxygen O Barium Ba Gold (Aurum) Au Potassium (Kalium) K Boron B Hydrogen H Silicon Si Bromine Br Iodine I Silver (Argentum) Ag Calcium Ca Iron (Ferrum) Fe Sodium (Natrium) Na Carbon C Lead (Plumbum) Pb Sulfur S Chlorine Cl Magnesium Mg Uranium U Cobalt Co Neon Ne Zinc Zn Scientists use these symbols instead of full names because they are internationally recognised and allow scientists worldwide to communicate clearly, regardless of language barriers. 8. Imagine you are a scientist who has discovered a new element. Name this element after yourself and justify that the symbol you have chosen follows the IUPAC rules. 9. What problems could arise if every scientist used different symbols for the same element? Pause and Ponder 8.5 Atomic Number You have learnt that the atoms of an element are all alike but different from the atoms of other elements. They differ in the number of electrons and protons in them. The number of protons in the nucleus of an atom of an element is known as its atomic number. It is designated by the symbol Z, this number determines the identity of an element and its chemical behaviour.  Since the atom as a whole is neutral, the number of protons in it equals the number of electrons orbiting the nucleus. For example, hydrogen has one proton and one electron, so its atomic number is 1. Helium, with atomic number 2, has 2 protons and 2 electrons. Can you now say that elements with different atomic numbers are distinct from each other, and the atomic number uniquely identifies an element? Observe Fig. 8.10. How many neutrons and protons are present in a lithium atom, and what is its atomic number? 8.6 Mass Number As stated earlier, helium has two protons, but its mass is about four times that of a proton. The total number of protons and neutrons present in the nucleus of an atom is called its mass number, and is denoted by A. The protons and neutrons present in the nucleus are called nucleons. Mass number = Number of protons + Number of neutrons Since, the mass of a neutron is roughly equal to that of a proton, the mass of a helium atom can be accounted by two protons and two neutrons. A few examples are given in Table 8.3. Table 8.3: Mass number of different elements Element Protons (p+) Neutrons (n0) Mass number (A) Hydrogen 1 0 1 Helium 2 2 4 Lithium 3 4 7 The electron, in comparison, has almost negligible mass, and hence, can be ignored in calculations. In the standard notation for an atom, the symbol, the atomic number (Z) and mass number (A) of the element are written as — Symbol of element Mass Number Atomic Number For example, the symbol for carbon is C, its atomic number is 6, and its mass number is 12. In notation, it would be written as — 12 6 C So far, you know that protons and neutrons are located in the nucleus of an atom, while electrons move around the nucleus. Now, let us explore how electrons are arranged around the nucleus. Fig. 8.10: Neutrons and protons in the nucleus Nucleus Lithium atom Lithium atoms Electron A piece of lithium metal Neutrons and protons Pause and Ponder 10. An atom with an atomic number of 26 has 56 nucleons. Find out its number of electrons, protons and neutrons. 11. The nucleus of an atom contains 20 protons. If its mass number is 41, find the number of neutrons in it. 12. An atom has 18 neutrons and an atomic number of 17. What is its mass number? 13. An atom 23A has 11 electrons. Find the number of neutrons in it.  8.7 How Are Electrons Distributed in Different Energy Levels? Bohr and Bury suggested the following rules: y The maximum number of electrons present in a shell is given by the formula 2n², where ‘n’ is the number of the shell (Fig. 8.7). Hence, K-shell (n = 1) 2×1² = 2, can accommodate 2 electrons, L-shell (n = 2) 2×2² = 8 electrons, and M-shell (n = 3) 2×3² = 18 electrons. y The maximum number of electrons that can be accommodated in the outermost shell is 8 (the first shell can accommodate a maximum of two electrons). y Electrons are filled in these shells in a stepwise manner, starting from the one closest to the nucleus and moving outward, i.e., in the order K, L, M, N, … The L-shell will be filled only after the K-shell is complete, and so on. To understand the placement of electrons in atoms, let us begin with hydrogen (atomic number 1). The only electron in it has to be in the K-shell. The electron distribution for hydrogen (H) is depicted in Fig. 8.11. Helium contains two protons in its nucleus and two electrons. In which way will the two electrons be arranged in its atomic shell? 8.7.1 Building up atoms Let us create two-dimensional (2-D) atomic structures for various elements by adding one electron to the appropriate energy level each time atomic number is increased by 1. The distribution of electrons among various shells is known as the electronic configuration of the atom (Fig. 8.11). Table 8.4 lists the symbols, atomic numbers, number of protons, number of neutrons, number of electrons, and the electron distribution in the shells of the first eighteen elements. Na Mg Al Si P S Cl Ar Fig. 8.11: Schematic atomic structure of the first eighteen elements showing how the electrons are filled in the K, L and M shells  Table 8.4: Symbols, atomic numbers, number of protons, number of neutrons, number of electrons, and the electronic distribution of atoms of the first eighteen elements Name of the element Symbol Atomic number Number of protons Number of neutrons Number of electrons Distribution K L M N Hydrogen H 1 1 - 1 1 - - - Helium He 2 2 2 2 2 - - - Lithium Li 3 3 4 3 2 1 - - Beryllium Be 4 4 5 4 2 2 - - Boron B 5 5 6 5 2 3 - - Carbon C 6 6 6 6 2 4 - - Nitrogen N 7 7 7 7 2 5 - - Oxygen O 8 8 8 8 2 6 - - Fluorine F 9 9 10 9 2 7 - - Neon Ne 10 10 10 10 2 8 - - Sodium Na 11 11 12 11 2 8 1 - Magnesium Mg 12 12 12 12 2 8 2 - Aluminium Al 13 13 14 13 2 8 3 - Silicon Si 14 14 14 14 2 8 4 - Phosphorus P 15 15 16 15 2 8 5 - Sulfur S 16 16 16 16 2 8 6 - Chlorine Cl 17 17 18 17 2 8 7 - Argon Ar 18 18 22 18 2 8 8 - 14. Identify the number of electrons in the outermost shell of the following elements: (i) 12 6 C (ii) 19 9 F (iii) 28 14 Si 15. Write the electronic configuration of the elements having atomic numbers 12, 16 and 18. 16. Solve this riddle: I am an atom with a mass number of 23 and 11 protons. I am a soft metal and react vigorously with water. Who am I and how many neutrons do I have? You can also create one such riddle. Pause and Ponder  8.8 Combining Capacity of an Atom: Valency You have learnt that atoms of the same or different elements can combine to form molecules. The number of atoms of hydrogen or chlorine with which one atom of an element can combine to form a compound is called its combining capacity. It is expressed in terms of hydrogen and chlorine because both possess a combining capacity of one. For example, in H2O (water), oxygen combines with two hydrogen atoms, so the combining capacity of oxygen is two. In NH3 (ammonia) and MgCl2 (magnesium chloride), what will be the combining capacities of nitrogen and magnesium respectively? These examples show how the combining capacity of elements is determined by the number of hydrogen or chlorine atoms they combine with. Let us learn how the combining capacity of an atom is decided by its electronic configuration. The outermost shell containing electrons of an atom is known as its valence shell. The electrons present in it are known as valence electrons. If the outermost shell of an atom has 8 electrons, it is called an octet. It has been observed that elements with complete octet of electrons (8 electrons), or 2 electrons in the case of helium in their valence shell are largely unreactive and more stable. On the other hand, atoms with incomplete valence shells are usually more reactive. Such elements lose, gain, or share electrons to complete their octet. The number of electrons gained, lost, or shared to complete the octet is called the valency of the element. Generally, if the element has fewer than four electrons in its valence shell, it tends to lose electrons to complete its octet and become stable. On the other hand, if the number of valence electrons is more than four, it tends to gain electrons to complete its octet. For example, the electronic configuration of sodium is 2, 8, 1. It can get an octet by losing one electron. Therefore, its valency or combining capacity is 1. On the other hand, oxygen has an electronic configuration of 2, 6. It has six valence electrons. Therefore, it can gain two electrons to attain an octet, its valency is 2. The electronic configuration of carbon is 2, 4. Carbon has four valence electrons and cannot easily gain or lose them. Therefore, it can share four electrons with other atoms to complete its octet. Thus, the valency of carbon is 4. Some compounds appear to violate the usual valency rule, about which you will learn in higher grades. Can you predict what happens to the atoms that already have eight electrons in their outermost shell (except the elements with one shell only, where only two electrons are possible)? Will they still try to lose or gain electrons? Examine Table 8.4. Add one more column to it, and write down the common valency of each element. You have learnt that all the atoms of an element have the same number of electrons and protons, which is equal to its atomic number. Can you say the same regarding the number of neutrons too? Scientists have observed that atoms of the same element can have different numbers of neutrons. What effect does this difference have on the properties of the atom? Let us try to find out! Grade 8 Curiosity Chapter 7 Next Level Up  8.9 A Deeper Look into Atomic Structure 8.9.1 Isotopes Dalton proposed that all atoms of an element are identical and have the same mass. But scientists later discovered that there were atoms of the same element that could have the same number of protons (atomic number, Z) yet could have different numbers of neutrons, and thus, different mass numbers (A = p+ + n0). These ʻtwin atomsʼ with the same atomic number but different mass numbers are called isotopes. Let us take hydrogen as an example. Naturally occurring hydrogen is a mixture of three different isotopes: 1 1 H (protium, ~99.98%), 2 1 H (deuterium, ~0.015%), and 3 1 H (tritium, in traces) (Fig. 8.12). All of these contain one proton each, whereas deuterium contains one neutron, and tritium contains two neutrons. Can you guess how many electrons each of these isotopes have? Fig. 8.12: Schematic representation of isotopes of hydrogen Protium Deuterium Tritium The chemical properties of isotopes are similar. Do you know why? It is so because they have the same number of electrons and the same electronic configuration. As you have learnt, chemical properties depend mainly on the number of valence electrons. All the isotopes will have the same chemical properties although they differ in their physical properties, for example, boiling and melting points. Similarly, carbon has three isotopes: 12 6 C, 13 6 C, and 14 6 C (Fig. 8.13). Each of these has six protons and six electrons. 12 6 C is the most abundant isotope in nature. You may note that these three isotopes differ in terms of the number of neutrons in them. Carbon – 12 Carbon – 13 Carbon – 14 Fig. 8.13: Schematic representation of isotopes of carbon Let us learn about the essential uses of some isotopes in our daily lives. Ready to Go Beyond Atoms are too tiny to be weighed in kilograms or grams like everyday objects. Just as it is easier to weigh a grain of wheat in milligrams rather than kilograms, scientists use a special unit called the unified atomic mass unit (u) to measure the mass of atoms. This is because a kilogram is too large for such small particles. Earlier, atomic mass was expressed in atomic mass unit (abbreviated as ‘amu’).  Some isotopes have special properties that are useful in various fields. Some of the applications of isotopes are: y 235 92 U, an isotope of uranium, is used as a fuel in a nuclear reactor to generate electricity in a nuclear power plant (Fig. 8.14). y 60 27 Co, a radioactive isotope of cobalt, is used in radiation treatment for cancer. y 131 53 I , an isotope of iodine, is used to treat goitre and thyroid cancer. y 14 6 C , an isotope of carbon, is used in archaeology and geology to determine the age of ancient fossils and artefacts. Bridging Science and Society Fig. 8.14: A nuclear power plant A. Average atomic mass Chlorine occurs in nature in two isotopic forms. One isotope has a mass of 35 u, and the other has a mass of 37 u. They occur in the ratio 3:1. This raises an interesting question — should we consider the mass of a chlorine atom to be 35 u or 37 u? If the atomic mass of a natural element is taken as the average mass of all its naturally occurring isotopes, it would be the simple arithmetic mean of the masses of its isotopes, calculated without accounting for the relative abundances of each isotope. For chlorine, with isotopes ³⁵ Cl and ³⁷ Cl, the simple average would be — 35 37 Average atomic mass = 2 +       = 36 u However, this does not accurately reflect nature, since isotopes do not occur in equal ratios. The more common isotope is ³⁵ Cl, which constitutes about 75% while the other isotope, ³⁷ Cl makes up about 25%. The accurate average atomic mass can be calculated by considering their natural abundances. This is called a weighted average atomic mass, which can be calculated by multiplying the mass of each isotope by its percent relative abundance and then adding the two values, as explained below. Mathematically, 75 25 35 37 100 100   = × + ×     105 37 u 4 4   = +     142 u 4 = 35.5 u =  This does not mean that any one atom of chlorine has a fractional mass of 35.5 u. It means that if you take, say 1 million chlorine atoms, they will contain 7.5 lakh 35 17 Cl and 2.5 lakh 37 17 Cl atoms with a weighted average atomic mass of 35.5 u. This comparison shows that the simple average ignores abundance, whereas the weighted average accurately reflects the mass of the element as it occurs in nature. 17. Two different atoms have 11 protons each, but one has 12 neutrons, and the other has 13 neutrons. How do their atomic numbers and mass numbers compare? Are they the same element or different elements? 18. If a bromine atom is available in the form of, say two isotopes, 79 35 Br (49.7%) and 81 35 Br (50.3%), calculate the average atomic mass of the bromine atom. Pause and Ponder You have learnt that the two atoms that have the same atomic number but different mass numbers are called isotopes. What if they have the same mass number but different atomic numbers? What are such atoms called? Let us find out! 8.9.2 Isobars Let us consider three elements — calcium (atomic number 20), potassium (atomic number 19), and argon (atomic number 18). These elements have different numbers of protons, yet each has a mass number of 40. This shows that the total number of nucleons in their atoms is the same, even though they are different elements. When atoms of different elements have the same mass number, but different atomic numbers, they are called isobars. As we end our journey into the structure of the atom, it is important to know that the story does not end here. The exploration of the structure of the atom is still being discovered (Fig. 8.16). Later, scientists discovered that even Bohr’s model was not entirely correct. Electrons do not follow well-defined paths like the fixed Bohr orbits. Today, we understand that they exist as ʻelectron cloudsʼ around the nucleus. We can predict regions where they are most likely to be, not exactly where they are. You will learn all these details in higher grades. The journey of exploring the mysteries of the atom is far from over, and exciting discoveries still lie ahead! Ready to Go Beyond Electron microscopes, such as Scanning Tunnelling Microscopes (STMs) and Transmission Electron Microscopes (TEMs) can produce images of materials with atomic-level details. STMs mainly study surfaces (Fig. 8.15), while TEMs reveal how atoms are arranged inside very thin samples. Fig. 8.15: STM image showing individual atoms on a surface Meet a Scientist Homi Jehangir Bhabha was an Indian physicist. He is known as the father of the Indian nuclear programme. He made a pioneering contribution to the development of atomic energy in India. He established key institutions like the Tata Institute of Fundamental Research (TIFR) and the Bhabha Atomic Research Centre (BARC), for peaceful uses of atomic energy to generate electricity, support agriculture, and advanced medical treatments. Next Level Up  Fig. 8.16: Journey of the development of atomic models Dalton’s Atomic Model Atom as indivisible particle Thomson’s Atomic Model Positive and negative charges Rutherford’s Atomic Model The nuclear model Bohr’s Atomic Model Energy levels Modern Atomic Model Quantum mechanical model Still being discovered y Atoms are the building blocks of matter. y J. J. Thomson proposed that in an atom, electrons are embedded in a positively charged sphere. y Rutherford’s model described the atom as mostly empty space, with a dense, positively charged nucleus at its centre and electrons orbiting it. y Niels Bohr’s model proposed that electrons move in fixed energy levels (shells) around the nucleus. y The shells of an atom are named as K, L, M, N, and so on. y James Chadwick discovered the presence of neutrons in the atom. y The three subatomic particles of an atom are electrons, protons, and neutrons. y If the outermost shell of an atom has an octet of electrons (or two electrons in case of helium), the atom is stable and largely unreactive. y Valency is the combining capacity of an atom. It is equal to the number of electrons which can be gained, lost or shared by an atom to achieve a stable configuration. y The atomic number of an element is equal to the number of protons in its nucleus. y The mass number of an atom is equal to the total number of nucleons (protons and neutrons) in its nucleus. y Isotopes are atoms of same element that have the same atomic number but different mass numbers. y The average atomic mass of an element is calculated based on the relative abundance of its isotopes in nature. y Isobars are atoms of different elements with the same mass number but different atomic numbers. At a Glance  1. Choose the correct options and explain the reason for the correct and incorrect options in the context of Ernest Rutherford’s gold foil experiment: (i) The experiment clearly showed the existence of neutrons in the nucleus. (ii) The results disproved the plum pudding model and led to the idea of a nucleus at the centre of the atom. (iii) The large deﬂection of a few alpha particles indicated that most of the mass of the atom and positive charge are packed into a tiny centre. (iv) The way alpha particles were deﬂected showed that electrons move around the nucleus. 2. Which of the following statements are correct or incorrect according to the Bohr’s atomic model? Give a reason for each statement. (i) Electrons lose energy while moving in fixed orbits and slowly fall into the nucleus. (ii) Electrons can exist anywhere around the nucleus with no fixed energy. (iii) Electrons revolve around the nucleus in orbits of fixed energy without losing energy. (iv) Electrons can be found between energy levels as they move around the nucleus. 3. The composition of the nuclei of three atomic species X, Y, and Z are given as follows. X Y Z Number of protons 18 17 17 Number of neutrons 19 18 20 Explain the relation between the following: (i) Y and Z (ii) Z and X 4. What conclusion did Rutherford draw about the position and characteristics of the atom’s positively charged part based on the few alpha particles that bounced back or were deflected at large angles in the gold foil experiment? Revise, Reflect, Refine  5. Explain and arrange the following statements in the correct chronological order to show how atomic models have evolved over time. (i) Bohr’s model proposed that electrons move in fixed orbits around the nucleus, each with a definite energy. (ii) Thomson’s model depicted the atom as a ʻplum puddingʼ with electrons embedded in a sphere of positive charge. (iii) Rutherford’s model proposed that atoms have a dense central nucleus. (iv) Dalton’s model described atoms as indivisible particles. 6. Electrons move around the nucleus in orbits. Why do they not fly away from the atom? Explain what keeps them attracted to the nucleus. 7. Assertion (A): The discovery of subatomic particles helped in understanding the atomic structure. Reason (R): The number of electrons is equal to the number of protons in an atom. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true.",
+        "question_images": [
+          "img_0d0bc363a94dd1db3d84",
+          "img_f1de4e47eb4dac5bb3b7",
+          "img_9c3ddfbec1ab0423a55f",
+          "img_e293db5f5a332a52f0c3",
+          "img_1eee2210318ed660368b",
+          "img_8a2263e20dc58367136c",
+          "img_9996652274f0f5aca344",
+          "img_b0a0b89beb4ad513da2c",
+          "img_cfecc0c1bfec00eb3a49",
+          "img_691fd4e78a9687dcf702",
+          "img_45b4fe468715ee49ba49"
+        ]
+      },
+      "corrected": {
+        "question_text": "7. Assertion (A): The discovery of subatomic particles helped in understanding the atomic structure. Reason (R): The number of electrons is equal to the number of protons in an atom. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true.",
+        "question_images": []
+      },
+      "reason": "The start anchor matches an earlier Pause and Ponder item instead of this exercise. The record includes unrelated chapter text and accidental figure links. Use only the actual exercise span and retire its unrelated question-image links; the answer already matches the intended exercise.",
+      "source_evidence": {
+        "raw_lines": [
+          1482,
+          1492
+        ],
+        "source_pages": [
+          20
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "7. Assertion (A): The discovery of subatomic particles helped in understanding the atomic structure. Reason (R): The number of electrons is equal to the number of protons in an atom. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true.",
+        "question_images": []
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_ex_12",
+      "before": {
+        "question_text": "12. An atom has 18 neutrons and an atomic number of 17. What is its mass number? 13. An atom 23A has 11 electrons. Find the number of neutrons in it.  8.7 How Are Electrons Distributed in Different Energy Levels? Bohr and Bury suggested the following rules: y The maximum number of electrons present in a shell is given by the formula 2n², where ‘n’ is the number of the shell (Fig. 8.7). Hence, K-shell (n = 1) 2×1² = 2, can accommodate 2 electrons, L-shell (n = 2) 2×2² = 8 electrons, and M-shell (n = 3) 2×3² = 18 electrons. y The maximum number of electrons that can be accommodated in the outermost shell is 8 (the first shell can accommodate a maximum of two electrons). y Electrons are filled in these shells in a stepwise manner, starting from the one closest to the nucleus and moving outward, i.e., in the order K, L, M, N, … The L-shell will be filled only after the K-shell is complete, and so on. To understand the placement of electrons in atoms, let us begin with hydrogen (atomic number 1). The only electron in it has to be in the K-shell. The electron distribution for hydrogen (H) is depicted in Fig. 8.11. Helium contains two protons in its nucleus and two electrons. In which way will the two electrons be arranged in its atomic shell? 8.7.1 Building up atoms Let us create two-dimensional (2-D) atomic structures for various elements by adding one electron to the appropriate energy level each time atomic number is increased by 1. The distribution of electrons among various shells is known as the electronic configuration of the atom (Fig. 8.11). Table 8.4 lists the symbols, atomic numbers, number of protons, number of neutrons, number of electrons, and the electron distribution in the shells of the first eighteen elements. Na Mg Al Si P S Cl Ar Fig. 8.11: Schematic atomic structure of the first eighteen elements showing how the electrons are filled in the K, L and M shells  Table 8.4: Symbols, atomic numbers, number of protons, number of neutrons, number of electrons, and the electronic distribution of atoms of the first eighteen elements Name of the element Symbol Atomic number Number of protons Number of neutrons Number of electrons Distribution K L M N Hydrogen H 1 1 - 1 1 - - - Helium He 2 2 2 2 2 - - - Lithium Li 3 3 4 3 2 1 - - Beryllium Be 4 4 5 4 2 2 - - Boron B 5 5 6 5 2 3 - - Carbon C 6 6 6 6 2 4 - - Nitrogen N 7 7 7 7 2 5 - - Oxygen O 8 8 8 8 2 6 - - Fluorine F 9 9 10 9 2 7 - - Neon Ne 10 10 10 10 2 8 - - Sodium Na 11 11 12 11 2 8 1 - Magnesium Mg 12 12 12 12 2 8 2 - Aluminium Al 13 13 14 13 2 8 3 - Silicon Si 14 14 14 14 2 8 4 - Phosphorus P 15 15 16 15 2 8 5 - Sulfur S 16 16 16 16 2 8 6 - Chlorine Cl 17 17 18 17 2 8 7 - Argon Ar 18 18 22 18 2 8 8 - 14. Identify the number of electrons in the outermost shell of the following elements: (i) 12 6 C (ii) 19 9 F (iii) 28 14 Si 15. Write the electronic configuration of the elements having atomic numbers 12, 16 and 18. 16. Solve this riddle: I am an atom with a mass number of 23 and 11 protons. I am a soft metal and react vigorously with water. Who am I and how many neutrons do I have? You can also create one such riddle. Pause and Ponder  8.8 Combining Capacity of an Atom: Valency You have learnt that atoms of the same or different elements can combine to form molecules. The number of atoms of hydrogen or chlorine with which one atom of an element can combine to form a compound is called its combining capacity. It is expressed in terms of hydrogen and chlorine because both possess a combining capacity of one. For example, in H2O (water), oxygen combines with two hydrogen atoms, so the combining capacity of oxygen is two. In NH3 (ammonia) and MgCl2 (magnesium chloride), what will be the combining capacities of nitrogen and magnesium respectively? These examples show how the combining capacity of elements is determined by the number of hydrogen or chlorine atoms they combine with. Let us learn how the combining capacity of an atom is decided by its electronic configuration. The outermost shell containing electrons of an atom is known as its valence shell. The electrons present in it are known as valence electrons. If the outermost shell of an atom has 8 electrons, it is called an octet. It has been observed that elements with complete octet of electrons (8 electrons), or 2 electrons in the case of helium in their valence shell are largely unreactive and more stable. On the other hand, atoms with incomplete valence shells are usually more reactive. Such elements lose, gain, or share electrons to complete their octet. The number of electrons gained, lost, or shared to complete the octet is called the valency of the element. Generally, if the element has fewer than four electrons in its valence shell, it tends to lose electrons to complete its octet and become stable. On the other hand, if the number of valence electrons is more than four, it tends to gain electrons to complete its octet. For example, the electronic configuration of sodium is 2, 8, 1. It can get an octet by losing one electron. Therefore, its valency or combining capacity is 1. On the other hand, oxygen has an electronic configuration of 2, 6. It has six valence electrons. Therefore, it can gain two electrons to attain an octet, its valency is 2. The electronic configuration of carbon is 2, 4. Carbon has four valence electrons and cannot easily gain or lose them. Therefore, it can share four electrons with other atoms to complete its octet. Thus, the valency of carbon is 4. Some compounds appear to violate the usual valency rule, about which you will learn in higher grades. Can you predict what happens to the atoms that already have eight electrons in their outermost shell (except the elements with one shell only, where only two electrons are possible)? Will they still try to lose or gain electrons? Examine Table 8.4. Add one more column to it, and write down the common valency of each element. You have learnt that all the atoms of an element have the same number of electrons and protons, which is equal to its atomic number. Can you say the same regarding the number of neutrons too? Scientists have observed that atoms of the same element can have different numbers of neutrons. What effect does this difference have on the properties of the atom? Let us try to find out! Grade 8 Curiosity Chapter 7 Next Level Up  8.9 A Deeper Look into Atomic Structure 8.9.1 Isotopes Dalton proposed that all atoms of an element are identical and have the same mass. But scientists later discovered that there were atoms of the same element that could have the same number of protons (atomic number, Z) yet could have different numbers of neutrons, and thus, different mass numbers (A = p+ + n0). These ʻtwin atomsʼ with the same atomic number but different mass numbers are called isotopes. Let us take hydrogen as an example. Naturally occurring hydrogen is a mixture of three different isotopes: 1 1 H (protium, ~99.98%), 2 1 H (deuterium, ~0.015%), and 3 1 H (tritium, in traces) (Fig. 8.12). All of these contain one proton each, whereas deuterium contains one neutron, and tritium contains two neutrons. Can you guess how many electrons each of these isotopes have? Fig. 8.12: Schematic representation of isotopes of hydrogen Protium Deuterium Tritium The chemical properties of isotopes are similar. Do you know why? It is so because they have the same number of electrons and the same electronic configuration. As you have learnt, chemical properties depend mainly on the number of valence electrons. All the isotopes will have the same chemical properties although they differ in their physical properties, for example, boiling and melting points. Similarly, carbon has three isotopes: 12 6 C, 13 6 C, and 14 6 C (Fig. 8.13). Each of these has six protons and six electrons. 12 6 C is the most abundant isotope in nature. You may note that these three isotopes differ in terms of the number of neutrons in them. Carbon – 12 Carbon – 13 Carbon – 14 Fig. 8.13: Schematic representation of isotopes of carbon Let us learn about the essential uses of some isotopes in our daily lives. Ready to Go Beyond Atoms are too tiny to be weighed in kilograms or grams like everyday objects. Just as it is easier to weigh a grain of wheat in milligrams rather than kilograms, scientists use a special unit called the unified atomic mass unit (u) to measure the mass of atoms. This is because a kilogram is too large for such small particles. Earlier, atomic mass was expressed in atomic mass unit (abbreviated as ‘amu’).  Some isotopes have special properties that are useful in various fields. Some of the applications of isotopes are: y 235 92 U, an isotope of uranium, is used as a fuel in a nuclear reactor to generate electricity in a nuclear power plant (Fig. 8.14). y 60 27 Co, a radioactive isotope of cobalt, is used in radiation treatment for cancer. y 131 53 I , an isotope of iodine, is used to treat goitre and thyroid cancer. y 14 6 C , an isotope of carbon, is used in archaeology and geology to determine the age of ancient fossils and artefacts. Bridging Science and Society Fig. 8.14: A nuclear power plant A. Average atomic mass Chlorine occurs in nature in two isotopic forms. One isotope has a mass of 35 u, and the other has a mass of 37 u. They occur in the ratio 3:1. This raises an interesting question — should we consider the mass of a chlorine atom to be 35 u or 37 u? If the atomic mass of a natural element is taken as the average mass of all its naturally occurring isotopes, it would be the simple arithmetic mean of the masses of its isotopes, calculated without accounting for the relative abundances of each isotope. For chlorine, with isotopes ³⁵ Cl and ³⁷ Cl, the simple average would be — 35 37 Average atomic mass = 2 +       = 36 u However, this does not accurately reflect nature, since isotopes do not occur in equal ratios. The more common isotope is ³⁵ Cl, which constitutes about 75% while the other isotope, ³⁷ Cl makes up about 25%. The accurate average atomic mass can be calculated by considering their natural abundances. This is called a weighted average atomic mass, which can be calculated by multiplying the mass of each isotope by its percent relative abundance and then adding the two values, as explained below. Mathematically, 75 25 35 37 100 100   = × + ×     105 37 u 4 4   = +     142 u 4 = 35.5 u =  This does not mean that any one atom of chlorine has a fractional mass of 35.5 u. It means that if you take, say 1 million chlorine atoms, they will contain 7.5 lakh 35 17 Cl and 2.5 lakh 37 17 Cl atoms with a weighted average atomic mass of 35.5 u. This comparison shows that the simple average ignores abundance, whereas the weighted average accurately reflects the mass of the element as it occurs in nature. 17. Two different atoms have 11 protons each, but one has 12 neutrons, and the other has 13 neutrons. How do their atomic numbers and mass numbers compare? Are they the same element or different elements? 18. If a bromine atom is available in the form of, say two isotopes, 79 35 Br (49.7%) and 81 35 Br (50.3%), calculate the average atomic mass of the bromine atom. Pause and Ponder You have learnt that the two atoms that have the same atomic number but different mass numbers are called isotopes. What if they have the same mass number but different atomic numbers? What are such atoms called? Let us find out! 8.9.2 Isobars Let us consider three elements — calcium (atomic number 20), potassium (atomic number 19), and argon (atomic number 18). These elements have different numbers of protons, yet each has a mass number of 40. This shows that the total number of nucleons in their atoms is the same, even though they are different elements. When atoms of different elements have the same mass number, but different atomic numbers, they are called isobars. As we end our journey into the structure of the atom, it is important to know that the story does not end here. The exploration of the structure of the atom is still being discovered (Fig. 8.16). Later, scientists discovered that even Bohr’s model was not entirely correct. Electrons do not follow well-defined paths like the fixed Bohr orbits. Today, we understand that they exist as ʻelectron cloudsʼ around the nucleus. We can predict regions where they are most likely to be, not exactly where they are. You will learn all these details in higher grades. The journey of exploring the mysteries of the atom is far from over, and exciting discoveries still lie ahead! Ready to Go Beyond Electron microscopes, such as Scanning Tunnelling Microscopes (STMs) and Transmission Electron Microscopes (TEMs) can produce images of materials with atomic-level details. STMs mainly study surfaces (Fig. 8.15), while TEMs reveal how atoms are arranged inside very thin samples. Fig. 8.15: STM image showing individual atoms on a surface Meet a Scientist Homi Jehangir Bhabha was an Indian physicist. He is known as the father of the Indian nuclear programme. He made a pioneering contribution to the development of atomic energy in India. He established key institutions like the Tata Institute of Fundamental Research (TIFR) and the Bhabha Atomic Research Centre (BARC), for peaceful uses of atomic energy to generate electricity, support agriculture, and advanced medical treatments. Next Level Up  Fig. 8.16: Journey of the development of atomic models Dalton’s Atomic Model Atom as indivisible particle Thomson’s Atomic Model Positive and negative charges Rutherford’s Atomic Model The nuclear model Bohr’s Atomic Model Energy levels Modern Atomic Model Quantum mechanical model Still being discovered y Atoms are the building blocks of matter. y J. J. Thomson proposed that in an atom, electrons are embedded in a positively charged sphere. y Rutherford’s model described the atom as mostly empty space, with a dense, positively charged nucleus at its centre and electrons orbiting it. y Niels Bohr’s model proposed that electrons move in fixed energy levels (shells) around the nucleus. y The shells of an atom are named as K, L, M, N, and so on. y James Chadwick discovered the presence of neutrons in the atom. y The three subatomic particles of an atom are electrons, protons, and neutrons. y If the outermost shell of an atom has an octet of electrons (or two electrons in case of helium), the atom is stable and largely unreactive. y Valency is the combining capacity of an atom. It is equal to the number of electrons which can be gained, lost or shared by an atom to achieve a stable configuration. y The atomic number of an element is equal to the number of protons in its nucleus. y The mass number of an atom is equal to the total number of nucleons (protons and neutrons) in its nucleus. y Isotopes are atoms of same element that have the same atomic number but different mass numbers. y The average atomic mass of an element is calculated based on the relative abundance of its isotopes in nature. y Isobars are atoms of different elements with the same mass number but different atomic numbers. At a Glance  1. Choose the correct options and explain the reason for the correct and incorrect options in the context of Ernest Rutherford’s gold foil experiment: (i) The experiment clearly showed the existence of neutrons in the nucleus. (ii) The results disproved the plum pudding model and led to the idea of a nucleus at the centre of the atom. (iii) The large deﬂection of a few alpha particles indicated that most of the mass of the atom and positive charge are packed into a tiny centre. (iv) The way alpha particles were deﬂected showed that electrons move around the nucleus. 2. Which of the following statements are correct or incorrect according to the Bohr’s atomic model? Give a reason for each statement. (i) Electrons lose energy while moving in fixed orbits and slowly fall into the nucleus. (ii) Electrons can exist anywhere around the nucleus with no fixed energy. (iii) Electrons revolve around the nucleus in orbits of fixed energy without losing energy. (iv) Electrons can be found between energy levels as they move around the nucleus. 3. The composition of the nuclei of three atomic species X, Y, and Z are given as follows. X Y Z Number of protons 18 17 17 Number of neutrons 19 18 20 Explain the relation between the following: (i) Y and Z (ii) Z and X 4. What conclusion did Rutherford draw about the position and characteristics of the atom’s positively charged part based on the few alpha particles that bounced back or were deflected at large angles in the gold foil experiment? Revise, Reflect, Refine  5. Explain and arrange the following statements in the correct chronological order to show how atomic models have evolved over time. (i) Bohr’s model proposed that electrons move in fixed orbits around the nucleus, each with a definite energy. (ii) Thomson’s model depicted the atom as a ʻplum puddingʼ with electrons embedded in a sphere of positive charge. (iii) Rutherford’s model proposed that atoms have a dense central nucleus. (iv) Dalton’s model described atoms as indivisible particles. 6. Electrons move around the nucleus in orbits. Why do they not fly away from the atom? Explain what keeps them attracted to the nucleus. 7. Assertion (A): The discovery of subatomic particles helped in understanding the atomic structure. Reason (R): The number of electrons is equal to the number of protons in an atom. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true. 8. Magnesium is essential for many biological processes, including muscle contraction. For an atom of magnesium with a mass number of 24 and atomic number 12, determine the number of (i) protons, (ii) neutrons, (iii) electrons, and also illustrate the arrangement of electrons in a magnesium atom. 9. Find the following information for the elements shown in Fig. 8.17: (i) Name of the element (ii) Symbol (iii) Total number of electrons (iv) Number of valence electrons (v) Valency of the element (vi) Number of protons (vii) Atomic number Fig. 8.17 (a) (b) (c) (d)  10. Both Rutherford’s and Bohr’s models have electrons orbiting the nucleus. Why did Rutherford’s model fail to explain atomic stability, while Bohr’s model succeeded? 11. An atom 70 X has 31 electrons. How many neutrons are there in its nucleus? 12. An atom has 79 protons and a mass number of 197. Calculate (i) the number of neutrons, and (ii) the number of electrons.",
+        "question_images": [
+          "img_f1de4e47eb4dac5bb3b7",
+          "img_8a2263e20dc58367136c",
+          "img_9996652274f0f5aca344",
+          "img_b0a0b89beb4ad513da2c",
+          "img_cfecc0c1bfec00eb3a49",
+          "img_691fd4e78a9687dcf702",
+          "img_45b4fe468715ee49ba49",
+          "img_25d533bdc9e91a35bdd0"
+        ]
+      },
+      "corrected": {
+        "question_text": "12. An atom has 79 protons and a mass number of 197. Calculate (i) the number of neutrons, and (ii) the number of electrons.",
+        "question_images": []
+      },
+      "reason": "The start anchor matches an earlier Pause and Ponder item instead of this exercise. The record includes unrelated chapter text and accidental figure links. Use only the actual exercise span and retire its unrelated question-image links; the answer already matches the intended exercise.",
+      "source_evidence": {
+        "raw_lines": [
+          1519,
+          1520
+        ],
+        "source_pages": [
+          21
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "12. An atom has 79 protons and a mass number of 197. Calculate (i) the number of neutrons, and (ii) the number of electrons.",
+        "question_images": []
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_intext_27",
+      "before": {
+        "question_text": "tritium contains two neutrons. Can you guess how many electrons each of these isotopes have?"
+      },
+      "corrected": {
+        "question_text": "Let us take hydrogen as an example. Naturally occurring hydrogen is a mixture of three different isotopes: ¹₁H (protium, ~99.98%), ²₁H (deuterium, ~0.015%), and ³₁H (tritium, in traces) (Fig. 8.12). All of these contain one proton each, whereas deuterium contains one neutron, and tritium contains two neutrons. Can you guess how many electrons each of these isotopes have?"
+      },
+      "reason": "The prompt starts at the end of the tritium sentence and loses the antecedent defining the three hydrogen isotopes. Restore the source context so “each of these isotopes” has its stated referents. The one-electron answer is correct.",
+      "source_evidence": {
+        "raw_lines": [
+          1114,
+          1123
+        ],
+        "source_pages": [
+          15
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Let us take hydrogen as an example. Naturally occurring hydrogen is a mixture of three different isotopes: ¹₁H (protium, ~99.98%), ²₁H (deuterium, ~0.015%), and ³₁H (tritium, in traces) (Fig. 8.12). All of these contain one proton each, whereas deuterium contains one neutron, and tritium contains two neutrons. Can you guess how many electrons each of these isotopes have?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_ready_1",
+      "before": {
+        "question_text": "Can you calculate how many atoms would be needed to make a sheet of paper that is 0.1 mm thick, like the one in your textbook?"
+      },
+      "corrected": {
+        "question_text": "Can you calculate how many atoms would be needed to make a sheet of paper that is 0.1 mm thick, like the one in your textbook? Given: the diameter of one atom is about 10⁻¹⁰ m, and the sheet is 0.1 mm (10⁻⁴ m) thick."
+      },
+      "reason": "The source supplies the atomic diameter needed to solve the numerical task, but the generated question only states sheet thickness. Retain the 10⁻¹⁰ m diameter and converted thickness in the prompt, while excluding the printed 10⁶ worked answer. The existing calculation is correct.",
+      "source_evidence": {
+        "raw_lines": [
+          242,
+          245
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Can you calculate how many atoms would be needed to make a sheet of paper that is 0.1 mm thick, like the one in your textbook? Given: the diameter of one atom is about 10⁻¹⁰ m, and the sheet is 0.1 mm (10⁻⁴ m) thick."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_think_1",
+      "before": {
+        "question_text": "Are atoms the smallest indivisible particles? y"
+      },
+      "corrected": {
+        "question_text": "Are atoms the smallest indivisible particles?"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          41,
+          43
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Are atoms the smallest indivisible particles?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_think_2",
+      "before": {
+        "question_text": "Why do electrons not fall into the nucleus even though they are attracted to protons in it? y"
+      },
+      "corrected": {
+        "question_text": "Why do electrons not fall into the nucleus even though they are attracted to protons in it?"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          45,
+          50
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Why do electrons not fall into the nucleus even though they are attracted to protons in it?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_intext_6",
+      "before": {
+        "question_text": "What are atoms made up of ? y"
+      },
+      "corrected": {
+        "question_text": "What are atoms made up of ?"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          91,
+          91
+        ],
+        "source_pages": [
+          2
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "What are atoms made up of ?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_intext_7",
+      "before": {
+        "question_text": "What would atoms look like if we could see them? y"
+      },
+      "corrected": {
+        "question_text": "What would atoms look like if we could see them?"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          92,
+          92
+        ],
+        "source_pages": [
+          2
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "What would atoms look like if we could see them?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_intext_17",
+      "before": {
+        "question_text": "John Dalton realised the need for a standard way to represent elements and compounds to make the study of chemistry easier. In 1803, he introduced the first pictorial symbols to represent the known elements. The Fig. 8.9 shows some of the symbols. Fig. 8.9: Symbols of some elements given by Dalton Hydrogen Phosphorus Carbon Oxygen Copper Sulphur Lead Iron Gold Platina Silver Mercury In 1813, Berzelius suggested that the symbols of elements should be derived from their Latin names. Thus, came alphabetic chemical symbols. Nowadays, the International Union of Pure and Applied Chemistry (IUPAC), an international scientific organisation, approves the names and symbols of elements. Some of the norms of writing these symbols are: y Many symbols are the first letter or the first two letters of the name of the element. y The first letter of a symbol is always written as a capital letter (uppercase) while the second letter (if there is one) is written as a small letter (lowercase). For example, hydrogen, H; aluminium, Al (not AL); cobalt, Co (not CO), etc. y Symbols of some elements are formed from the first letter of the name and a letter other than the second letter in the name. For example, chlorine, Cl; zinc, Zn, etc.  y Symbols of some elements come from their Latin, Greek, or German names rather than English. For example, the symbol for iron is Fe (from Latin ferrum), for mercury is Hg (from Greek hydrargyros), and for tungsten is W (from German wolfram). y Names and symbols of some commonly used elements are given in Table 8.2. Table 8.2: Names of some common elements and their symbols Name of the element Symbol Name of the element Symbol Name of the element Symbol Aluminium Al Copper (Cuprum) Cu Nitrogen N Argon Ar Fluorine F Oxygen O Barium Ba Gold (Aurum) Au Potassium (Kalium) K Boron B Hydrogen H Silicon Si Bromine Br Iodine I Silver (Argentum) Ag Calcium Ca Iron (Ferrum) Fe Sodium (Natrium) Na Carbon C Lead (Plumbum) Pb Sulfur S Chlorine Cl Magnesium Mg Uranium U Cobalt Co Neon Ne Zinc Zn Scientists use these symbols instead of full names because they are internationally recognised and allow scientists worldwide to communicate clearly, regardless of language barriers."
+      },
+      "corrected": {
+        "question_text": "John Dalton realised the need for a standard way to represent elements and compounds to make the study of chemistry easier. In 1803, he introduced the first pictorial symbols to represent the known elements. The Fig. 8.9 shows some of the symbols. Fig. 8.9: Symbols of some elements given by Dalton Hydrogen Phosphorus Carbon Oxygen Copper Sulphur Lead Iron Gold Platina Silver Mercury In 1813, Berzelius suggested that the symbols of elements should be derived from their Latin names. Thus, came alphabetic chemical symbols. Nowadays, the International Union of Pure and Applied Chemistry (IUPAC), an international scientific organisation, approves the names and symbols of elements. Some of the norms of writing these symbols are: • Many symbols are the first letter or the first two letters of the name of the element. • The first letter of a symbol is always written as a capital letter (uppercase) while the second letter (if there is one) is written as a small letter (lowercase). For example, hydrogen, H; aluminium, Al (not AL); cobalt, Co (not CO), etc. • Symbols of some elements are formed from the first letter of the name and a letter other than the second letter in the name. For example, chlorine, Cl; zinc, Zn, etc.  • Symbols of some elements come from their Latin, Greek, or German names rather than English. For example, the symbol for iron is Fe (from Latin ferrum), for mercury is Hg (from Greek hydrargyros), and for tungsten is W (from German wolfram). • Names and symbols of some commonly used elements are given in Table 8.2. Table 8.2: Names of some common elements and their symbols Name of the element Symbol Name of the element Symbol Name of the element Symbol Aluminium Al Copper (Cuprum) Cu Nitrogen N Argon Ar Fluorine F Oxygen O Barium Ba Gold (Aurum) Au Potassium (Kalium) K Boron B Hydrogen H Silicon Si Bromine Br Iodine I Silver (Argentum) Ag Calcium Ca Iron (Ferrum) Fe Sodium (Natrium) Na Carbon C Lead (Plumbum) Pb Sulfur S Chlorine Cl Magnesium Mg Uranium U Cobalt Co Neon Ne Zinc Zn Scientists use these symbols instead of full names because they are internationally recognised and allow scientists worldwide to communicate clearly, regardless of language barriers."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          562,
+          676
+        ],
+        "source_pages": [
+          9,
+          10
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "John Dalton realised the need for a standard way to represent elements and compounds to make the study of chemistry easier. In 1803, he introduced the first pictorial symbols to represent the known elements. The Fig. 8.9 shows some of the symbols. Fig. 8.9: Symbols of some elements given by Dalton Hydrogen Phosphorus Carbon Oxygen Copper Sulphur Lead Iron Gold Platina Silver Mercury In 1813, Berzelius suggested that the symbols of elements should be derived from their Latin names. Thus, came alphabetic chemical symbols. Nowadays, the International Union of Pure and Applied Chemistry (IUPAC), an international scientific organisation, approves the names and symbols of elements. Some of the norms of writing these symbols are: • Many symbols are the first letter or the first two letters of the name of the element. • The first letter of a symbol is always written as a capital letter (uppercase) while the second letter (if there is one) is written as a small letter (lowercase). For example, hydrogen, H; aluminium, Al (not AL); cobalt, Co (not CO), etc. • Symbols of some elements are formed from the first letter of the name and a letter other than the second letter in the name. For example, chlorine, Cl; zinc, Zn, etc.  • Symbols of some elements come from their Latin, Greek, or German names rather than English. For example, the symbol for iron is Fe (from Latin ferrum), for mercury is Hg (from Greek hydrargyros), and for tungsten is W (from German wolfram). • Names and symbols of some commonly used elements are given in Table 8.2. Table 8.2: Names of some common elements and their symbols Name of the element Symbol Name of the element Symbol Name of the element Symbol Aluminium Al Copper (Cuprum) Cu Nitrogen N Argon Ar Fluorine F Oxygen O Barium Ba Gold (Aurum) Au Potassium (Kalium) K Boron B Hydrogen H Silicon Si Bromine Br Iodine I Silver (Argentum) Ag Calcium Ca Iron (Ferrum) Fe Sodium (Natrium) Na Carbon C Lead (Plumbum) Pb Sulfur S Chlorine Cl Magnesium Mg Uranium U Cobalt Co Neon Ne Zinc Zn Scientists use these symbols instead of full names because they are internationally recognised and allow scientists worldwide to communicate clearly, regardless of language barriers."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_intext_30",
+      "before": {
+        "question_text": "Some isotopes have special properties that are useful in various fields. Some of the applications of isotopes are: y ²³⁵₉₂U, an isotope of uranium, is used as a fuel in a nuclear reactor to generate electricity in a nuclear power plant (Fig. 8.14). y ⁶⁰₂₇Co, a radioactive isotope of cobalt, is used in radiation treatment for cancer. y ¹³¹₅₃I , an isotope of iodine, is used to treat goitre and thyroid cancer. y ¹⁴₆C , an isotope of carbon, is used in archaeology and geology to determine the age of ancient fossils and artefacts. Bridging Science and Society Fig. 8.14: A nuclear power plant"
+      },
+      "corrected": {
+        "question_text": "Some isotopes have special properties that are useful in various fields. Some of the applications of isotopes are: • ²³⁵₉₂U, an isotope of uranium, is used as a fuel in a nuclear reactor to generate electricity in a nuclear power plant (Fig. 8.14). • ⁶⁰₂₇Co, a radioactive isotope of cobalt, is used in radiation treatment for cancer. • ¹³¹₅₃I , an isotope of iodine, is used to treat goitre and thyroid cancer. • ¹⁴₆C , an isotope of carbon, is used in archaeology and geology to determine the age of ancient fossils and artefacts. Bridging Science and Society Fig. 8.14: A nuclear power plant"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1172,
+          1192
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Some isotopes have special properties that are useful in various fields. Some of the applications of isotopes are: • ²³⁵₉₂U, an isotope of uranium, is used as a fuel in a nuclear reactor to generate electricity in a nuclear power plant (Fig. 8.14). • ⁶⁰₂₇Co, a radioactive isotope of cobalt, is used in radiation treatment for cancer. • ¹³¹₅₃I , an isotope of iodine, is used to treat goitre and thyroid cancer. • ¹⁴₆C , an isotope of carbon, is used in archaeology and geology to determine the age of ancient fossils and artefacts. Bridging Science and Society Fig. 8.14: A nuclear power plant"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_1",
+      "before": {
+        "question_text": "Create an ‘Atomic Prediction Board’ game based on atomic number, mass number, number of electrons, protons, neutrons and valency. Students may predict elements using atomic clues. y"
+      },
+      "corrected": {
+        "question_text": "Create an ‘Atomic Prediction Board’ game based on atomic number, mass number, number of electrons, protons, neutrons and valency. Students may predict elements using atomic clues."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1599,
+          1601
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Create an ‘Atomic Prediction Board’ game based on atomic number, mass number, number of electrons, protons, neutrons and valency. Students may predict elements using atomic clues."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "before": {
+        "question_text": "Prepare a report on how the properties of atoms impact us in everyday life across fields, such as healthcare, energy, agriculture and technology. y"
+      },
+      "corrected": {
+        "question_text": "Prepare a report on how the properties of atoms impact us in everyday life across fields, such as healthcare, energy, agriculture and technology."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1602,
+          1604
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Prepare a report on how the properties of atoms impact us in everyday life across fields, such as healthcare, energy, agriculture and technology."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_3",
+      "before": {
+        "question_text": "Create a role-play, stage play or story about the ‘Journey Inside the Atom’, and the scientists who discovered and contributed to the identification of atomic structure. y"
+      },
+      "corrected": {
+        "question_text": "Create a role-play, stage play or story about the ‘Journey Inside the Atom’, and the scientists who discovered and contributed to the identification of atomic structure."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1605,
+          1607
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Create a role-play, stage play or story about the ‘Journey Inside the Atom’, and the scientists who discovered and contributed to the identification of atomic structure."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "before": {
+        "question_text": "Use selected software or digital tools and try to create animations or simulations of various atomic models, and share them in the class. y"
+      },
+      "corrected": {
+        "question_text": "Use selected software or digital tools and try to create animations or simulations of various atomic models, and share them in the class."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1608,
+          1609
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Use selected software or digital tools and try to create animations or simulations of various atomic models, and share them in the class."
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "before": {
+        "question_text": "Watch a film or documentary about the structure of the atom and write a report answering the following questions:  Which film or documentary did you watch, and what was its main idea or topic?  What did the film or documentary teach you about the structure of the atom and the atomic model(s)?  Which scientists were mentioned in the film or documentary, and what were their contributions?  What part of the film or documentary did you find most interesting, and what question do you still have? y"
+      },
+      "corrected": {
+        "question_text": "Watch a film or documentary about the structure of the atom and write a report answering the following questions: • Which film or documentary did you watch, and what was its main idea or topic? • What did the film or documentary teach you about the structure of the atom and the atomic model(s)? • Which scientists were mentioned in the film or documentary, and what were their contributions? • What part of the film or documentary did you find most interesting, and what question do you still have?"
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions.",
+      "source_evidence": {
+        "raw_lines": [
+          1610,
+          1623
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Watch a film or documentary about the structure of the atom and write a report answering the following questions: • Which film or documentary did you watch, and what was its main idea or topic? • What did the film or documentary teach you about the structure of the atom and the atomic model(s)? • Which scientists were mentioned in the film or documentary, and what were their contributions? • What part of the film or documentary did you find most interesting, and what question do you still have?"
+      },
+      "resolution_reason": "The current complete prompt matches the source-backed correction, including antecedents, givens, options and subparts. Existing independently checked answer remains unchanged."
+    },
+    {
+      "qid": "ch08_beyond_6",
+      "before": {
+        "question_text": "Draw a bar graph showing the number of electrons in each energy level for any three elements. y",
+        "solution_image": "img_745c5bc7e9543b691377: the legend overlaps and fades the 8 label over Argon’s M-shell bar."
+      },
+      "corrected": {
+        "question_text": "Draw a bar graph showing the number of electrons in each energy level for any three elements.",
+        "solution_image": "Keep img_745c5bc7e9543b691377 and data C (2,4,0), Na (2,8,1), Ar (2,8,8); place the legend clear of all bars/value labels, for example above the axes. Update its exact file/spec hashes and pHash."
+      },
+      "reason": "OCR has converted the book’s graphical bullets into literal y characters, which are not part of the printed prompt. Remove the trailing marker or render internal list markers as Unicode bullets, preserving all source content and subquestions. Independent SVG rendering also shows the legend obscuring the Argon M value 8; the plotted source data are correct, but that label must remain legible.",
+      "source_evidence": {
+        "raw_lines": [
+          1624,
+          1625
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "question_text": "Draw a bar graph showing the number of electrons in each energy level for any three elements.",
+        "solution_asset": {
+          "path": "images/generated/ch08_p00_graph_745c5bc7.svg",
+          "sha256": "45b58a9ce7f1c61465cd0904f3a4141107499e14db1aceabacb4ed07cb2771fe",
+          "spec_hash": "4e172a4f32ed2b83c51a01d0c2cef655cb168a217a492121759f62c140c23efd",
+          "registered_phash": "e6c99b76c036e11a",
+          "independently_rendered_svg_phash": "e6c99b76c036e11a",
+          "phash_distance": 0,
+          "spec": {
+            "axes": {
+              "x": "Shell",
+              "y": "Number of electrons"
+            },
+            "categories": [
+              "K",
+              "L",
+              "M"
+            ],
+            "legend_layout": "above_axes",
+            "missing_shell_value": 0,
+            "series": [
+              {
+                "label": "Carbon (C)",
+                "values": [
+                  2,
+                  4,
+                  0
+                ]
+              },
+              {
+                "label": "Sodium (Na)",
+                "values": [
+                  2,
+                  8,
+                  1
+                ]
+              },
+              {
+                "label": "Argon (Ar)",
+                "values": [
+                  2,
+                  8,
+                  8
+                ]
+              }
+            ],
+            "source_table": "8.4",
+            "title": "Electron distribution: carbon, sodium and argon",
+            "type": "grouped_bar"
+          },
+          "visually_inspected_actual_svg": true
+        }
+      },
+      "resolution_reason": "The source prompt has no trailing OCR bullet; the independently rendered graph has its legend above the axes and all values, including Argon M = 8, fully readable. C (2,4,0), Na (2,8,1), Ar (2,8,8) match source Table 8.4."
+    },
+    {
+      "qid": "ch08_scientist_1",
+      "before": {
+        "solution_image": "img_de08638c9e17fff41709: thin and thick upper-deflected rays pass through their first depicted red positive nucleus before bending; the lower thick-foil ray also bends towards a lower-row nucleus."
+      },
+      "corrected": {
+        "solution_image": "Keep img_de08638c9e17fff41709; start each illustrated repulsive bend before the nearby positive nucleus and route α-particle paths away from it without crossing any red nuclear disk. Retain a qualitative thin/thick comparison, more scattering for the thicker foil, labelled nuclei and the not-to-scale/non-measurement statement. Update exact file/spec hashes and pHash."
+      },
+      "reason": "A positive alpha particle is repelled by the concentrated positive nucleus in the source explanation. The actual SVG raster shows paths intersecting nuclei and one bend directed toward a neighbouring nucleus; this conflicts with its intended repulsive-scattering illustration.",
+      "source_evidence": {
+        "raw_lines": [
+          202,
+          241
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "retry": 1,
+      "status": "resolved",
+      "actual_after": {
+        "solution_asset": {
+          "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+          "sha256": "1d4eaf17647805a31513f3c4ce86a4440a54df784ddd3112cb0c21995354ef46",
+          "spec_hash": "0a3ae93de49fac4eaa621f6aba493ac5138908a4e235252930151574a0c4fb9d",
+          "registered_phash": "a3c82c26857b3e6d",
+          "independently_rendered_svg_phash": "a3c80c26857f3e6d",
+          "phash_distance": 2,
+          "spec": {
+            "avoid_nucleus_crossings": true,
+            "comparison": [
+              "thin foil",
+              "thicker foil"
+            ],
+            "note": "Paths are illustrative, not measured counts.",
+            "nucleus_rows": {
+              "thick": [
+                [
+                  0.9,
+                  1.9
+                ],
+                [
+                  0.62,
+                  1.9
+                ],
+                [
+                  0.9,
+                  1.9
+                ]
+              ],
+              "thin": [
+                [
+                  0.9,
+                  1.9
+                ]
+              ]
+            },
+            "prediction": "Greater thickness increases the chance of an encounter with a nucleus.",
+            "qualitative": true,
+            "source_figure": "8.4",
+            "type": "thick_foil"
+          },
+          "visually_inspected_actual_svg": true
+        }
+      },
+      "resolution_reason": "Actual SVG was independently rendered and inspected: repulsive bends start before the nearest nucleus, all rays clear every red disk, and thicker foil has more illustrative deflection. Labels and qualitative/non-measurement caveat remain readable."
+    }
+  ],
+  "initial_review": {
+    "path": "reports/ch08_semantic_review_initial.json",
+    "sha256": "625e8e363b1b3ec8aa37a5d4918c24197626722ac2ef74e4f64b6b517360257d",
+    "solutions_sha256": "6103c68a417905fa248f49a1ef9ab49417887631697699400654e3bfc731dbe7",
+    "preserved": true
+  },
+  "retry_scope_evidence": {
+    "before_document_reconstructed_sha256": "6103c68a417905fa248f49a1ef9ab49417887631697699400654e3bfc731dbe7",
+    "serialization": "UTF-8, ensure_ascii false, indent 2, CRLF, final CRLF; exact initial output SHA reproduced",
+    "unlisted_records_unchanged": 64,
+    "all_81_answer_fields_unchanged": true,
+    "listed_question_records_changed": 16,
+    "listed_asset_only_record": "ch08_scientist_1",
+    "retired_link_count": 19,
+    "retired_qids": [
+      "ch08_ex_7",
+      "ch08_ex_12"
+    ],
+    "all_original_retired_links_still_retained": true,
+    "stable_asset_ids_preserved": true
+  },
+  "numerical_graph_retry_review": [
+    {
+      "qid": "ch08_beyond_1",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "d58a5f93d727c24a20f1ba049a1bd456b53642a12684784aa9c0a8ca30f08226"
+    },
+    {
+      "qid": "ch08_beyond_6",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "a66d46a8f26773cfa8e2f2ab58914171ac0e6cecbd1b5b5f4419811d94d35924"
+    },
+    {
+      "qid": "ch08_ex_11",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "42e51e1a807dd3b6df3b323f8d3f97739176181697d602674220705ea7b5f9d7"
+    },
+    {
+      "qid": "ch08_ex_12",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "2c00bcceec299147ec7b96a2cff10d8a8b323c94c488bda178b7216fee2517dd"
+    },
+    {
+      "qid": "ch08_ex_13",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "47e38c6780986b4c0bdf94a5d31096d47bf2725e374cc8e3166ee68593aba986"
+    },
+    {
+      "qid": "ch08_ex_14",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "bb9672441fbe78d57c42dea0890c3e052d4cb3a3021b8f5a2217c97dc2afaea5"
+    },
+    {
+      "qid": "ch08_ex_15",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "816b99667b7ed5b891f146ec380e10374522a27ca63099d50c7d1861fb02bd89"
+    },
+    {
+      "qid": "ch08_ex_3",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "4ff94e2bbf104688f13dc14753030eed8ba8165ceea348d7b41cc095efa7d362"
+    },
+    {
+      "qid": "ch08_ex_8",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "ebe5cd83cc52d9e1ca9f2409d99a0fe3e484f3ff11714be66492306eaede45ca"
+    },
+    {
+      "qid": "ch08_ex_9",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "f61c586d24e394f555ba029a4e78dc0534df58db433cc16d9ae2411db895d578"
+    },
+    {
+      "qid": "ch08_intext_14",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "7c8967de92aaa7026a92ba149f99dc8bb446af60458b10d4f6cd5f448a296a6f"
+    },
+    {
+      "qid": "ch08_intext_18",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "b1110f5b3b92bad7eb858dc45a00cceb921909c02ed1fa32a28b66a47dcf9feb"
+    },
+    {
+      "qid": "ch08_intext_19",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "7da8b6f19a9d8919ec80fae31ecf28ffd71d11eaa93744721c25840c008a9ed8"
+    },
+    {
+      "qid": "ch08_intext_20",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "a8e8c88ae01b743a4eff885b3fc76188254f60db8c60149a80413c745426c2db"
+    },
+    {
+      "qid": "ch08_intext_21",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "0b24afec9afead92e1806caf952a29a448d7cad81fe5ebcf63587fc20ade5e0f"
+    },
+    {
+      "qid": "ch08_intext_22",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "b1f641909370683edf6d004ec6b47ca55de6eb65fb032d9b357b9aa1ba4daac4"
+    },
+    {
+      "qid": "ch08_intext_23",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "ab3918f19ce2d76ea4678fea948bd895fe787e67485d191773fec878a33a8a26"
+    },
+    {
+      "qid": "ch08_intext_25",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "e6795193c2c71f9bbba36b671f19bdf4e212cf73f8fa796c65831cfc08eb3ee6"
+    },
+    {
+      "qid": "ch08_intext_27",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "48253a570233312a30e05f7b728075485a6d5ca8eb1b460c8f05add7e64bb883"
+    },
+    {
+      "qid": "ch08_intext_29",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "de1524905225330d5cbd1ac65756c1884a322ef9e2263d5660573d3f4cc59fad"
+    },
+    {
+      "qid": "ch08_intext_30",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "434b121f14df6f507bf3cb8ee8b47026f1783ff2de4f33b7312c6f4fa0bb8639"
+    },
+    {
+      "qid": "ch08_intext_31",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "c34cb37cdb2171ab7137e1c780f1195e6dfc663edccc5e0d64a15ebc26ddfb7a"
+    },
+    {
+      "qid": "ch08_intext_32",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "18837b3730fd6fd0b5c36ecf3530de24b106e5b0d5238fdff2af850895be37aa"
+    },
+    {
+      "qid": "ch08_pp_10",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "5b3d8b62427ced398e3658db03e1a5bace661d1c9285c30f70e20823f68a58dd"
+    },
+    {
+      "qid": "ch08_pp_11",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "760ea8e64687414c263996990d530120a01fb5e75698ea1afb5bf279fe721ced"
+    },
+    {
+      "qid": "ch08_pp_12",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "e9ccee0ab083c0659c8dcdac237c638ae913a425a90453c7b91521ed73feb37e"
+    },
+    {
+      "qid": "ch08_pp_13",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "8e65a7ef4c46947b6fcbe9136dd6cb73e77f4987dbf00e93f6c35fca7d02e684"
+    },
+    {
+      "qid": "ch08_pp_14",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "e4d24f08f36560e18ee5068eb262de6100dd467ab6b730b63d1844e225f96687"
+    },
+    {
+      "qid": "ch08_pp_15",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "4723f5b001c062845b091033ac45393587c541be61af098b4bf43f1b7a200fed"
+    },
+    {
+      "qid": "ch08_pp_16",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "fd748cda2cfdca9f9a9582f0b91a1df24d41ba3868b184780639523d94bf48c4"
+    },
+    {
+      "qid": "ch08_pp_17",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "1ad4aad40839d62ad174ad2e26cec70efda78c92570328088a95b8a78851041b"
+    },
+    {
+      "qid": "ch08_pp_18",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "7fe96fbc448ff2bcefdec0f59f79002554f6f91d42ac2b904d3d69f73f7c01a7"
+    },
+    {
+      "qid": "ch08_ready_1",
+      "assessment": "match",
+      "reviewed_against": "source-only frozen derivation and original figure/table labels",
+      "steps_and_answer_sha256": "dc87ce3a8912df62259f434c70e4dcc1d8f84434640d97ac9051b657a1584d91"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "chapter": 7,
   "status": "passed",
-  "checked_at": "2026-10-02T07:34:13.555238+00:00",
+  "checked_at": "2026-10-02T08:29:51.099787+00:00",
   "solutions_sha256": "a179b96cf4c5df079123634ddfe08a940a194b28964f357b14b3aa0e781dba82",
   "source_sha256": "fdd43b0d04ddc670658f9cbc08326891de22704876f0a101ea7154926c3c6129",
   "question_count": 91,
@@ -233,14 +233,27 @@
   "generator_retries_observed": 1,
   "semantic_required": true,
   "deterministic_only": false,
-  "registry_images": 121,
-  "registry_links": 236,
-  "extraction_occurrences": 119,
+  "registry_images": 149,
+  "registry_links": 306,
+  "registry_links_retained_including_retired": 325,
+  "retired_image_links": 19,
+  "extraction_occurrences": 145,
   "source_occurrences_pixel_verified": 46,
   "reused_cross_chapter_occurrences_pixel_verified": 2,
-  "generated_specs": 2,
-  "svg_rasters_independently_rendered": 2,
-  "perceptual_hashes_independently_recomputed": 121,
-  "verification_warnings": [],
-  "image_scope": "All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it."
+  "generated_specs": 4,
+  "svg_rasters_independently_rendered": 4,
+  "perceptual_hashes_independently_recomputed": 149,
+  "verification_warnings": [
+    {
+      "code": "svg_phash_raster_basis_difference",
+      "image_id": "img_de08638c9e17fff41709",
+      "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+      "registered_phash": "a3c82c26857b3e6d",
+      "independently_recomputed_svg_phash": "a3c80c26857f3e6d",
+      "hamming_distance": 2,
+      "renderer": "sharp SVG raster at150dpi",
+      "registry_basis": "Generator reports matplotlib savefig PNG at150dpi; direct SVG raster is an alternate basis. Exact registered PNG-basis hash is not claimed verified."
+    }
+  ],
+  "image_scope": "All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Retained retired links are audited but excluded from active-link matching. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it."
 }

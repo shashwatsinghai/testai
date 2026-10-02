@@ -137,7 +137,9 @@ def coverage(entries,questions,errors):
             # Full exact phrase equivalence survives line wrapping and punctuation.
             if normal(source) in normal(q['question_text']): score=1
             scored.append((score,q))
-        best=max(scored,key=lambda x:x[0]) if scored else (0,None)
+        # Prefer the actual compact Chapter 8 prompt over a malformed record
+        # which happens to contain many pages of unrelated source text.
+        best=max(scored,key=lambda x:(x[0],-len(x[1]['question_text']))) if scored and chapter==8 else (max(scored,key=lambda x:x[0]) if scored else (0,None))
         threshold=.65 if len(st)>25 else .75
         if best[1] is None or best[0]<threshold:
             issue(errors,'coverage_missing','Source prompt is absent or materially truncated.',source_id=entry['source_id'],raw_lines=[entry['raw_line_start'],entry['raw_line_end']],best_candidate=best[1]['qid'] if best[1] else None,source_text=source,similarity=round(best[0],3)); continue
@@ -152,7 +154,11 @@ def coverage(entries,questions,errors):
         markers=set(re.findall(r'\((?:[ivxl]+|[a-z])\)',source))
         missing_markers=sorted(marker for marker in markers if marker not in q['question_text'])
         if missing_markers: issue(errors,'subpart_marker_missing','Original source subpart/option markers must remain verbatim.',q['qid'],source_id=entry['source_id'],missing=missing_markers)
-    for section,end in (('pp',13 if chapter==7 else 10),('ex',16 if chapter==6 else 15)):
+        if chapter==8 and entry['source_id']=='pp14':
+            compact=''.join(q['question_text'].split())
+            missing_isotopes=[notation for notation in ('¹²₆C','¹⁹₉F','²⁸₁₄Si') if notation not in compact]
+            if missing_isotopes: issue(errors,'source_isotope_missing','Printed isotope mass numbers, atomic numbers and symbols must be retained.',q['qid'],missing=missing_isotopes)
+    for section,end in (('pp',18 if chapter==8 else (13 if chapter==7 else 10)),('ex',16 if chapter==6 else 15)):
         actual=[q['number'] for q in questions if q['_section_id']==section]
         expected=[str(i) for i in range(1,end+1)]
         if actual!=expected: issue(errors,'number_sequence',f'{section} numbering/order must be {expected}.',actual=actual)
@@ -163,6 +169,14 @@ def coverage(entries,questions,errors):
         refs=re.findall(r'(?:Fig\.?|Figure)\s*(\d+\.\d+)|Table\s*(\d+\.\d+)',q['question_text'],re.I)
         if refs and not q['question_images'] and 'image_required' not in q['flags']: issue(errors,'explicit_reference_missing','Question names a figure/table but has no image/flag.',q['qid'])
         if re.search(r'\b(draw|sketch|plot|create)\b.*\b(diagram|figure|apparatus|graph|infographic)\b',q['question_text'],re.I|re.S) and not q['solution_images'] and not set(q['flags'])&ALLOWED_FLAGS: issue(errors,'answer_diagram_missing','Requested answer drawing is absent without explicit source-insufficient/image_required flag.',q['qid'])
+    if chapter==8:
+        # These source requests use “illustrate” or “2-D atomic structures”, so
+        # the general draw/diagram expression alone cannot catch omissions.
+        for source_id in ('thick_foil','build_atoms','ex8','beyond6'):
+            q=byid.get(mapping.get(source_id))
+            if q and not q['solution_images'] and not set(q['flags'])&ALLOWED_FLAGS:
+                if not any(e['code']=='answer_diagram_missing' and e.get('qid')==q['qid'] for e in errors):
+                    issue(errors,'answer_diagram_missing','Chapter 8 source explicitly requests an answer illustration or graph.',q['qid'],source_id=source_id)
     return mapping
 
 def snapshot_registry(root):
@@ -180,7 +194,8 @@ def safe_path(root,relative):
 
 def canon_ref(ref):
     found=re.search(r'(\d+\.\d+)',str(ref))
-    return ('table' if 'table' in str(ref).lower() else '')+(found.group(1) if found else str(ref))
+    if not found: return str(ref)
+    return ('table' if 'table' in str(ref).lower() else '')+found.group(1)
 
 def render_svg_for_phash(path):
     """Rasterise the actual SVG independently with the bundled sharp renderer."""
@@ -199,10 +214,27 @@ def registry_check(root,chapter,questions,mapping,entries,errors,illustrations=(
     try:
         images=[dict(x) for x in c.execute('SELECT * FROM images')]
         links=[dict(x) for x in c.execute('SELECT * FROM image_links')]
+        retired=[dict(x) for x in c.execute('SELECT * FROM retired_image_links')] if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='retired_image_links'").fetchone() else []
         occurrences=[dict(x) for x in c.execute('SELECT * FROM extraction_occurrences')]
         specs=[dict(x) for x in c.execute('SELECT * FROM generated_specs')] if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='generated_specs'").fetchone() else []
     finally: c.close()
     byid={x['image_id']:x for x in images}; bypath={x['path'].replace('\\','/'):x for x in images}
+    retired_keys=set()
+    for row in retired:
+        required={'image_id','chapter','question_id','role','reason','retired_at'}
+        if not required<=set(row):
+            issue(errors,'retired_link_schema','Image-link retirement lacks identity, scope, reason or time.'); continue
+        key=(row['image_id'],row['chapter'],row['question_id'],row['role'])
+        if key in retired_keys: issue(errors,'retired_link_duplicate','Duplicate image-link retirement identity.',row['question_id'])
+        retired_keys.add(key)
+        if row['image_id'] not in byid or not any((l['image_id'],l['chapter'],l['question_id'],l['role'])==key for l in links):
+            issue(errors,'retired_link_orphan','Image-link retirement does not match a retained original link and image.',row['question_id'])
+        if row['role'] not in ('question','solution') or not isinstance(row['reason'],str) or not row['reason'].strip():
+            issue(errors,'retired_link_invalid','Image-link retirement needs a supported role and concrete reason.',row['question_id'])
+        try: datetime.fromisoformat(row['retired_at'])
+        except (ValueError,TypeError): issue(errors,'retired_link_time','Image-link retirement time is invalid.',row['question_id'])
+    retained_link_count=len(links)
+    links=[l for l in links if (l['image_id'],l['chapter'],l['question_id'],l['role']) not in retired_keys]
     def image_row(reference): return byid.get(reference) or bypath.get(reference.replace('\\','/'))
     qids={q['qid'] for q in questions}; qbyid={q['qid']:q for q in questions}
     actual_phashes={}; warnings=[]; svg_raster_count=0
@@ -314,7 +346,7 @@ def registry_check(root,chapter,questions,mapping,entries,errors,illustrations=(
         if base.exists():
             for file in base.rglob('*'):
                 if file.is_file() and file.suffix.lower() in ('.png','.jpg','.jpeg','.webp','.svg') and file.resolve() not in registered: issue(errors,'orphan_image_file','Image file has no registry row.',path=str(file.relative_to(root)))
-    return {'registry_images':len(images),'registry_links':len(links),'extraction_occurrences':len(occurrences),'source_occurrences_pixel_verified':verified_occurrence_count,'reused_cross_chapter_occurrences_pixel_verified':reused_occurrence_count,'generated_specs':len(specs),'svg_rasters_independently_rendered':svg_raster_count,'perceptual_hashes_independently_recomputed':len(actual_phashes),'verification_warnings':warnings,'image_scope':'All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it.'}
+    return {'registry_images':len(images),'registry_links':len(links),'registry_links_retained_including_retired':retained_link_count,'retired_image_links':len(retired),'extraction_occurrences':len(occurrences),'source_occurrences_pixel_verified':verified_occurrence_count,'reused_cross_chapter_occurrences_pixel_verified':reused_occurrence_count,'generated_specs':len(specs),'svg_rasters_independently_rendered':svg_raster_count,'perceptual_hashes_independently_recomputed':len(actual_phashes),'verification_warnings':warnings,'image_scope':'All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Retained retired links are audited but excluded from active-link matching. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it.'}
 
 def semantic_check(root,chapter,solutions_sha,questions,mapping,entries,errors):
     target=root/f'reports/ch{chapter:02d}_semantic_review.json'
@@ -324,22 +356,29 @@ def semantic_check(root,chapter,solutions_sha,questions,mapping,entries,errors):
     if not isinstance(review,dict) or not required<=set(review): issue(errors,'semantic_schema','Semantic report lacks required evidence fields.'); return []
     if review['chapter']!=chapter or review['solutions_sha256']!=solutions_sha: issue(errors,'semantic_stale','Semantic review does not match this exact output.'); return []
     if review['derived_before_output_read'] is not True or review['source_policy']!='supplied raw text and page images only': issue(errors,'semantic_independence','Semantic derivation does not establish independent source-only review.')
-    if chapter in (6,7):
+    if chapter in (6,7,8):
         proof_path=root/f'reports/ch{chapter:02d}_preoutput_freeze.json'
         if not proof_path.is_file(): issue(errors,'semantic_freeze_missing','Independent pre-output frozen-file proof is absent.')
         else:
             proof=load_stable(proof_path)
             for relative,expected_hash in proof.get('frozen_files',{}).items():
                 if sha(stable_bytes(safe_path(root,relative)))!=expected_hash: issue(errors,'semantic_freeze_changed','Independent source inventory/answers changed after their pre-output freeze.',path=relative)
-            if chapter==7:
-                expected_frozen={'checker/ch07_coverage_manifest.json','checker/ch07_independent_answers.json'}
+            if chapter in (7,8):
+                expected_frozen={f'checker/ch{chapter:02d}_coverage_manifest.json',f'checker/ch{chapter:02d}_independent_answers.json'}
                 if set(proof.get('frozen_files',{}))!=expected_frozen:
-                    issue(errors,'semantic_freeze_incomplete','Chapter 7 proof must seal both its source inventory and independent derivations.')
+                    issue(errors,'semantic_freeze_incomplete',f'Chapter {chapter} proof must seal both its source inventory and independent derivations.')
                 if proof.get('output_existed_at_freeze') is not False or proof.get('derived_before_output_read') is not True:
-                    issue(errors,'semantic_preoutput_unproved','Chapter 7 derivation must be frozen while its output is absent.')
+                    issue(errors,'semantic_preoutput_unproved',f'Chapter {chapter} derivation must be frozen while its output is absent.')
                 for relative,expected_hash in proof.get('page_sha256',{}).items():
                     if sha(stable_bytes(safe_path(root,relative)))!=expected_hash:
                         issue(errors,'semantic_page_source_changed','A visually inspected source page differs from the pre-output freeze.',path=relative)
+                if chapter==8:
+                    supplied={str(p.relative_to(root)).replace('\\','/') for p in (root/'input/ch08/pages').glob('p*.png')}
+                    if not supplied or set(proof.get('page_sha256',{}))!=supplied:
+                        issue(errors,'semantic_page_freeze_incomplete','Chapter 8 freeze must seal every supplied source page.',missing=sorted(supplied-set(proof.get('page_sha256',{}))))
+                    raw_path=root/'input/ch08/raw.txt'
+                    if proof.get('chapter')!=8 or proof.get('raw_sha256')!=sha(stable_bytes(raw_path)):
+                        issue(errors,'semantic_raw_freeze_invalid','Chapter 8 proof must identify its assigned chapter and seal the exact raw source.')
     raw_sha=sha((root/f'input/ch{chapter:02d}/raw.txt').read_bytes())
     if review['source_sha256']!=raw_sha: issue(errors,'semantic_source_stale','Semantic evidence has different source hash.')
     qids={q['qid'] for q in questions}; sampled=set(review['sampled_qids'])

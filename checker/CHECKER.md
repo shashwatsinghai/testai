@@ -48,8 +48,12 @@ Add `--write-status` to atomically publish the result to status.json.
 `python checker/watch.py --chapter 5` watches only the explicitly assigned chapter.
 `python checker/test_checker.py` runs meaningful malformed-schema and omitted
 source-procedure negative checks without changing generator files.
+`python checker/test_ch08.py` additionally checks Chapter8's18 printed Pause and
+Ponder prompts, embedded tasks, requested diagrams and complete pre-output seals.
 
 Semantic evidence lives in `reports/chXX_semantic_review.json`. Independent
 answers are frozen in `checker/chXX_independent_answers.json`; source inventory
-is in `checker/chXX_coverage_manifest.json`. Chapter6 additionally retains a
-pre-output SHA freeze proof and transparent metadata clarification ledger.
+is in `checker/chXX_coverage_manifest.json`. Chapters6–8 retain pre-output SHA
+freeze proofs. Chapter8 seals both independent files, the exact raw source and
+every visually inspected page while generated solutions are absent. Audited
+metadata clarifications, when needed, are recorded separately from sealed files.
