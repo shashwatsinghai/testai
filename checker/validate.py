@@ -152,7 +152,7 @@ def coverage(entries,questions,errors):
         markers=set(re.findall(r'\((?:[ivxl]+|[a-z])\)',source))
         missing_markers=sorted(marker for marker in markers if marker not in q['question_text'])
         if missing_markers: issue(errors,'subpart_marker_missing','Original source subpart/option markers must remain verbatim.',q['qid'],source_id=entry['source_id'],missing=missing_markers)
-    for section,end in (('pp',10),('ex',16 if chapter==6 else 15)):
+    for section,end in (('pp',13 if chapter==7 else 10),('ex',16 if chapter==6 else 15)):
         actual=[q['number'] for q in questions if q['_section_id']==section]
         expected=[str(i) for i in range(1,end+1)]
         if actual!=expected: issue(errors,'number_sequence',f'{section} numbering/order must be {expected}.',actual=actual)
@@ -162,7 +162,7 @@ def coverage(entries,questions,errors):
     for q in questions:
         refs=re.findall(r'(?:Fig\.?|Figure)\s*(\d+\.\d+)|Table\s*(\d+\.\d+)',q['question_text'],re.I)
         if refs and not q['question_images'] and 'image_required' not in q['flags']: issue(errors,'explicit_reference_missing','Question names a figure/table but has no image/flag.',q['qid'])
-        if re.search(r'\b(draw|sketch|plot|create)\b.*\b(diagram|apparatus|graph|infographic)\b',q['question_text'],re.I|re.S) and not q['solution_images'] and not set(q['flags'])&ALLOWED_FLAGS: issue(errors,'answer_diagram_missing','Requested answer drawing is absent without explicit source-insufficient/image_required flag.',q['qid'])
+        if re.search(r'\b(draw|sketch|plot|create)\b.*\b(diagram|figure|apparatus|graph|infographic)\b',q['question_text'],re.I|re.S) and not q['solution_images'] and not set(q['flags'])&ALLOWED_FLAGS: issue(errors,'answer_diagram_missing','Requested answer drawing is absent without explicit source-insufficient/image_required flag.',q['qid'])
     return mapping
 
 def snapshot_registry(root):
@@ -270,12 +270,15 @@ def registry_check(root,chapter,questions,mapping,entries,errors,illustrations=(
                 row=image_row(path)
                 if not row: issue(errors,'unregistered_image','Question references unregistered image.',q['qid'],path=path); continue
                 if not any(l['image_id']==row['image_id'] and l['chapter']==chapter and l['question_id']==q['qid'] and l['role']==role for l in links): issue(errors,'missing_image_link','Question image lacks matching registry link.',q['qid'],path=path,role=role)
+    chapter_linked_image_ids={l['image_id'] for l in links if l['chapter']==chapter}
+    verified_occurrence_count=0
+    reused_occurrence_count=0
     for occurrence in occurrences:
         if occurrence['image_id'] not in byid: issue(errors,'dangling_occurrence','Extraction occurrence refers to absent image.'); continue
-        if occurrence['chapter']!=chapter: continue
+        if occurrence['chapter']!=chapter and occurrence['image_id'] not in chapter_linked_image_ids: continue
         try:
             bbox=json.loads(occurrence['bbox_json'])
-            page=safe_path(root,f'input/ch{chapter:02d}/pages/p{occurrence["page"]:02d}.png')
+            page=safe_path(root,f'input/ch{occurrence["chapter"]:02d}/pages/p{occurrence["page"]:02d}.png')
             with Image.open(page) as im:
                 width,height=im.size
                 crop=im.crop(bbox).convert('RGB') if isinstance(bbox,list) and len(bbox)==4 else None
@@ -284,12 +287,16 @@ def registry_check(root,chapter,questions,mapping,entries,errors,illustrations=(
             with Image.open(safe_path(root,byid[occurrence['image_id']]['path'])) as registered:
                 registered=registered.convert('RGB')
                 if crop.size!=registered.size or crop.tobytes()!=registered.tobytes(): issue(errors,'occurrence_pixels','Registered extraction does not exactly reproduce the original page bbox crop.',image_id=occurrence['image_id'],occurrence=occurrence)
+            verified_occurrence_count+=1
+            if occurrence['chapter']!=chapter: reused_occurrence_count+=1
         except Exception as e: issue(errors,'occurrence_bbox','Invalid original page/bbox occurrence.',detail=str(e),occurrence=occurrence)
     for entry in entries:
         qid=mapping.get(entry['source_id']); q=qbyid.get(qid)
         if not q or 'image_required' in q['flags']: continue
         for ref in entry['references']:
-            candidate_ids={o['image_id'] for o in occurrences if o['chapter']==chapter and canon_ref(o['figure'])==canon_ref(ref)}
+            source_chapter_match=re.search(r'(\d+)\.\d+',str(ref))
+            source_chapter=int(source_chapter_match.group(1)) if source_chapter_match else chapter
+            candidate_ids={o['image_id'] for o in occurrences if o['chapter']==source_chapter and canon_ref(o['figure'])==canon_ref(ref)}
             linked={l['image_id'] for l in links if l['question_id']==qid and l['chapter']==chapter and l['role']=='question'}
             if not candidate_ids&linked: issue(errors,'reference_link_missing','Referenced source figure/table has no linked extraction occurrence.',qid,reference=ref)
             if chapter==6 and canon_ref(ref)=='6.3' and not candidate_ids<=linked: issue(errors,'reference_panel_missing','Source Figure6.3 has disjoint a/b panels; both must be linked.',qid,missing_image_ids=sorted(candidate_ids-linked))
@@ -307,7 +314,7 @@ def registry_check(root,chapter,questions,mapping,entries,errors,illustrations=(
         if base.exists():
             for file in base.rglob('*'):
                 if file.is_file() and file.suffix.lower() in ('.png','.jpg','.jpeg','.webp','.svg') and file.resolve() not in registered: issue(errors,'orphan_image_file','Image file has no registry row.',path=str(file.relative_to(root)))
-    return {'registry_images':len(images),'registry_links':len(links),'extraction_occurrences':len(occurrences),'generated_specs':len(specs),'svg_rasters_independently_rendered':svg_raster_count,'perceptual_hashes_independently_recomputed':len(actual_phashes),'verification_warnings':warnings,'image_scope':'All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Qid membership and source occurrences checked only for explicitly assigned chapter.'}
+    return {'registry_images':len(images),'registry_links':len(links),'extraction_occurrences':len(occurrences),'source_occurrences_pixel_verified':verified_occurrence_count,'reused_cross_chapter_occurrences_pixel_verified':reused_occurrence_count,'generated_specs':len(specs),'svg_rasters_independently_rendered':svg_raster_count,'perceptual_hashes_independently_recomputed':len(actual_phashes),'verification_warnings':warnings,'image_scope':'All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it.'}
 
 def semantic_check(root,chapter,solutions_sha,questions,mapping,entries,errors):
     target=root/f'reports/ch{chapter:02d}_semantic_review.json'
@@ -317,13 +324,22 @@ def semantic_check(root,chapter,solutions_sha,questions,mapping,entries,errors):
     if not isinstance(review,dict) or not required<=set(review): issue(errors,'semantic_schema','Semantic report lacks required evidence fields.'); return []
     if review['chapter']!=chapter or review['solutions_sha256']!=solutions_sha: issue(errors,'semantic_stale','Semantic review does not match this exact output.'); return []
     if review['derived_before_output_read'] is not True or review['source_policy']!='supplied raw text and page images only': issue(errors,'semantic_independence','Semantic derivation does not establish independent source-only review.')
-    if chapter==6:
-        proof_path=root/'reports/ch06_preoutput_freeze.json'
+    if chapter in (6,7):
+        proof_path=root/f'reports/ch{chapter:02d}_preoutput_freeze.json'
         if not proof_path.is_file(): issue(errors,'semantic_freeze_missing','Independent pre-output frozen-file proof is absent.')
         else:
             proof=load_stable(proof_path)
             for relative,expected_hash in proof.get('frozen_files',{}).items():
                 if sha(stable_bytes(safe_path(root,relative)))!=expected_hash: issue(errors,'semantic_freeze_changed','Independent source inventory/answers changed after their pre-output freeze.',path=relative)
+            if chapter==7:
+                expected_frozen={'checker/ch07_coverage_manifest.json','checker/ch07_independent_answers.json'}
+                if set(proof.get('frozen_files',{}))!=expected_frozen:
+                    issue(errors,'semantic_freeze_incomplete','Chapter 7 proof must seal both its source inventory and independent derivations.')
+                if proof.get('output_existed_at_freeze') is not False or proof.get('derived_before_output_read') is not True:
+                    issue(errors,'semantic_preoutput_unproved','Chapter 7 derivation must be frozen while its output is absent.')
+                for relative,expected_hash in proof.get('page_sha256',{}).items():
+                    if sha(stable_bytes(safe_path(root,relative)))!=expected_hash:
+                        issue(errors,'semantic_page_source_changed','A visually inspected source page differs from the pre-output freeze.',path=relative)
     raw_sha=sha((root/f'input/ch{chapter:02d}/raw.txt').read_bytes())
     if review['source_sha256']!=raw_sha: issue(errors,'semantic_source_stale','Semantic evidence has different source hash.')
     qids={q['qid'] for q in questions}; sampled=set(review['sampled_qids'])

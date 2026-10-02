@@ -88,3 +88,25 @@
 - 2026-10-02T08:36:48.730192+05:30 | chapter 6 | batch 21 | Checkpoint: 105/108 questions; 17 flagged.
 - 2026-10-02T08:36:48.751091+05:30 | chapter 6 | batch 22 | Checkpoint: 108/108 questions; 19 flagged.
 - 2026-10-02T08:50:17.077586+05:30 | chapter 6 | batch retry1 | Applied only14listed transcription/image fixes; added omitted intext30; all numerical answers unchanged. Preserved every unlisted qid.
+- 2026-10-02T09:10:38.141232+05:30 | chapter 7 | batch registry | All24sourcepages inspected;40numberedfigures,2tables andcover cropped;7.13 has2panels. Registered44sourcecrops before answers.
+- 2026-10-02T09:16:14.298375+05:30 | chapter 7 | batch 1 | Checkpoint: 5/91 questions; 2 flagged.
+- 2026-10-02T09:16:14.319543+05:30 | chapter 7 | batch 2 | Checkpoint: 10/91 questions; 2 flagged.
+- 2026-10-02T09:16:14.336813+05:30 | chapter 7 | batch 3 | Checkpoint: 15/91 questions; 2 flagged.
+- 2026-10-02T09:16:14.356007+05:30 | chapter 7 | batch 4 | Checkpoint: 20/91 questions; 2 flagged.
+- 2026-10-02T09:16:14.373516+05:30 | chapter 7 | batch 5 | Checkpoint: 25/91 questions; 3 flagged.
+- 2026-10-02T09:16:14.391565+05:30 | chapter 7 | batch 6 | Checkpoint: 30/91 questions; 3 flagged.
+- 2026-10-02T09:16:14.409597+05:30 | chapter 7 | batch 7 | Checkpoint: 35/91 questions; 3 flagged.
+- 2026-10-02T09:16:14.428691+05:30 | chapter 7 | batch 8 | Checkpoint: 40/91 questions; 3 flagged.
+- 2026-10-02T09:16:14.448240+05:30 | chapter 7 | batch 9 | Checkpoint: 45/91 questions; 3 flagged.
+- 2026-10-02T09:16:14.466193+05:30 | chapter 7 | batch 10 | Checkpoint: 50/91 questions; 4 flagged.
+- 2026-10-02T09:16:14.485373+05:30 | chapter 7 | batch 11 | Checkpoint: 55/91 questions; 4 flagged.
+- 2026-10-02T09:16:14.503539+05:30 | chapter 7 | batch 12 | Checkpoint: 60/91 questions; 6 flagged.
+- 2026-10-02T09:16:14.522885+05:30 | chapter 7 | batch 13 | Checkpoint: 65/91 questions; 8 flagged.
+- 2026-10-02T09:16:14.543871+05:30 | chapter 7 | batch 14 | Checkpoint: 70/91 questions; 10 flagged.
+- 2026-10-02T09:16:14.563205+05:30 | chapter 7 | batch 15 | Checkpoint: 75/91 questions; 12 flagged.
+- 2026-10-02T09:16:14.581445+05:30 | chapter 7 | batch 16 | Checkpoint: 80/91 questions; 14 flagged.
+- 2026-10-02T09:16:14.601988+05:30 | chapter 7 | batch 17 | Checkpoint: 85/91 questions; 14 flagged.
+- 2026-10-02T09:16:14.620376+05:30 | chapter 7 | batch 18 | Checkpoint: 90/91 questions; 16 flagged.
+- 2026-10-02T09:16:14.638211+05:30 | chapter 7 | batch 19 | Checkpoint: 91/91 questions; 17 flagged.
+- 2026-10-02T09:30:32.226374+05:30 | chapter 7 | batch retry1 | Applied only9listed prompt/crop corrections; every answer and all82unlisted records preserved.
+- 2026-10-02T13:03:52.383145+05:30 | chapter 7 | batch check | Independent retry review complete; exact-SHA semantic evidence submitted to own-process watcher.

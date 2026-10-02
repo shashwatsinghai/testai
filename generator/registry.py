@@ -48,8 +48,25 @@ def graph(ch,qid,spec):
     matplotlib.use('Agg');matplotlib.rcParams['svg.hashsalt']='science-solutions-v1'
     import matplotlib.pyplot as plt
     fig,ax=plt.subplots(figsize=(6,4),layout='constrained')
-    for series in spec['series']:ax.plot(series['x'],series['y'],marker='o',label=series.get('label'))
-    ax.set_xlabel(spec['axes']['x']);ax.set_ylabel(spec['axes']['y']);ax.grid(True,alpha=.25)
-    if any(s.get('label') for s in spec['series']):ax.legend()
+    diagram=spec.get('type')=='balanced_lever'
+    if diagram:
+        from matplotlib.patches import Polygon
+        ax.plot([-2.35,1.35],[0,0],color='#1e3a5f',linewidth=7,solid_capstyle='round')
+        ax.add_patch(Polygon([[-.22,-.55],[.22,-.55],[0,-.04]],facecolor='#cbd5e1',edgecolor='#334155'))
+        for person in spec['loads']:
+            x=person['position']
+            ax.annotate('',xy=(x,.04),xytext=(x,.85),arrowprops={'arrowstyle':'->','lw':2,'color':'#b91c1c'})
+            ax.text(x,1.03,person['label'],ha='center',va='bottom',fontsize=12)
+            ax.plot(x,0,'o',color='#1e3a5f',markersize=7)
+        for arm in spec['arms']:
+            ax.annotate('',xy=(arm['end'],-.85),xytext=(arm['start'],-.85),arrowprops={'arrowstyle':'<->','lw':1.5,'color':'#334155'})
+            ax.text((arm['start']+arm['end'])/2,-1.04,arm['label'],ha='center',fontsize=12)
+        ax.text(0,-.64,'Fulcrum',ha='center',fontsize=11)
+        ax.text(-.5,1.6,spec['balance'],ha='center',fontsize=13)
+        ax.set(xlim=(-2.75,1.8),ylim=(-1.35,1.95));ax.axis('off')
+    else:
+        for series in spec['series']:ax.plot(series['x'],series['y'],marker='o',label=series.get('label'))
+        ax.set_xlabel(spec['axes']['x']);ax.set_ylabel(spec['axes']['y']);ax.grid(True,alpha=.25)
+        if any(s.get('label') for s in spec['series']):ax.legend()
     svg=io.BytesIO();png=io.BytesIO();fig.savefig(svg,format='svg',metadata={'Date':None});fig.savefig(png,format='png',dpi=150);plt.close(fig)
-    return register(svg.getvalue(),Image.open(png),ch=ch,page=None,figure='graph',qids=[qid],kind='solution_graph',source='generated',spec=spec,role='solution')
+    return register(svg.getvalue(),Image.open(png),ch=ch,page=None,figure='lever' if diagram else 'graph',qids=[qid],kind='solution_diagram' if diagram else 'solution_graph',source='generated',spec=spec,role='solution')

@@ -6,5 +6,7 @@ db/*-shm
 reports/contact_*.jpg
 reports/*_checker_contact_*.png
 reports/*_checker_generated_*.png
+reports/ch*_crop_contact_*.png
+reports/ch*_answer_svg_preview.png
 reports/checker_watch.pid
 *.tmp

@@ -126,6 +126,116 @@ class CheckerTests(unittest.TestCase):
         errors=[]; coverage(entries,validate_schema(doc,6,errors),errors)
         self.assertTrue(any(e['code']=='answer_diagram_missing' and e['qid']==q['qid'] for e in errors))
 
+    def chapter7_fixture(self):
+        entries=clarified_entries(ROOT,7,json.loads((ROOT/'checker/ch07_coverage_manifest.json').read_text(encoding='utf-8'))['entries'])
+        sections={}
+        for e in entries:
+            sid=e['section_id']; qid=e.get('expected_qid',f'ch07_{sid}_{e["source_id"]}')
+            q={'qid':qid,'number':e['number'],'question_text':source_fragments(e),'question_images':[],
+               'solution_steps':['Fixture answer'],'final_answer':'Fixture answer','solution_images':[],
+               'flags':['image_required'] if e['references'] or e['source_id']=='ex9' else [],'source_pages':[e['source_page']]}
+            sections.setdefault(sid,{'section_id':sid,'title':sid,'questions':[]})['questions'].append(q)
+        return entries,{'chapter':7,'subject':'Science','sections':list(sections.values()),'important_points':[]}
+
+    def test_chapter7_inventory_and_thirteen_pause_questions(self):
+        entries,doc=self.chapter7_fixture(); errors=[]
+        mapping=coverage(entries,validate_schema(doc,7,errors),errors)
+        self.assertEqual(len(mapping),79)
+        self.assertEqual(errors,[])
+
+    def test_chapter7_worked_example_preserves_printed_7x_number(self):
+        entries,doc=self.chapter7_fixture()
+        q=next(q for s in doc['sections'] for q in s['questions'] if q['number']=='7.13')
+        q['number']='13'
+        errors=[]; coverage(entries,validate_schema(doc,7,errors),errors)
+        self.assertTrue(any(e['code']=='original_number' and e['source_id']=='example13' for e in errors))
+
+    def test_chapter7_last_activity_table_procedure_cannot_be_omitted(self):
+        entries,doc=self.chapter7_fixture()
+        section=next(s for s in doc['sections'] if s['section_id']=='act5')
+        section['questions']=[q for q in section['questions'] if q['number']!='7']
+        errors=[]; coverage(entries,validate_schema(doc,7,errors),errors)
+        self.assertTrue(any(e['code']=='coverage_missing' and e['source_id']=='act5_step7' for e in errors))
+
+    def test_chapter7_seesaw_draw_figure_requires_answer_asset(self):
+        entries,doc=self.chapter7_fixture()
+        q=next(q for s in doc['sections'] for q in s['questions'] if q['qid']=='ch07_ex_9')
+        q['flags']=[]
+        errors=[]; coverage(entries,validate_schema(doc,7,errors),errors)
+        self.assertTrue(any(e['code']=='answer_diagram_missing' and e['qid']==q['qid'] for e in errors))
+
+    def test_chapter7_graph_source_reference_cannot_be_dropped(self):
+        entries,doc=self.chapter7_fixture()
+        q=next(q for s in doc['sections'] for q in s['questions'] if q['qid']=='ch07_ex_14')
+        q['flags']=[]
+        errors=[]; coverage(entries,validate_schema(doc,7,errors),errors)
+        self.assertTrue(any(e['code']=='reference_image_missing' and e['qid']==q['qid'] for e in errors))
+
+    def test_chapter7_sealed_derivation_change_fails(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'checker') as directory:
+            root=Path(directory)
+            source=root/'input/ch07'; source.mkdir(parents=True)
+            raw=b'Independent numerical source fixture.'; (source/'raw.txt').write_bytes(raw)
+            questions=[{'qid':'ch07_fixture','flags':[]}]
+            report={'chapter':7,'reviewer':'fresh checker fixture','source_policy':'supplied raw text and page images only',
+                    'source_sha256':hashlib.sha256(raw).hexdigest(),'solutions_sha256':'snapshot',
+                    'derived_before_output_read':True,'sampled_qids':['ch07_fixture'],'numerical_graph_qids':['ch07_fixture'],
+                    'independent_answers':[{'qid':'ch07_fixture','answer':'Independently derived result.','source_evidence':'Fixture source.'}],
+                    'comparisons':[{'qid':'ch07_fixture','assessment':'match','reason':'Compared with independent frozen result.'}],
+                    'mismatches':[],'human_review':[],'status':'completed'}
+            frozen={}
+            for name in ('ch07_coverage_manifest.json','ch07_independent_answers.json'):
+                path=root/'checker'/name; path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b'{"independent":true}')
+                frozen['checker/'+name]=hashlib.sha256(path.read_bytes()).hexdigest()
+            atomic_json(root/'reports/ch07_preoutput_freeze.json',{'chapter':7,'output_existed_at_freeze':False,
+                        'derived_before_output_read':True,'frozen_files':frozen,'page_sha256':{}})
+            atomic_json(root/'reports/ch07_semantic_review.json',report)
+            (root/'checker/ch07_independent_answers.json').write_bytes(b'{"independent":"changed after freeze"}')
+            errors=[]; semantic_check(root,7,'snapshot',questions,{'numeric':'ch07_fixture'},[{'source_id':'numeric','numerical_graph':True}],errors)
+            self.assertTrue(any(e['code']=='semantic_freeze_changed' for e in errors))
+
+    def test_chapter7_empty_freeze_proof_cannot_claim_independence(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'checker') as directory:
+            root=Path(directory); source=root/'input/ch07'; source.mkdir(parents=True)
+            raw=b'Independent source fixture.'; (source/'raw.txt').write_bytes(raw)
+            report={'chapter':7,'reviewer':'fixture','source_policy':'supplied raw text and page images only',
+                    'source_sha256':hashlib.sha256(raw).hexdigest(),'solutions_sha256':'snapshot',
+                    'derived_before_output_read':True,'sampled_qids':[],'numerical_graph_qids':[],
+                    'independent_answers':[],'comparisons':[],'mismatches':[],'human_review':[],'status':'completed'}
+            atomic_json(root/'reports/ch07_semantic_review.json',report)
+            atomic_json(root/'reports/ch07_preoutput_freeze.json',{'chapter':7,'frozen_files':{}})
+            errors=[]; semantic_check(root,7,'snapshot',[],{},[],errors)
+            codes={e['code'] for e in errors}
+            self.assertIn('semantic_freeze_incomplete',codes)
+            self.assertIn('semantic_preoutput_unproved',codes)
+
+    def test_chapter7_reused_image_checks_original_cross_chapter_pixels(self):
+        from PIL import Image,ImageDraw
+        import imagehash
+        with tempfile.TemporaryDirectory(dir=ROOT/'checker') as directory:
+            root=Path(directory); (root/'db').mkdir()
+            pages=root/'input/ch06/pages'; pages.mkdir(parents=True)
+            extracted=root/'images/extracted'; extracted.mkdir(parents=True)
+            im=Image.new('RGB',(64,64),'white'); ImageDraw.Draw(im).rectangle((5,8,35,41),fill='black')
+            page=pages/'p01.png'; asset=extracted/'reused.png'; im.save(page); im.save(asset)
+            c=sqlite3.connect(root/'db/image_registry.db')
+            c.execute('CREATE TABLE images (image_id,sha256,phash,spec_hash,kind,source,chapter,page,question_id,path,spec_json,created_at,status)')
+            c.execute('CREATE TABLE image_links (image_id,chapter,question_id,role)')
+            c.execute('CREATE TABLE extraction_occurrences (chapter,page,figure,bbox_json,image_id)')
+            c.execute('INSERT INTO images VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',('img_reused',hashlib.sha256(asset.read_bytes()).hexdigest(),str(imagehash.phash(im)),None,'question_figure','extracted',6,1,'ch06_owner','images/extracted/reused.png',None,'test','ready'))
+            c.execute('INSERT INTO image_links VALUES (?,?,?,?)',('img_reused',7,'ch07_fixture','question'))
+            c.execute('INSERT INTO extraction_occurrences VALUES (?,?,?,?,?)',(6,1,'6.8','[0,0,64,64]','img_reused'))
+            c.commit(); c.close()
+            q={'qid':'ch07_fixture','question_images':['img_reused'],'solution_images':[],'flags':[]}
+            entry={'source_id':'ref','references':['6.8']}
+            errors=[]; stats=registry_check(root,7,[q],{'ref':'ch07_fixture'},[entry],errors)
+            self.assertEqual(errors,[])
+            self.assertEqual(stats['reused_cross_chapter_occurrences_pixel_verified'],1)
+            Image.new('RGB',(64,64),'red').save(page)
+            errors=[]; registry_check(root,7,[q],{'ref':'ch07_fixture'},[entry],errors)
+            self.assertTrue(any(e['code']=='occurrence_pixels' for e in errors))
+
     def numerical_deferral_fixture(self,root):
         raw=b'Independent source fixture: measured timing not supplied.'
         folder=root/'input/ch05';folder.mkdir(parents=True);(folder/'raw.txt').write_bytes(raw)

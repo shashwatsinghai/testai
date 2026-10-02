@@ -1,0 +1,9 @@
+{
+  "chapter": 7,
+  "reason": "The unnumbered opening illustration is registered with the source occurrence label slides. This metadata-only clarification preserves the sealed inventory and derivations and records the label without changing scientific content.",
+  "entries": {
+    "think1": {"references": ["slides"]},
+    "think2": {"references": ["slides"]},
+    "think3": {"references": ["slides"]}
+  }
+}

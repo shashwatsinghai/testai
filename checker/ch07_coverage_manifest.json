@@ -1,0 +1,1395 @@
+{
+  "chapter": 7,
+  "reviewer": "fresh independent checker session /root/science_checker_ch07",
+  "source_policy": "supplied raw text and page images only",
+  "raw_sha256": "fdd43b0d04ddc670658f9cbc08326891de22704876f0a101ea7154926c3c6129",
+  "source_page_hashes": {
+    "input/ch07/pages/p01.png": "ed49535e7bc83ad028a77e76dfb3ca6ac80cf2365c0829108eec843736155194",
+    "input/ch07/pages/p02.png": "06d9a9b86c8408f88f59ab2e0905147d1e144914af8defebf43efb1c0e30575b",
+    "input/ch07/pages/p03.png": "61ebf82205fe11e6259b9b34032890bdef07f9628eccddbc83865d00d2e3e194",
+    "input/ch07/pages/p04.png": "75658087413617b530fa89ebf939b92722aafc4a3debfe58a084c1cf668a1acc",
+    "input/ch07/pages/p05.png": "d305eb0cf401a4a0db9ad0a10d244d845cb753abc32180a5b4bc6c712f96b290",
+    "input/ch07/pages/p06.png": "2ff83b139e966e00e249b03f80b7be6a7ff881322a857402a5bbf04f1c376eff",
+    "input/ch07/pages/p07.png": "3a172d7f72907726c4d11d87df2b2051edee1d6679ece5d7e372f2ce5d9fc512",
+    "input/ch07/pages/p08.png": "c376aab6cb05a90485c743c6aeda5a762a2ffc3c64853b9763eddb6cda6dd526",
+    "input/ch07/pages/p09.png": "b1bcfd5b778eb2382ed81c6c2fda621c4276fd19142d970e395ff507b33a5fe8",
+    "input/ch07/pages/p10.png": "c199cb3b18ddfee4f33fdb876f87b176488ac6e573b0493c32bc0509aaf639ed",
+    "input/ch07/pages/p11.png": "d01f5bfaa4d2376925f8d34ea29c574ed419999f4ca22deae0a12f4394885a28",
+    "input/ch07/pages/p12.png": "a1239a83dc23f92ec7e36e55a466c35df84818225a9c5473aa7319bd79341989",
+    "input/ch07/pages/p13.png": "69aa1a8e449cd6dd17bf841a27d390f5da728511f9d08c4d8561da2f8a777c44",
+    "input/ch07/pages/p14.png": "798842ba9ff4fcee1fca9ba6d746dfebe3fc7701318afebd684f3dc53813e2a3",
+    "input/ch07/pages/p15.png": "bc89cf7df2aff2182b276fb7d4d6dbd5699ea8c4c2bf763e48c5126cc937773a",
+    "input/ch07/pages/p16.png": "7e32bd8ff0cb4da0e11f8fbeacd0569f794a02d815e5285a7ccb6abd187c73c3",
+    "input/ch07/pages/p17.png": "7954af0eb21698b8fe48d2f116b932c968e02fc8164c5b35ee94d980f987a8e6",
+    "input/ch07/pages/p18.png": "5fe606c614ac8a79b797a85a9bae275ba29f14b9013f50353ce28ba79f0df772",
+    "input/ch07/pages/p19.png": "efc959c1b2d8760bbd433c9b18d4185a5047dd89c906d5bf73b57d7ed8908cda",
+    "input/ch07/pages/p20.png": "1b90bac69183aca71b20455a6c25488b6d5c655e0afa879c8fe5c73c35cfe0a9",
+    "input/ch07/pages/p21.png": "1ce2aedad26cd1a358358b45497a221f4fa7f97cda748caacc17d483521d1f93",
+    "input/ch07/pages/p22.png": "a1e5c02856da42827dc08b2a70f653c28cb1c95d14f70f4d40c972b5d6b32b78",
+    "input/ch07/pages/p23.png": "0ae99b6af784ef286f49e73cf6e591858fa616b1bd711772f5263fb5456d97e2",
+    "input/ch07/pages/p24.png": "1218f0fbdf8c62658c01c82a82d81153eebaa83b2ead3bf341e52a237a884a25"
+  },
+  "source_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "frozen_at": "2026-10-02T03:34:58.515670+00:00",
+  "entries": [
+    {
+      "source_id": "intro",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 5,
+      "raw_line_end": 9,
+      "raw_char_start": 46,
+      "raw_char_end": 398,
+      "source_text": "In earlier Chapters 4 and 6, you have learnt how forces change the \nmotion of objects, and how kinematic equations and Newton’s laws can \nbe used to analyse motion. But when forces change with time or act in \ncomplicated ways, applying these laws directly can become difficult. Is \nthere a simpler and more powerful way to understand such situations?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "think1",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 27,
+      "raw_line_end": 32,
+      "raw_char_start": 1229,
+      "raw_char_end": 1314,
+      "source_text": "What will be\nthe magnitude\nof velocity of\nthe child at the\nbottom of the\nblue slide?",
+      "references": [
+        "opening slide illustration"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_think_1"
+    },
+    {
+      "source_id": "think2",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 34,
+      "raw_line_end": 40,
+      "raw_char_start": 1316,
+      "raw_char_end": 1413,
+      "source_text": "Will two\nchildren of\ndifferent masses\nreach the bottom\nof the same slide\nwith the same\nvelocity?",
+      "references": [
+        "opening slide illustration"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_think_2"
+    },
+    {
+      "source_id": "think3",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 42,
+      "raw_line_end": 48,
+      "raw_char_start": 1415,
+      "raw_char_end": 1513,
+      "source_text": "Which of the\nslides will result\nin the largest\nmagnitude of\nvelocity for\nthe child at its\nbottom?",
+      "references": [
+        "opening slide illustration"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_think_3"
+    },
+    {
+      "source_id": "zero_work",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 3,
+      "raw_line_start": 175,
+      "raw_line_end": 181,
+      "raw_char_start": 5395,
+      "raw_char_end": 5890,
+      "source_text": "7.1.1 When is work done equal to zero? \nFrom the definition of work done (Eq. 7.2), you can see that if the force \nacting on an object is zero, i.e., F = 0, then no work is done on the object. \nThe work done on an object is also zero if there is no displacement of the \nobject, i.e., s = 0, regardless of the force being applied on it. For example, \nif you apply a force on an object, such as a rigid wall (Fig. 7.5), there is no \ndisplacement in the wall and you have done no work on the wall.",
+      "references": [],
+      "numerical_graph": false,
+      "prompt_text": "When is work done equal to zero?"
+    },
+    {
+      "source_id": "energy_capacity",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 5,
+      "raw_line_start": 311,
+      "raw_line_end": 312,
+      "raw_char_start": 10022,
+      "raw_char_end": 10177,
+      "source_text": "We have seen that when a force is applied and an object is displaced, work \nis done on it. Does this cause the object to gain capacity to do further work?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "ball_pot_energy",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 5,
+      "raw_line_start": 313,
+      "raw_line_end": 320,
+      "raw_char_start": 10177,
+      "raw_char_end": 10782,
+      "source_text": "Consider some everyday life examples. A fielder throws a cricket ball \ntowards the wicket (Fig. 7.8a). The moving ball hits the wicket, making it fall \n(Fig. 7.8b). Similarly, a flowerpot raised to a height can damage an object \nbelow it if it falls (Fig. 7.8c). So, in each case, the ball or the pot has acquired \na capacity to do some work. An object having the capacity to do work is said \nto possess energy. But how did the ball or the pot get their energy? The ball \ngained energy from the work done by the fielder in throwing it. The pot \ngained energy from the work done in raising it to a height.",
+      "references": [],
+      "numerical_graph": false,
+      "prompt_text": "But how did the ball or the pot get their energy?"
+    },
+    {
+      "source_id": "kinetic_expression",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 6,
+      "raw_line_start": 416,
+      "raw_line_end": 434,
+      "raw_char_start": 14710,
+      "raw_char_end": 15618,
+      "source_text": "How much is the energy possessed by an object by virtue of \nits motion? It is common to define an object that does not move \nto have zero kinetic energy. Consider an object that starts from \nrest and acquires a certain velocity under the influence of a \nforce F (Fig. 7.11). Then by the work-energy theorem, the work \ndone by the force will equal to the energy gained by the object, \nwhich is the kinetic energy of the object in this case.\nInitial velocity = 0\nInitial Kinetic energy = 0\nF\nWork done by force\nW = F × s\nFinal velocity = v\nFinal Kinetic energy = K\nDisplacement along the force = s\nFig. 7.11: Calculating change in kinetic energy using the work-energy theorem\nLet us find a mathematical expression for the kinetic energy. For that, \nwe will first find a general expression for work done by a force on an object \nof mass m , starting not from rest but from an initial velocity u . Let v be its",
+      "references": [
+        "7.11"
+      ],
+      "numerical_graph": true,
+      "prompt_text": "How much is the energy possessed by an object by virtue of its motion? Let us find a mathematical expression for the kinetic energy."
+    },
+    {
+      "source_id": "slingshot",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 8,
+      "raw_line_start": 692,
+      "raw_line_end": 700,
+      "raw_char_start": 19973,
+      "raw_char_end": 20597,
+      "source_text": "In Chapter 6, How Forces Affect Motion, you performed an activity (6.1) \nwhere you could move a stack of coins by releasing the stretched rubber \nband with which it was in contact. Have you ever played with a slingshot \n(gulel)? In this case, when you release the stretched elastic band, the object \nin contact with it shoots in the forward direction (Fig. 7.13a). You might \nhave also watched an archery competition. The archer pulls on the string \nof the bow bending its arms in the process. When released, the bow comes \nback along with the string to its original position, and the arrow flies off the \nbow (Fig. 7.13b).",
+      "references": [
+        "7.13"
+      ],
+      "numerical_graph": false,
+      "prompt_text": "Have you ever played with a slingshot (gulel)?"
+    },
+    {
+      "source_id": "pendulum_recall",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 12,
+      "raw_line_start": 1004,
+      "raw_line_end": 1006,
+      "raw_char_start": 30526,
+      "raw_char_end": 30698,
+      "source_text": "Let us conduct an activity to understand this. Do you remember \nexperimenting with a simple pendulum earlier? Let us use that \nsimple pendulum again to experiment further.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "heavy_box",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 16,
+      "raw_line_start": 1368,
+      "raw_line_end": 1370,
+      "raw_char_start": 40252,
+      "raw_char_end": 40454,
+      "source_text": "Suppose, you want to lift a heavy box onto a platform. Lifting it up \nvertically (Fig. 7.26a) requires an upward force F equal to its weight. But \nwhat if the box is too heavy for you to lift directly?",
+      "references": [
+        "7.26"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "ramp_force",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 16,
+      "raw_line_start": 1374,
+      "raw_line_end": 1376,
+      "raw_char_start": 40538,
+      "raw_char_end": 40703,
+      "source_text": "You can place the box on a smooth inclined plank as shown in\n(Fig. 7.26b), and push the box up the plank to the platform. Does this \nmethod require a smaller force?",
+      "references": [
+        "7.26"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "lever_force",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 18,
+      "raw_line_start": 1536,
+      "raw_line_end": 1548,
+      "raw_char_start": 45704,
+      "raw_char_end": 46306,
+      "source_text": "By applying a small force at one end of the lever, a larger \nforce can be applied on the object on the other end of the \nlever. How is this possible? \nThe end of the lever on which the smaller force (F1) is \napplied, moves a larger distance (d1), while the other end \nwhich applies a larger force (F2) to lift a heavier object, \nmoves a smaller distance (d2). The work done on one end of \nthe lever is transferred to the other end. Thus, using Eq. (7.1)\n\t\nF1 × d1 = F2 × d2\t\n(7.14)\nThus, by increasing the effort arm, the lever applies a \nlarger force F2 to the load compared to the applied effort F1.",
+      "references": [
+        "7.32"
+      ],
+      "numerical_graph": true,
+      "prompt_text": "By applying a small force at one end of the lever, a larger force can be applied on the object on the other end of the lever. How is this possible?"
+    },
+    {
+      "source_id": "identify_simple",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 20,
+      "raw_line_start": 1684,
+      "raw_line_end": 1686,
+      "raw_char_start": 49972,
+      "raw_char_end": 50133,
+      "source_text": "Many machines used in daily life are made up of two or more simple \nmachines. The next time you see a machine, try to identify the simple \nmachines within them.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "what_if",
+      "section_id": "whatif",
+      "number": "—",
+      "source_page": 20,
+      "raw_line_start": 1703,
+      "raw_line_end": 1714,
+      "raw_char_start": 50847,
+      "raw_char_end": 51018,
+      "source_text": "it were possible \nto build a \nperpetual \nmotion \nmachine, which \nonce started, \ncould continue \ndoing useful \nwork forever, \nwithout any fuel \nor electricity?\nWhat If ...",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example1",
+      "section_id": "examples",
+      "number": "7.1",
+      "source_page": 4,
+      "raw_line_start": 264,
+      "raw_line_end": 266,
+      "raw_char_start": 8322,
+      "raw_char_end": 8503,
+      "source_text": "Example 7.1: While exercising, a girl lifts a dumbbell and slowly lowers it \ndown. Identify when the girl does positive work on the dumbbell and when \nshe does negative work on it.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example2",
+      "section_id": "examples",
+      "number": "7.2",
+      "source_page": 4,
+      "raw_line_start": 272,
+      "raw_line_end": 274,
+      "raw_char_start": 8844,
+      "raw_char_end": 9051,
+      "source_text": "Example 7.2: While saving a goal (Fig. 7.7b), a goalkeeper’s hand moved \nback by 15 cm as she stopped a ball while applying a force of 200 N. How \nmuch work did the goalkeeper do on the ball in stopping it?",
+      "references": [
+        "7.7"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example3",
+      "section_id": "examples",
+      "number": "7.3",
+      "source_page": 5,
+      "raw_line_start": 345,
+      "raw_line_end": 347,
+      "raw_char_start": 12208,
+      "raw_char_end": 12393,
+      "source_text": "Example 7.3: In a game of carrom, a player played the shot shown in Fig. 7.9 \nto pocket the black coin. Identify who does work, and the changes in energy \nthat occur at each collision.",
+      "references": [
+        "7.9"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example4",
+      "section_id": "examples",
+      "number": "7.4",
+      "source_page": 7,
+      "raw_line_start": 561,
+      "raw_line_end": 562,
+      "raw_char_start": 17653,
+      "raw_char_end": 17783,
+      "source_text": "Example 7.4: If the velocity of a vehicle doubles in magnitude, what will its \nkinetic energy be compared to its original value?",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example5",
+      "section_id": "examples",
+      "number": "7.5",
+      "source_page": 7,
+      "raw_line_start": 584,
+      "raw_line_end": 587,
+      "raw_char_start": 18083,
+      "raw_char_end": 18320,
+      "source_text": "Example 7.5: In one of their fastest deliveries, an Indian cricketer bowled \na cricket ball with an approximate mass of 0.2 kg at a velocity of about \n154.8 km h–1. Calculate the kinetic energy of the ball at the time of its \ndelivery.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example6",
+      "section_id": "examples",
+      "number": "7.6",
+      "source_page": 8,
+      "raw_line_start": 615,
+      "raw_line_end": 620,
+      "raw_char_start": 18508,
+      "raw_char_end": 18923,
+      "source_text": "Example 7.6: A jet aircraft of mass 15000 kg lands on the deck of an aircraft \ncarrier (Fig. 7.12). To stop the aircraft within the short length of the deck a \nhook on the aircraft’s tail is caught in a wire stretched across the deck. The \nwire exerts an approximately constant backward force of 367500 N and \nstops the jet within 100 m. What was the velocity of the aircraft just before \nthe wire caught the hook?",
+      "references": [
+        "7.12"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example7",
+      "section_id": "examples",
+      "number": "7.7",
+      "source_page": 11,
+      "raw_line_start": 838,
+      "raw_line_end": 841,
+      "raw_char_start": 27122,
+      "raw_char_end": 27378,
+      "source_text": "Example 7.7: After taking a catch, a fielder threw the cricket ball of mass \n200 g high up in the air about 10 m above the ground in celebration. \nHow much potential energy does the ball have when the ball reaches its \nmaximum height? Assume g = 10 m s–2.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example8",
+      "section_id": "examples",
+      "number": "7.8",
+      "source_page": 13,
+      "raw_line_start": 1054,
+      "raw_line_end": 1055,
+      "raw_char_start": 32407,
+      "raw_char_end": 32523,
+      "source_text": "Example 7.8: What will be the magnitude of velocity of the child on reaching \nthe bottom of the slide of height h ?",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example9",
+      "section_id": "examples",
+      "number": "7.9",
+      "source_page": 13,
+      "raw_line_start": 1082,
+      "raw_line_end": 1089,
+      "raw_char_start": 33156,
+      "raw_char_end": 33724,
+      "source_text": "Example 7.9: Escape ramps (Fig. 7.21) are inclined planes filled with sand \nor gravel that help stop trucks when their brakes fail on a highway. A \ntruck of mass 10000 kg is moving at 72 km h–1 when its brakes fail. The \ndriver steers it onto an escape ramp inclined at 30°, where the truck comes \nto a rest. If the sand exerts a force of 50000 N opposite to truck’s motion, \nwhat is the minimum length of the ramp to be able to stop such a truck? \nTake g = 10 m s–2 (Hint: For a 30° incline, the truck rises 1 m vertically for \nevery 2 m it travels along the ramp).",
+      "references": [
+        "7.21"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example10",
+      "section_id": "examples",
+      "number": "7.10",
+      "source_page": 14,
+      "raw_line_start": 1221,
+      "raw_line_end": 1222,
+      "raw_char_start": 36669,
+      "raw_char_end": 36789,
+      "source_text": "Example 7.10: A weightlifter lifts a 75 kg mass by 2 m in 5 seconds. How \nmuch power would she require for this task?",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example11",
+      "section_id": "examples",
+      "number": "7.11",
+      "source_page": 14,
+      "raw_line_start": 1228,
+      "raw_line_end": 1230,
+      "raw_char_start": 36922,
+      "raw_char_end": 37091,
+      "source_text": "Example 7.11: A car of mass 1000 kg starts from rest and reaches a speed \nof 72 km h–1 in 10 seconds. Calculate the power of the engine required to \nachieve this start.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example12",
+      "section_id": "examples",
+      "number": "7.12",
+      "source_page": 17,
+      "raw_line_start": 1468,
+      "raw_line_end": 1470,
+      "raw_char_start": 43548,
+      "raw_char_end": 43754,
+      "source_text": "Example 7.12: A person uses an inclined ramp to raise an object over a \nstep 30 cm high. The ramp has a width of 40 cm. What is the mechanical \nadvantage of the ramp that helps the person achieve the task?",
+      "references": [
+        "7.29"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example13",
+      "section_id": "examples",
+      "number": "7.13",
+      "source_page": 19,
+      "raw_line_start": 1645,
+      "raw_line_end": 1648,
+      "raw_char_start": 49044,
+      "raw_char_end": 49256,
+      "source_text": "Example 7.13: For a seesaw having four seats A, B, D, E and \nfulcrum at C (Fig. 7.34), AC = EC = 2 m and BC = DC = 1 m. On \nwhich seats should children of masses 15 kg and 30 kg sit to \nmake the seesaw balanced?",
+      "references": [
+        "7.34"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "pp1",
+      "section_id": "pp",
+      "number": "1",
+      "source_page": 4,
+      "raw_line_start": 283,
+      "raw_line_end": 285,
+      "raw_char_start": 9428,
+      "raw_char_end": 9595,
+      "source_text": "1.\t In the previous chapter, a weightlifter is shown holding a barbell steady \nin her hands (Fig. 6.8). Is she doing any work on the barbell while holding \nit steady?",
+      "references": [
+        "6.8"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_1"
+    },
+    {
+      "source_id": "pp2",
+      "section_id": "pp",
+      "number": "2",
+      "source_page": 4,
+      "raw_line_start": 286,
+      "raw_line_end": 287,
+      "raw_char_start": 9595,
+      "raw_char_end": 9726,
+      "source_text": "2.\t Is the work done by friction on the stack of coins that travels on a rough \nsurface (Fig. 6.13c) — positive, negative or zero?",
+      "references": [
+        "6.13c"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_2"
+    },
+    {
+      "source_id": "pp3",
+      "section_id": "pp",
+      "number": "3",
+      "source_page": 6,
+      "raw_line_start": 390,
+      "raw_line_end": 391,
+      "raw_char_start": 13444,
+      "raw_char_end": 13578,
+      "source_text": "3.\t When you pedal a bicycle on a flat road, your muscles supply energy. In \nwhat forms does this muscular energy appear as you ride?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_3"
+    },
+    {
+      "source_id": "pp4",
+      "section_id": "pp",
+      "number": "4",
+      "source_page": 8,
+      "raw_line_start": 687,
+      "raw_line_end": 688,
+      "raw_char_start": 19697,
+      "raw_char_end": 19831,
+      "source_text": "4.\t Two objects A and B of mass m and 4 m have the same kinetic energy. What is the ratio of the \nmagnitude of velocities of A and B?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_pp_4"
+    },
+    {
+      "source_id": "pp5",
+      "section_id": "pp",
+      "number": "5",
+      "source_page": 8,
+      "raw_line_start": 689,
+      "raw_line_end": 689,
+      "raw_char_start": 19831,
+      "raw_char_end": 19933,
+      "source_text": "5.\t Does the kinetic energy of an object which moves with constant velocity change with its position?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_5"
+    },
+    {
+      "source_id": "pp6",
+      "section_id": "pp",
+      "number": "6",
+      "source_page": 11,
+      "raw_line_start": 844,
+      "raw_line_end": 846,
+      "raw_char_start": 27492,
+      "raw_char_end": 27704,
+      "source_text": "6.\t Does the potential energy of an object near the surface of the Earth \nchange if it moves with constant velocity in the horizontal direction? \nWhat if the object is gradually raised in the vertical direction?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_6"
+    },
+    {
+      "source_id": "pp7",
+      "section_id": "pp",
+      "number": "7",
+      "source_page": 14,
+      "raw_line_start": 1186,
+      "raw_line_end": 1189,
+      "raw_char_start": 35307,
+      "raw_char_end": 35480,
+      "source_text": "7.\t \u0007For the situation depicted in Fig. 7.19, \ncalculate the mechanical energy of the ball \njust before it hits the ground and show that \neven at this position, it is mgh .",
+      "references": [
+        "7.19"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_pp_7"
+    },
+    {
+      "source_id": "pp8",
+      "section_id": "pp",
+      "number": "8",
+      "source_page": 14,
+      "raw_line_start": 1190,
+      "raw_line_end": 1198,
+      "raw_char_start": 35480,
+      "raw_char_end": 35866,
+      "source_text": "8.\t \u0007You may have seen an exhibit like that in \nFig. 7.22 in a science park, where a ball is \nreleased from the highest point. Describe \nhow the kinetic energy and potential \nenergy change at points A, B and C. Why \ndo subsequent points, such as C, D and E, \nusually have lower heights compared to \nthe previous ones? Could it have anything \nto do with the energy lost due to friction?",
+      "references": [
+        "7.22"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_8"
+    },
+    {
+      "source_id": "pp9",
+      "section_id": "pp",
+      "number": "9",
+      "source_page": 17,
+      "raw_line_start": 1481,
+      "raw_line_end": 1482,
+      "raw_char_start": 43981,
+      "raw_char_end": 44100,
+      "source_text": "9.\t\u0007Explain why roads on hills are built to wind around in \ngentle slopes rather than going straight up (Fig. 4.26)?",
+      "references": [
+        "4.26"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_9"
+    },
+    {
+      "source_id": "pp10",
+      "section_id": "pp",
+      "number": "10",
+      "source_page": 17,
+      "raw_line_start": 1483,
+      "raw_line_end": 1485,
+      "raw_char_start": 44100,
+      "raw_char_end": 44246,
+      "source_text": "10.\t\u0007To reach a higher floor, we find climbing an inclined \nladder easier in comparison to climbing a vertical ladder \n(Fig. 7.30). Explain why.",
+      "references": [
+        "7.30"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_10"
+    },
+    {
+      "source_id": "pp11",
+      "section_id": "pp",
+      "number": "11",
+      "source_page": 20,
+      "raw_line_start": 1690,
+      "raw_line_end": 1691,
+      "raw_char_start": 50353,
+      "raw_char_end": 50442,
+      "source_text": "11.\t \u0007Why is it easier to open the lid of a can by using \na spoon as shown in Fig. 7.35?",
+      "references": [
+        "7.35"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_11"
+    },
+    {
+      "source_id": "pp12",
+      "section_id": "pp",
+      "number": "12",
+      "source_page": 20,
+      "raw_line_start": 1692,
+      "raw_line_end": 1694,
+      "raw_char_start": 50442,
+      "raw_char_end": 50549,
+      "source_text": "12.\t \u0007Why do you push an object closer to scissors \nfulcrum when you want to cut an object which \nis hard?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_12"
+    },
+    {
+      "source_id": "pp13",
+      "section_id": "pp",
+      "number": "13",
+      "source_page": 20,
+      "raw_line_start": 1695,
+      "raw_line_end": 1699,
+      "raw_char_start": 50549,
+      "raw_char_end": 50785,
+      "source_text": "13.\t \u0007Throughout history, many designs of perpetual \nmachines (using wheels, weights or magnets) \nhave been proposed but none actually work. \nWhy do all real machines eventually slow down and stop? Explain in \nterms of work and energy.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_pp_13"
+    },
+    {
+      "source_id": "act1_step1",
+      "section_id": "act1",
+      "number": "1",
+      "source_page": 10,
+      "raw_line_start": 795,
+      "raw_line_end": 796,
+      "raw_char_start": 25132,
+      "raw_char_end": 25202,
+      "source_text": "1.\t Take a heavy ball and a large container filled with loose \nsand.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act1_step2",
+      "section_id": "act1",
+      "number": "2",
+      "source_page": 10,
+      "raw_line_start": 797,
+      "raw_line_end": 799,
+      "raw_char_start": 25202,
+      "raw_char_end": 25367,
+      "source_text": "2.\t Raise the ball over the sand bed to a height of about 1 m \nand drop it (Fig. 7.17). Is a depression created in the sand? \nWhy does the ball create a depression?",
+      "references": [
+        "7.17"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act1_step3",
+      "section_id": "act1",
+      "number": "3",
+      "source_page": 10,
+      "raw_line_start": 800,
+      "raw_line_end": 804,
+      "raw_char_start": 25367,
+      "raw_char_end": 25694,
+      "source_text": "3.\t Now, raise the ball to the height of 2 m and release it at a slightly \ndifferent position over the sand bed such that the depressions do not \noverlap. Repeat this step one more time. Compare the depths of the \ndepressions. Is there any difference? In which case is the depression \ndeepest and in which case the shallowest?",
+      "references": [
+        "7.17"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act2_step1",
+      "section_id": "act2",
+      "number": "1",
+      "source_page": 12,
+      "raw_line_start": 1008,
+      "raw_line_end": 1009,
+      "raw_char_start": 30731,
+      "raw_char_end": 30792,
+      "source_text": "1.\t Set up a simple pendulum as you have \nlearnt in Grade 7.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act2_step2",
+      "section_id": "act2",
+      "number": "2",
+      "source_page": 12,
+      "raw_line_start": 1010,
+      "raw_line_end": 1014,
+      "raw_char_start": 30792,
+      "raw_char_end": 30953,
+      "source_text": "2.\t Paste a white sheet of paper on a \nwall behind the pendulum. Draw a \nhorizontal line above the position \nof the bob when it is not oscillating\n(Fig. 7.20).",
+      "references": [
+        "7.20"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act2_step3",
+      "section_id": "act2",
+      "number": "3",
+      "source_page": 12,
+      "raw_line_start": 1015,
+      "raw_line_end": 1020,
+      "raw_char_start": 30953,
+      "raw_char_end": 31191,
+      "source_text": "3.\t Take the bob to one side to a point P, \nwhich is at the level of the horizontal \nline and let it go. Observe it at the \nextreme points of the first couple \nof oscillations. Does the bob almost \nreach the level of the horizontal line?",
+      "references": [
+        "7.20"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act3_step1",
+      "section_id": "act3",
+      "number": "1",
+      "source_page": 16,
+      "raw_line_start": 1378,
+      "raw_line_end": 1384,
+      "raw_char_start": 40735,
+      "raw_char_end": 41040,
+      "source_text": "1.\t Take a smooth plank (say a cardboard \npiece) about 1.5 m long, a toy car (or the cart \nthat you used in Activity 6.3) and a spring \nbalance. Attach the spring balance to the \ncart. Arrange an elevated surface, such as \nthe top of a low stool or a pile of books, at \nabout 0.5 m height from the floor.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act3_step2",
+      "section_id": "act3",
+      "number": "2",
+      "source_page": 16,
+      "raw_line_start": 1385,
+      "raw_line_end": 1390,
+      "raw_char_start": 41040,
+      "raw_char_end": 41322,
+      "source_text": "2.\t First, lift the cart vertically, slowly and \nsteadily, from the floor to the top of the pile \nof books or stool, and note the reading of the \nspring balance scale. This reading indicates \nthe force required to lift the cart vertically \nwhich is equal to the weight of the cart.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act3_step3",
+      "section_id": "act3",
+      "number": "3",
+      "source_page": 16,
+      "raw_line_start": 1391,
+      "raw_line_end": 1396,
+      "raw_char_start": 41322,
+      "raw_char_end": 41562,
+      "source_text": "3.\t Next, place the plank against the top of the \npile of books or stool as shown in Fig. 7.27a. \nPull the cart along the plank slowly and \nsteadily. Is the reading of the spring balance \n(the force required) smaller than that of \nstep 2?",
+      "references": [
+        "7.27"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act3_step4",
+      "section_id": "act3",
+      "number": "4",
+      "source_page": 16,
+      "raw_line_start": 1397,
+      "raw_line_end": 1399,
+      "raw_char_start": 41562,
+      "raw_char_end": 41740,
+      "source_text": "4.\t Now, reduce the angle between the plank and the base as shown in \nFig. 7.27b, and repeat the step 3. Observe how the force required \nchanges as the plank becomes less steep.",
+      "references": [
+        "7.27"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act4_step1",
+      "section_id": "act4",
+      "number": "1",
+      "source_page": 18,
+      "raw_line_start": 1517,
+      "raw_line_end": 1518,
+      "raw_char_start": 44610,
+      "raw_char_end": 44701,
+      "source_text": "1.\t Take a 30 cm long scale, a pencil, 2 – 3 erasers and a \nstapler (or a similar object).",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act4_step2",
+      "section_id": "act4",
+      "number": "2",
+      "source_page": 18,
+      "raw_line_start": 1519,
+      "raw_line_end": 1521,
+      "raw_char_start": 44701,
+      "raw_char_end": 44883,
+      "source_text": "2.\t Place the scale over the pencil such that the pencil is \ncloser to one end of the scale as shown in Fig. 7.31. On \nthe end of the scale closer to the pencil, place the stapler.",
+      "references": [
+        "7.31"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act4_step3",
+      "section_id": "act4",
+      "number": "3",
+      "source_page": 18,
+      "raw_line_start": 1522,
+      "raw_line_end": 1523,
+      "raw_char_start": 44883,
+      "raw_char_end": 44993,
+      "source_text": "3.\t On the other end of the scale, place one eraser. Does the \nstapler lift up? If not, add one more eraser.",
+      "references": [
+        "7.31"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act5_step1",
+      "section_id": "act5",
+      "number": "1",
+      "source_page": 18,
+      "raw_line_start": 1552,
+      "raw_line_end": 1554,
+      "raw_char_start": 46413,
+      "raw_char_end": 46585,
+      "source_text": "1.\t Take a long scale (50 cm or larger), a piece of string, two \npaper cups (to act as pans), adhesive tape or a piece of \nthread, and identical coins (to act as weights).",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act5_step2",
+      "section_id": "act5",
+      "number": "2",
+      "source_page": 18,
+      "raw_line_start": 1555,
+      "raw_line_end": 1558,
+      "raw_char_start": 46585,
+      "raw_char_end": 46817,
+      "source_text": "2.\t Tie the string tightly around the scale at its midpoint. \nThis string will act as the fulcrum. Hang the scale from \nthis string using a stand or hook, so that it can swing \nfreely. This scale will now act as a beam (Fig. 7.33).",
+      "references": [
+        "7.33"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act5_step3",
+      "section_id": "act5",
+      "number": "3",
+      "source_page": 18,
+      "raw_line_start": 1559,
+      "raw_line_end": 1562,
+      "raw_char_start": 46817,
+      "raw_char_end": 47045,
+      "source_text": "3.\t Fix paper cups to both ends of the beam using thread. \nThese cups act as the pans of a balance. Check whether \nthe beam is levelled. If it is tilted, adjust the hanging \npoints of the pans until both sides balance equally.",
+      "references": [
+        "7.33"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act5_step4",
+      "section_id": "act5",
+      "number": "4",
+      "source_page": 19,
+      "raw_line_start": 1592,
+      "raw_line_end": 1593,
+      "raw_char_start": 47388,
+      "raw_char_end": 47534,
+      "source_text": "4.\t Place 1 coin in the left pan (call it effort) and 1 identical coin in the \nright pan (call it load). Observe that the beam stays horizontal.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act5_step5",
+      "section_id": "act5",
+      "number": "5",
+      "source_page": 19,
+      "raw_line_start": 1594,
+      "raw_line_end": 1596,
+      "raw_char_start": 47534,
+      "raw_char_end": 47734,
+      "source_text": "5.\t Add one more coin to the right pan, so that it contains 2 coins. The \nbeam tilts. Move the heavier pan closer to the centre of the beam to \nbalance the beam. Measure its distance from the centre.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act5_step6",
+      "section_id": "act5",
+      "number": "6",
+      "source_page": 19,
+      "raw_line_start": 1597,
+      "raw_line_end": 1598,
+      "raw_char_start": 47734,
+      "raw_char_end": 47870,
+      "source_text": "6.\t Repeat step 5 with 4 coins and then 8 coins in the right pan. Each time, \nnote its distance from the centre that balances the beam.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "act5_step7",
+      "section_id": "act5",
+      "number": "7",
+      "source_page": 19,
+      "raw_line_start": 1599,
+      "raw_line_end": 1600,
+      "raw_char_start": 47870,
+      "raw_char_end": 47965,
+      "source_text": "7.\t Record all observations and measurements, and complete the Table 7.1 \nby adding more rows.",
+      "references": [
+        "Table 7.1"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "ex1",
+      "section_id": "ex",
+      "number": "1",
+      "source_page": 21,
+      "raw_line_start": 1718,
+      "raw_line_end": 1725,
+      "raw_char_start": 51043,
+      "raw_char_end": 51420,
+      "source_text": "1.\t State whether True or False.\n(i)\t Work is said to be done when a force is applied, even if the object \ndoes not move.\n(ii)\t Lifting a bucket vertically upward results in positive work done \non the bucket.\n(iii)\t The SI unit for both work and energy is joule (J).\n(iv)\t A motionless stretched rubber band has kinetic energy.\n(v)\t Energy can change from one form to another.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_ex_1"
+    },
+    {
+      "source_id": "ex2",
+      "section_id": "ex",
+      "number": "2",
+      "source_page": 22,
+      "raw_line_start": 1764,
+      "raw_line_end": 1772,
+      "raw_char_start": 53018,
+      "raw_char_end": 53481,
+      "source_text": "2.\t Fill in the blanks.\n(i)\t Work done = ______ × ______ (in the direction of force).\n(ii)\t 1 joule of work is done when a force of ______ newton displaces an \nobject by 1 metre in the direction of the force.\n(iii)\t The expression for kinetic energy of a body of mass m and velocity \nv is ______.\n(iv)\t The potential energy of an object of mass m at a small height h \nfrom the Earth’s surface is ______.\n(v)\t Power is defined as the ______ at which work is done.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_ex_2"
+    },
+    {
+      "source_id": "ex3",
+      "section_id": "ex",
+      "number": "3",
+      "source_page": 22,
+      "raw_line_start": 1773,
+      "raw_line_end": 1778,
+      "raw_char_start": 53481,
+      "raw_char_end": 53755,
+      "source_text": "3.\t When a ball thrown upwards reaches its highest point, tick which of \nthe following statement(s) are correct?\n(i)\t The force acting on the ball is zero.\n(ii)\t The acceleration of the ball is zero.\n(iii)\t Its kinetic energy is zero.\n(iv)\t Its potential energy is maximum.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_ex_3"
+    },
+    {
+      "source_id": "ex4",
+      "section_id": "ex",
+      "number": "4",
+      "source_page": 22,
+      "raw_line_start": 1779,
+      "raw_line_end": 1784,
+      "raw_char_start": 53755,
+      "raw_char_end": 54138,
+      "source_text": "4.\t For each of the following situations, identify the energy transformation \nthat takes place: (i) a truck moving uphill, (ii) unwinding of a watch \nspring, (iii) photosynthesis in green leaves, (iv) water flowing from \na dam, (v) burning of a matchstick, (vi) explosion of a fire cracker, \n(vii) speaking into a microphone, (viii) a glowing electric bulb, and \n(ix) a solar panel.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch07_ex_4"
+    },
+    {
+      "source_id": "ex5",
+      "section_id": "ex",
+      "number": "5",
+      "source_page": 22,
+      "raw_line_start": 1785,
+      "raw_line_end": 1795,
+      "raw_char_start": 54138,
+      "raw_char_end": 54738,
+      "source_text": "5.\t A student is slowly lifted straight up in an elevator from the ground \nlevel to the top floor of a building. Later, the same student climbs the \nstaircase, all the way to the top. Given that the height of the building is \nh = 72.5 m, acceleration due to gravity is g = 10 m s–2, and student’s mass \nis m = 50 kg.\n(i)\t Find the gain in the potential energy if the student is lifted straight \nup to the top.\n(ii)\t Find the gain in the potential energy when the student climbs the \nstairs to the same top.\n(iii)\t What do you conclude about the dependence of the potential \nenergy on the path taken?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_5"
+    },
+    {
+      "source_id": "ex6",
+      "section_id": "ex",
+      "number": "6",
+      "source_page": 22,
+      "raw_line_start": 1796,
+      "raw_line_end": 1799,
+      "raw_char_start": 54738,
+      "raw_char_end": 54999,
+      "source_text": "6.\t A crane lifts a mass m to the 10th floor of a building in a certain time. \nIt then raises the same mass to the 20th floor of the same building \nin double the time. How much more energy and power are required? \nAssume that the height of all floors is equal.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_6"
+    },
+    {
+      "source_id": "ex7",
+      "section_id": "ex",
+      "number": "7",
+      "source_page": 22,
+      "raw_line_start": 1800,
+      "raw_line_end": 1804,
+      "raw_char_start": 54999,
+      "raw_char_end": 55315,
+      "source_text": "7.\t Which factors determine the energy required to raise a flag from the \nground to the top of a tall flagpole using a pulley? Does raising the flag \nslowly or quickly change the amount of work done? If the speed at \nwhich the flag is raised is doubled, how does the power requirement \nchange? Explain your answers.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_7"
+    },
+    {
+      "source_id": "ex8",
+      "section_id": "ex",
+      "number": "8",
+      "source_page": 22,
+      "raw_line_start": 1805,
+      "raw_line_end": 1811,
+      "raw_char_start": 55315,
+      "raw_char_end": 55771,
+      "source_text": "8.\t A man of mass 60 kg rides a scooter of mass 100 kg. He accelerates \nthe scooter to a velocity v. The next day, his son with a mass of 40 kg \njoins him as a passenger. If the scooter reaches the same speed on \nboth days in the same time interval, what is the ratio of the fuel of \nthe tank used on the two days? Assume that the energy transfer to the \nscooter happens entirely due to fuel, and no other losses occur due to \nair resistance and friction.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_8"
+    },
+    {
+      "source_id": "ex9",
+      "section_id": "ex",
+      "number": "9",
+      "source_page": 23,
+      "raw_line_start": 1815,
+      "raw_line_end": 1819,
+      "raw_char_start": 55796,
+      "raw_char_end": 56097,
+      "source_text": "9.\t On a seesaw with sliding seats, a child is sitting on one side and an \nadult on the other side. The adult weighs twice that of the child. \nThe seesaw however is balanced. Draw a figure which depicts this \nsituation showing the distances from the fulcrum where the child and \nthe adult are seated.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_9"
+    },
+    {
+      "source_id": "ex10",
+      "section_id": "ex",
+      "number": "10",
+      "source_page": 23,
+      "raw_line_start": 1820,
+      "raw_line_end": 1824,
+      "raw_char_start": 56097,
+      "raw_char_end": 56390,
+      "source_text": "10.\t A ball of mass 2 kg is thrown up with a velocity of 20 m s–1.\n(i)\t Identify the sign of the work done by gravity on the ball during its \nupward motion and its downward motion. \n(ii)\t If the ball reaches a height of 19.4 m, how much work was done by \nair resistance (assume g = 10 m s–2).",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_10"
+    },
+    {
+      "source_id": "ex11",
+      "section_id": "ex",
+      "number": "11",
+      "source_page": 23,
+      "raw_line_start": 1825,
+      "raw_line_end": 1831,
+      "raw_char_start": 56390,
+      "raw_char_end": 56791,
+      "source_text": "11.\t A 10.0 kg block is moving on horizontal floor with negligible \nfriction. As shown in the Fig. 7.37, a variable force is applied \non the block in its direction of motion from its position at \n0 m till 4 m. If the block had a kinetic energy of 180 J when \nit was at 0 m, find the block’s speed (i) at 0 m, and (ii) at 4 m. \nDoes the block have negative acceleration in any portion of \nits motion?",
+      "references": [
+        "7.37"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_11"
+    },
+    {
+      "source_id": "ex12",
+      "section_id": "ex",
+      "number": "12",
+      "source_page": 23,
+      "raw_line_start": 1832,
+      "raw_line_end": 1838,
+      "raw_char_start": 56791,
+      "raw_char_end": 57107,
+      "source_text": "12.\t The gravitational attraction on the surface of the Moon (lunar \nsurface) is about 1 th\n6\nof that on the surface of the Earth. \nAn astronaut can throw a ball up to a height of 8 m from the \nsurface of the Earth. How far up will the ball thrown with the \nsame upward velocity travel from the surface of the Moon?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_12"
+    },
+    {
+      "source_id": "ex13",
+      "section_id": "ex",
+      "number": "13",
+      "source_page": 23,
+      "raw_line_start": 1839,
+      "raw_line_end": 1848,
+      "raw_char_start": 57107,
+      "raw_char_end": 57674,
+      "source_text": "13.\t A 1000 kg car is moving along a road at a constant speed. \nSuddenly, the driver notices some obstruction ahead and \napplies the brakes to come to a complete stop. The graphical \nrepresentation of motion of the car starting from the instant \nthe driver spots the traffic ahead is shown in Fig. 7.38.\n(i)\t Describe how the car moves between positions A and B.\n(ii)\t Calculate the kinetic energy of the car at A.\n(iii)\t State the work done by the brakes in bringing the car to \na halt between B and C. \n(iv)\t What does the kinetic energy of the car transform into?",
+      "references": [
+        "7.38"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_13"
+    },
+    {
+      "source_id": "ex14",
+      "section_id": "ex",
+      "number": "14",
+      "source_page": 23,
+      "raw_line_start": 1849,
+      "raw_line_end": 1852,
+      "raw_char_start": 57674,
+      "raw_char_end": 57918,
+      "source_text": "14.\t The potential energy-displacement graph of a 0.5 kg ball \nmoving along a frictionless track is shown in Fig. 7.39. At O, \nthe velocity of the ball is 0 m s–1 and potential energy is 30 J. \nCalculate the velocity of the ball at P, Q and R.",
+      "references": [
+        "7.39"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_14"
+    },
+    {
+      "source_id": "ex15",
+      "section_id": "ex",
+      "number": "15",
+      "source_page": 23,
+      "raw_line_start": 1853,
+      "raw_line_end": 1861,
+      "raw_char_start": 57918,
+      "raw_char_end": 58431,
+      "source_text": "15.\t A coconut of mass 1.5 kg falls from the top of a coconut tree \nonto the wet sand on a beach. The height of the tree is 10 m. \nOn impact, the coconut comes to rest by making a depression \nin the sand.\n(i)\t Calculate the velocity of the coconut just before it hits the sand.\n(ii)\t Assume that the average resistive force of sand is 3000 N and all of \nthe coconut’s energy is used to create the depression in the sand. \nCalculate the depth of the depression the coconut makes in the \nsand. Assume g = 10 m s–2.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch07_ex_15"
+    },
+    {
+      "source_id": "journey1",
+      "section_id": "journey",
+      "number": "—",
+      "source_page": 24,
+      "raw_line_start": 1898,
+      "raw_line_end": 1908,
+      "raw_char_start": 58658,
+      "raw_char_end": 59230,
+      "source_text": "y Remove both the ends from a pen so that the refill \ncan slide freely through the barrel (Fig. 7.40). Fix the \npen cap to the side of the barrel and attach a rubber \nband to the clip of the cap. Connect the free end of the \nrubber band to the refill using a safety pin. Stretch and \nrelease the rubber band. The refill shoots out, showing \nthe conversion of elastic potential energy into kinetic \nenergy. Repeat with different amounts of stretch, and \nobserve how the distance travelled changes. Is there \na relationship between the stretch and the distance \ntravelled?",
+      "references": [
+        "7.40"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "journey2",
+      "section_id": "journey",
+      "number": "—",
+      "source_page": 24,
+      "raw_line_start": 1909,
+      "raw_line_end": 1917,
+      "raw_char_start": 59230,
+      "raw_char_end": 59713,
+      "source_text": "y Construct one or more simple machines, or a \ncombination of them (lever, pulley, and inclined plane) \nusing easily available materials, such as cardboard, \nwooden strips or rulers, pencils or bolts (to act as a \nfulcrum), thread or rope, small pulleys (or two bottle \ncaps stuck together), and paper cups to hold small \nweights. Be imaginative in your design. Use your model \nto lift or move a small load, measure the effort and the \nload, and calculate the mechanical advantage.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "journey3",
+      "section_id": "journey",
+      "number": "—",
+      "source_page": 24,
+      "raw_line_start": 1918,
+      "raw_line_end": 1923,
+      "raw_char_start": 59713,
+      "raw_char_end": 60114,
+      "source_text": "y Computer simulations can help in visualising physical quantities \nthat are difficult to observe directly. The PhET simulations (https://\nphet.colorado.edu) provide interactive models, such as Energy Skate \nPark, Energy Forms and Changes, Pendulum Lab, and Masses and \nSprings. Use these to explore how different forms of energy change as \nparameters, such as mass, height, and friction are varied.",
+      "references": [],
+      "numerical_graph": false
+    }
+  ],
+  "source_illustrations": [
+    {
+      "reference": "7.1",
+      "source_page": 1
+    },
+    {
+      "reference": "7.2",
+      "source_page": 2
+    },
+    {
+      "reference": "7.3",
+      "source_page": 2
+    },
+    {
+      "reference": "7.4",
+      "source_page": 3
+    },
+    {
+      "reference": "7.5",
+      "source_page": 3
+    },
+    {
+      "reference": "7.6",
+      "source_page": 3
+    },
+    {
+      "reference": "7.7",
+      "source_page": 4
+    },
+    {
+      "reference": "7.8",
+      "source_page": 5
+    },
+    {
+      "reference": "7.9",
+      "source_page": 5
+    },
+    {
+      "reference": "7.10",
+      "source_page": 6
+    },
+    {
+      "reference": "7.11",
+      "source_page": 6
+    },
+    {
+      "reference": "7.12",
+      "source_page": 8
+    },
+    {
+      "reference": "7.13",
+      "source_page": 8
+    },
+    {
+      "reference": "7.14",
+      "source_page": 9
+    },
+    {
+      "reference": "7.15",
+      "source_page": 9
+    },
+    {
+      "reference": "7.16",
+      "source_page": 9
+    },
+    {
+      "reference": "7.17",
+      "source_page": 10
+    },
+    {
+      "reference": "7.18",
+      "source_page": 10
+    },
+    {
+      "reference": "7.19",
+      "source_page": 11
+    },
+    {
+      "reference": "7.20",
+      "source_page": 12
+    },
+    {
+      "reference": "7.21",
+      "source_page": 13
+    },
+    {
+      "reference": "7.22",
+      "source_page": 14
+    },
+    {
+      "reference": "7.23",
+      "source_page": 15
+    },
+    {
+      "reference": "7.24",
+      "source_page": 15
+    },
+    {
+      "reference": "7.25",
+      "source_page": 15
+    },
+    {
+      "reference": "7.26",
+      "source_page": 16
+    },
+    {
+      "reference": "7.27",
+      "source_page": 16
+    },
+    {
+      "reference": "7.28",
+      "source_page": 17
+    },
+    {
+      "reference": "7.29",
+      "source_page": 17
+    },
+    {
+      "reference": "7.30",
+      "source_page": 17
+    },
+    {
+      "reference": "7.31",
+      "source_page": 18
+    },
+    {
+      "reference": "7.32",
+      "source_page": 18
+    },
+    {
+      "reference": "7.33",
+      "source_page": 18
+    },
+    {
+      "reference": "7.34",
+      "source_page": 19
+    },
+    {
+      "reference": "7.35",
+      "source_page": 20
+    },
+    {
+      "reference": "7.36",
+      "source_page": 21
+    },
+    {
+      "reference": "7.37",
+      "source_page": 23
+    },
+    {
+      "reference": "7.38",
+      "source_page": 23
+    },
+    {
+      "reference": "7.39",
+      "source_page": 23
+    },
+    {
+      "reference": "7.40",
+      "source_page": 24
+    },
+    {
+      "reference": "table7.1",
+      "source_page": 19
+    },
+    {
+      "reference": "table7.2",
+      "source_page": 20
+    }
+  ],
+  "source_non_task_boxes": [
+    {
+      "label": "Meet a Scientist: James Prescott Joule",
+      "page": 5,
+      "raw_lines": [
+        367,
+        386
+      ],
+      "reason": "Historical explanatory text; no task."
+    },
+    {
+      "label": "Meet a Scientist: James Watt",
+      "page": 15,
+      "raw_lines": [
+        1345,
+        1354
+      ],
+      "reason": "Historical explanatory text; no task."
+    },
+    {
+      "label": "The Quest Continues",
+      "page": 24,
+      "raw_lines": [
+        1928,
+        1933
+      ],
+      "reason": "Explanatory dark-energy paragraph; no question or action."
+    }
+  ]
+}
