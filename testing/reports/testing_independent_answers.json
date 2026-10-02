@@ -1,0 +1,1362 @@
+{
+  "schema_version": 1,
+  "reviewer": "fresh independent Science checker session",
+  "scope": "All 54 original flagged qids, identified using baseline human_review only. Derivations precede access to revised outputs, baseline solutions, old checker answers, or generator scripts.",
+  "authority": "Supplied chapter raw text and page images; primary external sources supplement research prompts and prior-grade scientific explanations.",
+  "observation_policy": "A theoretical result, expected trend, named example, conditional answer or usable procedure may be complete without invented measurements. Direct requests for a learner's measured values, personal blood group, visits or film viewing must state that these are unprovided; retain uncertain when the empirical/personal response remains required. Example data must be prominently labelled assumed/model, never measured.",
+  "research_sources": {
+    "evaporation": {
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling",
+      "supports": "Surface evaporation, latent-heat cooling, vapor-pressure condition for bulk boiling. Derivation also uses fixed-pressure phase-change reasoning."
+    },
+    "kikli": {
+      "url": "https://cbseacademic.nic.in/web_material/doc/ktpi/Dance-Folk_old.pdf",
+      "supports": "CBSE folk-dance teaching material describes partners spinning with crossed extended arms as kikali. Textbook itself names Marathi phugadi and Punjabi kikli."
+    },
+    "foldscope": {
+      "url": "https://prakashlab.stanford.edu/publications/foldscope-origami-based-paper-microscope",
+      "supports": "Inventors' paper describes ultra-low-cost origami microscope, rugged field portability."
+    },
+    "cellscope": {
+      "url": "https://prakashlab.stanford.edu/publications/diagnosis-of-schistosoma-haematobium-infection-with-a-mobile-phone-mounted-foldscope-and-a-reversed-lens-cellscope-in-ghana",
+      "supports": "Inventors' clinical study of handheld microscopes for parasite detection; sensitivity limitations mean these are aids under evaluation, not universally replacing laboratory diagnosis."
+    },
+    "crystals": {
+      "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-5/lesson-5/ch5-l5-lesson-plan.pdf",
+      "supports": "ACS crystal identification activity compares salt, Epsom salt and sugar."
+    },
+    "salt_shape": {
+      "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-4/lesson-5/ch4-l5-lesson-plan.pdf",
+      "supports": "Cubic sodium-chloride crystals."
+    },
+    "epsom": {
+      "url": "https://www.acs.org/content/dam/acsorg/education/outreach/celebrating-chemistry/2017-ncw-celebrating-chemistry-english.pdf",
+      "supports": "Epsom-salt needle-crystal activity."
+    },
+    "nickel": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/DTXSID7020928",
+      "supports": "NIH/NTP nickel sulfate hexahydrate record: blue or emerald-green crystalline material, phase-dependent shape and toxicity."
+    },
+    "red_leaf": {
+      "url": "https://cbs.umn.edu/sites/cbs.umn.edu/files/migrated-files/downloads/RedLeafGreeLeafPlantPigments_Nelson.pdf",
+      "supports": "University-authored Zebrina pigment experiment expects red anthocyanin, green chlorophyll and yellow xanthophyll."
+    },
+    "leaf_method": {
+      "url": "https://endeavour.kew.org/sites/endeavour/files/documents/2023-05/Kew-KS5-PhotosynthesisPower-PracticalHowTo.pdf",
+      "supports": "Botanic institution's leaf-chromatography practical; coloured leaves can be compared, green band indicates chlorophyll."
+    },
+    "blood_fda": {
+      "url": "https://www.fda.gov/vaccines-blood-biologics/science-research-biologics/fda-comparison-characteristics-hemoglobin-based-oxygen-carriers-could-guide-development-safe-and",
+      "supports": "FDA's own research on hemoglobin carriers and toxicity; carrying oxygen alone does not establish a universal safe blood replacement."
+    },
+    "blood_nih": {
+      "url": "https://seed.nih.gov/sites/default/files/2024-03/Regulatory-Knowledge-Guide-for-Blood-and-Blood-Products.pdf",
+      "supports": "NIH guide: artificial carriers remain research, do not replicate immune functions; oxygen-carrying and platelet substitution are separate tasks."
+    },
+    "friction": {
+      "url": "https://openstax.org/books/physics/pages/5-4-inclined-planes",
+      "supports": "Publisher's physics text: f_static <= mu_static N, limiting static friction normally exceeds kinetic friction."
+    },
+    "rolling": {
+      "url": "https://openstax.org/books/physics/pages/4-2-newtons-first-law-of-motion-inertia",
+      "supports": "Publisher's text distinguishes sliding/static friction and rolling resistance."
+    },
+    "principia": {
+      "url": "https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00076",
+      "supports": "Newton's 1687 Principia axioms, laws I-III, directly transcribed from original."
+    },
+    "principia_history": {
+      "url": "https://newtonproject.ox.ac.uk/texts/introduction",
+      "supports": "Scholarly edition chronology: Halley's 1684 query, De motu, later Principia formulation. Earlier Lawes of Motion manuscript is not the published Principia."
+    },
+    "dhruva": {
+      "url": "https://barc.gov.in/reactor/index.html",
+      "supports": "BARC's own reactor record: Dhruva research reactor, 100 MW thermal maximum, national neutron-beam research facility."
+    },
+    "dhruva_design": {
+      "url": "https://www.barc.gov.in/barc_nl/2021/2021010205.pdf",
+      "supports": "BARC reactor description: natural uranium metal, heavy water moderator/coolant/reflector."
+    },
+    "agriculture": {
+      "url": "https://www.barc.gov.in/randd/hfa.html",
+      "supports": "BARC's own work: radiation-induced mutagenesis, crop improvement, sterile insect technique and food preservation."
+    },
+    "mutation": {
+      "url": "https://www.iaea.org/interactive/world-of-na/download/07-plant-mutation-breeding.pdf",
+      "supports": "IAEA technique: irradiation increases heritable variation, then screening selects useful traits; not every mutation is beneficial."
+    },
+    "phet_states": {
+      "url": "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+      "supports": "Official simulation title and availability; conclusions below are theoretical predictions, not a fabricated completed run."
+    },
+    "phet_concentration": {
+      "url": "https://phet.colorado.edu/en/simulations/concentration",
+      "supports": "Official concentration simulation and availability."
+    },
+    "phet_skate": {
+      "url": "https://phet.colorado.edu/en/simulations/energy-skate-park",
+      "supports": "Official simulation of thermal energy and conservation of energy."
+    },
+    "phet_forms": {
+      "url": "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+      "supports": "Official simulation of energy systems/transfer."
+    },
+    "phet_pendulum": {
+      "url": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+      "supports": "Official pendulum period and conservation simulation."
+    },
+    "phet_spring": {
+      "url": "https://phet.colorado.edu/en/simulations/masses-and-springs",
+      "supports": "Official masses-and-springs simulation."
+    },
+    "phet_rutherford": {
+      "url": "https://phet.colorado.edu/en/simulations/rutherford-scattering",
+      "supports": "Official atomic-structure/scattering simulation."
+    },
+    "phet_isotopes": {
+      "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+      "supports": "Official isotope/atomic-mass simulation."
+    }
+  },
+  "answers": [
+    {
+      "qid": "ch05_think_2",
+      "expected": "Evaporation occurs at a liquid's surface and can occur below its boiling point; it can cool the remaining liquid as higher-energy particles escape. Boiling forms vapor bubbles throughout the liquid when its vapor pressure equals external pressure, at the boiling temperature for that pressure. During boiling of a pure liquid at fixed pressure, added heat supplies latent heat and the temperature stays approximately constant.",
+      "constraints": "Do not claim boiling raises the liquid's temperature throughout the phase change or that every liquid boils at 100 C.",
+      "flag_policy": "clear",
+      "research": [
+        "evaporation"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "think2",
+          "raw_line_start": 27,
+          "raw_line_end": 28,
+          "raw_char_start": 862,
+          "raw_char_end": 907,
+          "source_page": 1,
+          "printed_page": 72,
+          "source_text": "How is evaporation \ndifferent from boiling?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_intext_7",
+      "expected": "A named textbook-label example is valid: Fig5.4 milk powder per 100 g: fat26g, sugars49g, fibre0g, protein15.5g, sodium0.8g; glucose infusion5%w/v means5g per100mL and25g per500mL; vinegar5%v/v means5mL acetic acid per100mL solution. For items actually collected, copy the product name, constituent, amount, unit and per100g/per100mL basis from that label.",
+      "constraints": "Explicitly call these textbook examples; do not claim these are the learner's collected labels or universal brand composition.",
+      "flag_policy": "clear_if_named_textbook_example",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "intext6",
+          "raw_line_start": 151,
+          "raw_line_end": 152,
+          "raw_char_start": 5355,
+          "raw_char_end": 5460,
+          "source_page": 3,
+          "printed_page": 74,
+          "source_text": "Collect some commercial packaged products (Fig. 5.4) and \nnote down the information given for each item.",
+          "references": [
+            "5.4"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch05_intext_23",
+      "expected": "Named examples: phugadi in Marathi and kikli/kikkli in Punjabi. A sample response may say 'In Punjabi this is called kikli'; the learner should replace it with the verified name used locally.",
+      "constraints": "Do not invent a Hindi folk name, call giddha itself an equivalent pair-spinning game, or claim the learner's locality is known. A named language example is a complete model answer.",
+      "flag_policy": "clear_if_named_example",
+      "research": [
+        "kikli"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "intext23",
+          "raw_line_start": 946,
+          "raw_line_end": 953,
+          "raw_char_start": 32154,
+          "raw_char_end": 32287,
+          "source_page": 14,
+          "printed_page": 85,
+          "source_text": "The spinning game is a folk \ndance \ncalled \nphugadi \nin \nMarathi and kikli in Punjabi. \nWhat is this called in your \nlocal language?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_intext_26",
+      "expected": "Find ABO and Rh type from a reliable existing medical record or qualified blood-typing test; record the verified result. The learner's actual blood group is not provided.",
+      "constraints": "No guessed personal blood group; no unsafe home blood test; a sample A+ must never be presented as the learner's result.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "intext27",
+          "raw_line_start": 1050,
+          "raw_line_end": 1050,
+          "raw_char_start": 35607,
+          "raw_char_end": 35647,
+          "source_page": 16,
+          "printed_page": 87,
+          "source_text": "Do you know your blood group? Find out!",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_intext_32",
+      "expected": "Research examples: Foldscope, an inexpensive portable paper microscope for viewing microscopic specimens; a smartphone-mounted/reversed-lens CellScope makes portable parasite examination possible. Describe the low cost/portability benefit for remote care and note that accuracy and trained use matter; such tools do not automatically replace validated clinical diagnosis.",
+      "constraints": "At least one named real invention and its mechanism/access benefit. Do not make universal diagnostic-performance claims.",
+      "flag_policy": "clear",
+      "research": [
+        "foldscope",
+        "cellscope"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "intext24",
+          "raw_line_start": 958,
+          "raw_line_end": 970,
+          "raw_char_start": 32338,
+          "raw_char_end": 32917,
+          "source_page": 15,
+          "printed_page": 86,
+          "source_text": "The Paperfuge\nCentrifugation is usually done using an electric \nmachine but by applying ideas from a common \ntoy, a simple hand-powered device called a \npaperfuge (Fig. 5.20) can perform the same process \nwithout electricity. By spinning the blood samples \nat a very high speed, the paperfuge separates \nheavier components from lighter ones, just like \na laboratory centrifuge. This low-cost tool can \nhelp detect diseases like malaria and anaemia in \nremote areas. Find out more about such simple \ntechnological inventions that improve access to \nmedical care in remote places.",
+          "references": [
+            "5.20"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "expected": "The visit is personal and unprovided. A learner may truthfully answer yes/no, then describe a verified place. Textbook example: Mawsmai Cave in Sohra/Cherrapunji and natural quartz deposits. A model description is acceptable only labelled as such.",
+      "constraints": "Do not invent a cave visit. Distinguish crystal formation/mineral deposits from all cave formations being quartz.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "intext9",
+          "raw_line_start": 571,
+          "raw_line_end": 580,
+          "raw_char_start": 17329,
+          "raw_char_end": 17721,
+          "source_page": 8,
+          "printed_page": 79,
+          "source_text": "Have you visited a place where large \ncrystal deposits can be observed in nature? \nSuch crystals can be found in various \nlocations, including mines, caves and even \nwithin the Earth’s crust. One such example \nis the Mawsmai Cave (Fig. 5.10a) in Sohra \n(Cherrapunji), known for its fascinating \nnatural formations. Quartz (Fig. 5.10b) is \nalso one of the beautiful crystals found in \nnature.",
+          "references": [
+            "5.10"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch05_whatif_prompt1",
+      "expected": "Equal-density immiscible liquids still form separate phases because they do not mix. Density gives neither phase a preferred gravitational top/bottom position, so a definite layer order cannot be inferred. The interface arrangement may depend on wetting/interfacial effects and the mixing history; ordinary gravity drainage in a separating funnel is not reliably selected by density.",
+      "constraints": "No claim that equal density makes them miscible or guarantees one named liquid above the other. A conditional physical explanation resolves the hypothetical.",
+      "flag_policy": "clear",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "intext17",
+          "raw_line_start": 836,
+          "raw_line_end": 841,
+          "raw_char_start": 27151,
+          "raw_char_end": 27268,
+          "source_page": 12,
+          "printed_page": 83,
+          "source_text": "What if …\ntwo immiscible liquids \nof the same density are \nmixed in a separating \nfunnel, how will the \nlayers form?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "expected": "Grow separate saturated solutions by slow cooling/evaporation and examine with magnification. Label typical examples: common salt colourless/white cubic crystals; Epsom salt colourless/white needle-like crystals; pure sugar colourless crystals; borax colourless/white crystals; hydrated nickel sulfate blue/green phase-dependent crystals. Record the actual specimen appearance independently.",
+      "constraints": "Measured/observed shapes depend on specimen and growth conditions; do not claim completed observations. Do not equate aggregate habit with an exact crystallographic system without evidence. Nickel salts require supervised laboratory handling.",
+      "flag_policy": "retain_uncertain_for_actual_observations",
+      "research": [
+        "crystals",
+        "salt_shape",
+        "epsom",
+        "nickel"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond2",
+          "raw_line_start": 1394,
+          "raw_line_end": 1396,
+          "raw_char_start": 48589,
+          "raw_char_end": 48786,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "y Make crystals of different compounds (common salt, epsom salt, sugar, \nborax, nickel sulfate, etc.). Observe them under a magnifying glass or a \nmicroscope. Note down their colours and shapes.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_beyond_3",
+      "expected": "Many red/purple living leaves also contain chlorophyll, masked by other pigments. Choose a named sample such as Zebrina, extract pigments, place a concentrated spot on paper above solvent level and allow solvent to rise. Expected green band(s) support chlorophyll, with other pigments at differing positions. Compare with a green-leaf extract.",
+      "constraints": "Label bands as expected; do not guarantee all red or senescent leaves contain green pigment or claim a particular unperformed chromatogram. The scientific yes-plus-investigation can resolve this task.",
+      "flag_policy": "clear_if_expected_investigation",
+      "research": [
+        "red_leaf",
+        "leaf_method"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond3",
+          "raw_line_start": 1397,
+          "raw_line_end": 1398,
+          "raw_char_start": 48786,
+          "raw_char_end": 48876,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "y Do red leaves also contain green pigments? Investigate it using paper \nchromatography.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "expected": "Dissolve a small selected food colour/coating sample, spot paper, keep the spot above the solvent, develop the chromatogram and count distinct spots/bands. Each separated band supports at least one component; overlapping colours can hide components. A model green dye containing blue and yellow would give two bands under suitable separation, but actual commercial samples differ.",
+      "constraints": "No universal band/component count for green/orange/yellow dye or fennel. Retain unknown actual count when task requires the chosen sample's result; an explicitly illustrative chromatogram is not a measurement.",
+      "flag_policy": "retain_uncertain_for_actual_count",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "beyond4",
+          "raw_line_start": 1399,
+          "raw_line_end": 1401,
+          "raw_char_start": 48876,
+          "raw_char_end": 49044,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "y You can try chromatography to find the number of components present \nin a food colour (green, orange, yellow, etc.) or in coloured mouth \nfresheners (fennel seeds).",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_beyond_6",
+      "expected": "Named possible camping setup: put source water in a pot with an empty clean cup standing above the water level; use an inverted clean lid so condensed vapor drips into the cup, cool the lid if possible and gently heat the pot. Vaporization and condensation yield separated water while nonvolatile dissolved salts remain behind.",
+      "constraints": "Present items as assumed available. Keep cup stable, prevent source-water splashes and handle heat safely. Distillation does not guarantee removal of all volatile chemical contaminants; do not promise every source is drinkable.",
+      "flag_policy": "clear_if_named_assumed_setup",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "beyond6",
+          "raw_line_start": 1405,
+          "raw_line_end": 1407,
+          "raw_char_start": 49209,
+          "raw_char_end": 49379,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "y If you are camping outdoors and running short on clean water, you can \nobtain clean water by distillation. Can you think of a set-up with the \nitems available to you?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_beyond_7",
+      "expected": "Use the two official PhET activities. States: heat/cool and compare particle arrangement/motion in solid, liquid and gas. Concentration: adding dissolved solute to fixed solvent increases concentration, adding water decreases it, removing solute decreases it; saturation limits dissolution. State these as predicted/model outcomes unless a run was performed.",
+      "constraints": "Do not invent observed readings or call PhET molarity numbers textbook percentage concentrations without conversion. No login or completed-run claim required.",
+      "flag_policy": "clear",
+      "research": [
+        "phet_states",
+        "phet_concentration"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond7",
+          "raw_line_start": 1408,
+          "raw_line_end": 1415,
+          "raw_char_start": 49379,
+          "raw_char_end": 49684,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "y To learn more about the states of matter and concentration of solutions, \nyou can explore the links given below:\n\t\n https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/\nstates-of-matter-basics_en.html\n\t\n https://phet.colorado.edu/sims/html/concentration/latest/\nconcentration_all.html",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch05_quest_prompt1",
+      "expected": "Not yet as a universal complete replacement. Research on hemoglobin-based carriers, perfluorocarbon oxygen carriers and manufactured cells can replace selected functions, especially oxygen transport. Real blood also has immune cells, platelets/clotting factors and transport/regulatory components; safety, compatibility and effectiveness for different patients remain obstacles.",
+      "constraints": "No claim universal artificial blood is available or interchangeable for all patients. Distinguish possibility/research from current demonstrated capabilities.",
+      "flag_policy": "clear",
+      "research": [
+        "blood_fda",
+        "blood_nih"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "quest1",
+          "raw_line_start": 1429,
+          "raw_line_end": 1429,
+          "raw_char_start": 49825,
+          "raw_char_end": 49904,
+          "source_page": 22,
+          "printed_page": 93,
+          "source_text": "Can we create artificial blood that works just as real blood for all patients?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_1_4",
+      "expected": "After rubber-band contact ceases, friction opposes the stack's motion so its speed decreases and it stops. Record three actual C-to-stop distances with units and control the release point/stretch. No numerical distances are supplied.",
+      "constraints": "Do not fabricate three trials or label theoretical distances as observed.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act1_4",
+          "raw_line_start": 283,
+          "raw_line_end": 290,
+          "raw_char_start": 11144,
+          "raw_char_end": 11692,
+          "source_page": 5,
+          "printed_page": 98,
+          "source_text": "4.\t Holding the ends of the rubber band at A and B, place the stack of coins \nnear the middle of A and B. Now, using a finger of your other hand, \npush back the stack of coins till the rubber band is pulled back to the \nmark C (Fig. 6.12c). Then, release the stack of coins and observe its \nmotion. Do you find that after losing contact with the rubber band, the \nvelocity of the stack of coins decreases gradually and it comes to rest \nafter travelling some distance? Measure the distance travelled from C \nand record it. Repeat this step twice.",
+          "references": [
+            "6.12"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "expected": "For the same launch, a lower-friction laminated surface gives slower deceleration and a greater stopping distance than wood; this is an expected comparison, conditional on the actual surface friction.",
+      "constraints": "No invented centimetres; material names alone do not guarantee friction order for every specimen.",
+      "flag_policy": "clear_if_expected_trend",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act1_5",
+          "raw_line_start": 291,
+          "raw_line_end": 295,
+          "raw_char_start": 11692,
+          "raw_char_end": 11984,
+          "source_page": 5,
+          "printed_page": 98,
+          "source_text": "5.\t Repeat steps 3 and 4 for laminated table top while ensuring that the \npoints A, B and C are marked at the same distances as earlier. Does \nthe stack of coins travel a larger distance than it did on the wooden \ntable top before coming to rest? Does its velocity decrease more \nslowly now?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "expected": "A still smoother/lower-friction polished marble/tile surface is expected to give still slower slowing and farther travel. Friction depends on the nature of surfaces; less opposing friction means a longer stopping distance for the same initial speed.",
+      "constraints": "Conditional expected trend, not invented measured observation or a universal polish/friction law.",
+      "flag_policy": "clear_if_expected_trend",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act1_6",
+          "raw_line_start": 296,
+          "raw_line_end": 299,
+          "raw_char_start": 11984,
+          "raw_char_end": 12209,
+          "source_page": 5,
+          "printed_page": 98,
+          "source_text": "6.\t Next, repeat step 5 on a horizontal polished marble or tile floor. \nDoes the stack of coins travel an even larger distance and its velocity \ndecrease even more slowly? What conclusion do you draw from your \nobservations?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "expected": "At the onset of motion, the spring-balance reading approximates limiting static friction. At uniform sliding speed net force is zero, so horizontal pull equals kinetic friction. The actual onset/sliding readings require measurement and are unprovided.",
+      "constraints": "Do not conflate onset force with kinetic friction, or invent N readings.",
+      "flag_policy": "retain_uncertain_for_readings",
+      "research": [
+        "friction"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "act2_3",
+          "raw_line_start": 355,
+          "raw_line_end": 362,
+          "raw_char_start": 14241,
+          "raw_char_end": 14748,
+          "source_page": 6,
+          "printed_page": 99,
+          "source_text": "3.\t Pull the spring balance with gradually increasing force and note down \nthe reading on it when the block just starts moving. What does this \nreading indicate? The forces acting on the block are the force applied \nby the spring on it and the force of friction. If the velocity of the block \nis neither increasing nor decreasing, what can you say about the net \nforce acting on the block? Does the reading of the spring balance \nindicate the magnitude of the force of friction acting on the wooden \nblock?",
+          "references": [
+            "6.14"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "expected": "Repeat the identical block/balance procedure on the other three surfaces, recording onset and steady-sliding readings with units for each. Keep the mass, pull direction and surface condition comparable.",
+      "constraints": "No fabricated surface-specific readings.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act2_4",
+          "raw_line_start": 363,
+          "raw_line_end": 363,
+          "raw_char_start": 14748,
+          "raw_char_end": 14822,
+          "source_page": 6,
+          "printed_page": 99,
+          "source_text": "4.\t Now repeat step 3 on the remaining three surfaces from Activity 6.1.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "expected": "Expected readings differ. With the same stack/launch, the smallest friction reading corresponds to the longest stopping distance, the largest reading to the shortest. Compare like readings and controlled conditions.",
+      "constraints": "Present as expected relationship, not unprovided trial records. Start thresholds and kinetic readings are not numerically identical.",
+      "flag_policy": "clear_if_expected_relation",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act2_5",
+          "raw_line_start": 364,
+          "raw_line_end": 367,
+          "raw_char_start": 14822,
+          "raw_char_end": 15092,
+          "source_page": 6,
+          "printed_page": 99,
+          "source_text": "5.\t Compare the readings of the spring balance for all surfaces. Are the \nreadings different? Is the reading smallest for the surface on which the \nstack of coins travelled the largest distance? Is the reading largest for \nwhich the distance travelled was the smallest?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "expected": "Weigh the cup plus all its contents together and record m_h with units; the numeric mass is unprovided.",
+      "constraints": "No invented measured mass; identify total cup-plus-contents, not contents alone.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_4",
+          "raw_line_start": 562,
+          "raw_line_end": 563,
+          "raw_char_start": 23445,
+          "raw_char_end": 23546,
+          "source_page": 9,
+          "printed_page": 102,
+          "source_text": "4.\t Measure the mass of the cup along with any other objects put inside it \nwith the weighing scale.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "expected": "Start slow-motion recording before release, release from rest without a push at the marked start, keep the whole travel visible and record through arrival at the pipe/end line. This gives data for elapsed time; stronger pulling force at fixed cart mass is expected to increase acceleration.",
+      "constraints": "A procedure can resolve the prompt without claiming a video exists; any measured time remains unprovided. Account for slow-motion playback conversion if frames/timestamps are playback rather than real elapsed time.",
+      "flag_policy": "clear_if_procedure",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_5",
+          "raw_line_start": 564,
+          "raw_line_end": 566,
+          "raw_char_start": 23546,
+          "raw_char_end": 23720,
+          "source_page": 9,
+          "printed_page": 102,
+          "source_text": "5.\t Start recording a video of the cart in slow motion. Release the cart from \nthe start line, and record the video until it reaches the pipe at the other \nend of the table.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "expected": "T1 = arrival time minus release time in real seconds, or elapsed frames divided by capture frame rate. Identify frames consistently. Neither timestamp is supplied, so measured T1 is unknown.",
+      "constraints": "Do not use slowed playback duration as real time or fabricate timestamps.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_6",
+          "raw_line_start": 585,
+          "raw_line_end": 587,
+          "raw_char_start": 23882,
+          "raw_char_end": 24038,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "6. Read the time when you released the cart and when it reached the end\nof the table by seeing the slow-motion video, and record the difference\nas time T1.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "expected": "Double the total hanging cup-plus-contents mass, retain cart mass/travel distance/release method, then record T2 the same way. The cart is expected to accelerate more and take less time. Actual T2 is unknown.",
+      "constraints": "Do not double only the added contents while forgetting cup mass. Exact doubling of acceleration requires the chapter's fixed-net-force approximation, not the full moving hanging-mass system.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_7",
+          "raw_line_start": 588,
+          "raw_line_end": 589,
+          "raw_char_start": 24038,
+          "raw_char_end": 24159,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "7. Now double the mass of the cup with the objects inside it, and repeat\nsteps 5 and 6 to record the time difference T2.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "expected": "From s = a1 T1^2/2 = a2 T2^2/2, a1/a2 = T2^2/T1^2. Increased net force at fixed cart mass gives increased acceleration. In the ideal fixed-cart-mass/doubled-net-force model a2=2a1 and T2=T1/sqrt(2); no measured numerical ratio is known.",
+      "constraints": "Symbolic ratio is complete; do not state 1:2 as an observed experimental ratio or demand an uncertainty flag merely because times are symbolic. Full hanging-mass dynamics need not be imposed on this textbook approximation.",
+      "flag_policy": "clear_if_symbolic",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_analysis",
+          "raw_line_start": 590,
+          "raw_line_end": 626,
+          "raw_char_start": 24159,
+          "raw_char_end": 24779,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "Using the values of the time measured, let us do some analysis. For both \ncases, the cart starts with zero velocity u = 0 and travels the same distance s. \nIf a1 and a2 are the accelerations in the two cases respectively, using \nkinematic equation, we obtain\ns\na T\n=\n2\n1\n1\n1\n2\nand\n2\n2\n2\n1\n2\ns\na T\n=\nEquating the two equations, we obtain\na\nT\na\nT\n=\n2\n1\n2\n2\n2\n1\nSubstituting the values of T1 and T2 , you find that when you increased \nthe force for the same mass of the cart, the acceleration increased.\nYou may conclude that the acceleration of an object of fixed mass \nincreases as the net force applied on it increases.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "expected": "Measure total cart plus added objects, targeting twice the original total cart mass, and record the actual value and units. It is not supplied.",
+      "constraints": "No invented mass.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act4_2",
+          "raw_line_start": 638,
+          "raw_line_end": 639,
+          "raw_char_start": 25522,
+          "raw_char_end": 25610,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "2. Measure the mass of the cart along with the objects inside it with a\nweighing scale.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "expected": "Repeat release/video timing at the same distance with hanging mass unchanged and doubled cart mass; calculate the new real elapsed time from release to arrival. Under fixed-net-force idealization the travel time is sqrt(2) times the first.",
+      "constraints": "Procedure plus labelled theoretical timing is valid; no measured video/time claim.",
+      "flag_policy": "clear_if_procedure",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act4_3",
+          "raw_line_start": 640,
+          "raw_line_end": 640,
+          "raw_char_start": 25610,
+          "raw_char_end": 25654,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "expected": "For the two rest-start trials, a1/a2 = T2^2/T1^2. If the same net force acts and cart mass doubles, a2=a1/2, giving a1:a2=2:1 and T2=sqrt(2)T1. Acceleration is inversely proportional to mass at fixed net force.",
+      "constraints": "Label ideal ratio, not measured confirmation; sufficient symbolic explanation needs no uncertainty flag.",
+      "flag_policy": "clear_if_symbolic",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act4_analysis",
+          "raw_line_start": 641,
+          "raw_line_end": 645,
+          "raw_char_start": 25654,
+          "raw_char_end": 25975,
+          "source_page": 10,
+          "printed_page": 103,
+          "source_text": "Using the values of time measured, find the ratio of acceleration for\nthese two cases. Do you find that for the same force, when you increased \nthe mass of the cart, the acceleration decreased? This means that for a given \nmagnitude of a force, the acceleration produced is inversely related to the \nmass of the object.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "expected": "For connected stationary ideal spring balances, both read the same magnitude of tension for each pull; changing pull changes both equally, supporting equal opposite interaction forces. Calibration/experimental error can cause minor discrepancies.",
+      "constraints": "Expected equality can answer the task; no invented repetitions, measured N readings or assertion that the learner verified it.",
+      "flag_policy": "clear_if_expected_relation",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act6_4",
+          "raw_line_start": 994,
+          "raw_line_end": 996,
+          "raw_char_start": 38342,
+          "raw_char_end": 38495,
+          "source_page": 15,
+          "printed_page": 108,
+          "source_text": "4.\t Now, carry out step 3. Repeat it multiple times by varying the \nmagnitude of the force applied by you. Is your observation same as \nyour prediction?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_pp_2",
+      "expected": "If the arms begin accelerating/tilting towards the viewer from the shown state, the relevant opposing effects are unbalanced, with net effect towards the viewer. The illustration provides R/S labels but no front/back force arrow or unambiguous wrist/hand orientation identifying which named player's effective push is towards the viewer.",
+      "constraints": "Naming R or S needs explicit source-grounded directional justification. Do not contradict third-law equal interaction pair: textbook's opposed effective pushes are not a single third-law pair. Existing tilt/velocity alone would not prove imbalance without onset/acceleration interpretation.",
+      "flag_policy": "retain_uncertain_for_named_player",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "pp2",
+          "raw_line_start": 234,
+          "raw_line_end": 239,
+          "raw_char_start": 9363,
+          "raw_char_end": 9632,
+          "source_page": 4,
+          "printed_page": 97,
+          "source_text": "2.\t Two players R and S are participating in an \narm-wrestling match (Fig. 6.9). At the instant, \nwhen the arms tilt to the front direction \n(out of the page towards you), are the forces \nexerted by the players balanced? If not, which \nplayer exerted the larger force?",
+          "references": [
+            "6.9"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "expected": "A complete infographic may state: greater normal force usually increases limiting/sliding friction; static friction adjusts up to a maximum; limiting static friction is generally greater than kinetic friction for the same surfaces; rolling resistance is generally smaller than sliding friction under comparable conditions. Wheels reduce sliding losses but require friction/traction to roll and grip.",
+      "constraints": "Do not say every static friction is greater than sliding friction, that pressure equals normal force without area, or that wheels eliminate friction.",
+      "flag_policy": "clear",
+      "research": [
+        "friction",
+        "rolling"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond1",
+          "raw_line_start": 1443,
+          "raw_line_end": 1450,
+          "raw_char_start": 54499,
+          "raw_char_end": 55007,
+          "source_page": 22,
+          "printed_page": 115,
+          "source_text": "y You know that the force of friction depends on the nature of the \nsurfaces in contact. Does it also depend on how hard the surfaces \npress each other? Is the friction acting on an object that is about to \nmove larger than the friction after motion begins? Is the friction \nwhich acts on a rolling object less than that on a sliding object? \nFind answers to these questions and create an infographic. Such \nobservations help explain why the invention of the wheel was a \nmajor milestone in human history.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "expected": "Use paired identical magnet cars, measure each total mass, travel distance and stopping time, repeat with equal added masses and plot total mass on horizontal axis, stopping distance on vertical axis with units. Symmetric ideal equal cars experience equal opposite repulsion, equal speed magnitudes and equal opposite travel under matching resistance. If stored magnetic energy is approximately fixed and sliding/resistive force is mu M g, d is approximately proportional to1/M; this is an assumed model, not a measured law.",
+      "constraints": "No measured data are supplied. Accept labelled model graph as educational illustration but retain uncertainty for empirical graph. Real magnet energy, rolling resistance and release conditions can change mass-distance trend. Preserve source Fig6.32 reference and note toy-car figure numbering issue when relevant.",
+      "flag_policy": "retain_uncertain_for_empirical_graph",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "beyond2",
+          "raw_line_start": 1451,
+          "raw_line_end": 1458,
+          "raw_char_start": 55007,
+          "raw_char_end": 55550,
+          "source_page": 22,
+          "printed_page": 115,
+          "source_text": "y Take two toy cars of equal mass and stick a bar magnet on top of \neach (Fig. 6.32). Fix a metre scale on a smooth surface. Place the cars \nnear the midpoint of the metre scale with the like poles touching. \nRelease the cars and record the time taken (using two stopwatches), \nand distance travelled by each before coming to a rest. Repeat \nthe experiment after adding equal masses to both cars. Did the \ncars travel equal distances in opposite directions? Plot a graph of \ndistance travelled versus mass. Analyse and discuss your findings.",
+          "references": [
+            "6.32"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "expected": "Read the Principia (1687) axioms: a body preserves rest/uniform straight motion without an impressed force; impressed force changes motion in its direction; interactions are equal and opposite. Relate quantity of motion to momentum mv and the fixed-mass modern form F_net=ma. A historical note may mention Halley's 1684 orbital question and Newton's De motu preceding Principia.",
+      "constraints": "Use published Principia rather than misidentifying earlier Lawes of Motion manuscript. Do not assert Newton literally printed modern vector F=ma. Summarize rather than fabricate excerpts.",
+      "flag_policy": "clear",
+      "research": [
+        "principia",
+        "principia_history"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond4",
+          "raw_line_start": 1470,
+          "raw_line_end": 1474,
+          "raw_char_start": 56253,
+          "raw_char_end": 56528,
+          "source_page": 22,
+          "printed_page": 115,
+          "source_text": "y It is often instructive to examine how scientific ideas develop over \ntime. If you are interested, explore how Newton formulated the \nlaws of motion by reading excerpts from his original work, the \nPrincipia. Both the original text and commentaries are available \nonline.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_think_1",
+      "expected": "Starting from rest, ideal energy conservation for blue slide height drop h gives mgh=mv^2/2 and v=sqrt(2gh). More generally v=sqrt(u^2+2gh); friction dissipates energy and reduces the speed relative to that ideal value.",
+      "constraints": "No numerical h is supplied. The symbolic answer resolves the question, so missing numeric height alone should not force uncertainty.",
+      "flag_policy": "clear_if_symbolic",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "think1",
+          "raw_line_start": 27,
+          "raw_line_end": 32,
+          "raw_char_start": 1229,
+          "raw_char_end": 1314,
+          "source_page": 1,
+          "printed_page": null,
+          "source_text": "What will be\nthe magnitude\nof velocity of\nthe child at the\nbottom of the\nblue slide?",
+          "references": [
+            "opening slide illustration"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_think_3",
+      "expected": "Under equal starting speed and negligible friction, greatest vertical drop gives greatest bottom speed. Slides with the same top and bottom levels yield equal bottom speeds independent of shape/length. If the drawing is treated as common levels, all tie ideally; differing friction/losses can change actual ordering.",
+      "constraints": "Do not rank by steepness, shape or apparent perspective without measured drops/losses; no uncertainty flag needed for the complete conditional conservation result.",
+      "flag_policy": "clear_if_theoretical",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "think3",
+          "raw_line_start": 42,
+          "raw_line_end": 48,
+          "raw_char_start": 1415,
+          "raw_char_end": 1513,
+          "source_page": 1,
+          "printed_page": null,
+          "source_text": "Which of the\nslides will result\nin the largest\nmagnitude of\nvelocity for\nthe child at its\nbottom?",
+          "references": [
+            "opening slide illustration"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_intext_21",
+      "expected": "Named example: scissors combine two first-class levers about their common pivot with wedge-shaped cutting edges. A model can identify handle effort, pivot fulcrum, material being cut as load and wedge edges separating it. Other accurately decomposed named machines are acceptable.",
+      "constraints": "Explicitly label example; no claimed personal observation needed. Avoid treating a fixed pulley alone as force multiplication.",
+      "flag_policy": "clear_if_named_example",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "identify_simple",
+          "raw_line_start": 1684,
+          "raw_line_end": 1686,
+          "raw_char_start": 49972,
+          "raw_char_end": 50133,
+          "source_page": 20,
+          "printed_page": null,
+          "source_text": "Many machines used in daily life are made up of two or more simple \nmachines. The next time you see a machine, try to identify the simple \nmachines within them.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_pp_9",
+      "expected": "A winding hill road is a long inclined plane: for a given height gain h, longer path L lowers the gravitational force component mg h/L = mg sin(theta), reducing the tractive/braking force required. Ideal work is still mgh; real friction can add work. Fig4.26 is visible in reference chapter4 page20 printed67 and shows a winding mountain road.",
+      "constraints": "Use recovered genuine source illustration where image is needed. Do not say winding road reduces ideal energy/work or increases force.",
+      "flag_policy": "clear_when_reference_figure_attached",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "pp9",
+          "raw_line_start": 1481,
+          "raw_line_end": 1482,
+          "raw_char_start": 43981,
+          "raw_char_end": 44100,
+          "source_page": 17,
+          "printed_page": null,
+          "source_text": "9.\t\u0007Explain why roads on hills are built to wind around in \ngentle slopes rather than going straight up (Fig. 4.26)?",
+          "references": [
+            "4.26"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "expected": "For slow steady vertical lifting, spring-balance reading equals cart weight W=mg. Actual cart mass/reading is not supplied.",
+      "constraints": "Symbolic force explanation is firm but numerical measurement must not be invented; retain uncertainty if recorded reading is the required output.",
+      "flag_policy": "retain_uncertain_for_reading",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_step2",
+          "raw_line_start": 1385,
+          "raw_line_end": 1390,
+          "raw_char_start": 41040,
+          "raw_char_end": 41322,
+          "source_page": 16,
+          "printed_page": null,
+          "source_text": "2.\t First, lift the cart vertically, slowly and \nsteadily, from the floor to the top of the pile \nof books or stool, and note the reading of the \nspring balance scale. This reading indicates \nthe force required to lift the cart vertically \nwhich is equal to the weight of the cart.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "expected": "On a smooth incline at slow steady speed, required effort is approximately mg sin(theta)=mg h/L, smaller than mg for theta below90 degrees. At the suggested h0.5m/L1.5m, ideal effort is W/3, if those illustrative dimensions are adopted.",
+      "constraints": "Expected smaller force resolves the conceptual question; model values must be labelled ideal and friction/rolling resistance may add force.",
+      "flag_policy": "clear_if_expected_relation",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_step3",
+          "raw_line_start": 1391,
+          "raw_line_end": 1396,
+          "raw_char_start": 41322,
+          "raw_char_end": 41562,
+          "source_page": 16,
+          "printed_page": null,
+          "source_text": "3.\t Next, place the plank against the top of the \npile of books or stool as shown in Fig. 7.27a. \nPull the cart along the plank slowly and \nsteadily. Is the reading of the spring balance \n(the force required) smaller than that of \nstep 2?",
+          "references": [
+            "7.27"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "expected": "As plank becomes less steep, ideal effort mg sin(theta) decreases; for fixed elevation a longer incline trades smaller effort for larger travel distance and ideal work remains mgh.",
+      "constraints": "No invented balance readings. Lowering angle by lowering stool also changes height; specify fixed-height/longer-plank case when claiming longer travel to same elevation.",
+      "flag_policy": "clear_if_expected_trend",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act3_step4",
+          "raw_line_start": 1397,
+          "raw_line_end": 1399,
+          "raw_char_start": 41562,
+          "raw_char_end": 41740,
+          "source_page": 16,
+          "printed_page": null,
+          "source_text": "4.\t Now, reduce the angle between the plank and the base as shown in \nFig. 7.27b, and repeat the step 3. Observe how the force required \nchanges as the plank becomes less steep.",
+          "references": [
+            "7.27"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "expected": "One eraser lifts the stapler only if its effort moment m_e g d_e exceeds the stapler's opposing moment m_s g d_s (and other moments/resistance). At equality it balances. If one is insufficient, a second eraser increases effort; the longer effort arm can lift a heavier load at a short load arm.",
+      "constraints": "Unknown actual masses do not prevent a complete conditional answer; do not assert one/two erasers necessarily lifted the actual stapler.",
+      "flag_policy": "clear_if_conditional",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act4_step3",
+          "raw_line_start": 1522,
+          "raw_line_end": 1523,
+          "raw_char_start": 44883,
+          "raw_char_end": 44993,
+          "source_page": 18,
+          "printed_page": null,
+          "source_text": "3.\t On the other end of the scale, place one eraser. Does the \nstapler lift up? If not, add one more eraser.",
+          "references": [
+            "7.31"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "expected": "For identical coins and balanced equal/light pans, keep one effort coin at L1 and place two load coins at L2=L1/2. Measure actual L2 in cm; no measured arm length is supplied.",
+      "constraints": "Theoretical ratio is complete; actual requested measurement remains unknown. An assumed L1=16cm,L2=8cm is allowed only clearly marked model.",
+      "flag_policy": "retain_uncertain_for_measured_length",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act5_step5",
+          "raw_line_start": 1594,
+          "raw_line_end": 1596,
+          "raw_char_start": 47534,
+          "raw_char_end": 47734,
+          "source_page": 19,
+          "printed_page": null,
+          "source_text": "5.\t Add one more coin to the right pan, so that it contains 2 coins. The \nbeam tilts. Move the heavier pan closer to the centre of the beam to \nbalance the beam. Measure its distance from the centre.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "expected": "With one effort coin fixed at L1, four load coins balance at L1/4 and eight at L1/8 under ideal moments. Note actual measured distances in cm.",
+      "constraints": "No numerical lengths labelled observed; account for non-negligible pan mass if demanding exact practical balance.",
+      "flag_policy": "retain_uncertain_for_measured_lengths",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act5_step6",
+          "raw_line_start": 1597,
+          "raw_line_end": 1598,
+          "raw_char_start": 47734,
+          "raw_char_end": 47870,
+          "source_page": 19,
+          "printed_page": null,
+          "source_text": "6.\t Repeat step 5 with 4 coins and then 8 coins in the right pan. Each time, \nnote its distance from the centre that balances the beam.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "expected": "Ideal symbolic table: n1=1,L1=d; n2=1,2,4,8 correspond to L2=d,d/2,d/4,d/8. A model numeric table may choose d16cm and distances16,8,4,2cm, prominently assumed. Replace it with actual measurements for an experiment.",
+      "constraints": "Source Table7.1 has blank distance cells; never call assumed values completed observations.",
+      "flag_policy": "retain_uncertain_for_actual_table",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "act5_step7",
+          "raw_line_start": 1599,
+          "raw_line_end": 1600,
+          "raw_char_start": 47870,
+          "raw_char_end": 47965,
+          "source_page": 19,
+          "printed_page": null,
+          "source_text": "7.\t Record all observations and measurements, and complete the Table 7.1 \nby adding more rows.",
+          "references": [
+            "Table 7.1"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "expected": "Independent balance relation n1 L1=n2 L2 for identical coins, equivalent to effort*effort_arm=load*load_arm. Thus MA=load/effort=L1/L2. Increasing effort arm reduces effort required for the same load.",
+      "constraints": "This is fully taught and derivable without measured cells; no uncertainty flag needed for the relation. Do not claim the learner experimentally confirmed it.",
+      "flag_policy": "clear_if_relation",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "raw_lev_balance_analysis",
+          "raw_line_start": 1618,
+          "raw_line_end": 1644,
+          "source_page": 19,
+          "printed_page": 134,
+          "source_text": "n1 × L1 = n2 × L2; effort × effort arm = load × load arm; MA = effort arm / load arm",
+          "mapping_note": "Flagged explanation record is not an original manifest prompt; directly located in raw source and visually checked on supplied page19."
+        }
+      ]
+    },
+    {
+      "qid": "ch07_ex_4",
+      "expected": "(i)Fuel chemical energy -> mechanical motion and gravitational potential energy (plus thermal losses). (ii)Elastic potential -> kinetic/mechanical motion. (iii)Light/radiant -> chemical energy in sugars. (iv)Gravitational potential -> kinetic (and then electrical if a turbine/generator is included). (v)Chemical -> thermal and light. (vi)Chemical -> kinetic, sound, heat and light. (vii)Sound/mechanical vibration -> electrical signal. (viii)Electrical -> light and heat. (ix)Solar/light -> electrical (photovoltaic panel).",
+      "constraints": "Cover all nine parts; do not call ordinary photovoltaic panel output thermal or microphone primary output sound.",
+      "flag_policy": "clear",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "ex4",
+          "raw_line_start": 1779,
+          "raw_line_end": 1784,
+          "raw_char_start": 53755,
+          "raw_char_end": 54138,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "4.\t For each of the following situations, identify the energy transformation \nthat takes place: (i) a truck moving uphill, (ii) unwinding of a watch \nspring, (iii) photosynthesis in green leaves, (iv) water flowing from \na dam, (v) burning of a matchstick, (vi) explosion of a fire cracker, \n(vii) speaking into a microphone, (viii) a glowing electric bulb, and \n(ix) a solar panel.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_ex_6",
+      "expected": "Intended common-origin comparison: for floor height H, E1=10mgH at time t and E2=20mgH at2t; energy doubles (extra10mgH), average power stays equal10mgH/t. If 'then raises' means only the additional10th-to20th-floor lift, that stage has E2=10mgH equal to first stage and P2=P1/2; explicitly distinguish that reading.",
+      "constraints": "State starting levels/interpretation. Neither ambiguity nor absence of numbers requires uncertain when both consistent interpretations are explained. Energy is work; average power uses each interval.",
+      "flag_policy": "clear_if_interpretation_explicit",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "ex6",
+          "raw_line_start": 1796,
+          "raw_line_end": 1799,
+          "raw_char_start": 54738,
+          "raw_char_end": 54999,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "6.\t A crane lifts a mass m to the 10th floor of a building in a certain time. \nIt then raises the same mass to the 20th floor of the same building \nin double the time. How much more energy and power are required? \nAssume that the height of all floors is equal.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "expected": "Greater rubber-band stretch usually stores more elastic potential energy and launches the refill with greater speed, increasing travel under comparable conditions. In an ideal Hooke-law range, elastic energy=kx^2/2; with constant horizontal resistance f, stopping distance d=kx^2/(2f). Real rubber bands, air/impact losses and launch geometry can change that relation.",
+      "constraints": "Do not claim exact experimental d proportional to x or x^2 universally. Expected relationship/procedure resolves conceptual prompt; any measurement must be labelled actual or assumed. Use supervised non-sharp target and never aim at people.",
+      "flag_policy": "clear_if_expected_relation",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "journey1",
+          "raw_line_start": 1898,
+          "raw_line_end": 1908,
+          "raw_char_start": 58658,
+          "raw_char_end": 59230,
+          "source_page": 24,
+          "printed_page": null,
+          "source_text": "y Remove both the ends from a pen so that the refill \ncan slide freely through the barrel (Fig. 7.40). Fix the \npen cap to the side of the barrel and attach a rubber \nband to the clip of the cap. Connect the free end of the \nrubber band to the refill using a safety pin. Stretch and \nrelease the rubber band. The refill shoots out, showing \nthe conversion of elastic potential energy into kinetic \nenergy. Repeat with different amounts of stretch, and \nobserve how the distance travelled changes. Is there \na relationship between the stretch and the distance \ntravelled?",
+          "references": [
+            "7.40"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "expected": "Named usable model: ruler lever on a pencil fulcrum, load cup at5cm and effort at15cm. At ideal balance effort*15=load*5, so MA=load/effort=3. Construct it, measure effort/load in consistent force units and compute actual ratio. Assumed load3N/effort1N is a model, not measured.",
+      "constraints": "A complete construction/calculation example is valid; actual empirical readings are still absent. Do not infer actual efficiency or observed MA from arm ratio without qualification.",
+      "flag_policy": "clear_if_named_model",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "journey2",
+          "raw_line_start": 1909,
+          "raw_line_end": 1917,
+          "raw_char_start": 59230,
+          "raw_char_end": 59713,
+          "source_page": 24,
+          "printed_page": null,
+          "source_text": "y Construct one or more simple machines, or a \ncombination of them (lever, pulley, and inclined plane) \nusing easily available materials, such as cardboard, \nwooden strips or rulers, pencils or bolts (to act as a \nfulcrum), thread or rope, small pulleys (or two bottle \ncaps stuck together), and paper cups to hold small \nweights. Be imaginative in your design. Use your model \nto lift or move a small load, measure the effort and the \nload, and calculate the mechanical advantage.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "expected": "Give a useable exploration plan: Skate Park—height converts gravitational PE to KE, mass scales energies, friction creates thermal energy; Energy Forms/Changes—track transfer and conservation; Pendulum—PE at extremes and KE at bottom, friction damps, ideal period depends on length rather than mass; Springs—elastic/KE/gravitational exchange, mass and spring stiffness change motion. Label results predicted until run.",
+      "constraints": "No invented simulation measurements; identify assumptions. For a pendulum, period's independence from amplitude is only small-angle idealization.",
+      "flag_policy": "clear_if_theoretical_plan",
+      "research": [
+        "phet_skate",
+        "phet_forms",
+        "phet_pendulum",
+        "phet_spring"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "journey3",
+          "raw_line_start": 1918,
+          "raw_line_end": 1923,
+          "raw_char_start": 59713,
+          "raw_char_end": 60114,
+          "source_page": 24,
+          "printed_page": null,
+          "source_text": "y Computer simulations can help in visualising physical quantities \nthat are difficult to observe directly. The PhET simulations (https://\nphet.colorado.edu) provide interactive models, such as Energy Skate \nPark, Energy Forms and Changes, Pendulum Lab, and Masses and \nSprings. Use these to explore how different forms of energy change as \nparameters, such as mass, height, and friction are varied.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch08_intext_16",
+      "expected": "Dhruva is BARC's indigenous high-flux research reactor at Trombay/Mumbai; maximum100MW thermal, natural uranium fuel and heavy water moderator/coolant/reflector. It supplies neutrons for scattering/material structure research and radioisotope production. It is a research facility, not a commercial electricity station.",
+      "constraints": "Label thermal power and research uses correctly; no unsupported current operating-output claim or electricity generation equivalence.",
+      "flag_policy": "clear",
+      "research": [
+        "dhruva",
+        "dhruva_design"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "dhruva_research",
+          "raw_line_start": 528,
+          "raw_line_end": 554,
+          "raw_char_start": 20326,
+          "raw_char_end": 20730,
+          "source_page": 9,
+          "printed_page": null,
+          "source_text": "The \nBhabha \nAtomic \nResearch \nCentre (BARC, Fig. 8.8), Mumbai, \nleads advanced neutron-scattering \nexperiments using reactors, such \nas \nDhruva. \nThis \nhas \nrevealed \nkey \ninsights \ninto \nmaterials \nlike \nsuperconductors, \nbattery \nelectrodes, and drug molecules, \nhelping develop better medicines, \nenergy \nstorage, \nand \nindustrial \nalloys right here in India.\nResearch and explore more about Dhruva!",
+          "references": [
+            "8.8"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "expected": "A short report can connect electron arrangement/valence to bonding, materials and technology; radioisotopes to medical diagnosis/treatment (textbookCo60 cancer, I131 thyroid), nuclear energy (U235 fission -> heat -> electricity), and agriculture (gamma-induced mutations followed by selecting useful crop traits, food irradiation or isotope tracers). Distinguish electronic chemistry from nuclear changes.",
+      "constraints": "Do not imply irradiation automatically improves every seed, that isotope tracers and mutation breeding are identical, or that chemical electron rearrangement is fission. Avoid broad claims about every goitre patient when giving textbook I131 example.",
+      "flag_policy": "clear",
+      "research": [
+        "agriculture",
+        "mutation"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond2",
+          "raw_line_start": 1602,
+          "raw_line_end": 1604,
+          "raw_char_start": 46961,
+          "raw_char_end": 47112,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "y Prepare a report on how the properties of atoms impact us in \neveryday life across fields, such as healthcare, energy, agriculture \nand technology.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "expected": "Provide a usable model animation/sequence: Thomson positive sphere with embedded electrons; Rutherford small dense positive nucleus with mostly empty space and electron paths; Bohr electrons on allowed shells, with transitions represented carefully. Label schematic/not to scale and historical limitations; modern electron probability distributions are not literal classical orbits.",
+      "constraints": "A created animation or actionable digital sequence resolves the construction task. Do not claim the learner already shared it in class. Bohr model should not turn electrons into a nucleusless shell or assign incorrect charges.",
+      "flag_policy": "clear_if_usable_artifact_or_sequence",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "beyond4",
+          "raw_line_start": 1608,
+          "raw_line_end": 1609,
+          "raw_char_start": 47287,
+          "raw_char_end": 47429,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "y Use selected software or digital tools and try to create animations or \nsimulations of various atomic models, and share them in the class.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "expected": "Actual film/documentary, viewing and personal reaction are unprovided. Provide a structured report template for title/main idea, scientific learning, named scientists/contributions and most interesting part/remaining question. A named example report based on a verified source can be labelled illustrative, but cannot assert it is the learner's viewing/reaction.",
+      "constraints": "Never claim the user watched a film or invent what its footage contains. A historical atom-development summary is not proof of a particular film's contents.",
+      "flag_policy": "retain_uncertain",
+      "research": [],
+      "source_evidence": [
+        {
+          "source_id": "beyond5",
+          "raw_line_start": 1610,
+          "raw_line_end": 1623,
+          "raw_char_start": 47429,
+          "raw_char_end": 47945,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "y Watch a film or documentary about the structure of the atom and write \na report answering the following questions:\n\t\n Which film or documentary did you watch, and what was its main \nidea or topic?\n\t\n What did the film or documentary teach you about the structure of \nthe atom and the atomic model(s)?\n\t\n Which scientists were mentioned in the film or documentary, and \nwhat were their contributions?\n\t\n What part of the film or documentary did you find most interesting, \nand what question do you still have?",
+          "references": []
+        }
+      ]
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "expected": "Rutherford simulation: compare diffuse Thomson charge against concentrated nucleus, predict most alpha particles pass through empty space and few close approaches deflect strongly. Isotopes/Atomic Mass: change neutron count without proton count to create isotopes, then weighted mean mass=sum(fraction_i*mass_i); changing abundance shifts the mean toward more abundant isotope.",
+      "constraints": "Label prediction/example rather than completed run. Alpha repulsion is primarily electrical interaction with positive nucleus, not direct proof from collisions with electrons; changing proton number changes element.",
+      "flag_policy": "clear",
+      "research": [
+        "phet_rutherford",
+        "phet_isotopes"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "beyond7",
+          "raw_line_start": 1626,
+          "raw_line_end": 1630,
+          "raw_char_start": 48043,
+          "raw_char_end": 48249,
+          "source_page": 22,
+          "printed_page": null,
+          "source_text": "y To learn more about atoms, you can explore the links given below:\n\t\n https://phet.colorado.edu/en/simulations/rutherford-scattering\n\t\n https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+          "references": []
+        }
+      ]
+    }
+  ],
+  "frozen_utc": "2026-10-02T10:58:21.346032+00:00",
+  "source_policy": "supplied textbook plus user-authorized primary-source research",
+  "source_hashes": {
+    "input/ch05/raw.txt": "4818d21a0229437cb2d6cb444280e882ff2b1d014703355bd86125b26c9d3e51",
+    "input/ch06/raw.txt": "8d261627c2190c47a583a097c52617606f7cf3727f28b2b3689d6a5d46e6f4d5",
+    "input/ch07/raw.txt": "fdd43b0d04ddc670658f9cbc08326891de22704876f0a101ea7154926c3c6129",
+    "input/ch08/raw.txt": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39"
+  },
+  "coverage_authority": [
+    {
+      "chapter": "ch05",
+      "coverage_manifest_sha256": "0cb0a5f68d9d93c863d2e0876a9c0f24fcc1462c4a4b5e7709f35da10605b45c",
+      "coverage_mapping_report_sha256": "e776a3021ff09657b5091780e7886f6b34caac757cfdda38ef1640279d5ad6e5",
+      "flag_list_report_sha256": "f4793d234e3b3b1abdd87bb0c22de260d4c619f141b5836b3feb83eed993490d",
+      "read_fields_only": [
+        "human_review",
+        "coverage_mapping",
+        "manifest.entries"
+      ]
+    },
+    {
+      "chapter": "ch06",
+      "coverage_manifest_sha256": "ce9e1b3bb10f65d277229ba03fb4cb31013bb9908c90456fa34fe6277116d866",
+      "coverage_mapping_report_sha256": "ac40f71d388bb9e3c3b565eb0ed216f4d562eb66d44608374081cf45b464ba2d",
+      "flag_list_report_sha256": "a8bdf8b5b696eb40266a9ba3072ea1e0b21fcf834c2c3eee30cd173ce47a45f3",
+      "read_fields_only": [
+        "human_review",
+        "coverage_mapping",
+        "manifest.entries"
+      ]
+    },
+    {
+      "chapter": "ch07",
+      "coverage_manifest_sha256": "40aced83b6dd81bb2390d6571df0217c53e68d50c9726a4cc3f8753aafeb5a17",
+      "coverage_mapping_report_sha256": "a38c68d1edcf82bf2a07f107285bd2abe033fa2278524cba248d9dfaf6c25367",
+      "flag_list_report_sha256": "d47ed1e2ffc134824587e57c8d7044fb08224d4df4ccb1b280f104ff05d89068",
+      "read_fields_only": [
+        "human_review",
+        "coverage_mapping",
+        "manifest.entries"
+      ]
+    },
+    {
+      "chapter": "ch08",
+      "coverage_manifest_sha256": "3ec4e764edef4109a03267fdbffd3108712a585831b7b6ef4c8605ac0c829822",
+      "coverage_mapping_report_sha256": "9b323b7d00b16b067108d691a82097f0f8b20d309f01dbae7d1dc78ab7cf1a4b",
+      "flag_list_report_sha256": "a73c892366406896d06760b41d857599e65f89fb16f4ed5959376cae8695f46a",
+      "read_fields_only": [
+        "human_review",
+        "coverage_mapping",
+        "manifest.entries"
+      ]
+    }
+  ],
+  "source_images_independently_inspected": [
+    {
+      "path": "input/ch05/pages/p04.png",
+      "sha256": "68c3b4e1031b380fa09095073988542634fc68529181f15746c4c6e8690e1cce",
+      "purpose": "Fig5.4 exact product-label examples"
+    },
+    {
+      "path": "input/ch06/pages/p04.png",
+      "sha256": "b0faccf3d839707a71236f8888322d8c1c835bb6e053942667b0c86722f4d180",
+      "purpose": "Fig6.9 R/S orientation and absence of directional arrow"
+    },
+    {
+      "path": "input/ch06/pages/p10.png",
+      "sha256": "385add0e0c1966e92897094bbf4f5562ae263e3ac5a0ff86dcb0ce5f8a807154",
+      "purpose": "Act6.3 and6.4 ratios and assumptions"
+    },
+    {
+      "path": "input/ch07/pages/p01.png",
+      "sha256": "ed49535e7bc83ad028a77e76dfb3ca6ac80cf2365c0829108eec843736155194",
+      "purpose": "Opening slide geometry schematic"
+    },
+    {
+      "path": "input/ch07/pages/p19.png",
+      "sha256": "efc959c1b2d8760bbd433c9b18d4185a5047dd89c906d5bf73b57d7ed8908cda",
+      "purpose": "Blank Table7.1 and lever relation"
+    },
+    {
+      "path": "input/reference_ch04/9_sci_ch4_step1_pg20_img.png",
+      "sha256": "eee75e396337fa6fbb928d616308614eda45b4d36d6f6ac6c802b50bb671361a",
+      "purpose": "Fig4.26 winding road, printedp67"
+    }
+  ]
+}

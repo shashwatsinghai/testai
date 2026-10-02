@@ -1,0 +1,52 @@
+{
+  "chapter": 8,
+  "frozen_at": "2026-10-02T07:46:09.984834+00:00",
+  "reviewer": "fresh independent Chapter 8 checker; source pages visually read before any generated solution",
+  "output_existed_at_freeze": false,
+  "derived_before_output_read": true,
+  "frozen_files": {
+    "checker/ch08_coverage_manifest.json": "3ec4e764edef4109a03267fdbffd3108712a585831b7b6ef4c8605ac0c829822",
+    "checker/ch08_independent_answers.json": "d28a67c4a5574cdef2f65b540c356196506b7a691482d830d6a93c1c79000940"
+  },
+  "raw_sha256": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39",
+  "page_sha256": {
+    "input/ch08/pages/p01.png": "9f3783bf6d711961343353283d193790239edcdf2bddd27f67746e545e4bfab3",
+    "input/ch08/pages/p02.png": "ee119113996e1120611d60c8bcd04ee2882bd6b256703ecbba281f32041a6798",
+    "input/ch08/pages/p03.png": "1a3b8e3bc9e38cbc8735f6ecc62533e1b3a11f856ba158af7e445d85477f1286",
+    "input/ch08/pages/p04.png": "2672cdbd03d34264fb8bbf33687cdbe63145a796358b44b806ef235b03a97583",
+    "input/ch08/pages/p05.png": "697a48d9a935afbf353252f1ba780081add61a21ece0b4f9d645931e559e3d67",
+    "input/ch08/pages/p06.png": "3b28a5b99420cb3651dbca4f7868c7e0207546018e4cf118232cd43dfd605399",
+    "input/ch08/pages/p07.png": "0268ff587b5339556710488c408af578c2ca9059f70d85a1763d0d88ece4b6e1",
+    "input/ch08/pages/p08.png": "cd9e8fbd884d51131cf09060dd992ddf005b15fb7d9544e23210ef9d8bb0c6f0",
+    "input/ch08/pages/p09.png": "ba9aa77d164f93ec665241e81aa9fb3330f6bcc3866a40b11e011e7a8c5e8cfe",
+    "input/ch08/pages/p10.png": "a6ce27f1d22ba8ef985f93cd9a8ab98d1e36baa155e1cd69a0baa4d5fc090f08",
+    "input/ch08/pages/p11.png": "9ffdab50aa96d58fbf0ea97d55268a4bf97888e75f0602482a94e610f0ed1cb7",
+    "input/ch08/pages/p12.png": "22b1a6d3cc1f483ba55990d68337851e817c59750774db0d04538947b1903525",
+    "input/ch08/pages/p13.png": "31059d87d18fb047c350ab4651389ef99bac1bcec7ab19b6e03d41120a08cfc2",
+    "input/ch08/pages/p14.png": "f4e47e95127849729bb33c5b93706743e1bf9691710502d8db7419a1e576f059",
+    "input/ch08/pages/p15.png": "a7410b42233fb5c816687c5ab7a733bfdf45b6aee13e622448f275beb85d6ddb",
+    "input/ch08/pages/p16.png": "baaedf5675f8d3428fd2ef67c70bcd685c0965e02642886fc596313359768654",
+    "input/ch08/pages/p17.png": "e9ba7e3a1af3279024c14bf13efc2bbc940803bbb37d7a84fe0566cf0f4fdcf5",
+    "input/ch08/pages/p18.png": "e8992212adba782b7f397010ed17716f1438f47d1a23f10c86e5128df316bde5",
+    "input/ch08/pages/p19.png": "d5f8f9dc75a00c558bf7477e3376200471e38e6162a93f6cd4b1d0880309ec62",
+    "input/ch08/pages/p20.png": "d5749a6420269f9a08b332cd95cd38de3bd6d627947009db68e833cbfb7d78ba",
+    "input/ch08/pages/p21.png": "8b41584d22446ec39c26510f00d825622f8afd4b04c55e448db48618c48f62d8",
+    "input/ch08/pages/p22.png": "63a96f090e3d330c842f18559a8b7d71d9476c55a95244332ce85c1bb8f1b5d2"
+  },
+  "independent_source_prompt_count": 73,
+  "numerical_graph_source_count": 29,
+  "section_counts": {
+    "intext": 22,
+    "think": 3,
+    "pp": 18,
+    "ready": 1,
+    "scientist": 1,
+    "threads": 2,
+    "whatif": 1,
+    "research": 1,
+    "building": 1,
+    "ex": 15,
+    "beyond": 7,
+    "quest": 1
+  }
+}

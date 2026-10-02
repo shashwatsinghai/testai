@@ -1,0 +1,368 @@
+{
+  "policy": "supplied textbook plus user-authorized primary-source research",
+  "research_ledger_sha256": "cae06706a4a57245bd9c025eb58fc53cc0148f4dd1bd1bc5e1a0323bafb5db04",
+  "records": [
+    {
+      "qid": "ch05_think_2",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "ncert_matter"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_intext_7",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_intext_23",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_intext_26",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "who_blood"
+      ],
+      "defer_reason": "A personal blood group cannot be established by research; a real laboratory report is required."
+    },
+    {
+      "qid": "ch05_intext_32",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "stanford_tools",
+        "stanford_paperfuge"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The student's actual visit history is not supplied."
+    },
+    {
+      "qid": "ch05_whatif_prompt1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "acs_crystals"
+      ],
+      "defer_reason": "The actual colours and shapes of the student's prepared samples have not been recorded."
+    },
+    {
+      "qid": "ch05_beyond_3",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "leaf_chromatography"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "imperial_chromatography"
+      ],
+      "defer_reason": "The sample's actual chromatogram is required to give its component count."
+    },
+    {
+      "qid": "ch05_beyond_6",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_beyond_7",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "phet_states",
+        "phet_concentration"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch05_quest_prompt1",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "nih_blood",
+        "nih_platelets"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_1_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "Three actual stopping distances are required and have not been supplied."
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "ncert_friction"
+      ],
+      "defer_reason": "The actual force reading in newtons is required; no measurement is supplied."
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The three surface-specific force measurements are not supplied."
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The mass of the actual cup and contents requires a measurement."
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The actual release and arrival timestamps are absent."
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The second trial's measured elapsed time is absent."
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The loaded cart's mass is not supplied."
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_pp_2",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The front/back force direction cannot be assigned to R or S from the supplied labelled figure."
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "ncert_friction"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "No masses, distances or times are supplied; the graph template contains no invented data points."
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "principia_context"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_think_1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_think_3",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_intext_21",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_pp_9",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The cart's mass or measured spring-balance reading is not supplied."
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "An absolute distance in centimetres requires the actual measured L₁ and L₂."
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The requested actual distances are not supplied; symbolic predictions do not replace measurements."
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "Table 7.1 asks for experimental centimetre readings that are absent."
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_ex_4",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "ncert_energy",
+        "ncert_microphone",
+        "doe_solar"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_ex_6",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "No measured load/effort values are available for the student's constructed machine."
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "phet_energy"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch08_intext_16",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "barc_dhruva"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "barc_agriculture"
+      ],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": null
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "basis": "supplied_textbook_or_explicit_symbolic_model",
+      "research_sources": [],
+      "defer_reason": "The film choice and personal viewing response are not supplied; a background guide cannot truthfully replace them."
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "basis": "primary_research_and_textbook",
+      "research_sources": [
+        "phet_rutherford",
+        "phet_isotopes"
+      ],
+      "defer_reason": null
+    }
+  ]
+}

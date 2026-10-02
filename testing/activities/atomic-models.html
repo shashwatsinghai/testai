@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journey Inside the Atom — model animation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#182d43;font:17px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px}a{color:#145b89}h1{font-size:clamp(27px,5vw,40px);line-height:1.15;margin-bottom:10px}.intro{max-width:760px;color:#475569}.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}button{font:inherit;cursor:pointer;padding:10px 17px;border:1px solid #a6b9cb;border-radius:9px;background:white;color:#183750}button[aria-pressed=true]{background:#165974;color:white}button:focus-visible{outline:3px solid #d97706;outline-offset:3px}.card{background:white;padding:24px;border-radius:17px;box-shadow:0 7px 25px #102b4310}.grid{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:24px;align-items:center}svg{width:100%;max-height:420px;background:#f8fafc;border-radius:14px}h2{margin-top:0}#description{font-size:20px}#limitation{padding:13px;border-left:4px solid #cb7d24;background:#fff7e9}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:17px}.small{font-size:14px;color:#52677a}.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:15px;margin:15px 0}.blue{color:#1d4ed8}.red{color:#be123c}@media(max-width:700px){main{padding:18px}.grid{grid-template-columns:1fr}.card{padding:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main><a href="../START_HERE.html">← Science solutions</a><h1>Journey Inside the Atom</h1><p class="intro">Compare the historical atomic models from Chapter 8. Select a model and explain what changed as scientists discovered more about the atom.</p>
+<div class="tabs" aria-label="Atomic models"><button data-model="0" aria-pressed="false">Dalton</button><button data-model="1" aria-pressed="true">Thomson</button><button data-model="2" aria-pressed="false">Rutherford</button><button data-model="3" aria-pressed="false">Bohr</button></div>
+<section class="card"><div class="grid"><svg viewBox="0 0 420 420" role="img" aria-labelledby="diagram-title"><title id="diagram-title">Thomson atomic model schematic</title><g id="drawing"></g></svg><div aria-live="polite"><h2 id="name"></h2><p id="description"></p><p id="limitation"></p><div class="legend"><span class="blue">Blue − : electron</span><span class="red">Red + : positive charge</span></div><p class="small">These are simplified historical schematics, not to scale. Circular paths and colours illustrate a model; they are not photographs or measured trajectories.</p></div></div><div class="controls"><button id="play" aria-pressed="false">Play</button><button id="next">Next model →</button><span class="small">Only the orbit-based models show electron motion. Thomson's electrons remain embedded.</span></div></section>
+<p class="small">Class activity: present each model, describe its main feature and explain the limitation addressed by the next model. Prepared from the supplied Chapter 8.</p></main>
+<script>
+'use strict';
+const models=[
+ {name:'Dalton: a solid atom',description:'Dalton treated atoms as indivisible particles. Each element was made of its own kind of atom.',limitation:'Later discoveries of electrons and the nucleus showed that an atom has internal structure.'},
+ {name:'Thomson: electrons within positive charge',description:'Negatively charged electrons are embedded in a sphere of positive charge. Equal positive and negative charges make the atom neutral.',limitation:'This model could not explain Rutherford’s observation of a few alpha particles undergoing large deflections.'},
+ {name:'Rutherford: a small positive nucleus',description:'Most of the atom is empty space. A tiny central nucleus carries the positive charge and most of the mass; electrons move around it.',limitation:'The orbiting-electron model could not explain the stability of atoms.'},
+ {name:'Bohr: allowed energy levels',description:'Electrons occupy certain allowed energy levels or shells. They do not radiate energy while remaining in these allowed levels.',limitation:'At this level, use the allowed-shell picture to describe electronic configurations; the drawing remains a schematic.'}
+];
+const ns='http://www.w3.org/2000/svg';let selected=1,angle=0,running=false,last=0;
+const drawing=document.getElementById('drawing');
+function el(tag,attrs,parent=drawing){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);parent.append(node);return node}
+function circle(x,y,r,fill,stroke='none'){return el('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2})}
+function sign(x,y,text,colour){const node=el('text',{x,y:y+5,'text-anchor':'middle',fill:colour,'font-size':19,'font-weight':'bold'});node.textContent=text}
+function electron(x,y){circle(x,y,13,'#2563eb');sign(x,y,'−','white')}
+function draw(){drawing.replaceChildren();
+ if(selected===0){circle(210,210,105,'#64748b');return}
+ if(selected===1){circle(210,210,137,'#fecaca','#be123c');for(const [x,y] of [[130,180],[210,130],[270,260],[160,280]])electron(x,y);for(const [x,y] of [[125,230],[255,150],[220,310],[300,210]])sign(x,y,'+','#be123c');return}
+ circle(210,210,18,'#be123c');sign(210,210,'+','white');
+ const radii=selected===2?[130]:[75,140];for(const r of radii)circle(210,210,r,'none','#94a3b8');
+ const orbitPoints=selected===2?[[130,angle],[130,angle+Math.PI]]:[[75,angle],[75,angle+Math.PI],[140,-angle+.7]];
+ for(const [r,a] of orbitPoints)electron(210+r*Math.cos(a),210+r*Math.sin(a));
+ if(selected===3){sign(298,196,'K','#475569');sign(365,197,'L','#475569')}
+}
+function select(index){selected=index;const m=models[index];document.getElementById('name').textContent=m.name;document.getElementById('description').textContent=m.description;document.getElementById('limitation').textContent=m.limitation;document.getElementById('diagram-title').textContent=m.name+' — schematic';for(const b of document.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',String(Number(b.dataset.model)===index));draw()}
+for(const b of document.querySelectorAll('[data-model]'))b.addEventListener('click',()=>select(Number(b.dataset.model)));
+document.getElementById('next').addEventListener('click',()=>select((selected+1)%models.length));
+document.getElementById('play').addEventListener('click',()=>{running=!running;const b=document.getElementById('play');b.textContent=running?'Pause':'Play';b.setAttribute('aria-pressed',String(running))});
+function tick(time){if(running && selected>=2){angle+=(last?Math.min(time-last,60):0)/1400;draw()}last=time;requestAnimationFrame(tick)}
+select(1);requestAnimationFrame(tick);
+</script></html>

@@ -1,0 +1,11 @@
+{
+  "chapter": 6,
+  "solutions_sha256": "0d38176951e7fa2b22b31ceb98cb6739a43eba4d895a26d8cc86aa777de2d10d",
+  "mismatches": [],
+  "source_insufficient_numerical_graph_qids": [
+    "ch06_act_3_analysis_1",
+    "ch06_act_4_analysis_1",
+    "ch06_beyond_2"
+  ],
+  "no_numerical_answer_mismatch": true
+}

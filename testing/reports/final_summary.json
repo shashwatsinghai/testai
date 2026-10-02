@@ -1,0 +1,335 @@
+{
+  "subject": "Science",
+  "chapters_requested": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "source_policy": "supplied textbook plus user-authorized primary-source research",
+  "status": "passed_with_explicit_student_input",
+  "completed_at": "2026-10-02T16:53:55.164246+05:30",
+  "question_count": 398,
+  "flagged_count": 19,
+  "human_review_count": 19,
+  "pending_image_count": 0,
+  "original_flagged_count": 54,
+  "flags_resolved": 35,
+  "empty_solution_count": 0,
+  "chapters": [
+    {
+      "chapter": 5,
+      "status": "passed",
+      "question_count": 117,
+      "flagged_count": 4,
+      "human_review_count": 4,
+      "pending_images": 0,
+      "retries_used": 2,
+      "baseline_retries_used": 1,
+      "revision_retries_used": 1,
+      "checker_errors": 0,
+      "source_prompt_count": 121,
+      "covered_source_prompt_count": 121,
+      "independently_reviewed_question_count": 58,
+      "independently_resolved_question_count": 54,
+      "numerical_graph_review_count": 17,
+      "all_numerical_graph_source_prompts_reviewed": true,
+      "solutions_sha256": "ec11d2f85e23fb3c3af7ea0f875ad85e287caf5047b0c4e8c7d43f058b14e3e2",
+      "source_sha256": "4818d21a0229437cb2d6cb444280e882ff2b1d014703355bd86125b26c9d3e51",
+      "semantic_report": "reports/ch05_semantic_review.json",
+      "checker_report": "reports/ch05_report.json"
+    },
+    {
+      "chapter": 6,
+      "status": "passed",
+      "question_count": 109,
+      "flagged_count": 9,
+      "human_review_count": 9,
+      "pending_images": 0,
+      "retries_used": 2,
+      "baseline_retries_used": 1,
+      "revision_retries_used": 1,
+      "checker_errors": 0,
+      "source_prompt_count": 104,
+      "covered_source_prompt_count": 104,
+      "independently_reviewed_question_count": 104,
+      "independently_resolved_question_count": 95,
+      "numerical_graph_review_count": 22,
+      "all_numerical_graph_source_prompts_reviewed": true,
+      "solutions_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "source_sha256": "8d261627c2190c47a583a097c52617606f7cf3727f28b2b3689d6a5d46e6f4d5",
+      "semantic_report": "reports/ch06_semantic_review.json",
+      "checker_report": "reports/ch06_report.json"
+    },
+    {
+      "chapter": 7,
+      "status": "passed",
+      "question_count": 91,
+      "flagged_count": 5,
+      "human_review_count": 5,
+      "pending_images": 0,
+      "retries_used": 2,
+      "baseline_retries_used": 1,
+      "revision_retries_used": 1,
+      "checker_errors": 0,
+      "source_prompt_count": 79,
+      "covered_source_prompt_count": 79,
+      "independently_reviewed_question_count": 91,
+      "independently_resolved_question_count": 86,
+      "numerical_graph_review_count": 46,
+      "all_numerical_graph_source_prompts_reviewed": true,
+      "solutions_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "source_sha256": "fdd43b0d04ddc670658f9cbc08326891de22704876f0a101ea7154926c3c6129",
+      "semantic_report": "reports/ch07_semantic_review.json",
+      "checker_report": "reports/ch07_report.json"
+    },
+    {
+      "chapter": 8,
+      "status": "passed",
+      "question_count": 81,
+      "flagged_count": 1,
+      "human_review_count": 1,
+      "pending_images": 0,
+      "retries_used": 1,
+      "baseline_retries_used": 1,
+      "revision_retries_used": 0,
+      "checker_errors": 0,
+      "source_prompt_count": 73,
+      "covered_source_prompt_count": 73,
+      "independently_reviewed_question_count": 81,
+      "independently_resolved_question_count": 80,
+      "numerical_graph_review_count": 33,
+      "all_numerical_graph_source_prompts_reviewed": true,
+      "solutions_sha256": "3d8e977186f7a9efcec4aa2b4863f9523b1a5eadc567d8aa21a17675b4165700",
+      "source_sha256": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39",
+      "semantic_report": "reports/ch08_semantic_review.json",
+      "checker_report": "reports/ch08_report.json"
+    }
+  ],
+  "registry": {
+    "images": 154,
+    "extracted": 146,
+    "generated_svg": 8,
+    "source_extraction_occurrences": 146,
+    "active_image_links": 311,
+    "retired_image_links": 19,
+    "all_original_links_retained": 330,
+    "exact_sha_duplicates": 0,
+    "perceptual_distance_at_most_4_duplicates": 0,
+    "orphan_assets": 0,
+    "integrity_check": "ok",
+    "all_asset_paths_relative": true,
+    "all_asset_hashes_verified": true,
+    "all_149_baseline_asset_rows_and_files_unchanged": true,
+    "svg_raster_basis_warnings": "Any renderer-basis pHash differences remain explicit in individual checker reports."
+  },
+  "verification": {
+    "tests": {
+      "status": "passed",
+      "checked_at": "2026-10-02T11:20:20.770135+00:00",
+      "checker_tests_passed": 47,
+      "generator_tests_passed": 5,
+      "total_tests_passed": 52,
+      "commands": [
+        "python -m unittest discover -s checker -p test_*.py",
+        "python -m unittest discover -s generator -p test_*.py"
+      ],
+      "exit_code": 0
+    },
+    "own_process_watcher_passed_all_chapters": true,
+    "all_54_revised_answers_independently_reviewed": true,
+    "unlisted_344_question_records_preserved": true,
+    "original_baseline_evidence_preserved": true,
+    "research_ledger_independently_validated": true,
+    "browser_checks_passed": true,
+    "new_scientific_assets_visually_inspected": true
+  },
+  "remaining_items": [
+    {
+      "qid": "ch05_intext_26",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "A personal blood group cannot be established by research; a real laboratory report is required.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The student's actual visit history is not supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual colours and shapes of the student's prepared samples have not been recorded.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The sample's actual chromatogram is required to give its component count.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_1_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Three actual stopping distances are required and have not been supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual force reading in newtons is required; no measurement is supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The three surface-specific force measurements are not supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The mass of the actual cup and contents requires a measurement.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual release and arrival timestamps are absent.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The second trial's measured elapsed time is absent.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The loaded cart's mass is not supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch06_pp_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The front/back force direction cannot be assigned to R or S from the supplied labelled figure.",
+      "source_insufficient": true,
+      "classification": "source_ambiguity"
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No masses, distances or times are supplied; the graph template contains no invented data points.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The cart's mass or measured spring-balance reading is not supplied.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "An absolute distance in centimetres requires the actual measured L₁ and L₂.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The requested actual distances are not supplied; symbolic predictions do not replace measurements.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Table 7.1 asks for experimental centimetre readings that are absent.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No measured load/effort values are available for the student's constructed machine.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The film choice and personal viewing response are not supplied; a background guide cannot truthfully replace them.",
+      "source_insufficient": true,
+      "classification": "student_observation_or_personal_input"
+    }
+  ],
+  "remaining_item_classification": {
+    "personal_or_experimental_input": 18,
+    "unresolved_source_direction": 1
+  },
+  "reader": "START_HERE.html",
+  "animation": "activities/atomic-models.html",
+  "research_sources": "reports/research_sources.json",
+  "revision_history": "reports/testing_revision_log.json",
+  "workspace": "C:\\Users\\AnshK\\Downloads\\data\\FOR SOLUTION\\testing",
+  "baseline_repository": "C:\\Users\\AnshK\\Downloads\\data\\FOR SOLUTION\\bachelorpulsedata",
+  "publication": {
+    "repository": "https://github.com/shashwatsinghai/bachelorpulsedata",
+    "path": "testing/",
+    "status": "prepared_for_git_publication"
+  }
+}

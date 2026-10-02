@@ -1,0 +1,1797 @@
+{
+  "chapter": 6,
+  "authored_by": "fresh independent Chapter6 checker source review",
+  "raw_sha256": "8d261627c2190c47a583a097c52617606f7cf3727f28b2b3689d6a5d46e6f4d5",
+  "raw_span_unit": "Unicode code-point offsets in utf-8-sig decoded source, end exclusive; lines one based inclusive",
+  "entries": [
+    {
+      "source_id": "intro",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 7,
+      "raw_line_end": 9,
+      "raw_char_start": 178,
+      "raw_char_end": 385,
+      "source_page": 1,
+      "printed_page": 94,
+      "source_text": "what causes motion. Is there an underlying cause for a change in \nposition and velocity of an object? What is the nature of this cause? \nDo all motions require a cause? In this chapter, we will investigate",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "think1",
+      "section_id": "think",
+      "number": "—",
+      "raw_line_start": 29,
+      "raw_line_end": 37,
+      "raw_char_start": 1097,
+      "raw_char_end": 1245,
+      "source_page": 1,
+      "printed_page": 94,
+      "source_text": "Why does a canoe \nmove forward \nwhen the canoeist \npushes water \nbackwards with \ntheir paddle and \nwhy does it move \nfaster when they \npush harder?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_think_1"
+    },
+    {
+      "source_id": "think2",
+      "section_id": "think",
+      "number": "—",
+      "raw_line_start": 39,
+      "raw_line_end": 48,
+      "raw_char_start": 1248,
+      "raw_char_end": 1423,
+      "source_page": 1,
+      "printed_page": 94,
+      "source_text": "Suppose the same \ncanoeist uses the \nsame paddle force \nin two different \ncanoes, one empty \nand one carrying \nanother passenger. \nIn which case will \nthe canoe move \nfaster?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_think_2"
+    },
+    {
+      "source_id": "force_direction",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 59,
+      "raw_line_end": 61,
+      "raw_char_start": 1605,
+      "raw_char_end": 1824,
+      "source_page": 2,
+      "printed_page": 95,
+      "source_text": "While learning about force earlier, did you notice that whenever any \ntype of force acting on an object was described, its direction was also \nspecified? For example, the phrases used were, force of friction acting on",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "measure_force",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 77,
+      "raw_line_end": 80,
+      "raw_char_start": 2826,
+      "raw_char_end": 3123,
+      "source_page": 2,
+      "printed_page": 95,
+      "source_text": "How can we measure the magnitude of a force? Do you remember using \na spring balance earlier to measure the weight of objects (Fig. 6.2)? Do you \nalso remember that the weight of an object is the gravitational force with \nwhich the Earth pulls the object? A spring balance can be used to measure",
+      "references": [
+        "6.2"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "multiple_forces",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 95,
+      "raw_line_end": 99,
+      "raw_char_start": 4017,
+      "raw_char_end": 4336,
+      "source_page": 2,
+      "printed_page": 95,
+      "source_text": "Or, take the example of a ball floating on water (Fig. 6.3b). Two forces \nare acting upon it — gravitational force by the Earth acting downwards and \nbuoyant force applied by the liquid acting upwards. In such cases, what is \nthe effect of forces when more than one force is acting on an object at rest \nor in motion?",
+      "references": [
+        "6.3"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "tug_war",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 100,
+      "raw_line_end": 101,
+      "raw_char_start": 4336,
+      "raw_char_end": 4478,
+      "source_page": 2,
+      "printed_page": 95,
+      "source_text": "Have you ever played a game of tug of war where two teams pull at \na rope in opposite directions? If both the teams pull the rope with equal",
+      "references": [
+        "6.4"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example1",
+      "section_id": "example",
+      "number": "1",
+      "raw_line_start": 144,
+      "raw_line_end": 146,
+      "raw_char_start": 5773,
+      "raw_char_end": 5969,
+      "source_page": 3,
+      "printed_page": 96,
+      "source_text": "Example 6.1: Two forces of 10 N and 6 N are acting on a block lying on the \ntable as shown in Fig. 6.6. What is the magnitude and the direction of the \nnet force acting on the block in each case?",
+      "references": [
+        "6.6"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "box_start",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 189,
+      "raw_line_end": 194,
+      "raw_char_start": 7236,
+      "raw_char_end": 7564,
+      "source_page": 4,
+      "printed_page": 97,
+      "source_text": "Suppose an object is kept at rest on the floor and \nyou apply a force on it in the forward direction (Fig. 6.10). \nWill the force applied by you make the object move? Many \na times, you might have experienced that on applying a \nforce on an object, it did not move and you had to apply a \nlarger force to move it. Why is it so?",
+      "references": [
+        "6.10"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "pp1",
+      "section_id": "pp",
+      "number": "1",
+      "raw_line_start": 230,
+      "raw_line_end": 233,
+      "raw_char_start": 9192,
+      "raw_char_end": 9363,
+      "source_page": 4,
+      "printed_page": 97,
+      "source_text": "1.\t A weightlifter lifts a barbell (Fig. 6.8). List \ntwo forces that are acting on the barbell. Are \nthese forces balanced if the weightlifter keeps \nthe barbell steady?",
+      "references": [
+        "6.8"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_1"
+    },
+    {
+      "source_id": "pp2",
+      "section_id": "pp",
+      "number": "2",
+      "raw_line_start": 234,
+      "raw_line_end": 239,
+      "raw_char_start": 9363,
+      "raw_char_end": 9632,
+      "source_page": 4,
+      "printed_page": 97,
+      "source_text": "2.\t Two players R and S are participating in an \narm-wrestling match (Fig. 6.9). At the instant, \nwhen the arms tilt to the front direction \n(out of the page towards you), are the forces \nexerted by the players balanced? If not, which \nplayer exerted the larger force?",
+      "references": [
+        "6.9"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_2"
+    },
+    {
+      "source_id": "continuing_force",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 222,
+      "raw_line_end": 256,
+      "raw_char_start": 8700,
+      "raw_char_end": 10045,
+      "source_page": 4,
+      "printed_page": 97,
+      "source_text": "For the situation shown in Fig. 6.10, once the box starts moving and you \nstop applying the force on it, the box slows down and comes to a stop. You \nmust have experienced this in many cases around you. You stop pedalling \na bicycle and after some time it comes to rest after travelling some distance. \nYou stop pushing a ball and it also comes to rest after travelling some \ndistance. Does it mean that you need to continuously apply a force to keep \nFig. 6.10: A box being pushed\nNet force\n1.\t A weightlifter lifts a barbell (Fig. 6.8). List \ntwo forces that are acting on the barbell. Are \nthese forces balanced if the weightlifter keeps \nthe barbell steady? \n2.\t Two players R and S are participating in an \narm-wrestling match (Fig. 6.9). At the instant, \nwhen the arms tilt to the front direction \n(out of the page towards you), are the forces \nexerted by the players balanced? If not, which \nplayer exerted the larger force?\nPause and Ponder\nFig. 6.8: A weightlifter \nlifting barbell\nFig. 6.9: Arm-wrestling \nmatch\nR\nS\nMultiple forces may act on an \nobject, but its motion depends \nonly on the net force.\nNote\n\n98\nExploration|Grade 9\nit moving? On a moving object, we have to continuously apply a force to \ncounter the force of friction. Otherwise, the force of friction acting against \nthe direction of motion brings the object to rest.",
+      "references": [
+        "6.10"
+      ],
+      "numerical_graph": false,
+      "prompt_text": "Does it mean that you need to continuously apply a force to keep it moving?"
+    },
+    {
+      "source_id": "recall_friction",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 257,
+      "raw_line_end": 259,
+      "raw_char_start": 10045,
+      "raw_char_end": 10238,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "Do you remember doing an activity in an earlier grade where \nyou found that the force of friction depends upon the nature of \nthe surfaces in contact? Let us carry out a similar activity here.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act1_1",
+      "section_id": "act_1",
+      "number": "1",
+      "raw_line_start": 261,
+      "raw_line_end": 265,
+      "raw_char_start": 10271,
+      "raw_char_end": 10580,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "1.\t Collect four coins of ` 10, one large strong rubber band and an adhesive \ntape. Locate horizontal surfaces of different materials, such as wooden \ntable top, cemented floor, laminated table top, and polished marble \nor tiled floor (you may also choose other surfaces). Check that the \nsurfaces are level.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_1"
+    },
+    {
+      "source_id": "act1_2",
+      "section_id": "act_1",
+      "number": "2",
+      "raw_line_start": 266,
+      "raw_line_end": 267,
+      "raw_char_start": 10580,
+      "raw_char_end": 10692,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "2.\t Stack the four coins on top of each other and secure them together \nwith an adhesive tape around the sides.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_2"
+    },
+    {
+      "source_id": "act1_3",
+      "section_id": "act_1",
+      "number": "3",
+      "raw_line_start": 268,
+      "raw_line_end": 271,
+      "raw_char_start": 10692,
+      "raw_char_end": 10933,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "3.\t Hold the rubber band slightly stretched between your forefinger and \nthumb on the wooden table top (Fig. 6.12a). Mark points A and B at its \nends as shown in Fig. 6.12b. Make another mark C up to which you will \nstretch the rubber band.",
+      "references": [
+        "6.12"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_3"
+    },
+    {
+      "source_id": "act1_4",
+      "section_id": "act_1",
+      "number": "4",
+      "raw_line_start": 283,
+      "raw_line_end": 290,
+      "raw_char_start": 11144,
+      "raw_char_end": 11692,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "4.\t Holding the ends of the rubber band at A and B, place the stack of coins \nnear the middle of A and B. Now, using a finger of your other hand, \npush back the stack of coins till the rubber band is pulled back to the \nmark C (Fig. 6.12c). Then, release the stack of coins and observe its \nmotion. Do you find that after losing contact with the rubber band, the \nvelocity of the stack of coins decreases gradually and it comes to rest \nafter travelling some distance? Measure the distance travelled from C \nand record it. Repeat this step twice.",
+      "references": [
+        "6.12"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_4"
+    },
+    {
+      "source_id": "act1_5",
+      "section_id": "act_1",
+      "number": "5",
+      "raw_line_start": 291,
+      "raw_line_end": 295,
+      "raw_char_start": 11692,
+      "raw_char_end": 11984,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "5.\t Repeat steps 3 and 4 for laminated table top while ensuring that the \npoints A, B and C are marked at the same distances as earlier. Does \nthe stack of coins travel a larger distance than it did on the wooden \ntable top before coming to rest? Does its velocity decrease more \nslowly now?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_5"
+    },
+    {
+      "source_id": "act1_6",
+      "section_id": "act_1",
+      "number": "6",
+      "raw_line_start": 296,
+      "raw_line_end": 299,
+      "raw_char_start": 11984,
+      "raw_char_end": 12209,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "6.\t Next, repeat step 5 on a horizontal polished marble or tile floor. \nDoes the stack of coins travel an even larger distance and its velocity \ndecrease even more slowly? What conclusion do you draw from your \nobservations?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_1_6"
+    },
+    {
+      "source_id": "act2_1",
+      "section_id": "act_2",
+      "number": "1",
+      "raw_line_start": 349,
+      "raw_line_end": 349,
+      "raw_char_start": 13918,
+      "raw_char_end": 13964,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "1.\t Take a spring balance and a wooden block.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_2_1"
+    },
+    {
+      "source_id": "act2_2",
+      "section_id": "act_2",
+      "number": "2",
+      "raw_line_start": 350,
+      "raw_line_end": 352,
+      "raw_char_start": 13964,
+      "raw_char_end": 14187,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "2.\t Place the spring balance in a horizontal position on one of the surfaces \nused in Activity 6.1 and check that its scale reading is zero. Attach the \nwooden block to the hook of the spring balance as shown in Fig. 6.14.",
+      "references": [
+        "6.14"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_2_2"
+    },
+    {
+      "source_id": "act2_3",
+      "section_id": "act_2",
+      "number": "3",
+      "raw_line_start": 355,
+      "raw_line_end": 362,
+      "raw_char_start": 14241,
+      "raw_char_end": 14748,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "3.\t Pull the spring balance with gradually increasing force and note down \nthe reading on it when the block just starts moving. What does this \nreading indicate? The forces acting on the block are the force applied \nby the spring on it and the force of friction. If the velocity of the block \nis neither increasing nor decreasing, what can you say about the net \nforce acting on the block? Does the reading of the spring balance \nindicate the magnitude of the force of friction acting on the wooden \nblock?",
+      "references": [
+        "6.14"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_2_3"
+    },
+    {
+      "source_id": "act2_4",
+      "section_id": "act_2",
+      "number": "4",
+      "raw_line_start": 363,
+      "raw_line_end": 363,
+      "raw_char_start": 14748,
+      "raw_char_end": 14822,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "4.\t Now repeat step 3 on the remaining three surfaces from Activity 6.1.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_2_4"
+    },
+    {
+      "source_id": "act2_5",
+      "section_id": "act_2",
+      "number": "5",
+      "raw_line_start": 364,
+      "raw_line_end": 367,
+      "raw_char_start": 14822,
+      "raw_char_end": 15092,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "5.\t Compare the readings of the spring balance for all surfaces. Are the \nreadings different? Is the reading smallest for the surface on which the \nstack of coins travelled the largest distance? Is the reading largest for \nwhich the distance travelled was the smallest?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_2_5"
+    },
+    {
+      "source_id": "act3_1",
+      "section_id": "act_3",
+      "number": "1",
+      "raw_line_start": 543,
+      "raw_line_end": 548,
+      "raw_char_start": 22454,
+      "raw_char_end": 22703,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "1.\t Take four ball bearing wheels, two pencils, \nan empty cardboard box (to make a cart), a \npaper cup, a piece of pipe (to use as a pulley), \na length of thread, some coins or other \nobjects (to place in cup) and a weighing scale \nto measure mass.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_1"
+    },
+    {
+      "source_id": "act3_2",
+      "section_id": "act_3",
+      "number": "2",
+      "raw_line_start": 549,
+      "raw_line_end": 555,
+      "raw_char_start": 22703,
+      "raw_char_end": 23043,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "2.\t Insert two pencils through the sides of the box \nnear the bottom, to function as axles and attach \na wheel to each of their free ends as shown in \nFig. 6.17a (if the wheels are loose, wrap some \nadhesive tape at the pencil ends to fit the wheels \ntightly). Attach a thread to the front end of the \nbox with which you can pull the cart.",
+      "references": [
+        "6.17"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_2"
+    },
+    {
+      "source_id": "act3_3",
+      "section_id": "act_3",
+      "number": "3",
+      "raw_line_start": 556,
+      "raw_line_end": 561,
+      "raw_char_start": 23043,
+      "raw_char_end": 23445,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "3.\t Draw a line at one end of the table, which will mark the starting point \nfor the cart. Put the thread over a small pipe attached at the other end \nof the table (Fig. 6.17b). To this thread attach a cup in which you can \nput some objects. As you let the system go, the cup will move down due \nto the gravitational force by the Earth on it, and the thread will pull the \ncart with a constant force.",
+      "references": [
+        "6.17"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_3"
+    },
+    {
+      "source_id": "act3_4",
+      "section_id": "act_3",
+      "number": "4",
+      "raw_line_start": 562,
+      "raw_line_end": 563,
+      "raw_char_start": 23445,
+      "raw_char_end": 23546,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "4.\t Measure the mass of the cup along with any other objects put inside it \nwith the weighing scale.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_4"
+    },
+    {
+      "source_id": "act3_5",
+      "section_id": "act_3",
+      "number": "5",
+      "raw_line_start": 564,
+      "raw_line_end": 566,
+      "raw_char_start": 23546,
+      "raw_char_end": 23720,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "5.\t Start recording a video of the cart in slow motion. Release the cart from \nthe start line, and record the video until it reaches the pipe at the other \nend of the table.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_5"
+    },
+    {
+      "source_id": "act3_6",
+      "section_id": "act_3",
+      "number": "6",
+      "raw_line_start": 585,
+      "raw_line_end": 587,
+      "raw_char_start": 23882,
+      "raw_char_end": 24038,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "6. Read the time when you released the cart and when it reached the end\nof the table by seeing the slow-motion video, and record the difference\nas time T1.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_6"
+    },
+    {
+      "source_id": "act3_7",
+      "section_id": "act_3",
+      "number": "7",
+      "raw_line_start": 588,
+      "raw_line_end": 589,
+      "raw_char_start": 24038,
+      "raw_char_end": 24159,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "7. Now double the mass of the cup with the objects inside it, and repeat\nsteps 5 and 6 to record the time difference T2.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_3_7"
+    },
+    {
+      "source_id": "act4_1",
+      "section_id": "act_4",
+      "number": "1",
+      "raw_line_start": 636,
+      "raw_line_end": 637,
+      "raw_char_start": 25366,
+      "raw_char_end": 25522,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "1. Repeat Activity 6.3 with a variation. Keep the mass of the cup and objects\ninside it constant. Double the mass of the cart by adding more objects in it.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_4_1"
+    },
+    {
+      "source_id": "act4_2",
+      "section_id": "act_4",
+      "number": "2",
+      "raw_line_start": 638,
+      "raw_line_end": 639,
+      "raw_char_start": 25522,
+      "raw_char_end": 25610,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "2. Measure the mass of the cart along with the objects inside it with a\nweighing scale.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_4_2"
+    },
+    {
+      "source_id": "act4_3",
+      "section_id": "act_4",
+      "number": "3",
+      "raw_line_start": 640,
+      "raw_line_end": 640,
+      "raw_char_start": 25610,
+      "raw_char_end": 25654,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_4_3"
+    },
+    {
+      "source_id": "act5_1",
+      "section_id": "act_5",
+      "number": "1",
+      "raw_line_start": 905,
+      "raw_line_end": 905,
+      "raw_char_start": 34871,
+      "raw_char_end": 34927,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "1.\t Locate a chair with wheels and a large heavy table.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_5_1"
+    },
+    {
+      "source_id": "act5_2",
+      "section_id": "act_5",
+      "number": "2",
+      "raw_line_start": 906,
+      "raw_line_end": 910,
+      "raw_char_start": 34927,
+      "raw_char_end": 35220,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "2.\t Sit on the chair with your legs raised above the floor. Now, using \nboth your hands, push the table away from you, i.e., apply a \nforce on the table in the forward direction as shown in Fig. 6.23a. \nWhat happens to you? Does the chair you are sitting upon move \nin the opposite direction?",
+      "references": [
+        "6.23"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_5_2"
+    },
+    {
+      "source_id": "act5_3",
+      "section_id": "act_5",
+      "number": "3",
+      "raw_line_start": 911,
+      "raw_line_end": 913,
+      "raw_char_start": 35220,
+      "raw_char_end": 35402,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "3.\t Now, try to pull the table towards you, i.e., apply a force on the \ntable in the direction opposite to that in step 2 (Fig. 6.23b). In \nwhich direction does your chair move now?",
+      "references": [
+        "6.23"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_5_3"
+    },
+    {
+      "source_id": "act6_1",
+      "section_id": "act_6",
+      "number": "1",
+      "raw_line_start": 987,
+      "raw_line_end": 987,
+      "raw_char_start": 37908,
+      "raw_char_end": 37948,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "1.\t Take two identical spring balances.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_6_1"
+    },
+    {
+      "source_id": "act6_2",
+      "section_id": "act_6",
+      "number": "2",
+      "raw_line_start": 988,
+      "raw_line_end": 990,
+      "raw_char_start": 37948,
+      "raw_char_end": 38155,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "2.\t Place them in horizontal position on a table and connect them by \ntheir hooks as shown in Fig. 6.26. Fix the free end of one of the spring \nbalances to an immovable object or hold it fixed by your hand.",
+      "references": [
+        "6.26"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_6_2"
+    },
+    {
+      "source_id": "act6_3",
+      "section_id": "act_6",
+      "number": "3",
+      "raw_line_start": 991,
+      "raw_line_end": 993,
+      "raw_char_start": 38155,
+      "raw_char_end": 38342,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "3.\t Imagine that you are pulling the free end of the other spring balance \nwith your other hand. Predict what will be the readings of their scales \nif the spring balances are stationary.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_6_3"
+    },
+    {
+      "source_id": "act6_4",
+      "section_id": "act_6",
+      "number": "4",
+      "raw_line_start": 994,
+      "raw_line_end": 996,
+      "raw_char_start": 38342,
+      "raw_char_end": 38495,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "4.\t Now, carry out step 3. Repeat it multiple times by varying the \nmagnitude of the force applied by you. Is your observation same as \nyour prediction?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_6_4"
+    },
+    {
+      "source_id": "act7_1",
+      "section_id": "act_7",
+      "number": "1",
+      "raw_line_start": 1054,
+      "raw_line_end": 1055,
+      "raw_char_start": 40841,
+      "raw_char_end": 40965,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "1.\t Collect a large balloon, a piece of drinking straw, adhesive tape, a long \nthread, and two nails or hooks on two walls.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_7_1"
+    },
+    {
+      "source_id": "act7_2",
+      "section_id": "act_7",
+      "number": "2",
+      "raw_line_start": 1056,
+      "raw_line_end": 1056,
+      "raw_char_start": 40965,
+      "raw_char_end": 41036,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "2.\t Inflate the balloon and tie its neck with a small piece of thread.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_7_2"
+    },
+    {
+      "source_id": "act7_3",
+      "section_id": "act_7",
+      "number": "3",
+      "raw_line_start": 1057,
+      "raw_line_end": 1059,
+      "raw_char_start": 41036,
+      "raw_char_end": 41214,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "3.\t Stick the piece of straw with an adhesive tape on the surface of the \nballoon such that, one end of the straw points towards the neck of the \nballoon, as shown in Fig. 6.29.",
+      "references": [
+        "6.29"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_7_3"
+    },
+    {
+      "source_id": "act7_4",
+      "section_id": "act_7",
+      "number": "4",
+      "raw_line_start": 1060,
+      "raw_line_end": 1061,
+      "raw_char_start": 41214,
+      "raw_char_end": 41325,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "4.\t Pass the thread through the straw and tie its two ends to the nails, \nkeeping the thread taut (Fig. 6.29).",
+      "references": [
+        "6.29"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_7_4"
+    },
+    {
+      "source_id": "act7_5",
+      "section_id": "act_7",
+      "number": "5",
+      "raw_line_start": 1062,
+      "raw_line_end": 1063,
+      "raw_char_start": 41325,
+      "raw_char_end": 41443,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "5.\t Remove the thread tied to the neck of the balloon and observe in which \ndirection the straw and the balloon move.",
+      "references": [
+        "6.29"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_act_7_5"
+    },
+    {
+      "source_id": "whatif",
+      "section_id": "whatif",
+      "number": "—",
+      "raw_line_start": 305,
+      "raw_line_end": 312,
+      "raw_char_start": 12389,
+      "raw_char_end": 12498,
+      "source_page": 5,
+      "printed_page": 98,
+      "source_text": "What if ...\nthe force \nof friction \ndisappears in \nthe world? How \nwill the motion \nof objects be \nimpacted?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "friction_check",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 343,
+      "raw_line_end": 347,
+      "raw_char_start": 13570,
+      "raw_char_end": 13889,
+      "source_page": 6,
+      "printed_page": 99,
+      "source_text": "Even though the rubber band is stretched by the same amount in each \ncase, the distance travelled by the stack of coins on different surfaces \nchanges. This indicates that the force of friction on these surfaces is \ndifferent. But how can you check if the force of friction is indeed different \nfor different surfaces?",
+      "references": [
+        "6.14"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "scientist1",
+      "section_id": "scientist",
+      "number": "—",
+      "raw_line_start": 380,
+      "raw_line_end": 385,
+      "raw_char_start": 15607,
+      "raw_char_end": 16113,
+      "source_page": 7,
+      "printed_page": 100,
+      "source_text": "Now, conduct a thought experiment. We do a thought experiment when the conditions required \nfor the experiment are difficult to recreate in the real world. Suppose, you find an object and \na horizontal floor having such smooth surfaces that the force of friction between them is zero. \nImagine, what will happen if you repeat steps 3 and 4 of Activity 6.1 with such an object and a \nhorizontal floor? Will the velocity of the object decrease? Will the object ever come to rest or \ncontinue moving forever?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "galileo",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 393,
+      "raw_line_end": 404,
+      "raw_char_start": 16271,
+      "raw_char_end": 16707,
+      "source_page": 7,
+      "printed_page": 100,
+      "source_text": "object. But was a force \nrequired to keep an object moving \nwith a constant velocity? For ages, it \nwas mistakenly thought that a force \nwas indeed required to maintain an \nobject in such a motion. It was only in \nthe 17th century that Galileo Galilei \nargued through a series of thought \nexperiments that if a body moves along \na horizontal plane and all impediments \nto its motion are removed, it will \ncontinue to move indefinitely.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example2",
+      "section_id": "example",
+      "number": "2",
+      "raw_line_start": 438,
+      "raw_line_end": 441,
+      "raw_char_start": 18033,
+      "raw_char_end": 18290,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "Example 6.2: A person is exerting a force on a moving box in the \nforward direction which is equal to the force of friction acting between \nthe bottom surface of the box and the floor. Will the box continue \nmoving or will it come to rest after some time?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example3",
+      "section_id": "example",
+      "number": "3",
+      "raw_line_start": 447,
+      "raw_line_end": 448,
+      "raw_char_start": 18608,
+      "raw_char_end": 18723,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "Example 6.3: Draw (i) position-time, and (ii) velocity-time graphs for \nan object on which no net force is acting.",
+      "references": [
+        "6.15",
+        "6.16"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "pp3",
+      "section_id": "pp",
+      "number": "3",
+      "raw_line_start": 480,
+      "raw_line_end": 480,
+      "raw_char_start": 19637,
+      "raw_char_end": 19724,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "3.\t An object is moving with a constant velocity. Is there a net force acting upon it?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_3"
+    },
+    {
+      "source_id": "pp4",
+      "section_id": "pp",
+      "number": "4",
+      "raw_line_start": 481,
+      "raw_line_end": 487,
+      "raw_char_start": 19724,
+      "raw_char_end": 19994,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "4.\t Suppose, no net force is acting on an object. Which of the following situations \nare possible?\n\t\n(i)\t Object remains at rest if at rest. \n\t\n(ii)\t Object keeps moving with a constant velocity if already moving.\n\t (iii)\t Object is moving with a constant acceleration.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_4"
+    },
+    {
+      "source_id": "pp5",
+      "section_id": "pp",
+      "number": "5",
+      "raw_line_start": 488,
+      "raw_line_end": 490,
+      "raw_char_start": 19994,
+      "raw_char_end": 20240,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "5.\t In the real world, it is difficult to find a situation where no forces are acting on an \nobject. But by applying additional forces, a condition can be achieved where the net \nforce on the object is zero. Explain with the help of an example.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_5"
+    },
+    {
+      "source_id": "first_second",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 492,
+      "raw_line_end": 495,
+      "raw_char_start": 20257,
+      "raw_char_end": 20507,
+      "source_page": 8,
+      "printed_page": 101,
+      "source_text": "Newton’s first law of motion describes the motion of objects in the \nabsence of a net force. It is natural to ask what happens to the motion \nof an object when there is a net force acting upon it. Newton’s second \nlaw of motion addresses this issue.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "force_acceleration",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 520,
+      "raw_line_end": 523,
+      "raw_char_start": 20921,
+      "raw_char_end": 21207,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "You know that a force can set an object in motion, bring it to rest, or change \nits velocity. A change in velocity means that the object is accelerating. Thus, \na force produces acceleration. But what is the relationship between the net \nforce acting on an object and its acceleration?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "scientist2",
+      "section_id": "scientist",
+      "number": "—",
+      "raw_line_start": 524,
+      "raw_line_end": 534,
+      "raw_char_start": 21207,
+      "raw_char_end": 22243,
+      "source_page": 9,
+      "printed_page": 102,
+      "source_text": "From our everyday experiences, you know that if a ball is pushed gently, it moves slowly starting \nfrom rest, i.e., the acceleration due to the force applied by you is small. On the other hand, a \nstrong push results in the ball starting to move fast, i.e., a larger acceleration due to the force \napplied by you. So based on your experiences, you can make a hypothesis — for the same object, \na larger force results in larger acceleration (or a smaller force results in smaller acceleration). \nNow, how can you test your hypothesis? You will have to think of an activity where you can apply \nforces of different magnitudes on the same object and the same surface to find the resultant \nacceleration. How can you apply forces of different magnitudes? You have learnt in \nearlier grade about gravitational force with which the Earth pulls an object towards \nitself. It is called the weight of an object and is different for different objects. Hence, \nyou can use weights of different magnitudes to apply forces of different magnitudes.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act3_analysis",
+      "section_id": "act_3",
+      "number": "—",
+      "raw_line_start": 590,
+      "raw_line_end": 626,
+      "raw_char_start": 24159,
+      "raw_char_end": 24779,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "Using the values of the time measured, let us do some analysis. For both \ncases, the cart starts with zero velocity u = 0 and travels the same distance s. \nIf a1 and a2 are the accelerations in the two cases respectively, using \nkinematic equation, we obtain\ns\na T\n=\n2\n1\n1\n1\n2\nand\n2\n2\n2\n1\n2\ns\na T\n=\nEquating the two equations, we obtain\na\nT\na\nT\n=\n2\n1\n2\n2\n2\n1\nSubstituting the values of T1 and T2 , you find that when you increased \nthe force for the same mass of the cart, the acceleration increased.\nYou may conclude that the acceleration of an object of fixed mass \nincreases as the net force applied on it increases.",
+      "references": [],
+      "numerical_graph": true,
+      "prompt_text": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two cases respectively, using kinematic equation, we obtain"
+    },
+    {
+      "source_id": "scientist3",
+      "section_id": "scientist",
+      "number": "—",
+      "raw_line_start": 627,
+      "raw_line_end": 631,
+      "raw_char_start": 24779,
+      "raw_char_end": 25184,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "Apart from force, does acceleration depends on any other factor? From everyday experiences, \nyou know that with the same magnitude of force, it is easier to set lighter objects in motion \nthan heavier ones.  This leads to a second hypothesis, that for the same force, a smaller mass \nhas a larger acceleration (or a larger mass has a smaller acceleration). Now how can you test \nyour second hypothesis?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act4_analysis",
+      "section_id": "act_4",
+      "number": "—",
+      "raw_line_start": 641,
+      "raw_line_end": 645,
+      "raw_char_start": 25654,
+      "raw_char_end": 25975,
+      "source_page": 10,
+      "printed_page": 103,
+      "source_text": "Using the values of time measured, find the ratio of acceleration for\nthese two cases. Do you find that for the same force, when you increased \nthe mass of the cart, the acceleration decreased? This means that for a given \nmagnitude of a force, the acceleration produced is inversely related to the \nmass of the object.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "one_newton",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 714,
+      "raw_line_end": 720,
+      "raw_char_start": 29201,
+      "raw_char_end": 29344,
+      "source_page": 11,
+      "printed_page": 104,
+      "source_text": "How much does a \nforce of 1 N feel? If \nyou hold a 100 g mass \nin your palm, the \nupward force your \npalm applies on the \nmass is around 1 N.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "coconut",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 750,
+      "raw_line_end": 755,
+      "raw_char_start": 30351,
+      "raw_char_end": 30677,
+      "source_page": 12,
+      "printed_page": 105,
+      "source_text": "Have you ever attempted cracking a fresh coconut in one \ngo? It is brought down at a very high velocity to hit a hard \nsurface (Fig. 6.20). When the coconut hits the ground, it stops in \na very short time. To change its velocity so quickly, the ground \nmust exert a very large force on it. This large force breaks the \nshell.",
+      "references": [
+        "6.20"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example4",
+      "section_id": "example",
+      "number": "4",
+      "raw_line_start": 756,
+      "raw_line_end": 758,
+      "raw_char_start": 30677,
+      "raw_char_end": 30886,
+      "source_page": 12,
+      "printed_page": 105,
+      "source_text": "Example 6.4: A weight lifter is holding a barbell with mass of 10 kg fixed on \neach side of the bar (Fig. 6.8). The mass of the bar itself is 10 kg. How much \nforce is she applying to keep the barbell steady?",
+      "references": [
+        "6.8"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example5",
+      "section_id": "example",
+      "number": "5",
+      "raw_line_start": 764,
+      "raw_line_end": 767,
+      "raw_char_start": 31233,
+      "raw_char_end": 31534,
+      "source_page": 12,
+      "printed_page": 105,
+      "source_text": "Example 6.5: A student is trying to push a stationary block of 25 kg on a \nhorizontal floor. The maximum force of friction opposing this motion is \n50 N. Determine the displacement of the block in 2 seconds if Rahul pushes \nit with a constant force of (i) 50 N and (ii) 55 N in the forward direction.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "example6",
+      "section_id": "example",
+      "number": "6",
+      "raw_line_start": 838,
+      "raw_line_end": 845,
+      "raw_char_start": 32197,
+      "raw_char_end": 32425,
+      "source_page": 13,
+      "printed_page": 106,
+      "source_text": "Example 6.6: A sports car of mass \n1500 kg is moving towards the east \nand its velocity-time graph is shown in \nFig. 6.21. Calculate the force acting on the \ncar during\n\t (i)\t 0 s to 5 s\n\t(ii)\t 5 s to 10 s\n\t(iii)\t 10 s to 15 s",
+      "references": [
+        "6.21"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "pp6",
+      "section_id": "pp",
+      "number": "6",
+      "raw_line_start": 873,
+      "raw_line_end": 874,
+      "raw_char_start": 33808,
+      "raw_char_end": 33931,
+      "source_page": 13,
+      "printed_page": 106,
+      "source_text": "6.\t A toy car of mass 100 g is moving with a constant velocity of 0.5 m s–1. \nWhat is the net force acting on the toy car?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_pp_6"
+    },
+    {
+      "source_id": "pp7",
+      "section_id": "pp",
+      "number": "7",
+      "raw_line_start": 875,
+      "raw_line_end": 877,
+      "raw_char_start": 33931,
+      "raw_char_end": 34118,
+      "source_page": 13,
+      "printed_page": 106,
+      "source_text": "7.\t Two children of different masses are sitting on identical swings. To \nimpart identical initial acceleration, for which child would you require \nto apply a larger force? Explain why.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_7"
+    },
+    {
+      "source_id": "pp8",
+      "section_id": "pp",
+      "number": "8",
+      "raw_line_start": 878,
+      "raw_line_end": 879,
+      "raw_char_start": 34118,
+      "raw_char_end": 34219,
+      "source_page": 13,
+      "printed_page": 106,
+      "source_text": "8.\t How are glass items packed for transportation using a bubble wrap or \nhay protected from damage?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_8"
+    },
+    {
+      "source_id": "interacting_objects",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 898,
+      "raw_line_end": 903,
+      "raw_char_start": 34464,
+      "raw_char_end": 34842,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "force acts on it. But do you remember learning earlier that at \nleast two objects must interact for a force to come into play? \nHaven’t you experienced that when you push a ball with your \nfoot, you feel a force applied by the ball on your foot (Fig. 6.22)? It is \nthen natural to ask how both the objects are affected in this process. \nNewton’s third law addresses this issue.",
+      "references": [
+        "6.22"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act5_conclusion",
+      "section_id": "act_5",
+      "number": "—",
+      "raw_line_start": 914,
+      "raw_line_end": 917,
+      "raw_char_start": 35402,
+      "raw_char_end": 35625,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "What conclusion can you draw from this activity? Each time, when \nyou applied a force on the table, the table applied a force upon you \nin the opposite direction. You may have experienced this in various \nother situations.",
+      "references": [
+        "6.23"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "bicycle",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 918,
+      "raw_line_end": 923,
+      "raw_char_start": 35625,
+      "raw_char_end": 36031,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "If you are sitting on a bicycle and you want to move forward \nwithout pedalling, what do you do (Fig. 6.24)? You push the ground \nin the backward direction with your feet causing both you and the \nbicycle to move forward. This is because your feet apply a force on \nthe ground and the ground applies a force on your feet in the opposite \ndirection. This causes you to move forward along with the bicycle.",
+      "references": [
+        "6.24"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "walking",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 924,
+      "raw_line_end": 929,
+      "raw_char_start": 36031,
+      "raw_char_end": 36380,
+      "source_page": 14,
+      "printed_page": 107,
+      "source_text": "In fact, this is how you walk or run. Notice what you do while \nwalking or running. You push the ground backwards with your feet \n(Fig. 6.25). The ground applies an opposite force on your feet to make \nyou move forward. The force applied by the ground is in the form \nof friction. Thus, in this case friction helps you move rather than \noppose you.",
+      "references": [
+        "6.25"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "equal_forces_measure",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 983,
+      "raw_line_end": 985,
+      "raw_char_start": 37680,
+      "raw_char_end": 37880,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "It was found experimentally that the magnitudes of such two forces \nare equal. Can you also observe this in some other way? You know how to \nmeasure the magnitude of the force using a spring balance.",
+      "references": [
+        "6.26"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "act6_conclusion",
+      "section_id": "act_6",
+      "number": "—",
+      "raw_line_start": 998,
+      "raw_line_end": 1001,
+      "raw_char_start": 38579,
+      "raw_char_end": 38789,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "The readings of the scales of two spring balances are the same every \ntime. What does it indicate? \nIt indicates that the forces applied by them on each other in the opposite \ndirection are equal in magnitude.",
+      "references": [
+        "6.26"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "canoe",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 1018,
+      "raw_line_end": 1026,
+      "raw_char_start": 39602,
+      "raw_char_end": 40124,
+      "source_page": 15,
+      "printed_page": 108,
+      "source_text": "Have you ever noticed how a boat or a canoe moves forward \n(Fig. 6.28)? When the canoeist pushes the water backwards \nwith their paddle, the water pushes the paddle forward with \nan equal force. The two forces are equal in magnitude but act \non different objects, the paddle and the water, so they do not \ncancel each other. The force on the paddle makes the paddle \nand the canoe move forward. When the canoeist pushes harder \non the water, the forward force on the paddle is larger, and the \ncanoe’s velocity increases.",
+      "references": [
+        "6.28"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "rocket_braking",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 1078,
+      "raw_line_end": 1082,
+      "raw_char_start": 42204,
+      "raw_char_end": 42599,
+      "source_page": 16,
+      "printed_page": 109,
+      "source_text": "What will happen if the engine of a rocket moving in the space, fires in the \ndirection of its motion? The exhaust gases will exert a force in the direction \nopposite to the direction of motion of the rocket, thereby slowing it down. This \nprocess was used by the Vikram lander of Chandrayaan-3 to slow down and \nattain the necessary velocity for a soft landing near the south pole of the Moon.",
+      "references": [
+        "6.30"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "pp9",
+      "section_id": "pp",
+      "number": "9",
+      "raw_line_start": 1109,
+      "raw_line_end": 1110,
+      "raw_char_start": 43156,
+      "raw_char_end": 43242,
+      "source_page": 17,
+      "printed_page": 110,
+      "source_text": "9.\t Why does a fireperson sometimes struggle when holding the pipe \nissuing water?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_9"
+    },
+    {
+      "source_id": "pp10",
+      "section_id": "pp",
+      "number": "10",
+      "raw_line_start": 1111,
+      "raw_line_end": 1113,
+      "raw_char_start": 43242,
+      "raw_char_end": 43403,
+      "source_page": 17,
+      "printed_page": 110,
+      "source_text": "10.\t Suppose a spacecraft is moving in a region of space where the \ngravitational force acting upon it is negligible. Suggest how can it \nchange its velocity.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_pp_10"
+    },
+    {
+      "source_id": "third_contact",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 1115,
+      "raw_line_end": 1118,
+      "raw_char_start": 43420,
+      "raw_char_end": 43698,
+      "source_page": 17,
+      "printed_page": 110,
+      "source_text": "You have learnt about contact and non-contact forces earlier. Is \nNewton’s third law applicable only for contact forces? Newton’s third \nlaw applies to all types of forces, contact or non-contact, that we come \nacross in everyday mechanical situations (Figs. 6.31, 6.32, 6.33).",
+      "references": [
+        "6.31",
+        "6.32",
+        "6.33"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example7",
+      "section_id": "example",
+      "number": "7",
+      "raw_line_start": 1124,
+      "raw_line_end": 1127,
+      "raw_char_start": 43891,
+      "raw_char_end": 44118,
+      "source_page": 17,
+      "printed_page": 110,
+      "source_text": "Example 6.7: As shown in Fig. 6.33, the Earth and the fruit apply equal \nand opposite gravitational forces on each other. Then why does the \nfruit move towards the Earth while the Earth doesn’t seem to move \ntowards the fruit?",
+      "references": [
+        "6.33"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "example8",
+      "section_id": "example",
+      "number": "8",
+      "raw_line_start": 1144,
+      "raw_line_end": 1146,
+      "raw_char_start": 44435,
+      "raw_char_end": 44610,
+      "source_page": 17,
+      "printed_page": 110,
+      "source_text": "Example 6.8: When a 0.1 kg bullet is fired from a 5 kg gun with a force \nof 2 N, the gun recoils. What are the magnitudes of initial accelerations \nof the bullet and the gun?",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "system_laws",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 1197,
+      "raw_line_end": 1200,
+      "raw_char_start": 45409,
+      "raw_char_end": 45661,
+      "source_page": 18,
+      "printed_page": 111,
+      "source_text": "Until now, you studied the three laws of Newton as applied to a single \nobject. These laws allowed you to predict the position and velocities of the \nobject as forces act on it. But can we apply these laws to two or more objects \nconnected together?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "system_acceleration",
+      "section_id": "intext",
+      "number": "—",
+      "raw_line_start": 1201,
+      "raw_line_end": 1207,
+      "raw_char_start": 45661,
+      "raw_char_end": 46172,
+      "source_page": 18,
+      "printed_page": 111,
+      "source_text": "Consider two boxes of masses m1 and m2 placed on a frictionless \nhorizontal surface and connected by a string (Fig. 6.34). A force F pulls \nBox 1 to the right. Box 1 applies a force on Box 2 via the string. By Newton’s \nthird law, Box 2 applies an equal and opposite force via the string on Box 1. \nWe call this force tension T. On Box 1, the force F acts to the right, while \nthe tension force T acts to the left. On Box 2, the tension force T acts on the \nright. How can we find the acceleration of each box?",
+      "references": [
+        "6.34",
+        "6.35"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "ex1",
+      "section_id": "ex",
+      "number": "1",
+      "raw_line_start": 1289,
+      "raw_line_end": 1291,
+      "raw_char_start": 48662,
+      "raw_char_end": 48822,
+      "source_page": 19,
+      "printed_page": 112,
+      "source_text": "1.\t Using a horizontal force F, a table is moved across the floor at a \nconstant velocity. How much is the frictional force exerted by the \nfloor on the table?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_1"
+    },
+    {
+      "source_id": "ex2",
+      "section_id": "ex",
+      "number": "2",
+      "raw_line_start": 1292,
+      "raw_line_end": 1302,
+      "raw_char_start": 48822,
+      "raw_char_end": 49426,
+      "source_page": 19,
+      "printed_page": 112,
+      "source_text": "2.\t For a ball moving on a smooth frictionless surface, choose the \nappropriate option that will make the following statements \nphysically correct.\n(i)\t If no net force is applied on the ball, the velocity of the ball will \nremain the same/increase/decrease.\n(ii)\t If a net force is applied on the ball in the direction of its motion, \nthe magnitude of the velocity of the ball will remain the same/\nincrease/decrease.\n(iii)\t If a net force is applied on the ball in a direction opposite to the \ndirection of its motion, the magnitude of the velocity of the ball \nwill remain the same/increase/decrease.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_2"
+    },
+    {
+      "source_id": "ex3",
+      "section_id": "ex",
+      "number": "3",
+      "raw_line_start": 1303,
+      "raw_line_end": 1318,
+      "raw_char_start": 49426,
+      "raw_char_end": 49963,
+      "source_page": 19,
+      "printed_page": 112,
+      "source_text": "3.\t Two blocks P and Q on a smooth horizontal surface are shown in \nFig. 6.36a and Fig. 6.36b. Two forces of magnitudes 4 N and 5 N are \nacting in opposite directions on block P, while block Q is moving \nwith a constant velocity.\nFig. 6.36\nQ\n5 N\n4 N\nP\n(a)\n(b)\nWhich of the following statement is correct?\n(i)\t P experiences a net force and Q does not experience a net force.\n(ii)\t P does not experience a net force and Q experiences a net force.\n(iii)\t Both P and Q experience a net force.\n(iv)\t Neither P nor Q experiences a net force.",
+      "references": [
+        "6.36"
+      ],
+      "numerical_graph": true,
+      "prompt_text": "3.\t Two blocks P and Q on a smooth horizontal surface are shown in \n Fig. 6.36a and Fig. 6.36b. Two forces of magnitudes 4 N and 5 N are \n acting in opposite directions on block P, while block Q is moving \n with a constant velocity.\n Which of the following statement is correct?\n (i)\t P experiences a net force and Q does not experience a net force.\n (ii)\t P does not experience a net force and Q experiences a net force.\n (iii)\t Both P and Q experience a net force.\n (iv)\t Neither P nor Q experiences a net force.",
+      "expected_qid": "ch06_ex_3"
+    },
+    {
+      "source_id": "ex4",
+      "section_id": "ex",
+      "number": "4",
+      "raw_line_start": 1323,
+      "raw_line_end": 1328,
+      "raw_char_start": 50017,
+      "raw_char_end": 50384,
+      "source_page": 20,
+      "printed_page": 113,
+      "source_text": "4.\t While practising for the snake boat race (Vallum kalli in Kerala), \n100 oarsmen are rowing a boat together. Out of these, 95 row \nbackwards to propel the boat forward. But by mistake, 5 oarsmen row \nin the opposite direction. If each oarsman applies a horizontal force of \n200 N, what is the net force on the snake boat? (Ignore drag forces, air \nfriction, etc.)",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_4"
+    },
+    {
+      "source_id": "ex5",
+      "section_id": "ex",
+      "number": "5",
+      "raw_line_start": 1329,
+      "raw_line_end": 1338,
+      "raw_char_start": 50384,
+      "raw_char_end": 50886,
+      "source_page": 20,
+      "printed_page": 113,
+      "source_text": "5.\t When a net force acts on an object, we observe that the object \naccelerates: \n(i)\t opposite to the direction of force, with acceleration proportional \nto the force acting on the object.\n(ii)\t opposite to the direction of force, with acceleration proportional \nto the mass of the object.\n(iii)\t in the direction of force, with acceleration inversely proportional \nto the force acting on the object.\n(iv)\t in the direction of force, with acceleration proportional to the \nforce acting on the object.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_5"
+    },
+    {
+      "source_id": "ex6",
+      "section_id": "ex",
+      "number": "6",
+      "raw_line_start": 1339,
+      "raw_line_end": 1361,
+      "raw_char_start": 50886,
+      "raw_char_end": 51190,
+      "source_page": 20,
+      "printed_page": 113,
+      "source_text": "6.\t The position-time graph for four objects A, B, C and D moving along a \nstraight line are given in Fig. 6.37. A net force acts on:\n(i)\t Object A\n(ii)\t Object B\n(iii)\t Object C\n(iv)\t Object D\nPosition\nTime\n0\nTime\n0\nPosition\nTime\n0\nPosition\nTime\n0\nPosition\nFig. 6.37\nObject A\nObject B\nObject C\nObject D",
+      "references": [
+        "6.37"
+      ],
+      "numerical_graph": true,
+      "prompt_text": "6.\t The position-time graph for four objects A, B, C and D moving along a \n straight line are given in Fig. 6.37. A net force acts on:\n (i)\t Object A\n (ii)\t Object B\n (iii)\t Object C\n (iv)\t Object D",
+      "expected_qid": "ch06_ex_6"
+    },
+    {
+      "source_id": "ex7",
+      "section_id": "ex",
+      "number": "7",
+      "raw_line_start": 1362,
+      "raw_line_end": 1364,
+      "raw_char_start": 51190,
+      "raw_char_end": 51344,
+      "source_page": 20,
+      "printed_page": 113,
+      "source_text": "7.\t A sailor jumps out from a small boat to the shore (Fig. 6.38). As the \nsailor jumps forward, will the boat move? If yes, in which direction \nand why.",
+      "references": [
+        "6.38"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_7"
+    },
+    {
+      "source_id": "ex8",
+      "section_id": "ex",
+      "number": "8",
+      "raw_line_start": 1367,
+      "raw_line_end": 1368,
+      "raw_char_start": 51427,
+      "raw_char_end": 51566,
+      "source_page": 20,
+      "printed_page": 113,
+      "source_text": "8.\t During a high jump event, a landing mat or sand bed is placed for the \nathlete to fall upon (Fig. 6.39). Explain the reason behind it.",
+      "references": [
+        "6.39"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_8"
+    },
+    {
+      "source_id": "ex9",
+      "section_id": "ex",
+      "number": "9",
+      "raw_line_start": 1372,
+      "raw_line_end": 1378,
+      "raw_char_start": 51591,
+      "raw_char_end": 51998,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "9.\t A hand cart loaded with vegetables collides with an identical but empty \nhand cart. During the collision:\n(i)\t the loaded cart exerts a force of larger magnitude on the empty cart.\n(ii)\t the empty cart exerts a force of larger magnitude on the loaded cart.\n(iii)\t neither cart exerts a force on the other.\n(iv)\t the loaded cart and the empty cart, both exert an equal magnitude \nof force on each other.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_9"
+    },
+    {
+      "source_id": "ex10",
+      "section_id": "ex",
+      "number": "10",
+      "raw_line_start": 1379,
+      "raw_line_end": 1381,
+      "raw_char_start": 51998,
+      "raw_char_end": 52171,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "10.\t The acceleration-mass graph for the acceleration produced by a force \non objects of different masses is plotted in Fig. 6.40. Plot the force-mass \ngraph for this case.",
+      "references": [
+        "6.40"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_10"
+    },
+    {
+      "source_id": "ex11",
+      "section_id": "ex",
+      "number": "11",
+      "raw_line_start": 1404,
+      "raw_line_end": 1406,
+      "raw_char_start": 52292,
+      "raw_char_end": 52463,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "11.\t The velocity-time graph of an object of mass 10 kg moving along a \nstraight line is shown in Fig. 6.41. Calculate the force acting on the \nobject by using the graph.",
+      "references": [
+        "6.41"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_11"
+    },
+    {
+      "source_id": "ex12",
+      "section_id": "ex",
+      "number": "12",
+      "raw_line_start": 1407,
+      "raw_line_end": 1410,
+      "raw_char_start": 52463,
+      "raw_char_end": 52738,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "12.\t A bullet of mass 50 g moving with a speed of 100 m s–1 enters a heavy \nstationary wooden block and stops after penetrating a distance of \n50 cm. Estimate the stopping force acting on the bullet (assume that \nthe bullet undergoes constant acceleration within the block).",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_12"
+    },
+    {
+      "source_id": "ex13",
+      "section_id": "ex",
+      "number": "13",
+      "raw_line_start": 1411,
+      "raw_line_end": 1414,
+      "raw_char_start": 52738,
+      "raw_char_end": 52986,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "13.\t An ace footballer converted a penalty shot by kicking the football \nwith a speed of 108 km h–1. The estimated force they imparted was \n800 N. The mass of the football was 0.4 kg. Calculate the time of contact \nbetween their foot and the ball.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_13"
+    },
+    {
+      "source_id": "ex14",
+      "section_id": "ex",
+      "number": "14",
+      "raw_line_start": 1415,
+      "raw_line_end": 1419,
+      "raw_char_start": 52986,
+      "raw_char_end": 53333,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "14.\t An object of mass 2 kg moving with a constant velocity of 10 m s–1 \nencounters a rough patch where the force of friction on the object is \n7 N. At the same time, an additional constant force of 3 N opposing the \nmotion is applied on the object. After entering the rough patch, how \nmuch distance does the object travel before coming to rest?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_14"
+    },
+    {
+      "source_id": "ex15",
+      "section_id": "ex",
+      "number": "15",
+      "raw_line_start": 1420,
+      "raw_line_end": 1425,
+      "raw_char_start": 53333,
+      "raw_char_end": 53734,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "15.\t A tractor pulls a harrow (a ploughing tool) of mass m1 with a net force F \nresulting in an acceleration of a1. The same tractor pulls a trolley of \nmass m2 with a force F producing an acceleration of a2. If the tractor \nnow pulls the trolley with the harrow placed on it (with the same \nforce F ), then obtain an expression for the resulting acceleration in \nterms of a1 and a2. Ignore friction.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch06_ex_15"
+    },
+    {
+      "source_id": "ex16",
+      "section_id": "ex",
+      "number": "16",
+      "raw_line_start": 1426,
+      "raw_line_end": 1431,
+      "raw_char_start": 53734,
+      "raw_char_end": 54116,
+      "source_page": 21,
+      "printed_page": 114,
+      "source_text": "16.\t When the pole of a bar magnet is brought close to a magnetic compass, \nthe bar magnet and the compass needle (which is also a magnet) exert \na magnetic force on each other. As per Newton’s third law of motion, \nboth the forces are equal in magnitude and opposite in direction. \nHowever, the compass needle moves, whereas the bar magnet does \nnot move (Fig. 6.42). Explain why.",
+      "references": [
+        "6.42"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch06_ex_16"
+    },
+    {
+      "source_id": "beyond1",
+      "section_id": "beyond",
+      "number": "—",
+      "raw_line_start": 1443,
+      "raw_line_end": 1450,
+      "raw_char_start": 54499,
+      "raw_char_end": 55007,
+      "source_page": 22,
+      "printed_page": 115,
+      "source_text": "y You know that the force of friction depends on the nature of the \nsurfaces in contact. Does it also depend on how hard the surfaces \npress each other? Is the friction acting on an object that is about to \nmove larger than the friction after motion begins? Is the friction \nwhich acts on a rolling object less than that on a sliding object? \nFind answers to these questions and create an infographic. Such \nobservations help explain why the invention of the wheel was a \nmajor milestone in human history.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond2",
+      "section_id": "beyond",
+      "number": "—",
+      "raw_line_start": 1451,
+      "raw_line_end": 1458,
+      "raw_char_start": 55007,
+      "raw_char_end": 55550,
+      "source_page": 22,
+      "printed_page": 115,
+      "source_text": "y Take two toy cars of equal mass and stick a bar magnet on top of \neach (Fig. 6.32). Fix a metre scale on a smooth surface. Place the cars \nnear the midpoint of the metre scale with the like poles touching. \nRelease the cars and record the time taken (using two stopwatches), \nand distance travelled by each before coming to a rest. Repeat \nthe experiment after adding equal masses to both cars. Did the \ncars travel equal distances in opposite directions? Plot a graph of \ndistance travelled versus mass. Analyse and discuss your findings.",
+      "references": [
+        "6.32"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "beyond3",
+      "section_id": "beyond",
+      "number": "—",
+      "raw_line_start": 1459,
+      "raw_line_end": 1469,
+      "raw_char_start": 55550,
+      "raw_char_end": 56253,
+      "source_page": 22,
+      "printed_page": 115,
+      "source_text": "y Wrap a rope once around a rough tree branch or post. Attach \na heavy bucket to one end and try to hold it by the other end \n(Fig. 6.43). Now, add one more turn of the rope and repeat. You will \nfind that each extra turn increases the ‘grip’ between the rope and \nthe branch, increasing the friction and reducing the force required, \nmaking it much easier to hold the same load. The reduction in \neffort is much larger than you might expect from just adding one \nturn. This shows that friction does not increase in a simple linear \nway, small changes in contact can lead to large changes in force. In \nthe same way, friction between a rope and a post allows large ships \nto be held safely at a pier.",
+      "references": [
+        "6.43"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond4",
+      "section_id": "beyond",
+      "number": "—",
+      "raw_line_start": 1470,
+      "raw_line_end": 1474,
+      "raw_char_start": 56253,
+      "raw_char_end": 56528,
+      "source_page": 22,
+      "printed_page": 115,
+      "source_text": "y It is often instructive to examine how scientific ideas develop over \ntime. If you are interested, explore how Newton formulated the \nlaws of motion by reading excerpts from his original work, the \nPrincipia. Both the original text and commentaries are available \nonline.",
+      "references": [],
+      "numerical_graph": false
+    }
+  ],
+  "source_illustrations": [
+    {
+      "reference": "6.1",
+      "source_page": 1
+    },
+    {
+      "reference": "6.2",
+      "source_page": 2
+    },
+    {
+      "reference": "6.3",
+      "source_page": 2
+    },
+    {
+      "reference": "6.4",
+      "source_page": 3
+    },
+    {
+      "reference": "6.5",
+      "source_page": 3
+    },
+    {
+      "reference": "6.6",
+      "source_page": 3
+    },
+    {
+      "reference": "6.7",
+      "source_page": 3
+    },
+    {
+      "reference": "6.8",
+      "source_page": 4
+    },
+    {
+      "reference": "6.9",
+      "source_page": 4
+    },
+    {
+      "reference": "6.10",
+      "source_page": 4
+    },
+    {
+      "reference": "6.11",
+      "source_page": 4
+    },
+    {
+      "reference": "6.12",
+      "source_page": 5
+    },
+    {
+      "reference": "6.13",
+      "source_page": 6
+    },
+    {
+      "reference": "6.14",
+      "source_page": 6
+    },
+    {
+      "reference": "6.15",
+      "source_page": 8
+    },
+    {
+      "reference": "6.16",
+      "source_page": 8
+    },
+    {
+      "reference": "6.17",
+      "source_page": 9
+    },
+    {
+      "reference": "6.18",
+      "source_page": 11
+    },
+    {
+      "reference": "6.19",
+      "source_page": 12
+    },
+    {
+      "reference": "6.20",
+      "source_page": 12
+    },
+    {
+      "reference": "6.21",
+      "source_page": 13
+    },
+    {
+      "reference": "6.22",
+      "source_page": 14
+    },
+    {
+      "reference": "6.23",
+      "source_page": 14
+    },
+    {
+      "reference": "6.24",
+      "source_page": 14
+    },
+    {
+      "reference": "6.25",
+      "source_page": 14
+    },
+    {
+      "reference": "6.26",
+      "source_page": 15
+    },
+    {
+      "reference": "6.27",
+      "source_page": 15
+    },
+    {
+      "reference": "6.28",
+      "source_page": 15
+    },
+    {
+      "reference": "6.29",
+      "source_page": 16
+    },
+    {
+      "reference": "6.30",
+      "source_page": 16
+    },
+    {
+      "reference": "6.31",
+      "source_page": 17
+    },
+    {
+      "reference": "6.32",
+      "source_page": 17
+    },
+    {
+      "reference": "6.33",
+      "source_page": 17
+    },
+    {
+      "reference": "6.34",
+      "source_page": 18
+    },
+    {
+      "reference": "6.35",
+      "source_page": 18
+    },
+    {
+      "reference": "6.36",
+      "source_page": 19
+    },
+    {
+      "reference": "6.37",
+      "source_page": 20
+    },
+    {
+      "reference": "6.38",
+      "source_page": 20
+    },
+    {
+      "reference": "6.39",
+      "source_page": 20
+    },
+    {
+      "reference": "6.40",
+      "source_page": 21
+    },
+    {
+      "reference": "6.41",
+      "source_page": 21
+    },
+    {
+      "reference": "6.42",
+      "source_page": 21
+    },
+    {
+      "reference": "6.43",
+      "source_page": 22
+    }
+  ]
+}

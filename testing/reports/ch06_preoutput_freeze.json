@@ -1,0 +1,10 @@
+{
+  "chapter": 6,
+  "frozen_at": "2026-10-02T03:05:31.772407+00:00",
+  "output_read": false,
+  "source_policy": "supplied raw text and page images only",
+  "frozen_files": {
+    "checker/ch06_coverage_manifest.json": "ce9e1b3bb10f65d277229ba03fb4cb31013bb9908c90456fa34fe6277116d866",
+    "checker/ch06_independent_answers.json": "f4ee4eced36e540141611506df5205919977165c358c542b86951158663af49a"
+  }
+}

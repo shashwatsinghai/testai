@@ -1,0 +1,681 @@
+{
+  "chapter": 6,
+  "reviewer": "fresh independent Science revision checker",
+  "solutions_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+  "reviewed_qids": [
+    "ch06_act_1_4",
+    "ch06_act_1_5",
+    "ch06_act_1_6",
+    "ch06_act_2_3",
+    "ch06_act_2_4",
+    "ch06_act_2_5",
+    "ch06_act_3_4",
+    "ch06_act_3_5",
+    "ch06_act_3_6",
+    "ch06_act_3_7",
+    "ch06_act_3_analysis_1",
+    "ch06_act_4_2",
+    "ch06_act_4_3",
+    "ch06_act_4_analysis_1",
+    "ch06_act_6_4",
+    "ch06_beyond_1",
+    "ch06_beyond_2",
+    "ch06_beyond_4",
+    "ch06_pp_2"
+  ],
+  "changed_qids": [
+    "ch06_act_1_4",
+    "ch06_act_1_5",
+    "ch06_act_1_6",
+    "ch06_act_2_3",
+    "ch06_act_2_4",
+    "ch06_act_2_5",
+    "ch06_act_3_4",
+    "ch06_act_3_5",
+    "ch06_act_3_6",
+    "ch06_act_3_7",
+    "ch06_act_3_analysis_1",
+    "ch06_act_4_2",
+    "ch06_act_4_3",
+    "ch06_act_4_analysis_1",
+    "ch06_act_6_4",
+    "ch06_beyond_1",
+    "ch06_beyond_2",
+    "ch06_beyond_4",
+    "ch06_pp_2"
+  ],
+  "comparisons": [
+    {
+      "qid": "ch06_act_1_4",
+      "assessment": "deferred",
+      "reason": "Friction explains slowing after rubber-band contact, but all three requested stopping distances require actual trials and remain blank.",
+      "observed_solution_steps": [
+        "Release the coins from the same rubber-band stretch C in all three trials.",
+        "Friction slows the coins after they leave the band and brings them to rest. Measure each stopping distance from C in centimetres."
+      ],
+      "observed_final_answer": "Trial distances: d₁ = [ ] cm, d₂ = [ ] cm, d₃ = [ ] cm; the gradual slowing is due to friction.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Friction explains slowing after rubber-band contact, but all three requested stopping distances require actual trials and remain blank."
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "assessment": "match",
+      "reason": "Same-launch lower-friction laminated-surface comparison is explicitly an expected trend, giving slower slowing and farther travel; no trial distances are invented.",
+      "observed_solution_steps": [
+        "Keep the coins and rubber-band stretch the same as on the wooden surface.",
+        "For the smoother laminated surface, the expected result is less friction, a slower decrease in speed and a longer stopping distance."
+      ],
+      "observed_final_answer": "Expected: the coins travel farther and slow more gradually on the laminated surface; compare using your trials.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "assessment": "match",
+      "reason": "The controlled-condition lower-friction comparison predicts farther travel. It is presented as an expected smoother-surface trend rather than measured centimetres.",
+      "observed_solution_steps": [
+        "Repeat with the same release on polished marble or tile.",
+        "Expected: a smoother surface gives smaller friction and a longer stopping distance than the rougher surface."
+      ],
+      "observed_final_answer": "Friction depends on the nature of the surfaces; lower friction gives a slower decrease in velocity and a greater stopping distance.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "assessment": "deferred",
+      "reason": "Onset reading corresponds to limiting static friction; steady sliding has zero net force and pull equal to sliding friction. Actual balance readings are still absent.",
+      "observed_solution_steps": [
+        "The reading just before the block starts sliding measures the limiting static friction.",
+        "When the block moves at constant velocity, its net force is zero and the horizontal pull equals the opposing friction."
+      ],
+      "observed_final_answer": "At constant velocity, Fnet = 0 and Fpull = Ffriction. Record the measured spring-balance reading in N.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Onset reading corresponds to limiting static friction; steady sliding has zero net force and pull equal to sliding friction. Actual balance readings are still absent."
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "assessment": "deferred",
+      "reason": "Repeating with the same block and reporting onset/steady-sliding readings in newtons is correct. The three actual surface measurements are unprovided.",
+      "observed_solution_steps": [
+        "Use the same block and repeat the spring-balance measurement on each of the remaining surfaces.",
+        "Record both the force needed to start sliding and the force during steady sliding, using newtons."
+      ],
+      "observed_final_answer": "Record each surface and its measured spring-balance readings in N.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Repeating with the same block and reporting onset/steady-sliding readings in newtons is correct. The three actual surface measurements are unprovided."
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "assessment": "match",
+      "reason": "Under otherwise comparable trials, smaller opposing friction means a smaller balance reading and longer stopping distance. This is a complete expected relation, not fabricated observations.",
+      "observed_solution_steps": [
+        "Different surfaces produce different frictional forces, so the spring-balance readings are expected to differ.",
+        "For otherwise comparable trials, the smallest friction reading corresponds to the greatest stopping distance, and the largest reading to the shortest."
+      ],
+      "observed_final_answer": "Expected comparison: smaller friction → smaller balance reading and longer stopping distance; larger friction → the reverse.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "assessment": "deferred",
+      "reason": "The procedure measures the total cup plus contents and converts grams to kilograms correctly. The actual measured hanging mass remains missing.",
+      "observed_solution_steps": [
+        "Measure the combined mass of the cup and its contents with the weighing scale.",
+        "Convert grams to kilograms when using SI force calculations: mass in kg = mass in g ÷ 1000."
+      ],
+      "observed_final_answer": "Mass of cup and contents, mc = [measured value] kg.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The procedure measures the total cup plus contents and converts grams to kilograms correctly. The actual measured hanging mass remains missing."
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "assessment": "match",
+      "reason": "The repaired recording procedure shows release and arrival and uses the original-time scale; this procedural prompt is complete without claiming a video has already been made.",
+      "observed_solution_steps": [
+        "Keep the start line and end position visible in a slow-motion video.",
+        "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+      ],
+      "observed_final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "assessment": "deferred",
+      "reason": "Real elapsed T1 is arrival timestamp minus release timestamp. Neither actual timestamp nor measured time is supplied.",
+      "observed_solution_steps": [
+        "Read the release time and arrival time on the original-time scale of the recording.",
+        "Subtract: T₁ = tarrival − trelease; express the result in seconds."
+      ],
+      "observed_final_answer": "T₁ = tarrival − trelease = [measured value] s.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Real elapsed T1 is arrival timestamp minus release timestamp. Neither actual timestamp nor measured time is supplied."
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "assessment": "deferred",
+      "reason": "Total cup-plus-contents mass is doubled and the same travel distance retained. Greater acceleration is an expectation; actual T2 remains unknown.",
+      "observed_solution_steps": [
+        "Double the mass of the cup and contents and release the cart over the same distance.",
+        "Record T₂ = tarrival − trelease in seconds. Increased pulling force is expected to produce increased acceleration."
+      ],
+      "observed_final_answer": "T₂ = [measured value] s for the second trial; compare T₂ with T₁.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Total cup-plus-contents mass is doubled and the same travel distance retained. Greater acceleration is an expectation; actual T2 remains unknown."
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "assessment": "match",
+      "reason": "Equal distance from rest gives a1/a2=T2^2/T1^2. The relation and fixed-mass larger-net-force explanation are complete; doubling hanging mass is not misrepresented as exact doubling of cart net force.",
+      "observed_solution_steps": [
+        "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+        "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+        "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+      ],
+      "observed_final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "assessment": "deferred",
+      "reason": "The total cart-plus-added-objects mass is correctly identified for measurement. Its actual kilogram reading is not supplied.",
+      "observed_solution_steps": [
+        "Weigh the cart together with the objects inside it, rather than the added objects alone.",
+        "Record the total moving mass in kilograms."
+      ],
+      "observed_final_answer": "Total mass of loaded cart, M = [measured value] kg.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The total cart-plus-added-objects mass is correctly identified for measurement. Its actual kilogram reading is not supplied."
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "assessment": "match",
+      "reason": "The repaired final answer supplies the full repeat-and-time procedure over the same distance with changed cart mass. It states arrival-minus-release without presenting an invented measured value.",
+      "observed_solution_steps": [
+        "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+        "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+      ],
+      "observed_final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "assessment": "match",
+      "reason": "Equal-distance timing ratio and fixed-net-force mass ratio agree. Doubling total mass halves ideal acceleration; a symbolic relation fully answers the analysis.",
+      "observed_solution_steps": [
+        "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+        "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+      ],
+      "observed_final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "assessment": "match",
+      "reason": "Two ideal balances show equal tension magnitudes at each pull, with opposite interaction directions. Expected equality is complete without invented repeated readings.",
+      "observed_solution_steps": [
+        "Repeat the pulls at several strengths and compare the two spring balances.",
+        "Expected: the two balances show equal magnitudes for each pull, although the magnitude changes when the pull changes."
+      ],
+      "observed_final_answer": "The predicted result is equal-magnitude forces in opposite directions, in agreement with Newton's third law; compare with your readings.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_pp_2",
+      "assessment": "deferred",
+      "reason": "The intended onset of tilt has an unbalanced turning effect. Fig.6.9 lacks a source-grounded front/back force cue establishing whether R or S is advantaged, so that named-player selection remains uncertain.",
+      "observed_solution_steps": [
+        "In the textbook's intended comparison, the tilt is caused by an unbalanced turning effect.",
+        "The player producing the larger turning effect in the direction of the tilt gains the advantage. Figure 6.9 does not specify which labelled player pushes towards the viewer."
+      ],
+      "observed_final_answer": "The turning effects are unbalanced; selecting R or S requires a direction cue not shown in the supplied figure.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The intended onset of tilt has an unbalanced turning effect. Fig.6.9 lacks a source-grounded front/back force cue establishing whether R or S is advantaged, so that named-player selection remains uncertain."
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "assessment": "match",
+      "reason": "The infographic correctly distinguishes limiting static friction from arbitrary static friction, uses comparable normal force/surfaces, and qualifies lower rolling resistance. It matches the primary-source friction explanation.",
+      "observed_solution_steps": [
+        "For the same dry surfaces, greater normal pressing force generally increases friction.",
+        "The limiting static friction just before sliding is generally greater than the friction during sliding.",
+        "Rolling resistance is usually much smaller than sliding friction; wheels therefore reduce the force required to move loads."
+      ],
+      "observed_final_answer": "Infographic: pressing harder → more friction; limiting static friction > sliding friction; rolling resistance is usually smaller.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "assessment": "deferred",
+      "reason": "The controlled magnet-car procedure, mass/distance units and blank graph template are correct; no empirical points or mass-distance law are invented. The source Fig.6.32/Fig.6.31 numbering discrepancy is correctly noted.",
+      "observed_solution_steps": [
+        "Keep the magnets, initial separation and surface the same. For each trial, measure each car's total mass, stopping distance and travel time.",
+        "Equal-mass cars under comparable conditions are expected to move equal distances in opposite directions; actual equality must be checked.",
+        "Plot total mass in kg on the x-axis and measured distance in m on the y-axis, with separate points for each car. The attached graph is a blank template.",
+        "The chapter prints Fig. 6.32 here, but the toy cars are drawn in Fig. 6.31."
+      ],
+      "observed_final_answer": "Plot the measured (mass, distance) pairs; no numerical trend or measured graph can be given without the experiment.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The controlled magnet-car procedure, mass/distance units and blank graph template are correct; no empirical points or mass-distance law are invented. The source Fig.6.32/Fig.6.31 numbering discrepancy is correctly noted."
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "assessment": "match",
+      "reason": "The account accurately summarizes the published 1687 Principia laws and distinguishes modern constant-mass Fnet=ma from Newton exact printed notation. It is consistent with the original axioms.",
+      "observed_solution_steps": [
+        "Newton's Principia (1687) presents three laws as the basis of a mathematical account of motion.",
+        "First: a body maintains rest or uniform straight-line motion unless a net force changes it. Second: force changes momentum; for constant mass, Fnet = ma.",
+        "Third: interacting bodies exert equal-magnitude, opposite forces. Newton used these principles to analyse motion, including orbital motion."
+      ],
+      "observed_final_answer": "The Principia unifies the analysis of motion using inertia, change of momentum by force, and equal-and-opposite interaction forces.",
+      "observed_flags": []
+    }
+  ],
+  "before_after": [
+    {
+      "qid": "ch06_act_1_4",
+      "before_steps": [
+        "Release the stack from the same stretch C and measure its stopping distance for three trials.",
+        "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied."
+      ],
+      "before_final": "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied.",
+      "after_steps": [
+        "Release the coins from the same rubber-band stretch C in all three trials.",
+        "Friction slows the coins after they leave the band and brings them to rest. Measure each stopping distance from C in centimetres."
+      ],
+      "after_final": "Trial distances: d₁ = [ ] cm, d₂ = [ ] cm, d₃ = [ ] cm; the gradual slowing is due to friction."
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "before_steps": [
+        "Repeat with the same A, B and C on the laminated surface.",
+        "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements."
+      ],
+      "before_final": "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements.",
+      "after_steps": [
+        "Keep the coins and rubber-band stretch the same as on the wooden surface.",
+        "For the smoother laminated surface, the expected result is less friction, a slower decrease in speed and a longer stopping distance."
+      ],
+      "after_final": "Expected: the coins travel farther and slow more gradually on the laminated surface; compare using your trials."
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "before_steps": [
+        "Repeat on polished marble or tile.",
+        "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded."
+      ],
+      "before_final": "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded.",
+      "after_steps": [
+        "Repeat with the same release on polished marble or tile.",
+        "Expected: a smoother surface gives smaller friction and a longer stopping distance than the rougher surface."
+      ],
+      "after_final": "Friction depends on the nature of the surfaces; lower friction gives a slower decrease in velocity and a greater stopping distance."
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "before_steps": [
+        "Increase the pull and record the reading when motion starts; this measures the opposing friction approximately.",
+        "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied."
+      ],
+      "before_final": "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied.",
+      "after_steps": [
+        "The reading just before the block starts sliding measures the limiting static friction.",
+        "When the block moves at constant velocity, its net force is zero and the horizontal pull equals the opposing friction."
+      ],
+      "after_final": "At constant velocity, Fnet = 0 and Fpull = Ffriction. Record the measured spring-balance reading in N."
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "before_steps": [
+        "Repeat the same measurement on the other three surfaces; record your own readings."
+      ],
+      "before_final": "Repeat the same measurement on the other three surfaces; record your own readings.",
+      "after_steps": [
+        "Use the same block and repeat the spring-balance measurement on each of the remaining surfaces.",
+        "Record both the force needed to start sliding and the force during steady sliding, using newtons."
+      ],
+      "after_final": "Record each surface and its measured spring-balance readings in N."
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "before_steps": [
+        "Compare the readings: smaller reading means smaller friction.",
+        "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied."
+      ],
+      "before_final": "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied.",
+      "after_steps": [
+        "Different surfaces produce different frictional forces, so the spring-balance readings are expected to differ.",
+        "For otherwise comparable trials, the smallest friction reading corresponds to the greatest stopping distance, and the largest reading to the shortest."
+      ],
+      "after_final": "Expected comparison: smaller friction → smaller balance reading and longer stopping distance; larger friction → the reverse."
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "before_steps": [
+        "Weigh the cup and contents; their measured mass is not supplied."
+      ],
+      "before_final": "Weigh the cup and contents; their measured mass is not supplied.",
+      "after_steps": [
+        "Measure the combined mass of the cup and its contents with the weighing scale.",
+        "Convert grams to kilograms when using SI force calculations: mass in kg = mass in g ÷ 1000."
+      ],
+      "after_final": "Mass of cup and contents, mc = [measured value] kg."
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "before_steps": [
+        "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied."
+      ],
+      "before_final": "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied.",
+      "after_steps": [
+        "Keep the start line and end position visible in a slow-motion video.",
+        "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+      ],
+      "after_final": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps."
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "before_steps": [
+        "Find T₁ = arrival time − release time from the video; those times are not supplied."
+      ],
+      "before_final": "Find T₁ = arrival time − release time from the video; those times are not supplied.",
+      "after_steps": [
+        "Read the release time and arrival time on the original-time scale of the recording.",
+        "Subtract: T₁ = tarrival − trelease; express the result in seconds."
+      ],
+      "after_final": "T₁ = tarrival − trelease = [measured value] s."
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "before_steps": [
+        "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied."
+      ],
+      "before_final": "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied.",
+      "after_steps": [
+        "Double the mass of the cup and contents and release the cart over the same distance.",
+        "Record T₂ = tarrival − trelease in seconds. Increased pulling force is expected to produce increased acceleration."
+      ],
+      "after_final": "T₂ = [measured value] s for the second trial; compare T₂ with T₁."
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "before_steps": [
+        "For equal distance from rest, s = ½a₁T₁² = ½a₂T₂².",
+        "Thus a₁/a₂ = T₂²/T₁². Substitute the measured T₁ and T₂; they are not supplied."
+      ],
+      "before_final": "a₁/a₂ = T₂²/T₁²; the measured numerical ratio requires observations.",
+      "after_steps": [
+        "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+        "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+        "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+      ],
+      "after_final": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times."
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "before_steps": [
+        "Weigh the cart with its added objects; the actual mass is not supplied."
+      ],
+      "before_final": "Weigh the cart with its added objects; the actual mass is not supplied.",
+      "after_steps": [
+        "Weigh the cart together with the objects inside it, rather than the added objects alone.",
+        "Record the total moving mass in kilograms."
+      ],
+      "after_final": "Total mass of loaded cart, M = [measured value] kg."
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "before_steps": [
+        "Repeat the video timing over the same distance; the measured times are not supplied."
+      ],
+      "before_final": "Repeat the video timing over the same distance; the measured times are not supplied.",
+      "after_steps": [
+        "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+        "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+      ],
+      "after_final": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time."
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "before_steps": [
+        "At fixed net force, a = F/m. Doubling the cart mass ideally halves its acceleration.",
+        "Use a₁/a₂ = T₂²/T₁² for the measured times; no measured times are supplied."
+      ],
+      "before_final": "Ideal prediction: a₂ = a₁/2. The measured ratio requires the experiment.",
+      "after_steps": [
+        "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+        "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+      ],
+      "after_final": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times."
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "before_steps": [
+        "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied."
+      ],
+      "before_final": "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied.",
+      "after_steps": [
+        "Repeat the pulls at several strengths and compare the two spring balances.",
+        "Expected: the two balances show equal magnitudes for each pull, although the magnitude changes when the pull changes."
+      ],
+      "after_final": "The predicted result is equal-magnitude forces in opposite directions, in agreement with Newton's third law; compare with your readings."
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "before_steps": [
+        "The requested pressure, sliding/rolling and pre-motion comparisons are not established in the supplied chapter."
+      ],
+      "before_final": "Requires research or experiments not supplied by the chapter.",
+      "after_steps": [
+        "For the same dry surfaces, greater normal pressing force generally increases friction.",
+        "The limiting static friction just before sliding is generally greater than the friction during sliding.",
+        "Rolling resistance is usually much smaller than sliding friction; wheels therefore reduce the force required to move loads."
+      ],
+      "after_final": "Infographic: pressing harder → more friction; limiting static friction > sliding friction; rolling resistance is usually smaller."
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "before_steps": [
+        "Measure each car’s distance for each total mass and plot mass on x and distance on y. No measured masses or distances are supplied.",
+        "The printed reference is Fig. 6.32; the toy cars are actually shown in Fig. 6.31."
+      ],
+      "before_final": "A reliable distance–mass graph requires the recorded experimental data.",
+      "after_steps": [
+        "Keep the magnets, initial separation and surface the same. For each trial, measure each car's total mass, stopping distance and travel time.",
+        "Equal-mass cars under comparable conditions are expected to move equal distances in opposite directions; actual equality must be checked.",
+        "Plot total mass in kg on the x-axis and measured distance in m on the y-axis, with separate points for each car. The attached graph is a blank template.",
+        "The chapter prints Fig. 6.32 here, but the toy cars are drawn in Fig. 6.31."
+      ],
+      "after_final": "Plot the measured (mass, distance) pairs; no numerical trend or measured graph can be given without the experiment."
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "before_steps": [],
+      "before_final": "Requires excerpts or commentary on the Principia, which are not supplied.",
+      "after_steps": [
+        "Newton's Principia (1687) presents three laws as the basis of a mathematical account of motion.",
+        "First: a body maintains rest or uniform straight-line motion unless a net force changes it. Second: force changes momentum; for constant mass, Fnet = ma.",
+        "Third: interacting bodies exert equal-magnitude, opposite forces. Newton used these principles to analyse motion, including orbital motion."
+      ],
+      "after_final": "The Principia unifies the analysis of motion using inertia, change of momentum by force, and equal-and-opposite interaction forces."
+    },
+    {
+      "qid": "ch06_pp_2",
+      "before_steps": [
+        "Tilting means the opposing effects are unbalanced. The supplied drawing gives no forward force-direction cue to distinguish R from S."
+      ],
+      "before_final": "Unbalanced; which player exerted the larger force cannot be identified reliably from the supplied figure.",
+      "after_steps": [
+        "In the textbook's intended comparison, the tilt is caused by an unbalanced turning effect.",
+        "The player producing the larger turning effect in the direction of the tilt gains the advantage. Figure 6.9 does not specify which labelled player pushes towards the viewer."
+      ],
+      "after_final": "The turning effects are unbalanced; selecting R or S requires a direction cue not shown in the supplied figure."
+    }
+  ],
+  "mismatches": [],
+  "mismatch_history": [
+    {
+      "qid": "ch06_act_3_5",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": []
+      },
+      "reason": "The numbered step requests a usable recording procedure, not a supplied numerical observation; existing procedure is complete.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": []
+      },
+      "reason": "The complete symbolic timing ratio and qualitative force relation are derivable; absent numeric times do not require a flag.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "New elapsed time = arrival time − release time = [measured value] s.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+        "flags": []
+      },
+      "reason": "Complete the timing procedure without presenting a missing measured number as the final answer; an actual observation is not being claimed.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": []
+      },
+      "reason": "The symbolic timing/mass ratios and fixed-force ideal prediction are complete; no measurement is fabricated.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": []
+      }
+    }
+  ],
+  "derivations_sha256": "537913c2e21c9a98d5e7efd0c8fded505fec32d9459cf87db92e39f323af7656",
+  "precomparison_freeze_sha256": "807d76190b5a95734792a61995894e59a2e4f9199029e34f40ab462f789e3161",
+  "research_ledger_sha256": "cae06706a4a57245bd9c025eb58fc53cc0148f4dd1bd1bc5e1a0323bafb5db04",
+  "reviewed_at": "2026-10-02T11:21:54.357235+00:00"
+}

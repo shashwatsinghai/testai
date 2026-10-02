@@ -1,0 +1,2829 @@
+{
+  "revision": "testing_v1",
+  "authorized_scope": [
+    "ch05_beyond_2",
+    "ch05_beyond_3",
+    "ch05_beyond_4",
+    "ch05_beyond_6",
+    "ch05_beyond_7",
+    "ch05_intext_23",
+    "ch05_intext_26",
+    "ch05_intext_32",
+    "ch05_intext_7",
+    "ch05_quest_prompt1",
+    "ch05_ready_prompt1",
+    "ch05_think_2",
+    "ch05_whatif_prompt1",
+    "ch06_act_1_4",
+    "ch06_act_1_5",
+    "ch06_act_1_6",
+    "ch06_act_2_3",
+    "ch06_act_2_4",
+    "ch06_act_2_5",
+    "ch06_act_3_4",
+    "ch06_act_3_5",
+    "ch06_act_3_6",
+    "ch06_act_3_7",
+    "ch06_act_3_analysis_1",
+    "ch06_act_4_2",
+    "ch06_act_4_3",
+    "ch06_act_4_analysis_1",
+    "ch06_act_6_4",
+    "ch06_beyond_1",
+    "ch06_beyond_2",
+    "ch06_beyond_4",
+    "ch06_pp_2",
+    "ch07_act_3_2",
+    "ch07_act_3_3",
+    "ch07_act_3_4",
+    "ch07_act_4_3",
+    "ch07_act_5_5",
+    "ch07_act_5_6",
+    "ch07_act_5_7",
+    "ch07_act_5_analysis_1",
+    "ch07_beyond_1",
+    "ch07_beyond_2",
+    "ch07_beyond_3",
+    "ch07_ex_4",
+    "ch07_ex_6",
+    "ch07_intext_21",
+    "ch07_pp_9",
+    "ch07_think_1",
+    "ch07_think_3",
+    "ch08_beyond_2",
+    "ch08_beyond_4",
+    "ch08_beyond_5",
+    "ch08_beyond_7",
+    "ch08_intext_16"
+  ],
+  "baseline_commit": "b2b49fb79b813a4a12fd2b0e0f2a2edea4e6b43f",
+  "research_ledger_sha256": "cae06706a4a57245bd9c025eb58fc53cc0148f4dd1bd1bc5e1a0323bafb5db04",
+  "changes": [
+    {
+      "qid": "ch05_think_2",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_think_2",
+        "number": "—",
+        "question_text": "How is evaporation different from boiling?",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "after": {
+        "qid": "ch05_think_2",
+        "number": "—",
+        "question_text": "How is evaporation different from boiling?",
+        "question_images": [],
+        "solution_steps": [
+          "Evaporation takes place at the surface of a liquid and can occur below its boiling point; it is usually slow and causes cooling.",
+          "Boiling takes place throughout the liquid, with vapour bubbles, at its boiling point for a given pressure."
+        ],
+        "final_answer": "Evaporation is a surface process below the boiling point; boiling is a bulk process at the boiling point.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          1
+        ]
+      },
+      "research_sources": [
+        "ncert_matter"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.956852+05:30"
+    },
+    {
+      "qid": "ch05_intext_7",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_intext_7",
+        "number": "—",
+        "question_text": "Collect some commercial packaged products (Fig. 5.4) and note down the information given for each item.",
+        "question_images": [
+          "img_0e51eb5f76f95ae05955"
+        ],
+        "solution_steps": [
+          "Record the concentration and whether it is expressed as % m/m, % m/v or % v/v."
+        ],
+        "final_answer": "Use the product label to record its stated concentration.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "after": {
+        "qid": "ch05_intext_7",
+        "number": "—",
+        "question_text": "Collect some commercial packaged products (Fig. 5.4) and note down the information given for each item.",
+        "question_images": [
+          "img_0e51eb5f76f95ae05955"
+        ],
+        "solution_steps": [
+          "Sample record from Fig. 5.4: milk powder contains 26 g fat, 49 g sugars and 15.5 g protein per 100 g; these are mass percentages.",
+          "The glucose bottle is 5% m/v: 5 g glucose per 100 mL solution, or 25 g in 500 mL.",
+          "The vinegar label is 5% v/v acetic acid: 5 mL acetic acid per 100 mL solution. Record the labels of the products you actually collect in the same way."
+        ],
+        "final_answer": "Use a table with product, component, amount per 100 g or 100 mL, and concentration type; Fig. 5.4 gives the sample entries above.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.956931+05:30"
+    },
+    {
+      "qid": "ch05_intext_23",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_intext_23",
+        "number": "—",
+        "question_text": "What is this called in your local language?",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          14
+        ]
+      },
+      "after": {
+        "qid": "ch05_intext_23",
+        "number": "—",
+        "question_text": "What is this called in your local language?",
+        "question_images": [],
+        "solution_steps": [
+          "Example answer (Punjabi): this spinning game is called kikli. The textbook also calls it phugadi in Marathi.",
+          "For a personal local-language response, replace this sample with the name verified by a family member or local teacher."
+        ],
+        "final_answer": "Example answer (Punjabi): this is called kikli.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          14
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.956975+05:30",
+      "initial_revision_after": {
+        "qid": "ch05_intext_23",
+        "number": "—",
+        "question_text": "What is this called in your local language?",
+        "question_images": [],
+        "solution_steps": [
+          "The textbook names this spinning folk dance phugadi in Marathi and kikli in Punjabi.",
+          "Ask a family member or local teacher for the name used in your region and write that name."
+        ],
+        "final_answer": "Textbook examples: phugadi (Marathi) and kikli (Punjabi); the local name depends on the region.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          14
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "The textbook names this spinning folk dance phugadi in Marathi and kikli in Punjabi.",
+              "Ask a family member or local teacher for the name used in your region and write that name."
+            ],
+            "final_answer": "Textbook examples: phugadi (Marathi) and kikli (Punjabi); the local name depends on the region.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "Example answer (Punjabi): this spinning game is called kikli. The textbook also calls it phugadi in Marathi.",
+              "For a personal local-language response, replace this sample with the name verified by a family member or local teacher."
+            ],
+            "final_answer": "Example answer (Punjabi): this is called kikli.",
+            "flags": []
+          },
+          "reason": "An explicitly named language example can complete this open model-answer task; do not infer the learner locality."
+        }
+      ]
+    },
+    {
+      "qid": "ch05_intext_26",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_intext_26",
+        "number": "—",
+        "question_text": "Do you know your blood group? Find out!",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "after": {
+        "qid": "ch05_intext_26",
+        "number": "—",
+        "question_text": "Do you know your blood group? Find out!",
+        "question_images": [],
+        "solution_steps": [
+          "Check an existing blood-group laboratory report, or ask a parent/guardian to help obtain a blood-group test from a qualified laboratory.",
+          "Record the ABO group (A, B, AB or O) and Rh type (+ or −) exactly as reported."
+        ],
+        "final_answer": "My blood group: [ABO group] [Rh type], as shown in my laboratory report.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "research_sources": [
+        "who_blood"
+      ],
+      "defer_reason": "A personal blood group cannot be established by research; a real laboratory report is required.",
+      "changed_at": "2026-10-02T16:34:01.957019+05:30"
+    },
+    {
+      "qid": "ch05_intext_32",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_intext_32",
+        "number": "—",
+        "question_text": "Find out more about such simple technological inventions that improve access to medical care in remote places.",
+        "question_images": [
+          "img_29b2dab8fc05202313c2"
+        ],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          15
+        ]
+      },
+      "after": {
+        "qid": "ch05_intext_32",
+        "number": "—",
+        "question_text": "Find out more about such simple technological inventions that improve access to medical care in remote places.",
+        "question_images": [
+          "img_29b2dab8fc05202313c2"
+        ],
+        "solution_steps": [
+          "Foldscope is a small, inexpensive paper microscope that helps magnify specimens where conventional microscopes are difficult to obtain.",
+          "Paperfuge is a hand-powered centrifuge that separates blood components without electricity. Such portable tools support sample examination in remote areas."
+        ],
+        "final_answer": "Examples are Foldscope for microscopy and paperfuge for centrifugation.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          15
+        ]
+      },
+      "research_sources": [
+        "stanford_tools",
+        "stanford_paperfuge"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.957058+05:30"
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_ready_prompt1",
+        "number": "—",
+        "question_text": "Have you visited a place where large crystal deposits can be observed in nature?",
+        "question_images": [
+          "img_8124fa270fd5adc882e4"
+        ],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          8
+        ]
+      },
+      "after": {
+        "qid": "ch05_ready_prompt1",
+        "number": "—",
+        "question_text": "Have you visited a place where large crystal deposits can be observed in nature?",
+        "question_images": [
+          "img_8124fa270fd5adc882e4"
+        ],
+        "solution_steps": [
+          "If you have visited a natural crystal deposit, write the place and describe the crystals you saw.",
+          "If you have not visited one, write “I have not visited such a place”; do not claim a visit based on pictures."
+        ],
+        "final_answer": "Personal response: [place and observations], or “I have not visited a natural crystal deposit.”",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          8
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The student's actual visit history is not supplied.",
+      "changed_at": "2026-10-02T16:34:01.974539+05:30"
+    },
+    {
+      "qid": "ch05_whatif_prompt1",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_whatif_prompt1",
+        "number": "—",
+        "question_text": "two immiscible liquids of the same density are mixed in a separating funnel, how will the layers form?",
+        "question_images": [
+          "img_bc45579585addf507379"
+        ],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          12
+        ]
+      },
+      "after": {
+        "qid": "ch05_whatif_prompt1",
+        "number": "—",
+        "question_text": "two immiscible liquids of the same density are mixed in a separating funnel, how will the layers form?",
+        "question_images": [
+          "img_bc45579585addf507379"
+        ],
+        "solution_steps": [
+          "Immiscibility means that the liquids do not mix into a single uniform phase.",
+          "Equal densities provide no gravity-based reason for one liquid to lie below the other. Separate phases may form, but their upper/lower order is not fixed by density."
+        ],
+        "final_answer": "Equal density does not imply miscibility; the usual density-based upper/lower layer arrangement cannot be predicted.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          12
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.974606+05:30"
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_beyond_2",
+        "number": "—",
+        "question_text": "Make crystals of different compounds (common salt, epsom salt, sugar, borax, nickel sulfate, etc.). Observe them under a magnifying glass or a microscope. Note down their colours and shapes.",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_beyond_2",
+        "number": "—",
+        "question_text": "Make crystals of different compounds (common salt, epsom salt, sugar, borax, nickel sulfate, etc.). Observe them under a magnifying glass or a microscope. Note down their colours and shapes.",
+        "question_images": [],
+        "solution_steps": [
+          "Prepare separate saturated solutions, and grow crystals by slow cooling or evaporation as described in the chapter.",
+          "Observe each sample with a magnifying glass. Record compound, colour and crystal shape in a table.",
+          "Expected example: Epsom salt can form colourless, needle-like crystals. This is a reference expectation, not a recorded result from your sample."
+        ],
+        "final_answer": "Observation table: compound | observed colour | observed shape. Fill it from the crystals actually obtained.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "acs_crystals"
+      ],
+      "defer_reason": "The actual colours and shapes of the student's prepared samples have not been recorded.",
+      "changed_at": "2026-10-02T16:34:01.974650+05:30"
+    },
+    {
+      "qid": "ch05_beyond_3",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_beyond_3",
+        "number": "—",
+        "question_text": "Do red leaves also contain green pigments? Investigate it using paper chromatography.",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_beyond_3",
+        "number": "—",
+        "question_text": "Do red leaves also contain green pigments? Investigate it using paper chromatography.",
+        "question_images": [],
+        "solution_steps": [
+          "Yes. Many red leaves contain green chlorophyll, which can be masked by red pigments.",
+          "Prepare an extract of a red leaf and place a spot on a pencil baseline of chromatography paper. Keep the spot above the solvent level.",
+          "Allow the solvent to rise. A separated green band would indicate chlorophyll; record the actual bands for the chosen leaf."
+        ],
+        "final_answer": "Many red leaves also contain green chlorophyll; chromatography can separate it from the pigments giving the leaf its red colour.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "leaf_chromatography"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.974689+05:30"
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_beyond_4",
+        "number": "—",
+        "question_text": "You can try chromatography to find the number of components present in a food colour (green, orange, yellow, etc.) or in coloured mouth fresheners (fennel seeds).",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_beyond_4",
+        "number": "—",
+        "question_text": "You can try chromatography to find the number of components present in a food colour (green, orange, yellow, etc.) or in coloured mouth fresheners (fennel seeds).",
+        "question_images": [],
+        "solution_steps": [
+          "Dissolve a little food colour and place a small spot above the solvent on chromatography paper.",
+          "Let the solvent rise and count the separated coloured spots. Different spots indicate separated colouring components.",
+          "For example, two resolved spots show at least two separated components; one spot alone does not prove purity because components may fail to separate."
+        ],
+        "final_answer": "Report the number of resolved spots in the actual chromatogram; no fixed component count follows from the colour name.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "imperial_chromatography"
+      ],
+      "defer_reason": "The sample's actual chromatogram is required to give its component count.",
+      "changed_at": "2026-10-02T16:34:01.974729+05:30"
+    },
+    {
+      "qid": "ch05_beyond_6",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_beyond_6",
+        "number": "—",
+        "question_text": "If you are camping outdoors and running short on clean water, you can obtain clean water by distillation. Can you think of a set-up with the items available to you?",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_beyond_6",
+        "number": "—",
+        "question_text": "If you are camping outdoors and running short on clean water, you can obtain clean water by distillation. Can you think of a set-up with the items available to you?",
+        "question_images": [],
+        "solution_steps": [
+          "Put impure water in a pot and place a small clean collecting cup on a support above the water level.",
+          "Cover the pot with an inverted lid and keep the lid cool with ice or cold water. Heat the water gently.",
+          "Water vapour condenses on the cool lid and drips into the collecting cup; non-volatile dissolved substances remain in the pot."
+        ],
+        "final_answer": "A pot, raised collecting cup and cooled inverted lid form a simple distillation setup.",
+        "solution_images": [
+          "img_f81bb62bdd19dce5b48f"
+        ],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.990018+05:30"
+    },
+    {
+      "qid": "ch05_beyond_7",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_beyond_7",
+        "number": "—",
+        "question_text": "To learn more about the states of matter and concentration of solutions, you can explore the links given below:  https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/ states-of-matter-basics_en.html  https://phet.colorado.edu/sims/html/concentration/latest/ concentration_all.html",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_beyond_7",
+        "number": "—",
+        "question_text": "To learn more about the states of matter and concentration of solutions, you can explore the links given below:  https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/ states-of-matter-basics_en.html  https://phet.colorado.edu/sims/html/concentration/latest/ concentration_all.html",
+        "question_images": [],
+        "solution_steps": [
+          "States of Matter: Basics — use heating and cooling to compare the arrangement and motion of particles in solids, liquids and gases.",
+          "Concentration — for an unsaturated solution, adding dissolved solute or evaporating water increases concentration; adding water decreases it.",
+          "At saturation, additional solute remains undissolved. Use the linked controls to check these textbook predictions."
+        ],
+        "final_answer": "Explore particle motion and changes of state; compare dilution, concentration and saturation without inventing a simulation reading.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "phet_states",
+        "phet_concentration"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.990096+05:30"
+    },
+    {
+      "qid": "ch05_quest_prompt1",
+      "chapter": 5,
+      "before": {
+        "qid": "ch05_quest_prompt1",
+        "number": "—",
+        "question_text": "Can we create artificial blood that works just as real blood for all patients?",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch05_quest_prompt1",
+        "number": "—",
+        "question_text": "Can we create artificial blood that works just as real blood for all patients?",
+        "question_images": [],
+        "solution_steps": [
+          "A complete substitute would need to transport gases and nutrients, support defence and clotting, and be compatible with different patients.",
+          "Research substitutes aim to replace particular functions, such as oxygen transport or platelet action; these are not the same as reproducing every function of whole blood."
+        ],
+        "final_answer": "Creating artificial blood that performs every function for all patients remains a research challenge; replacing one blood function is only a partial solution.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "nih_blood",
+        "nih_platelets"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:01.990146+05:30"
+    },
+    {
+      "qid": "ch06_act_1_4",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_1_4",
+        "number": "4",
+        "question_text": "4. Holding the ends of the rubber band at A and B, place the stack of coins near the middle of A and B. Now, using a finger of your other hand, push back the stack of coins till the rubber band is pulled back to the mark C (Fig. 6.12c). Then, release the stack of coins and observe its motion. Do you find that after losing contact with the rubber band, the velocity of the stack of coins decreases gradually and it comes to rest after travelling some distance? Measure the distance travelled from C and record it. Repeat this step twice.",
+        "question_images": [
+          "img_735fc7476144a24edbfe",
+          "img_e1f7107a3c557888d8cb"
+        ],
+        "solution_steps": [
+          "Release the stack from the same stretch C and measure its stopping distance for three trials.",
+          "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied."
+        ],
+        "final_answer": "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_1_4",
+        "number": "4",
+        "question_text": "4. Holding the ends of the rubber band at A and B, place the stack of coins near the middle of A and B. Now, using a finger of your other hand, push back the stack of coins till the rubber band is pulled back to the mark C (Fig. 6.12c). Then, release the stack of coins and observe its motion. Do you find that after losing contact with the rubber band, the velocity of the stack of coins decreases gradually and it comes to rest after travelling some distance? Measure the distance travelled from C and record it. Repeat this step twice.",
+        "question_images": [
+          "img_735fc7476144a24edbfe",
+          "img_e1f7107a3c557888d8cb"
+        ],
+        "solution_steps": [
+          "Release the coins from the same rubber-band stretch C in all three trials.",
+          "Friction slows the coins after they leave the band and brings them to rest. Measure each stopping distance from C in centimetres."
+        ],
+        "final_answer": "Trial distances: d₁ = [ ] cm, d₂ = [ ] cm, d₃ = [ ] cm; the gradual slowing is due to friction.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "Three actual stopping distances are required and have not been supplied.",
+      "changed_at": "2026-10-02T16:34:02.040551+05:30"
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_1_5",
+        "number": "5",
+        "question_text": "5. Repeat steps 3 and 4 for laminated table top while ensuring that the points A, B and C are marked at the same distances as earlier. Does the stack of coins travel a larger distance than it did on the wooden table top before coming to rest? Does its velocity decrease more slowly now?",
+        "question_images": [
+          "img_735fc7476144a24edbfe"
+        ],
+        "solution_steps": [
+          "Repeat with the same A, B and C on the laminated surface.",
+          "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements."
+        ],
+        "final_answer": "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_1_5",
+        "number": "5",
+        "question_text": "5. Repeat steps 3 and 4 for laminated table top while ensuring that the points A, B and C are marked at the same distances as earlier. Does the stack of coins travel a larger distance than it did on the wooden table top before coming to rest? Does its velocity decrease more slowly now?",
+        "question_images": [
+          "img_735fc7476144a24edbfe"
+        ],
+        "solution_steps": [
+          "Keep the coins and rubber-band stretch the same as on the wooden surface.",
+          "For the smoother laminated surface, the expected result is less friction, a slower decrease in speed and a longer stopping distance."
+        ],
+        "final_answer": "Expected: the coins travel farther and slow more gradually on the laminated surface; compare using your trials.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          5
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.040611+05:30"
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_1_6",
+        "number": "6",
+        "question_text": "6. Next, repeat step 5 on a horizontal polished marble or tile floor. Does the stack of coins travel an even larger distance and its velocity decrease even more slowly? What conclusion do you draw from your observations?",
+        "question_images": [
+          "img_735fc7476144a24edbfe"
+        ],
+        "solution_steps": [
+          "Repeat on polished marble or tile.",
+          "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded."
+        ],
+        "final_answer": "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          5
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_1_6",
+        "number": "6",
+        "question_text": "6. Next, repeat step 5 on a horizontal polished marble or tile floor. Does the stack of coins travel an even larger distance and its velocity decrease even more slowly? What conclusion do you draw from your observations?",
+        "question_images": [
+          "img_735fc7476144a24edbfe"
+        ],
+        "solution_steps": [
+          "Repeat with the same release on polished marble or tile.",
+          "Expected: a smoother surface gives smaller friction and a longer stopping distance than the rougher surface."
+        ],
+        "final_answer": "Friction depends on the nature of the surfaces; lower friction gives a slower decrease in velocity and a greater stopping distance.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          5
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.040658+05:30"
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_2_3",
+        "number": "3",
+        "question_text": "3. Pull the spring balance with gradually increasing force and note down the reading on it when the block just starts moving. What does this reading indicate? The forces acting on the block are the force applied by the spring on it and the force of friction. If the velocity of the block is neither increasing nor decreasing, what can you say about the net force acting on the block? Does the reading of the spring balance indicate the magnitude of the force of friction acting on the wooden block?",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "Increase the pull and record the reading when motion starts; this measures the opposing friction approximately.",
+          "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied."
+        ],
+        "final_answer": "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          6
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_2_3",
+        "number": "3",
+        "question_text": "3. Pull the spring balance with gradually increasing force and note down the reading on it when the block just starts moving. What does this reading indicate? The forces acting on the block are the force applied by the spring on it and the force of friction. If the velocity of the block is neither increasing nor decreasing, what can you say about the net force acting on the block? Does the reading of the spring balance indicate the magnitude of the force of friction acting on the wooden block?",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "The reading just before the block starts sliding measures the limiting static friction.",
+          "When the block moves at constant velocity, its net force is zero and the horizontal pull equals the opposing friction."
+        ],
+        "final_answer": "At constant velocity, Fnet = 0 and Fpull = Ffriction. Record the measured spring-balance reading in N.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          6
+        ]
+      },
+      "research_sources": [
+        "ncert_friction"
+      ],
+      "defer_reason": "The actual force reading in newtons is required; no measurement is supplied.",
+      "changed_at": "2026-10-02T16:34:02.040699+05:30"
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_2_4",
+        "number": "4",
+        "question_text": "4. Now repeat step 3 on the remaining three surfaces from Activity 6.1.",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "Repeat the same measurement on the other three surfaces; record your own readings."
+        ],
+        "final_answer": "Repeat the same measurement on the other three surfaces; record your own readings.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          6
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_2_4",
+        "number": "4",
+        "question_text": "4. Now repeat step 3 on the remaining three surfaces from Activity 6.1.",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "Use the same block and repeat the spring-balance measurement on each of the remaining surfaces.",
+          "Record both the force needed to start sliding and the force during steady sliding, using newtons."
+        ],
+        "final_answer": "Record each surface and its measured spring-balance readings in N.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          6
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The three surface-specific force measurements are not supplied.",
+      "changed_at": "2026-10-02T16:34:02.040740+05:30"
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_2_5",
+        "number": "5",
+        "question_text": "5. Compare the readings of the spring balance for all surfaces. Are the readings different? Is the reading smallest for the surface on which the stack of coins travelled the largest distance? Is the reading largest for which the distance travelled was the smallest?",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "Compare the readings: smaller reading means smaller friction.",
+          "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied."
+        ],
+        "final_answer": "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          6
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_2_5",
+        "number": "5",
+        "question_text": "5. Compare the readings of the spring balance for all surfaces. Are the readings different? Is the reading smallest for the surface on which the stack of coins travelled the largest distance? Is the reading largest for which the distance travelled was the smallest?",
+        "question_images": [
+          "img_bf52758cd1ee52095e6e"
+        ],
+        "solution_steps": [
+          "Different surfaces produce different frictional forces, so the spring-balance readings are expected to differ.",
+          "For otherwise comparable trials, the smallest friction reading corresponds to the greatest stopping distance, and the largest reading to the shortest."
+        ],
+        "final_answer": "Expected comparison: smaller friction → smaller balance reading and longer stopping distance; larger friction → the reverse.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          6
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.056248+05:30"
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_3_4",
+        "number": "4",
+        "question_text": "4. Measure the mass of the cup along with any other objects put inside it with the weighing scale.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Weigh the cup and contents; their measured mass is not supplied."
+        ],
+        "final_answer": "Weigh the cup and contents; their measured mass is not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          9
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_3_4",
+        "number": "4",
+        "question_text": "4. Measure the mass of the cup along with any other objects put inside it with the weighing scale.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Measure the combined mass of the cup and its contents with the weighing scale.",
+          "Convert grams to kilograms when using SI force calculations: mass in kg = mass in g ÷ 1000."
+        ],
+        "final_answer": "Mass of cup and contents, mc = [measured value] kg.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          9
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The mass of the actual cup and contents requires a measurement.",
+      "changed_at": "2026-10-02T16:34:02.056300+05:30"
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_3_5",
+        "number": "5",
+        "question_text": "5. Start recording a video of the cart in slow motion. Release the cart from the start line, and record the video until it reaches the pipe at the other end of the table.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied."
+        ],
+        "final_answer": "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          9
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_3_5",
+        "number": "5",
+        "question_text": "5. Start recording a video of the cart in slow motion. Release the cart from the start line, and record the video until it reaches the pipe at the other end of the table.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          9
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.056345+05:30",
+      "initial_revision_after": {
+        "qid": "ch06_act_3_5",
+        "number": "5",
+        "question_text": "5. Start recording a video of the cart in slow motion. Release the cart from the start line, and record the video until it reaches the pipe at the other end of the table.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          9
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "Keep the start line and end position visible in a slow-motion video.",
+              "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+            ],
+            "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "Keep the start line and end position visible in a slow-motion video.",
+              "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+            ],
+            "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+            "flags": []
+          },
+          "reason": "The numbered step requests a usable recording procedure, not a supplied numerical observation; existing procedure is complete."
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_3_6",
+        "number": "6",
+        "question_text": "6. Read the time when you released the cart and when it reached the end of the table by seeing the slow-motion video, and record the difference as time T1.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Find T₁ = arrival time − release time from the video; those times are not supplied."
+        ],
+        "final_answer": "Find T₁ = arrival time − release time from the video; those times are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_3_6",
+        "number": "6",
+        "question_text": "6. Read the time when you released the cart and when it reached the end of the table by seeing the slow-motion video, and record the difference as time T1.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Read the release time and arrival time on the original-time scale of the recording.",
+          "Subtract: T₁ = tarrival − trelease; express the result in seconds."
+        ],
+        "final_answer": "T₁ = tarrival − trelease = [measured value] s.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The actual release and arrival timestamps are absent.",
+      "changed_at": "2026-10-02T16:34:02.056386+05:30"
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_3_7",
+        "number": "7",
+        "question_text": "7. Now double the mass of the cup with the objects inside it, and repeat steps 5 and 6 to record the time difference T2.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied."
+        ],
+        "final_answer": "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_3_7",
+        "number": "7",
+        "question_text": "7. Now double the mass of the cup with the objects inside it, and repeat steps 5 and 6 to record the time difference T2.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Double the mass of the cup and contents and release the cart over the same distance.",
+          "Record T₂ = tarrival − trelease in seconds. Increased pulling force is expected to produce increased acceleration."
+        ],
+        "final_answer": "T₂ = [measured value] s for the second trial; compare T₂ with T₁.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The second trial's measured elapsed time is absent.",
+      "changed_at": "2026-10-02T16:34:02.056429+05:30"
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_3_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two cases respectively, using kinematic equation, we obtain s = ½a₁T₁² and s = ½a₂T₂². Equating the two equations, we obtain a₁/a₂ = T₂²/T₁². Substituting the values of T1 and T2 , you find that when you increased the force for the same mass of the cart, the acceleration increased. You may conclude that the acceleration of an object of fixed mass increases as the net force applied on it increases.",
+        "question_images": [],
+        "solution_steps": [
+          "For equal distance from rest, s = ½a₁T₁² = ½a₂T₂².",
+          "Thus a₁/a₂ = T₂²/T₁². Substitute the measured T₁ and T₂; they are not supplied."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the measured numerical ratio requires observations.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_3_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two cases respectively, using kinematic equation, we obtain s = ½a₁T₁² and s = ½a₂T₂². Equating the two equations, we obtain a₁/a₂ = T₂²/T₁². Substituting the values of T1 and T2 , you find that when you increased the force for the same mass of the cart, the acceleration increased. You may conclude that the acceleration of an object of fixed mass increases as the net force applied on it increases.",
+        "question_images": [],
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.072708+05:30",
+      "initial_revision_after": {
+        "qid": "ch06_act_3_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two cases respectively, using kinematic equation, we obtain s = ½a₁T₁² and s = ½a₂T₂². Equating the two equations, we obtain a₁/a₂ = T₂²/T₁². Substituting the values of T1 and T2 , you find that when you increased the force for the same mass of the cart, the acceleration increased. You may conclude that the acceleration of an object of fixed mass increases as the net force applied on it increases.",
+        "question_images": [],
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+              "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+              "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+            ],
+            "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+              "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+              "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+            ],
+            "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+            "flags": []
+          },
+          "reason": "The complete symbolic timing ratio and qualitative force relation are derivable; absent numeric times do not require a flag."
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_4_2",
+        "number": "2",
+        "question_text": "2. Measure the mass of the cart along with the objects inside it with a weighing scale.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Weigh the cart with its added objects; the actual mass is not supplied."
+        ],
+        "final_answer": "Weigh the cart with its added objects; the actual mass is not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_4_2",
+        "number": "2",
+        "question_text": "2. Measure the mass of the cart along with the objects inside it with a weighing scale.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Weigh the cart together with the objects inside it, rather than the added objects alone.",
+          "Record the total moving mass in kilograms."
+        ],
+        "final_answer": "Total mass of loaded cart, M = [measured value] kg.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The loaded cart's mass is not supplied.",
+      "changed_at": "2026-10-02T16:34:02.072808+05:30"
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_4_3",
+        "number": "3",
+        "question_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Repeat the video timing over the same distance; the measured times are not supplied."
+        ],
+        "final_answer": "Repeat the video timing over the same distance; the measured times are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_4_3",
+        "number": "3",
+        "question_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.072867+05:30",
+      "initial_revision_after": {
+        "qid": "ch06_act_4_3",
+        "number": "3",
+        "question_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+        "question_images": [
+          "img_048f32ee248e65346128"
+        ],
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "New elapsed time = arrival time − release time = [measured value] s.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+              "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+            ],
+            "final_answer": "New elapsed time = arrival time − release time = [measured value] s.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+              "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+            ],
+            "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+            "flags": []
+          },
+          "reason": "Complete the timing procedure without presenting a missing measured number as the final answer; an actual observation is not being claimed."
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_4_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of time measured, find the ratio of acceleration for these two cases. Do you find that for the same force, when you increased the mass of the cart, the acceleration decreased? This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object.",
+        "question_images": [],
+        "solution_steps": [
+          "At fixed net force, a = F/m. Doubling the cart mass ideally halves its acceleration.",
+          "Use a₁/a₂ = T₂²/T₁² for the measured times; no measured times are supplied."
+        ],
+        "final_answer": "Ideal prediction: a₂ = a₁/2. The measured ratio requires the experiment.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_4_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of time measured, find the ratio of acceleration for these two cases. Do you find that for the same force, when you increased the mass of the cart, the acceleration decreased? This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object.",
+        "question_images": [],
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          10
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.072918+05:30",
+      "initial_revision_after": {
+        "qid": "ch06_act_4_analysis_1",
+        "number": "—",
+        "question_text": "Using the values of time measured, find the ratio of acceleration for these two cases. Do you find that for the same force, when you increased the mass of the cart, the acceleration decreased? This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object.",
+        "question_images": [],
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          10
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+              "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+            ],
+            "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+              "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+            ],
+            "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+            "flags": []
+          },
+          "reason": "The symbolic timing/mass ratios and fixed-force ideal prediction are complete; no measurement is fabricated."
+        }
+      ]
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_act_6_4",
+        "number": "4",
+        "question_text": "4. Now, carry out step 3. Repeat it multiple times by varying the magnitude of the force applied by you. Is your observation same as your prediction?",
+        "question_images": [
+          "img_2c72015d3eef6bac14e1"
+        ],
+        "solution_steps": [
+          "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied."
+        ],
+        "final_answer": "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          15
+        ]
+      },
+      "after": {
+        "qid": "ch06_act_6_4",
+        "number": "4",
+        "question_text": "4. Now, carry out step 3. Repeat it multiple times by varying the magnitude of the force applied by you. Is your observation same as your prediction?",
+        "question_images": [
+          "img_2c72015d3eef6bac14e1"
+        ],
+        "solution_steps": [
+          "Repeat the pulls at several strengths and compare the two spring balances.",
+          "Expected: the two balances show equal magnitudes for each pull, although the magnitude changes when the pull changes."
+        ],
+        "final_answer": "The predicted result is equal-magnitude forces in opposite directions, in agreement with Newton's third law; compare with your readings.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          15
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.072968+05:30"
+    },
+    {
+      "qid": "ch06_pp_2",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_pp_2",
+        "number": "2",
+        "question_text": "2. Two players R and S are participating in an arm-wrestling match (Fig. 6.9). At the instant, when the arms tilt to the front direction (out of the page towards you), are the forces exerted by the players balanced? If not, which player exerted the larger force?",
+        "question_images": [
+          "img_8bad3fac8b375fc9ceb8"
+        ],
+        "solution_steps": [
+          "Tilting means the opposing effects are unbalanced. The supplied drawing gives no forward force-direction cue to distinguish R from S."
+        ],
+        "final_answer": "Unbalanced; which player exerted the larger force cannot be identified reliably from the supplied figure.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          4
+        ]
+      },
+      "after": {
+        "qid": "ch06_pp_2",
+        "number": "2",
+        "question_text": "2. Two players R and S are participating in an arm-wrestling match (Fig. 6.9). At the instant, when the arms tilt to the front direction (out of the page towards you), are the forces exerted by the players balanced? If not, which player exerted the larger force?",
+        "question_images": [
+          "img_8bad3fac8b375fc9ceb8"
+        ],
+        "solution_steps": [
+          "In the textbook's intended comparison, the tilt is caused by an unbalanced turning effect.",
+          "The player producing the larger turning effect in the direction of the tilt gains the advantage. Figure 6.9 does not specify which labelled player pushes towards the viewer."
+        ],
+        "final_answer": "The turning effects are unbalanced; selecting R or S requires a direction cue not shown in the supplied figure.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          4
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The front/back force direction cannot be assigned to R or S from the supplied labelled figure.",
+      "changed_at": "2026-10-02T16:34:02.089597+05:30"
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_beyond_1",
+        "number": "—",
+        "question_text": "You know that the force of friction depends on the nature of the surfaces in contact. Does it also depend on how hard the surfaces press each other? Is the friction acting on an object that is about to move larger than the friction after motion begins? Is the friction which acts on a rolling object less than that on a sliding object? Find answers to these questions and create an infographic. Such observations help explain why the invention of the wheel was a major milestone in human history.",
+        "question_images": [],
+        "solution_steps": [
+          "The requested pressure, sliding/rolling and pre-motion comparisons are not established in the supplied chapter."
+        ],
+        "final_answer": "Requires research or experiments not supplied by the chapter.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch06_beyond_1",
+        "number": "—",
+        "question_text": "You know that the force of friction depends on the nature of the surfaces in contact. Does it also depend on how hard the surfaces press each other? Is the friction acting on an object that is about to move larger than the friction after motion begins? Is the friction which acts on a rolling object less than that on a sliding object? Find answers to these questions and create an infographic. Such observations help explain why the invention of the wheel was a major milestone in human history.",
+        "question_images": [],
+        "solution_steps": [
+          "For the same dry surfaces, greater normal pressing force generally increases friction.",
+          "The limiting static friction just before sliding is generally greater than the friction during sliding.",
+          "Rolling resistance is usually much smaller than sliding friction; wheels therefore reduce the force required to move loads."
+        ],
+        "final_answer": "Infographic: pressing harder → more friction; limiting static friction > sliding friction; rolling resistance is usually smaller.",
+        "solution_images": [
+          "img_42e7fcfc611a8b537b54"
+        ],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "ncert_friction"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.089650+05:30"
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_beyond_2",
+        "number": "—",
+        "question_text": "Take two toy cars of equal mass and stick a bar magnet on top of each (Fig. 6.32). Fix a metre scale on a smooth surface. Place the cars near the midpoint of the metre scale with the like poles touching. Release the cars and record the time taken (using two stopwatches), and distance travelled by each before coming to a rest. Repeat the experiment after adding equal masses to both cars. Did the cars travel equal distances in opposite directions? Plot a graph of distance travelled versus mass. Analyse and discuss your findings.",
+        "question_images": [
+          "img_7f29cde2448d4ba28e27",
+          "img_c6b93047a7ce56f37826"
+        ],
+        "solution_steps": [
+          "Measure each car’s distance for each total mass and plot mass on x and distance on y. No measured masses or distances are supplied.",
+          "The printed reference is Fig. 6.32; the toy cars are actually shown in Fig. 6.31."
+        ],
+        "final_answer": "A reliable distance–mass graph requires the recorded experimental data.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch06_beyond_2",
+        "number": "—",
+        "question_text": "Take two toy cars of equal mass and stick a bar magnet on top of each (Fig. 6.32). Fix a metre scale on a smooth surface. Place the cars near the midpoint of the metre scale with the like poles touching. Release the cars and record the time taken (using two stopwatches), and distance travelled by each before coming to a rest. Repeat the experiment after adding equal masses to both cars. Did the cars travel equal distances in opposite directions? Plot a graph of distance travelled versus mass. Analyse and discuss your findings.",
+        "question_images": [
+          "img_7f29cde2448d4ba28e27",
+          "img_c6b93047a7ce56f37826"
+        ],
+        "solution_steps": [
+          "Keep the magnets, initial separation and surface the same. For each trial, measure each car's total mass, stopping distance and travel time.",
+          "Equal-mass cars under comparable conditions are expected to move equal distances in opposite directions; actual equality must be checked.",
+          "Plot total mass in kg on the x-axis and measured distance in m on the y-axis, with separate points for each car. The attached graph is a blank template.",
+          "The chapter prints Fig. 6.32 here, but the toy cars are drawn in Fig. 6.31."
+        ],
+        "final_answer": "Plot the measured (mass, distance) pairs; no numerical trend or measured graph can be given without the experiment.",
+        "solution_images": [
+          "img_5d1e1824b48aba7d1fe1"
+        ],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "No masses, distances or times are supplied; the graph template contains no invented data points.",
+      "changed_at": "2026-10-02T16:34:02.089697+05:30"
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "chapter": 6,
+      "before": {
+        "qid": "ch06_beyond_4",
+        "number": "—",
+        "question_text": "It is often instructive to examine how scientific ideas develop over time. If you are interested, explore how Newton formulated the laws of motion by reading excerpts from his original work, the Principia. Both the original text and commentaries are available online.",
+        "question_images": [],
+        "solution_steps": [],
+        "final_answer": "Requires excerpts or commentary on the Principia, which are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch06_beyond_4",
+        "number": "—",
+        "question_text": "It is often instructive to examine how scientific ideas develop over time. If you are interested, explore how Newton formulated the laws of motion by reading excerpts from his original work, the Principia. Both the original text and commentaries are available online.",
+        "question_images": [],
+        "solution_steps": [
+          "Newton's Principia (1687) presents three laws as the basis of a mathematical account of motion.",
+          "First: a body maintains rest or uniform straight-line motion unless a net force changes it. Second: force changes momentum; for constant mass, Fnet = ma.",
+          "Third: interacting bodies exert equal-magnitude, opposite forces. Newton used these principles to analyse motion, including orbital motion."
+        ],
+        "final_answer": "The Principia unifies the analysis of motion using inertia, change of momentum by force, and equal-and-opposite interaction forces.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "principia_context"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.089739+05:30"
+    },
+    {
+      "qid": "ch07_think_1",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_think_1",
+        "number": "—",
+        "question_text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
+        "question_images": [
+          "img_06e0bd53a17085e7faad"
+        ],
+        "solution_steps": [
+          "For release from rest, neglecting friction, mgh = ½mv².",
+          "The blue slide’s height is not labelled in the supplied illustration."
+        ],
+        "final_answer": "v = √(2gh); a numerical speed requires the vertical drop h.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "after": {
+        "qid": "ch07_think_1",
+        "number": "—",
+        "question_text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
+        "question_images": [
+          "img_06e0bd53a17085e7faad"
+        ],
+        "solution_steps": [
+          "Assume the child starts from rest, slides without friction and drops vertically by h.",
+          "Conservation of mechanical energy gives mgh = ½mv², hence v = √(2gh)."
+        ],
+        "final_answer": "v = √(2gh) m s⁻¹ when h is in metres and g in m s⁻²; no numerical height is supplied.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          1
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.138358+05:30"
+    },
+    {
+      "qid": "ch07_think_3",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_think_3",
+        "number": "—",
+        "question_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+        "question_images": [
+          "img_06e0bd53a17085e7faad"
+        ],
+        "solution_steps": [
+          "Neglecting friction, the final speed depends on vertical drop, not slide shape.",
+          "Equal vertical drops give equal final speeds; a larger drop gives a larger speed. The illustration supplies no height measurements."
+        ],
+        "final_answer": "Compare vertical drops; the source does not establish a unique numerical height ranking.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "after": {
+        "qid": "ch07_think_3",
+        "number": "—",
+        "question_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+        "question_images": [
+          "img_06e0bd53a17085e7faad"
+        ],
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          1
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.138414+05:30",
+      "initial_revision_after": {
+        "qid": "ch07_think_3",
+        "number": "—",
+        "question_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+        "question_images": [
+          "img_06e0bd53a17085e7faad"
+        ],
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          1
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+              "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+            ],
+            "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+              "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+            ],
+            "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+            "flags": []
+          },
+          "reason": "The complete ideal height-to-speed conditional answer is source-grounded; no numerical labelled ranking is required to explain the relation."
+        }
+      ]
+    },
+    {
+      "qid": "ch07_intext_21",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_intext_21",
+        "number": "—",
+        "question_text": "Many machines used in daily life are made up of two or more simple machines. The next time you see a machine, try to identify the simple machines within them.",
+        "question_images": [
+          "img_0424a5ce84c57b793072"
+        ],
+        "solution_steps": [
+          "Identify the lever, pulley or inclined plane components in the actual machine you observe.",
+          "The machine to be inspected is not specified in the supplied source."
+        ],
+        "final_answer": "Record the simple machines in your own observed machine.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          20
+        ]
+      },
+      "after": {
+        "qid": "ch07_intext_21",
+        "number": "—",
+        "question_text": "Many machines used in daily life are made up of two or more simple machines. The next time you see a machine, try to identify the simple machines within them.",
+        "question_images": [
+          "img_0424a5ce84c57b793072"
+        ],
+        "solution_steps": [
+          "Example: a model crane can combine a pivoted boom acting as a lever with a pulley that guides the lifting rope.",
+          "The lever changes the effort needed through its arm lengths; the pulley changes the pull's direction. Identify these parts in the machine you observe."
+        ],
+        "final_answer": "A crane with a pivoted boom and lifting pulley combines a lever and a pulley; this is an illustrative example.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          20
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.138457+05:30"
+    },
+    {
+      "qid": "ch07_pp_9",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_pp_9",
+        "number": "9",
+        "question_text": "9. Explain why roads on hills are built to wind around in gentle slopes rather than going straight up (Fig. 4.26)?",
+        "question_images": [],
+        "solution_steps": [
+          "A gentle, longer slope gives MA = L/h greater than a steep path.",
+          "The same height requires less effort over a longer distance. Figure 4.26 is referenced but its source page is not supplied."
+        ],
+        "final_answer": "Winding roads reduce the required uphill force; the original Figure 4.26 is pending.",
+        "solution_images": [],
+        "flags": [
+          "image_required"
+        ],
+        "source_pages": [
+          17
+        ]
+      },
+      "after": {
+        "qid": "ch07_pp_9",
+        "number": "9",
+        "question_text": "9. Explain why roads on hills are built to wind around in gentle slopes rather than going straight up (Fig. 4.26)?",
+        "question_images": [
+          "img_a70479ab46b826317bdb"
+        ],
+        "solution_steps": [
+          "A winding road increases the distance L travelled to gain the same vertical height h, making the slope gentler.",
+          "Ignoring friction, the required uphill force is F = mgh/L, so a longer gentle slope requires less force; the work mgh remains the same."
+        ],
+        "final_answer": "Hill roads wind in gentle slopes to reduce the uphill force needed over a longer distance.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          17
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.138512+05:30"
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_3_2",
+        "number": "2",
+        "question_text": "2. First, lift the cart vertically, slowly and steadily, from the floor to the top of the pile of books or stool, and note the reading of the spring balance scale. This reading indicates the force required to lift the cart vertically which is equal to the weight of the cart.",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "Lift the cart slowly and steadily; the balance reading equals its weight mg.",
+          "The cart’s mass and measured reading are not supplied."
+        ],
+        "final_answer": "The cart’s mass and measured reading are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_3_2",
+        "number": "2",
+        "question_text": "2. First, lift the cart vertically, slowly and steadily, from the floor to the top of the pile of books or stool, and note the reading of the spring balance scale. This reading indicates the force required to lift the cart vertically which is equal to the weight of the cart.",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "During a slow, steady vertical lift, acceleration is approximately zero.",
+          "The balance reading is therefore the cart's weight: Fvertical = mg."
+        ],
+        "final_answer": "Fvertical = mg N, with m in kg and g in m s⁻²; record the actual balance reading.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The cart's mass or measured spring-balance reading is not supplied.",
+      "changed_at": "2026-10-02T16:34:02.138554+05:30"
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_3_3",
+        "number": "3",
+        "question_text": "3. Next, place the plank against the top of the pile of books or stool as shown in Fig. 7.27a. Pull the cart along the plank slowly and steadily. Is the reading of the spring balance (the force required) smaller than that of step 2?",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "Pull steadily along the incline and compare readings. Expected: the force is smaller than for the vertical lift.",
+          "The actual balance readings must be measured."
+        ],
+        "final_answer": "The actual balance readings must be measured.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_3_3",
+        "number": "3",
+        "question_text": "3. Next, place the plank against the top of the pile of books or stool as shown in Fig. 7.27a. Pull the cart along the plank slowly and steadily. Is the reading of the spring balance (the force required) smaller than that of step 2?",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "For an ideal incline of length L and height h, steady uphill motion requires F = mgh/L.",
+          "Since L > h, the expected effort is less than mg; compare the measured readings, allowing for friction."
+        ],
+        "final_answer": "Expected: the inclined-plane reading is smaller than the vertical-lift reading when friction is sufficiently small.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          16
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.154433+05:30"
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_3_4",
+        "number": "4",
+        "question_text": "4. Now, reduce the angle between the plank and the base as shown in Fig. 7.27b, and repeat the step 3. Observe how the force required changes as the plank becomes less steep.",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "Make the incline less steep and repeat. Expected: effort decreases while distance increases.",
+          "Actual readings are not supplied."
+        ],
+        "final_answer": "Actual readings are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          16
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_3_4",
+        "number": "4",
+        "question_text": "4. Now, reduce the angle between the plank and the base as shown in Fig. 7.27b, and repeat the step 3. Observe how the force required changes as the plank becomes less steep.",
+        "question_images": [
+          "img_c351104df820f1572a94"
+        ],
+        "solution_steps": [
+          "Reducing the slope for the same rise increases the distance L along the incline.",
+          "Ignoring friction, F = mgh/L decreases as L increases."
+        ],
+        "final_answer": "A gentler incline requires less effort over a longer distance; its ideal work remains mgh.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          16
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.154577+05:30"
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_4_3",
+        "number": "3",
+        "question_text": "3. On the other end of the scale, place one eraser. Does the stapler lift up? If not, add one more eraser.",
+        "question_images": [
+          "img_2922381c801bd6f27cec"
+        ],
+        "solution_steps": [
+          "Place an eraser on the longer arm; add another if necessary. A longer effort arm can lift the heavier load.",
+          "Whether one eraser lifts this particular stapler requires the actual setup; their weights are not supplied."
+        ],
+        "final_answer": "Whether one eraser lifts this particular stapler requires the actual setup; their weights are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          18
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_4_3",
+        "number": "3",
+        "question_text": "3. On the other end of the scale, place one eraser. Does the stapler lift up? If not, add one more eraser.",
+        "question_images": [
+          "img_2922381c801bd6f27cec"
+        ],
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          18
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.154631+05:30",
+      "initial_revision_after": {
+        "qid": "ch07_act_4_3",
+        "number": "3",
+        "question_text": "3. On the other end of the scale, place one eraser. Does the stapler lift up? If not, add one more eraser.",
+        "question_images": [
+          "img_2922381c801bd6f27cec"
+        ],
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          18
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+              "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+            ],
+            "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+              "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+            ],
+            "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+            "flags": []
+          },
+          "reason": "The conditional moment inequality fully answers when an eraser lifts the stapler; missing actual masses do not prevent that answer."
+        }
+      ]
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_5_5",
+        "number": "5",
+        "question_text": "5. Add one more coin to the right pan, so that it contains 2 coins. The beam tilts. Move the heavier pan closer to the centre of the beam to balance the beam. Measure its distance from the centre.",
+        "question_images": [
+          "img_13c44871803e3708ae38"
+        ],
+        "solution_steps": [
+          "With 1 coin on the left and 2 on the right, balance requires L₂ = L₁/2.",
+          "The actual distance in centimetres must be measured; it is not supplied."
+        ],
+        "final_answer": "The actual distance in centimetres must be measured; it is not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_5_5",
+        "number": "5",
+        "question_text": "5. Add one more coin to the right pan, so that it contains 2 coins. The beam tilts. Move the heavier pan closer to the centre of the beam to balance the beam. Measure its distance from the centre.",
+        "question_images": [
+          "img_13c44871803e3708ae38"
+        ],
+        "solution_steps": [
+          "Neglecting pan mass, equal coin weights cancel from the balance relation.",
+          "With one coin on the left and two on the right: L₁ = 2L₂, so L₂ = L₁/2."
+        ],
+        "final_answer": "The heavier pan balances at half the lighter pan's arm length; measure and record L₂ in cm.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "An absolute distance in centimetres requires the actual measured L₁ and L₂.",
+      "changed_at": "2026-10-02T16:34:02.154681+05:30"
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_5_6",
+        "number": "6",
+        "question_text": "6. Repeat step 5 with 4 coins and then 8 coins in the right pan. Each time, note its distance from the centre that balances the beam.",
+        "question_images": [
+          "img_13c44871803e3708ae38"
+        ],
+        "solution_steps": [
+          "For 4 right coins, L₂ = L₁/4; for 8 right coins, L₂ = L₁/8.",
+          "The actual balancing distances are not supplied."
+        ],
+        "final_answer": "The actual balancing distances are not supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_5_6",
+        "number": "6",
+        "question_text": "6. Repeat step 5 with 4 coins and then 8 coins in the right pan. Each time, note its distance from the centre that balances the beam.",
+        "question_images": [
+          "img_13c44871803e3708ae38"
+        ],
+        "solution_steps": [
+          "For one coin on the left and n equal coins on the right, L₂ = L₁/n, neglecting pan mass.",
+          "Four coins: L₂ = L₁/4. Eight coins: L₂ = L₁/8."
+        ],
+        "final_answer": "Predicted right arms: L₁/4 for four coins and L₁/8 for eight coins; record the measured distances in cm.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The requested actual distances are not supplied; symbolic predictions do not replace measurements.",
+      "changed_at": "2026-10-02T16:34:02.154749+05:30"
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_5_7",
+        "number": "7",
+        "question_text": "7. Record all observations and measurements, and complete the Table 7.1 by adding more rows.",
+        "question_images": [
+          "img_13c44871803e3708ae38",
+          "img_101763591b189e5517df"
+        ],
+        "solution_steps": [
+          "Complete Table 7.1 with your measured L₁ and L₂. For ideal balance with n₁ = 1, the rows satisfy L₂ = L₁/n₂.",
+          "No numerical distances can be filled without the measurements."
+        ],
+        "final_answer": "No numerical distances can be filled without the measurements.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_5_7",
+        "number": "7",
+        "question_text": "7. Record all observations and measurements, and complete the Table 7.1 by adding more rows.",
+        "question_images": [
+          "img_13c44871803e3708ae38",
+          "img_101763591b189e5517df"
+        ],
+        "solution_steps": [
+          "Ideal table, neglecting pan mass: (n₁, n₂, L₁, L₂) = (1,1,L,L), (1,2,L,L/2), (1,4,L,L/4), (1,8,L,L/8).",
+          "In every row, n₁L₁ = n₂L₂ = L. Replace the symbolic lengths with the measured centimetre values in your observation table."
+        ],
+        "final_answer": "Ideal products n₁L₁ and n₂L₂ are equal; the actual observation table needs measured lengths.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "Table 7.1 asks for experimental centimetre readings that are absent.",
+      "changed_at": "2026-10-02T16:34:02.170661+05:30"
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_act_5_analysis_1",
+        "number": "—",
+        "question_text": "By analysing the values recorded in Table 7.1, you can conclude that the beam balances when n₁ × L₁ = n₂ × L₂. Or, effort × effort arm = load × load arm (7.15). If the effort arm is increased, the effort required to move the same load is reduced. You can calculate the mechanical advantage of the lever by using Eq. (7.12). Thus, mechanical advantage = load/effort = effort arm/load arm (7.16).",
+        "question_images": [
+          "img_101763591b189e5517df"
+        ],
+        "solution_steps": [
+          "Balance requires n₁L₁ = n₂L₂, or effort × effort arm = load × load arm.",
+          "MA = load/effort = effort arm/load arm. The actual Table 7.1 distances are blank."
+        ],
+        "final_answer": "The balance relation is n₁L₁ = n₂L₂; measured verification requires your observations.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          19
+        ]
+      },
+      "after": {
+        "qid": "ch07_act_5_analysis_1",
+        "number": "—",
+        "question_text": "By analysing the values recorded in Table 7.1, you can conclude that the beam balances when n₁ × L₁ = n₂ × L₂. Or, effort × effort arm = load × load arm (7.15). If the effort arm is increased, the effort required to move the same load is reduced. You can calculate the mechanical advantage of the lever by using Eq. (7.12). Thus, mechanical advantage = load/effort = effort arm/load arm (7.16).",
+        "question_images": [
+          "img_101763591b189e5517df"
+        ],
+        "solution_steps": [
+          "With identical coins and negligible pan mass, W₁ = n₁mg and W₂ = n₂mg.",
+          "Balanced turning effects give W₁L₁ = W₂L₂, hence n₁L₁ = n₂L₂."
+        ],
+        "final_answer": "A lever balances when load × load arm = effort × effort arm; here n₁L₁ = n₂L₂.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          19
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.170721+05:30"
+    },
+    {
+      "qid": "ch07_ex_4",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_ex_4",
+        "number": "4",
+        "question_text": "4. For each of the following situations, identify the energy transformation that takes place: (i) a truck moving uphill, (ii) unwinding of a watch spring, (iii) photosynthesis in green leaves, (iv) water flowing from a dam, (v) burning of a matchstick, (vi) explosion of a fire cracker, (vii) speaking into a microphone, (viii) a glowing electric bulb, and (ix) a solar panel.",
+        "question_images": [
+          "img_8a473eceb358b3ee17e2"
+        ],
+        "solution_steps": [
+          "(i) Truck: chemical energy of fuel → mechanical energy, including increased potential energy uphill.",
+          "(ii) Watch spring: elastic potential → kinetic energy. (iv) Dam water: gravitational potential → kinetic energy. (viii) Bulb: electrical → light energy.",
+          "The supplied chapter does not establish the requested transformations for photosynthesis, match burning, firecrackers, a microphone or a solar panel."
+        ],
+        "final_answer": "Source-supported: (i) chemical → mechanical; (ii) elastic potential → kinetic; (iv) potential → kinetic; (viii) electrical → light. Parts (iii), (v), (vi), (vii), (ix) require additional source material.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch07_ex_4",
+        "number": "4",
+        "question_text": "4. For each of the following situations, identify the energy transformation that takes place: (i) a truck moving uphill, (ii) unwinding of a watch spring, (iii) photosynthesis in green leaves, (iv) water flowing from a dam, (v) burning of a matchstick, (vi) explosion of a fire cracker, (vii) speaking into a microphone, (viii) a glowing electric bulb, and (ix) a solar panel.",
+        "question_images": [
+          "img_8a473eceb358b3ee17e2"
+        ],
+        "solution_steps": [
+          "(i) Truck uphill: chemical energy of fuel → mechanical energy (kinetic and gravitational potential), with heat losses. (ii) Watch spring: elastic potential → kinetic.",
+          "(iii) Photosynthesis: light → chemical. (iv) Dam water: gravitational potential → kinetic.",
+          "(v) Matchstick: chemical → heat and light. (vi) Firecracker: chemical → heat, light, sound and kinetic.",
+          "(vii) Microphone: sound → electrical signal. (viii) Glowing bulb: electrical → light and heat. (ix) Solar panel: light → electrical."
+        ],
+        "final_answer": "The principal energy transformations for all nine situations are listed above.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "ncert_energy",
+        "ncert_microphone",
+        "doe_solar"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.170774+05:30"
+    },
+    {
+      "qid": "ch07_ex_6",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_ex_6",
+        "number": "6",
+        "question_text": "6. A crane lifts a mass m to the 10th floor of a building in a certain time. It then raises the same mass to the 20th floor of the same building in double the time. How much more energy and power are required? Assume that the height of all floors is equal.",
+        "question_images": [],
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time. E₁ = mgH and P₁ = mgH/t.",
+          "If the second lift starts from the ground, its rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, its additional rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "The second lift’s starting floor is unspecified. Ground-to-20th interpretation: double energy, same average power; 10th-to-20th: same additional energy, half average power.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch07_ex_6",
+        "number": "6",
+        "question_text": "6. A crane lifts a mass m to the 10th floor of a building in a certain time. It then raises the same mass to the 20th floor of the same building in double the time. How much more energy and power are required? Assume that the height of all floors is equal.",
+        "question_images": [],
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.170821+05:30",
+      "initial_revision_after": {
+        "qid": "ch07_ex_6",
+        "number": "6",
+        "question_text": "6. A crane lifts a mass m to the 10th floor of a building in a certain time. It then raises the same mass to the 20th floor of the same building in double the time. How much more energy and power are required? Assume that the height of all floors is equal.",
+        "question_images": [],
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "checker_repairs": [
+        {
+          "before": {
+            "solution_steps": [
+              "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+              "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+              "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+            ],
+            "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+            "flags": [
+              "uncertain"
+            ]
+          },
+          "after": {
+            "solution_steps": [
+              "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+              "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+              "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+            ],
+            "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+            "flags": []
+          },
+          "reason": "Both physically consistent starting-floor interpretations are explicitly solved, so the printed ambiguity is already fully handled."
+        }
+      ]
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_beyond_1",
+        "number": "—",
+        "question_text": "Remove both the ends from a pen so that the refill can slide freely through the barrel (Fig. 7.40). Fix the pen cap to the side of the barrel and attach a rubber band to the clip of the cap. Connect the free end of the rubber band to the refill using a safety pin. Stretch and release the rubber band. The refill shoots out, showing the conversion of elastic potential energy into kinetic energy. Repeat with different amounts of stretch, and observe how the distance travelled changes. Is there a relationship between the stretch and the distance travelled?",
+        "question_images": [
+          "img_852d75baa1ca2e5d3f94"
+        ],
+        "solution_steps": [
+          "Stretching the band stores elastic potential energy, which transfers to the refill’s kinetic energy on release.",
+          "Greater stretch generally gives more stored energy and a longer travel distance. The actual stretch–distance relationship requires the requested experiment."
+        ],
+        "final_answer": "Record the measured stretch and travel distance; no numerical relationship is supplied.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          24
+        ]
+      },
+      "after": {
+        "qid": "ch07_beyond_1",
+        "number": "—",
+        "question_text": "Remove both the ends from a pen so that the refill can slide freely through the barrel (Fig. 7.40). Fix the pen cap to the side of the barrel and attach a rubber band to the clip of the cap. Connect the free end of the rubber band to the refill using a safety pin. Stretch and release the rubber band. The refill shoots out, showing the conversion of elastic potential energy into kinetic energy. Repeat with different amounts of stretch, and observe how the distance travelled changes. Is there a relationship between the stretch and the distance travelled?",
+        "question_images": [
+          "img_852d75baa1ca2e5d3f94"
+        ],
+        "solution_steps": [
+          "Stretching the rubber band stores elastic potential energy, which becomes kinetic energy of the refill on release.",
+          "Keeping the refill, launch direction and other conditions the same, greater stretch generally gives a greater travel distance."
+        ],
+        "final_answer": "Expected qualitative relationship: greater stretch → more stored energy → a longer travel distance; measure trials to find the numerical relationship.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          24
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.170870+05:30"
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_beyond_2",
+        "number": "—",
+        "question_text": "Construct one or more simple machines, or a combination of them (lever, pulley, and inclined plane) using easily available materials, such as cardboard, wooden strips or rulers, pencils or bolts (to act as a fulcrum), thread or rope, small pulleys (or two bottle caps stuck together), and paper cups to hold small weights. Be imaginative in your design. Use your model to lift or move a small load, measure the effort and the load, and calculate the mechanical advantage.",
+        "question_images": [],
+        "solution_steps": [
+          "Build the lever, pulley or inclined-plane model and measure effort and load.",
+          "Calculate MA = load/effort. No measured forces are supplied."
+        ],
+        "final_answer": "The numerical mechanical advantage requires the model’s measured load and effort.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          24
+        ]
+      },
+      "after": {
+        "qid": "ch07_beyond_2",
+        "number": "—",
+        "question_text": "Construct one or more simple machines, or a combination of them (lever, pulley, and inclined plane) using easily available materials, such as cardboard, wooden strips or rulers, pencils or bolts (to act as a fulcrum), thread or rope, small pulleys (or two bottle caps stuck together), and paper cups to hold small weights. Be imaginative in your design. Use your model to lift or move a small load, measure the effort and the load, and calculate the mechanical advantage.",
+        "question_images": [],
+        "solution_steps": [
+          "Example model: balance a ruler on a pencil fulcrum, with an effort arm twice as long as the load arm.",
+          "Ideally, effort × effort arm = load × load arm, giving effort = load/2 and theoretical MA = 2.",
+          "Lift a small load and measure both forces in N. Actual MA = measured load ÷ measured effort; distinguish it from the ideal value."
+        ],
+        "final_answer": "For the example lever, theoretical MA = 2; the measured MA must be calculated from the actual load and effort.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          24
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "No measured load/effort values are available for the student's constructed machine.",
+      "changed_at": "2026-10-02T16:34:02.187751+05:30"
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "chapter": 7,
+      "before": {
+        "qid": "ch07_beyond_3",
+        "number": "—",
+        "question_text": "Computer simulations can help in visualising physical quantities that are difficult to observe directly. The PhET simulations (https:// phet.colorado.edu) provide interactive models, such as Energy Skate Park, Energy Forms and Changes, Pendulum Lab, and Masses and Springs. Use these to explore how different forms of energy change as parameters, such as mass, height, and friction are varied.",
+        "question_images": [],
+        "solution_steps": [
+          "The chapter gives K = ½mv² and U = mgh; ideal mechanical energy is conserved and friction reduces mechanical energy.",
+          "The requested external simulation observations are not included in the supplied source."
+        ],
+        "final_answer": "Run the named simulations and record the results; their actual outputs cannot be inferred from the supplied pages.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          24
+        ]
+      },
+      "after": {
+        "qid": "ch07_beyond_3",
+        "number": "—",
+        "question_text": "Computer simulations can help in visualising physical quantities that are difficult to observe directly. The PhET simulations (https:// phet.colorado.edu) provide interactive models, such as Energy Skate Park, Energy Forms and Changes, Pendulum Lab, and Masses and Springs. Use these to explore how different forms of energy change as parameters, such as mass, height, and friction are varied.",
+        "question_images": [],
+        "solution_steps": [
+          "In Energy Skate Park, compare mass, starting height and friction one at a time.",
+          "At the same height and speed, increasing mass increases both U = mgh and K = ½mv². Increasing starting height increases initial potential energy.",
+          "Without friction, K + U stays constant; with friction, mechanical energy is transferred to thermal energy. Compare the energy bars to check these predictions."
+        ],
+        "final_answer": "Energy changes between kinetic, potential and thermal forms; total energy is conserved for the complete system.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          24
+        ]
+      },
+      "research_sources": [
+        "phet_energy"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.187808+05:30"
+    },
+    {
+      "qid": "ch08_intext_16",
+      "chapter": 8,
+      "before": {
+        "qid": "ch08_intext_16",
+        "number": "—",
+        "question_text": "Research and explore more about Dhruva!",
+        "question_images": [
+          "img_9c3ddfbec1ab0423a55f"
+        ],
+        "solution_steps": [
+          "The supplied page identifies Dhruva as a reactor used by BARC for neutron-scattering experiments.",
+          "It describes studies of drug molecules, battery electrodes, superconductors and alloys. Further requested research is not supplied."
+        ],
+        "final_answer": "Dhruva supports neutron-scattering research at BARC; additional researched details require another supplied source.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          9
+        ]
+      },
+      "after": {
+        "qid": "ch08_intext_16",
+        "number": "—",
+        "question_text": "Research and explore more about Dhruva!",
+        "question_images": [
+          "img_9c3ddfbec1ab0423a55f"
+        ],
+        "solution_steps": [
+          "Dhruva is an indigenously built research reactor at BARC, Trombay, Mumbai, and a national facility for neutron-beam research.",
+          "Its neutrons help scientists study the structure and properties of materials; the reactor also supports radioisotope production.",
+          "The chapter connects such research with drug molecules, battery electrodes, superconductors and alloys."
+        ],
+        "final_answer": "Dhruva supports neutron-scattering studies of materials and production of radioisotopes at BARC.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          9
+        ]
+      },
+      "research_sources": [
+        "barc_dhruva"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.234560+05:30"
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "chapter": 8,
+      "before": {
+        "qid": "ch08_beyond_2",
+        "number": "—",
+        "question_text": "Prepare a report on how the properties of atoms impact us in everyday life across fields, such as healthcare, energy, agriculture and technology.",
+        "question_images": [
+          "img_cfecc0c1bfec00eb3a49"
+        ],
+        "solution_steps": [
+          "Healthcare: the source lists Co-60 for cancer radiation treatment and I-131 for goitre and thyroid cancer.",
+          "Energy: U-235 is fuel in nuclear reactors. Technology: neutron-scattering studies support medicines, batteries and alloys.",
+          "The Bhabha profile mentions agriculture but supplies no detailed agricultural application. Further information needed for a complete researched report is absent."
+        ],
+        "final_answer": "The supplied material supports the healthcare, energy and technology examples above; detailed agricultural applications need an additional supplied source.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch08_beyond_2",
+        "number": "—",
+        "question_text": "Prepare a report on how the properties of atoms impact us in everyday life across fields, such as healthcare, energy, agriculture and technology.",
+        "question_images": [
+          "img_cfecc0c1bfec00eb3a49"
+        ],
+        "solution_steps": [
+          "Healthcare: radioisotopes such as cobalt-60 and iodine-131 are used in treatments discussed in the chapter.",
+          "Energy: uranium-235 is a nuclear-reactor fuel. Agriculture: BARC uses radiation-induced mutations and breeding to develop improved crop varieties.",
+          "Technology: studying atomic arrangements using neutron scattering helps develop medicines, battery materials and alloys."
+        ],
+        "final_answer": "Atomic and nuclear properties have applications in healthcare, nuclear energy, crop improvement and materials technology.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "barc_agriculture"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.234628+05:30"
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "chapter": 8,
+      "before": {
+        "qid": "ch08_beyond_4",
+        "number": "—",
+        "question_text": "Use selected software or digital tools and try to create animations or simulations of various atomic models, and share them in the class.",
+        "question_images": [
+          "img_691fd4e78a9687dcf702"
+        ],
+        "solution_steps": [
+          "Make successive frames for Thomson’s embedded electrons, Rutherford’s nucleus and Bohr’s fixed shells, using the source models.",
+          "The source supplies no completed animation, chosen software or record of classroom sharing."
+        ],
+        "final_answer": "The model sequence guides the task; an actual software animation and classroom sharing remain to be completed.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch08_beyond_4",
+        "number": "—",
+        "question_text": "Use selected software or digital tools and try to create animations or simulations of various atomic models, and share them in the class.",
+        "question_images": [
+          "img_691fd4e78a9687dcf702"
+        ],
+        "solution_steps": [
+          "Open activities/atomic-models.html for the prepared offline animation; select Thomson, Rutherford or Bohr and use Play/Pause.",
+          "Compare electrons embedded in positive charge, a small positive nucleus with mostly empty space, and allowed energy levels.",
+          "The attached comparison diagram and animation are schematic, not to scale. Present the animation in class and explain each model."
+        ],
+        "final_answer": "A textbook-aligned atomic-model animation is supplied in activities/atomic-models.html; classroom presentation is the student's activity.",
+        "solution_images": [
+          "img_31f298ae7c8d9e4d13b0"
+        ],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.234679+05:30"
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "chapter": 8,
+      "before": {
+        "qid": "ch08_beyond_5",
+        "number": "—",
+        "question_text": "Watch a film or documentary about the structure of the atom and write a report answering the following questions: • Which film or documentary did you watch, and what was its main idea or topic? • What did the film or documentary teach you about the structure of the atom and the atomic model(s)? • Which scientists were mentioned in the film or documentary, and what were their contributions? • What part of the film or documentary did you find most interesting, and what question do you still have?",
+        "question_images": [],
+        "solution_steps": [
+          "Record the film’s title and its main idea.",
+          "Describe what it taught about atomic structure and models; list the scientists mentioned and their contributions.",
+          "Record your most interesting scene and the question you still have.",
+          "No film or documentary and no viewing observations are supplied, so these answers cannot be filled faithfully."
+        ],
+        "final_answer": "The four requested report parts require the student’s actual film or documentary viewing.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch08_beyond_5",
+        "number": "—",
+        "question_text": "Watch a film or documentary about the structure of the atom and write a report answering the following questions: • Which film or documentary did you watch, and what was its main idea or topic? • What did the film or documentary teach you about the structure of the atom and the atomic model(s)? • Which scientists were mentioned in the film or documentary, and what were their contributions? • What part of the film or documentary did you find most interesting, and what question do you still have?",
+        "question_images": [],
+        "solution_steps": [
+          "After viewing, record (1) the film title and main idea; (2) its explanation of atomic structure and models.",
+          "Record (3) the scientists actually mentioned and their contributions; (4) your most interesting part and a question you still have.",
+          "Model background: Thomson — electron and embedded-electron model; Rutherford — small positive nucleus; Bohr — allowed energy levels; Chadwick — neutron. Include only those covered in the selected film."
+        ],
+        "final_answer": "Report: title/topic [ ]; structure/models [ ]; scientists/contributions [ ]; most interesting part and remaining question [ ].",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [],
+      "defer_reason": "The film choice and personal viewing response are not supplied; a background guide cannot truthfully replace them.",
+      "changed_at": "2026-10-02T16:34:02.234780+05:30"
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "chapter": 8,
+      "before": {
+        "qid": "ch08_beyond_7",
+        "number": "—",
+        "question_text": "To learn more about atoms, you can explore the links given below:  https://phet.colorado.edu/en/simulations/rutherford-scattering  https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+        "question_images": [],
+        "solution_steps": [
+          "The supplied links name Rutherford scattering and isotopes/atomic-mass simulations.",
+          "The chapter explains the underlying nucleus and weighted-average ideas, but no simulation session or its results are supplied."
+        ],
+        "final_answer": "Run the requested simulations to record actual observations; their session results are unavailable in the supplied sources.",
+        "solution_images": [],
+        "flags": [
+          "uncertain"
+        ],
+        "source_pages": [
+          22
+        ]
+      },
+      "after": {
+        "qid": "ch08_beyond_7",
+        "number": "—",
+        "question_text": "To learn more about atoms, you can explore the links given below:  https://phet.colorado.edu/en/simulations/rutherford-scattering  https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+        "question_images": [],
+        "solution_steps": [
+          "Rutherford Scattering: compare the nuclear and plum-pudding models. The nuclear model explains mostly straight alpha-particle paths with a few large deflections.",
+          "Isotopes and Atomic Mass: change neutron number while keeping proton number fixed, then change isotope proportions in a mixture.",
+          "The element remains the same when only neutron number changes; mass number changes. A larger proportion of a heavier isotope increases average atomic mass."
+        ],
+        "final_answer": "Use the simulations to compare scattering, isotopes and weighted-average atomic mass; no invented session measurements are included.",
+        "solution_images": [],
+        "flags": [],
+        "source_pages": [
+          22
+        ]
+      },
+      "research_sources": [
+        "phet_rutherford",
+        "phet_isotopes"
+      ],
+      "defer_reason": null,
+      "changed_at": "2026-10-02T16:34:02.234847+05:30"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "chapter": 7,
+  "reviewer": "fresh independent Science revision checker",
+  "solutions_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+  "reviewed_qids": [
+    "ch07_act_3_2",
+    "ch07_act_3_3",
+    "ch07_act_3_4",
+    "ch07_act_4_3",
+    "ch07_act_5_5",
+    "ch07_act_5_6",
+    "ch07_act_5_7",
+    "ch07_act_5_analysis_1",
+    "ch07_beyond_1",
+    "ch07_beyond_2",
+    "ch07_beyond_3",
+    "ch07_ex_4",
+    "ch07_ex_6",
+    "ch07_intext_21",
+    "ch07_pp_9",
+    "ch07_think_1",
+    "ch07_think_3"
+  ],
+  "changed_qids": [
+    "ch07_act_3_2",
+    "ch07_act_3_3",
+    "ch07_act_3_4",
+    "ch07_act_4_3",
+    "ch07_act_5_5",
+    "ch07_act_5_6",
+    "ch07_act_5_7",
+    "ch07_act_5_analysis_1",
+    "ch07_beyond_1",
+    "ch07_beyond_2",
+    "ch07_beyond_3",
+    "ch07_ex_4",
+    "ch07_ex_6",
+    "ch07_intext_21",
+    "ch07_pp_9",
+    "ch07_think_1",
+    "ch07_think_3"
+  ],
+  "comparisons": [
+    {
+      "qid": "ch07_think_1",
+      "assessment": "match",
+      "reason": "Energy conservation from rest over height h yields v=sqrt(2gh) under the stated no-friction assumption. The symbolic answer is complete without a numerical height.",
+      "observed_solution_steps": [
+        "Assume the child starts from rest, slides without friction and drops vertically by h.",
+        "Conservation of mechanical energy gives mgh = ½mv², hence v = √(2gh)."
+      ],
+      "observed_final_answer": "v = √(2gh) m s⁻¹ when h is in metres and g in m s⁻²; no numerical height is supplied.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_think_3",
+      "assessment": "match",
+      "reason": "Greatest vertical drop gives greatest ideal final speed, and equal drops tie regardless of slide shape. The repaired complete conditional explanation avoids an unjustified labelled ranking.",
+      "observed_solution_steps": [
+        "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+        "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+      ],
+      "observed_final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_intext_21",
+      "assessment": "match",
+      "reason": "The explicitly illustrative crane decomposes into a pivoted-boom lever and direction-changing pulley. This is a valid alternative named compound-machine model and does not assign force multiplication to a fixed pulley.",
+      "observed_solution_steps": [
+        "Example: a model crane can combine a pivoted boom acting as a lever with a pulley that guides the lifting rope.",
+        "The lever changes the effort needed through its arm lengths; the pulley changes the pull's direction. Identify these parts in the machine you observe."
+      ],
+      "observed_final_answer": "A crane with a pivoted boom and lifting pulley combines a lever and a pulley; this is an illustrative example.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_pp_9",
+      "assessment": "match",
+      "reason": "The genuine supplied Fig.4.26 is recovered. A longer incline for the same height lowers ideal force mgh/L while leaving work mgh unchanged; the explanation is complete.",
+      "observed_solution_steps": [
+        "A winding road increases the distance L travelled to gain the same vertical height h, making the slope gentler.",
+        "Ignoring friction, the required uphill force is F = mgh/L, so a longer gentle slope requires less force; the work mgh remains the same."
+      ],
+      "observed_final_answer": "Hill roads wind in gentle slopes to reduce the uphill force needed over a longer distance.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "assessment": "deferred",
+      "reason": "At slow steady vertical lifting, force equals weight mg. The requested actual spring-balance reading is unprovided and remains flagged.",
+      "observed_solution_steps": [
+        "During a slow, steady vertical lift, acceleration is approximately zero.",
+        "The balance reading is therefore the cart's weight: Fvertical = mg."
+      ],
+      "observed_final_answer": "Fvertical = mg N, with m in kg and g in m s⁻²; record the actual balance reading.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "At slow steady vertical lifting, force equals weight mg. The requested actual spring-balance reading is unprovided and remains flagged."
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "assessment": "match",
+      "reason": "The ideal incline force mgh/L is less than mg, with the practical comparison qualified by sufficiently small friction. This expected force relation is complete.",
+      "observed_solution_steps": [
+        "For an ideal incline of length L and height h, steady uphill motion requires F = mgh/L.",
+        "Since L > h, the expected effort is less than mg; compare the measured readings, allowing for friction."
+      ],
+      "observed_final_answer": "Expected: the inclined-plane reading is smaller than the vertical-lift reading when friction is sufficiently small.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "assessment": "match",
+      "reason": "For the same rise, a longer gentler incline reduces ideal effort while work remains mgh. The stated fixed-rise condition avoids confusing lowered height with longer travel.",
+      "observed_solution_steps": [
+        "Reducing the slope for the same rise increases the distance L along the incline.",
+        "Ignoring friction, F = mgh/L decreases as L increases."
+      ],
+      "observed_final_answer": "A gentler incline requires less effort over a longer distance; its ideal work remains mgh.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "assessment": "match",
+      "reason": "The repaired eraser/stapler answer correctly uses effort moment versus load moment and gives a conditional lift criterion. Unknown actual masses do not prevent the complete conditional explanation.",
+      "observed_solution_steps": [
+        "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+        "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+      ],
+      "observed_final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "assessment": "deferred",
+      "reason": "For identical coins and negligible pans, one-to-two balance gives L2=L1/2. The actual requested centimetre reading is still missing.",
+      "observed_solution_steps": [
+        "Neglecting pan mass, equal coin weights cancel from the balance relation.",
+        "With one coin on the left and two on the right: L₁ = 2L₂, so L₂ = L₁/2."
+      ],
+      "observed_final_answer": "The heavier pan balances at half the lighter pan's arm length; measure and record L₂ in cm.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "For identical coins and negligible pans, one-to-two balance gives L2=L1/2. The actual requested centimetre reading is still missing."
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "assessment": "deferred",
+      "reason": "Four/eight identical load coins predict L1/4 and L1/8 under the stated idealization. Requested measured centimetre distances remain unknown.",
+      "observed_solution_steps": [
+        "For one coin on the left and n equal coins on the right, L₂ = L₁/n, neglecting pan mass.",
+        "Four coins: L₂ = L₁/4. Eight coins: L₂ = L₁/8."
+      ],
+      "observed_final_answer": "Predicted right arms: L₁/4 for four coins and L₁/8 for eight coins; record the measured distances in cm.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Four/eight identical load coins predict L1/4 and L1/8 under the stated idealization. Requested measured centimetre distances remain unknown."
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "assessment": "deferred",
+      "reason": "The full symbolic ideal table has equal moment products in each row and does not fabricate the source blank observation cells. Actual measured table values are still absent.",
+      "observed_solution_steps": [
+        "Ideal table, neglecting pan mass: (n₁, n₂, L₁, L₂) = (1,1,L,L), (1,2,L,L/2), (1,4,L,L/4), (1,8,L,L/8).",
+        "In every row, n₁L₁ = n₂L₂ = L. Replace the symbolic lengths with the measured centimetre values in your observation table."
+      ],
+      "observed_final_answer": "Ideal products n₁L₁ and n₂L₂ are equal; the actual observation table needs measured lengths.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The full symbolic ideal table has equal moment products in each row and does not fabricate the source blank observation cells. Actual measured table values are still absent."
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "assessment": "match",
+      "reason": "Independent source lines1618-1644 establish balanced moments; identical coins give n1L1=n2L2. The taught relation can be completed without measured cells or a claim of experimental confirmation.",
+      "observed_solution_steps": [
+        "With identical coins and negligible pan mass, W₁ = n₁mg and W₂ = n₂mg.",
+        "Balanced turning effects give W₁L₁ = W₂L₂, hence n₁L₁ = n₂L₂."
+      ],
+      "observed_final_answer": "A lever balances when load × load arm = effort × effort arm; here n₁L₁ = n₂L₂.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_ex_4",
+      "assessment": "match",
+      "reason": "All nine energy conversions agree: fuel/spring/photosynthesis/dam/match/firecracker/microphone/bulb/photovoltaic panel. Microphone output is electrical and solar-panel output is electrical, correcting the original incompleteness.",
+      "observed_solution_steps": [
+        "(i) Truck uphill: chemical energy of fuel → mechanical energy (kinetic and gravitational potential), with heat losses. (ii) Watch spring: elastic potential → kinetic.",
+        "(iii) Photosynthesis: light → chemical. (iv) Dam water: gravitational potential → kinetic.",
+        "(v) Matchstick: chemical → heat and light. (vi) Firecracker: chemical → heat, light, sound and kinetic.",
+        "(vii) Microphone: sound → electrical signal. (viii) Glowing bulb: electrical → light and heat. (ix) Solar panel: light → electrical."
+      ],
+      "observed_final_answer": "The principal energy transformations for all nine situations are listed above.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_ex_6",
+      "assessment": "match",
+      "reason": "The repaired answer explicitly solves both source interpretations: two ground-origin lifts give doubled work and equal average power; sequential upper-stage lifting gives equal stage work and half average power. No flag is needed for a fully resolved ambiguity.",
+      "observed_solution_steps": [
+        "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+        "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+        "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+      ],
+      "observed_final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "assessment": "match",
+      "reason": "Greater stretch gives greater elastic energy and expected travel under controlled conditions. The qualitative relation is correct and no universal numerical power law or measured trials are claimed.",
+      "observed_solution_steps": [
+        "Stretching the rubber band stores elastic potential energy, which becomes kinetic energy of the refill on release.",
+        "Keeping the refill, launch direction and other conditions the same, greater stretch generally gives a greater travel distance."
+      ],
+      "observed_final_answer": "Expected qualitative relationship: greater stretch → more stored energy → a longer travel distance; measure trials to find the numerical relationship.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "assessment": "deferred",
+      "reason": "The alternate named ruler/pencil model with effort arm twice the load arm gives theoretical MA=2, which is valid. This prompt also explicitly requests measured load, effort and measured MA; missing physical readings therefore remain uncertain despite the complete theoretical model.",
+      "observed_solution_steps": [
+        "Example model: balance a ruler on a pencil fulcrum, with an effort arm twice as long as the load arm.",
+        "Ideally, effort × effort arm = load × load arm, giving effort = load/2 and theoretical MA = 2.",
+        "Lift a small load and measure both forces in N. Actual MA = measured load ÷ measured effort; distinguish it from the ideal value."
+      ],
+      "observed_final_answer": "For the example lever, theoretical MA = 2; the measured MA must be calculated from the actual load and effort.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The alternate named ruler/pencil model with effort arm twice the load arm gives theoretical MA=2, which is valid. This prompt also explicitly requests measured load, effort and measured MA; missing physical readings therefore remain uncertain despite the complete theoretical model."
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "assessment": "match",
+      "reason": "The source lists simulations as examples. A usable Energy Skate Park plan correctly tracks mass, height, friction and total-energy conservation; theoretical predictions are complete without a claimed run.",
+      "observed_solution_steps": [
+        "In Energy Skate Park, compare mass, starting height and friction one at a time.",
+        "At the same height and speed, increasing mass increases both U = mgh and K = ½mv². Increasing starting height increases initial potential energy.",
+        "Without friction, K + U stays constant; with friction, mechanical energy is transferred to thermal energy. Compare the energy bars to check these predictions."
+      ],
+      "observed_final_answer": "Energy changes between kinetic, potential and thermal forms; total energy is conserved for the complete system.",
+      "observed_flags": []
+    }
+  ],
+  "before_after": [
+    {
+      "qid": "ch07_act_3_2",
+      "before_steps": [
+        "Lift the cart slowly and steadily; the balance reading equals its weight mg.",
+        "The cart’s mass and measured reading are not supplied."
+      ],
+      "before_final": "The cart’s mass and measured reading are not supplied.",
+      "after_steps": [
+        "During a slow, steady vertical lift, acceleration is approximately zero.",
+        "The balance reading is therefore the cart's weight: Fvertical = mg."
+      ],
+      "after_final": "Fvertical = mg N, with m in kg and g in m s⁻²; record the actual balance reading."
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "before_steps": [
+        "Pull steadily along the incline and compare readings. Expected: the force is smaller than for the vertical lift.",
+        "The actual balance readings must be measured."
+      ],
+      "before_final": "The actual balance readings must be measured.",
+      "after_steps": [
+        "For an ideal incline of length L and height h, steady uphill motion requires F = mgh/L.",
+        "Since L > h, the expected effort is less than mg; compare the measured readings, allowing for friction."
+      ],
+      "after_final": "Expected: the inclined-plane reading is smaller than the vertical-lift reading when friction is sufficiently small."
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "before_steps": [
+        "Make the incline less steep and repeat. Expected: effort decreases while distance increases.",
+        "Actual readings are not supplied."
+      ],
+      "before_final": "Actual readings are not supplied.",
+      "after_steps": [
+        "Reducing the slope for the same rise increases the distance L along the incline.",
+        "Ignoring friction, F = mgh/L decreases as L increases."
+      ],
+      "after_final": "A gentler incline requires less effort over a longer distance; its ideal work remains mgh."
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "before_steps": [
+        "Place an eraser on the longer arm; add another if necessary. A longer effort arm can lift the heavier load.",
+        "Whether one eraser lifts this particular stapler requires the actual setup; their weights are not supplied."
+      ],
+      "before_final": "Whether one eraser lifts this particular stapler requires the actual setup; their weights are not supplied.",
+      "after_steps": [
+        "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+        "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+      ],
+      "after_final": "Whether one or two erasers are needed depends on the actual weights and lever arms."
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "before_steps": [
+        "With 1 coin on the left and 2 on the right, balance requires L₂ = L₁/2.",
+        "The actual distance in centimetres must be measured; it is not supplied."
+      ],
+      "before_final": "The actual distance in centimetres must be measured; it is not supplied.",
+      "after_steps": [
+        "Neglecting pan mass, equal coin weights cancel from the balance relation.",
+        "With one coin on the left and two on the right: L₁ = 2L₂, so L₂ = L₁/2."
+      ],
+      "after_final": "The heavier pan balances at half the lighter pan's arm length; measure and record L₂ in cm."
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "before_steps": [
+        "For 4 right coins, L₂ = L₁/4; for 8 right coins, L₂ = L₁/8.",
+        "The actual balancing distances are not supplied."
+      ],
+      "before_final": "The actual balancing distances are not supplied.",
+      "after_steps": [
+        "For one coin on the left and n equal coins on the right, L₂ = L₁/n, neglecting pan mass.",
+        "Four coins: L₂ = L₁/4. Eight coins: L₂ = L₁/8."
+      ],
+      "after_final": "Predicted right arms: L₁/4 for four coins and L₁/8 for eight coins; record the measured distances in cm."
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "before_steps": [
+        "Complete Table 7.1 with your measured L₁ and L₂. For ideal balance with n₁ = 1, the rows satisfy L₂ = L₁/n₂.",
+        "No numerical distances can be filled without the measurements."
+      ],
+      "before_final": "No numerical distances can be filled without the measurements.",
+      "after_steps": [
+        "Ideal table, neglecting pan mass: (n₁, n₂, L₁, L₂) = (1,1,L,L), (1,2,L,L/2), (1,4,L,L/4), (1,8,L,L/8).",
+        "In every row, n₁L₁ = n₂L₂ = L. Replace the symbolic lengths with the measured centimetre values in your observation table."
+      ],
+      "after_final": "Ideal products n₁L₁ and n₂L₂ are equal; the actual observation table needs measured lengths."
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "before_steps": [
+        "Balance requires n₁L₁ = n₂L₂, or effort × effort arm = load × load arm.",
+        "MA = load/effort = effort arm/load arm. The actual Table 7.1 distances are blank."
+      ],
+      "before_final": "The balance relation is n₁L₁ = n₂L₂; measured verification requires your observations.",
+      "after_steps": [
+        "With identical coins and negligible pan mass, W₁ = n₁mg and W₂ = n₂mg.",
+        "Balanced turning effects give W₁L₁ = W₂L₂, hence n₁L₁ = n₂L₂."
+      ],
+      "after_final": "A lever balances when load × load arm = effort × effort arm; here n₁L₁ = n₂L₂."
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "before_steps": [
+        "Stretching the band stores elastic potential energy, which transfers to the refill’s kinetic energy on release.",
+        "Greater stretch generally gives more stored energy and a longer travel distance. The actual stretch–distance relationship requires the requested experiment."
+      ],
+      "before_final": "Record the measured stretch and travel distance; no numerical relationship is supplied.",
+      "after_steps": [
+        "Stretching the rubber band stores elastic potential energy, which becomes kinetic energy of the refill on release.",
+        "Keeping the refill, launch direction and other conditions the same, greater stretch generally gives a greater travel distance."
+      ],
+      "after_final": "Expected qualitative relationship: greater stretch → more stored energy → a longer travel distance; measure trials to find the numerical relationship."
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "before_steps": [
+        "Build the lever, pulley or inclined-plane model and measure effort and load.",
+        "Calculate MA = load/effort. No measured forces are supplied."
+      ],
+      "before_final": "The numerical mechanical advantage requires the model’s measured load and effort.",
+      "after_steps": [
+        "Example model: balance a ruler on a pencil fulcrum, with an effort arm twice as long as the load arm.",
+        "Ideally, effort × effort arm = load × load arm, giving effort = load/2 and theoretical MA = 2.",
+        "Lift a small load and measure both forces in N. Actual MA = measured load ÷ measured effort; distinguish it from the ideal value."
+      ],
+      "after_final": "For the example lever, theoretical MA = 2; the measured MA must be calculated from the actual load and effort."
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "before_steps": [
+        "The chapter gives K = ½mv² and U = mgh; ideal mechanical energy is conserved and friction reduces mechanical energy.",
+        "The requested external simulation observations are not included in the supplied source."
+      ],
+      "before_final": "Run the named simulations and record the results; their actual outputs cannot be inferred from the supplied pages.",
+      "after_steps": [
+        "In Energy Skate Park, compare mass, starting height and friction one at a time.",
+        "At the same height and speed, increasing mass increases both U = mgh and K = ½mv². Increasing starting height increases initial potential energy.",
+        "Without friction, K + U stays constant; with friction, mechanical energy is transferred to thermal energy. Compare the energy bars to check these predictions."
+      ],
+      "after_final": "Energy changes between kinetic, potential and thermal forms; total energy is conserved for the complete system."
+    },
+    {
+      "qid": "ch07_ex_4",
+      "before_steps": [
+        "(i) Truck: chemical energy of fuel → mechanical energy, including increased potential energy uphill.",
+        "(ii) Watch spring: elastic potential → kinetic energy. (iv) Dam water: gravitational potential → kinetic energy. (viii) Bulb: electrical → light energy.",
+        "The supplied chapter does not establish the requested transformations for photosynthesis, match burning, firecrackers, a microphone or a solar panel."
+      ],
+      "before_final": "Source-supported: (i) chemical → mechanical; (ii) elastic potential → kinetic; (iv) potential → kinetic; (viii) electrical → light. Parts (iii), (v), (vi), (vii), (ix) require additional source material.",
+      "after_steps": [
+        "(i) Truck uphill: chemical energy of fuel → mechanical energy (kinetic and gravitational potential), with heat losses. (ii) Watch spring: elastic potential → kinetic.",
+        "(iii) Photosynthesis: light → chemical. (iv) Dam water: gravitational potential → kinetic.",
+        "(v) Matchstick: chemical → heat and light. (vi) Firecracker: chemical → heat, light, sound and kinetic.",
+        "(vii) Microphone: sound → electrical signal. (viii) Glowing bulb: electrical → light and heat. (ix) Solar panel: light → electrical."
+      ],
+      "after_final": "The principal energy transformations for all nine situations are listed above."
+    },
+    {
+      "qid": "ch07_ex_6",
+      "before_steps": [
+        "Let H be the height of the 10th floor and t the first lift time. E₁ = mgH and P₁ = mgH/t.",
+        "If the second lift starts from the ground, its rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+        "If “then raises” means continuing from the 10th to the 20th floor, its additional rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+      ],
+      "before_final": "The second lift’s starting floor is unspecified. Ground-to-20th interpretation: double energy, same average power; 10th-to-20th: same additional energy, half average power.",
+      "after_steps": [
+        "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+        "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+        "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+      ],
+      "after_final": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power."
+    },
+    {
+      "qid": "ch07_intext_21",
+      "before_steps": [
+        "Identify the lever, pulley or inclined plane components in the actual machine you observe.",
+        "The machine to be inspected is not specified in the supplied source."
+      ],
+      "before_final": "Record the simple machines in your own observed machine.",
+      "after_steps": [
+        "Example: a model crane can combine a pivoted boom acting as a lever with a pulley that guides the lifting rope.",
+        "The lever changes the effort needed through its arm lengths; the pulley changes the pull's direction. Identify these parts in the machine you observe."
+      ],
+      "after_final": "A crane with a pivoted boom and lifting pulley combines a lever and a pulley; this is an illustrative example."
+    },
+    {
+      "qid": "ch07_pp_9",
+      "before_steps": [
+        "A gentle, longer slope gives MA = L/h greater than a steep path.",
+        "The same height requires less effort over a longer distance. Figure 4.26 is referenced but its source page is not supplied."
+      ],
+      "before_final": "Winding roads reduce the required uphill force; the original Figure 4.26 is pending.",
+      "after_steps": [
+        "A winding road increases the distance L travelled to gain the same vertical height h, making the slope gentler.",
+        "Ignoring friction, the required uphill force is F = mgh/L, so a longer gentle slope requires less force; the work mgh remains the same."
+      ],
+      "after_final": "Hill roads wind in gentle slopes to reduce the uphill force needed over a longer distance."
+    },
+    {
+      "qid": "ch07_think_1",
+      "before_steps": [
+        "For release from rest, neglecting friction, mgh = ½mv².",
+        "The blue slide’s height is not labelled in the supplied illustration."
+      ],
+      "before_final": "v = √(2gh); a numerical speed requires the vertical drop h.",
+      "after_steps": [
+        "Assume the child starts from rest, slides without friction and drops vertically by h.",
+        "Conservation of mechanical energy gives mgh = ½mv², hence v = √(2gh)."
+      ],
+      "after_final": "v = √(2gh) m s⁻¹ when h is in metres and g in m s⁻²; no numerical height is supplied."
+    },
+    {
+      "qid": "ch07_think_3",
+      "before_steps": [
+        "Neglecting friction, the final speed depends on vertical drop, not slide shape.",
+        "Equal vertical drops give equal final speeds; a larger drop gives a larger speed. The illustration supplies no height measurements."
+      ],
+      "before_final": "Compare vertical drops; the source does not establish a unique numerical height ranking.",
+      "after_steps": [
+        "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+        "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+      ],
+      "after_final": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking."
+    }
+  ],
+  "mismatches": [],
+  "mismatch_history": [
+    {
+      "qid": "ch07_think_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": []
+      },
+      "reason": "The complete ideal height-to-speed conditional answer is source-grounded; no numerical labelled ranking is required to explain the relation.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": []
+      },
+      "reason": "The conditional moment inequality fully answers when an eraser lifts the stapler; missing actual masses do not prevent that answer.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch07_ex_6",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": []
+      },
+      "reason": "Both physically consistent starting-floor interpretations are explicitly solved, so the printed ambiguity is already fully handled.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": []
+      }
+    }
+  ],
+  "derivations_sha256": "537913c2e21c9a98d5e7efd0c8fded505fec32d9459cf87db92e39f323af7656",
+  "precomparison_freeze_sha256": "807d76190b5a95734792a61995894e59a2e4f9199029e34f40ab462f789e3161",
+  "research_ledger_sha256": "cae06706a4a57245bd9c025eb58fc53cc0148f4dd1bd1bc5e1a0323bafb5db04",
+  "reviewed_at": "2026-10-02T11:21:54.594630+00:00"
+}

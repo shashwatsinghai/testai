@@ -1,0 +1,11 @@
+[
+  {
+    "qid": "ch08_beyond_5",
+    "flags": [
+      "uncertain"
+    ],
+    "reason": "The film choice and personal viewing response are not supplied; a background guide cannot truthfully replace them.",
+    "source_insufficient": true,
+    "classification": "student_observation_or_personal_input"
+  }
+]

@@ -1,0 +1,1306 @@
+{
+  "chapter": 8,
+  "reviewer": "fresh independent Chapter 8 checker; source pages visually read before any generated solution",
+  "source_policy": "supplied raw text and page images only",
+  "raw_sha256": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39",
+  "source_page_hashes": {
+    "input/ch08/pages/p01.png": "9f3783bf6d711961343353283d193790239edcdf2bddd27f67746e545e4bfab3",
+    "input/ch08/pages/p02.png": "ee119113996e1120611d60c8bcd04ee2882bd6b256703ecbba281f32041a6798",
+    "input/ch08/pages/p03.png": "1a3b8e3bc9e38cbc8735f6ecc62533e1b3a11f856ba158af7e445d85477f1286",
+    "input/ch08/pages/p04.png": "2672cdbd03d34264fb8bbf33687cdbe63145a796358b44b806ef235b03a97583",
+    "input/ch08/pages/p05.png": "697a48d9a935afbf353252f1ba780081add61a21ece0b4f9d645931e559e3d67",
+    "input/ch08/pages/p06.png": "3b28a5b99420cb3651dbca4f7868c7e0207546018e4cf118232cd43dfd605399",
+    "input/ch08/pages/p07.png": "0268ff587b5339556710488c408af578c2ca9059f70d85a1763d0d88ece4b6e1",
+    "input/ch08/pages/p08.png": "cd9e8fbd884d51131cf09060dd992ddf005b15fb7d9544e23210ef9d8bb0c6f0",
+    "input/ch08/pages/p09.png": "ba9aa77d164f93ec665241e81aa9fb3330f6bcc3866a40b11e011e7a8c5e8cfe",
+    "input/ch08/pages/p10.png": "a6ce27f1d22ba8ef985f93cd9a8ab98d1e36baa155e1cd69a0baa4d5fc090f08",
+    "input/ch08/pages/p11.png": "9ffdab50aa96d58fbf0ea97d55268a4bf97888e75f0602482a94e610f0ed1cb7",
+    "input/ch08/pages/p12.png": "22b1a6d3cc1f483ba55990d68337851e817c59750774db0d04538947b1903525",
+    "input/ch08/pages/p13.png": "31059d87d18fb047c350ab4651389ef99bac1bcec7ab19b6e03d41120a08cfc2",
+    "input/ch08/pages/p14.png": "f4e47e95127849729bb33c5b93706743e1bf9691710502d8db7419a1e576f059",
+    "input/ch08/pages/p15.png": "a7410b42233fb5c816687c5ab7a733bfdf45b6aee13e622448f275beb85d6ddb",
+    "input/ch08/pages/p16.png": "baaedf5675f8d3428fd2ef67c70bcd685c0965e02642886fc596313359768654",
+    "input/ch08/pages/p17.png": "e9ba7e3a1af3279024c14bf13efc2bbc940803bbb37d7a84fe0566cf0f4fdcf5",
+    "input/ch08/pages/p18.png": "e8992212adba782b7f397010ed17716f1438f47d1a23f10c86e5128df316bde5",
+    "input/ch08/pages/p19.png": "d5f8f9dc75a00c558bf7477e3376200471e38e6162a93f6cd4b1d0880309ec62",
+    "input/ch08/pages/p20.png": "d5749a6420269f9a08b332cd95cd38de3bd6d627947009db68e833cbfb7d78ba",
+    "input/ch08/pages/p21.png": "8b41584d22446ec39c26510f00d825622f8afd4b04c55e448db48618c48f62d8",
+    "input/ch08/pages/p22.png": "63a96f090e3d330c842f18559a8b7d71d9476c55a95244332ce85c1bb8f1b5d2"
+  },
+  "source_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "frozen_at": "2026-10-02T07:46:09.984834+00:00",
+  "entries": [
+    {
+      "source_id": "intro_observe",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 7,
+      "raw_line_end": 10,
+      "raw_char_start": 145,
+      "raw_char_end": 404,
+      "source_text": "particles called atoms. Take a closer look at the picture \ngiven above. What do you observe? Do you notice that both living \nbeings, like us, and non-living things, like a house, are ultimately \ncomposed of atoms? These atoms are so tiny that they cannot be",
+      "references": [
+        "intro_atoms"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "intro_divisible",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 12,
+      "raw_line_end": 13,
+      "raw_char_start": 430,
+      "raw_char_end": 535,
+      "source_text": "You may be wondering — Is an atom truly the smallest unit of \nmatter, or can it be divided even further?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "intro_constituents",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 14,
+      "raw_line_end": 15,
+      "raw_char_start": 535,
+      "raw_char_end": 666,
+      "source_text": "Scientists, too, have been exploring whether atoms are divisible. \nIf so, what are their constituents and how are these arranged?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "think1",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 41,
+      "raw_line_end": 43,
+      "raw_char_start": 893,
+      "raw_char_end": 941,
+      "source_text": "Are atoms the \nsmallest indivisible \nparticles?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_think_1"
+    },
+    {
+      "source_id": "think2",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 45,
+      "raw_line_end": 50,
+      "raw_char_start": 944,
+      "raw_char_end": 1041,
+      "source_text": "Why do electrons \nnot fall into the \nnucleus even \nthough they \nare attracted to \nprotons in it?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_think_2"
+    },
+    {
+      "source_id": "think3",
+      "section_id": "think",
+      "number": "—",
+      "source_page": 1,
+      "raw_line_start": 52,
+      "raw_line_end": 54,
+      "raw_char_start": 1044,
+      "raw_char_end": 1095,
+      "source_text": "Why did scientists \nkeep modifying \natomic models?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_think_3"
+    },
+    {
+      "source_id": "everything_made",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 2,
+      "raw_line_start": 63,
+      "raw_line_end": 64,
+      "raw_char_start": 1467,
+      "raw_char_end": 1597,
+      "source_text": "over the same fundamental question that has continued to inspire human \ninquiry across centuries — What is everything made up of?",
+      "references": [],
+      "numerical_graph": false,
+      "prompt_text": "What is everything made up of?"
+    },
+    {
+      "source_id": "dalton_evolution",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 2,
+      "raw_line_start": 87,
+      "raw_line_end": 88,
+      "raw_char_start": 3070,
+      "raw_char_end": 3162,
+      "source_text": "You may be wondering how Dalton’s idea evolved into a model for the \nstructure of the atom.",
+      "references": [
+        "8.16"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "atoms_made",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 2,
+      "raw_line_start": 91,
+      "raw_line_end": 91,
+      "raw_char_start": 3252,
+      "raw_char_end": 3283,
+      "source_text": "y What are atoms made up of ?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "atoms_appearance",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 2,
+      "raw_line_start": 92,
+      "raw_line_end": 92,
+      "raw_char_start": 3283,
+      "raw_char_end": 3335,
+      "source_text": "y What would atoms look like if we could see them?",
+      "references": [
+        "8.5",
+        "8.7",
+        "8.15"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "element_difference",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 2,
+      "raw_line_start": 93,
+      "raw_line_end": 94,
+      "raw_char_start": 3335,
+      "raw_char_end": 3420,
+      "source_text": "y What makes the atoms of one element different from the atoms of \nanother element?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "positive_charge",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 3,
+      "raw_line_start": 125,
+      "raw_line_end": 129,
+      "raw_char_start": 4622,
+      "raw_char_end": 4928,
+      "source_text": "When J. J. Thomson discovered tiny negatively charged \nparticles called electrons, he faced a puzzle — atoms are \nneutral, so where is the positive charge present? To solve this, \nThomson proposed the atom to be a sphere of positive charge \nwith electrons distributed throughout it (Fig. 8.2). This model",
+      "references": [
+        "8.2",
+        "8.3"
+      ],
+      "numerical_graph": false,
+      "prompt_text": "Atoms are neutral, so where is the positive charge present?"
+    },
+    {
+      "source_id": "pp1",
+      "section_id": "pp",
+      "number": "1",
+      "source_page": 4,
+      "raw_line_start": 191,
+      "raw_line_end": 196,
+      "raw_char_start": 6835,
+      "raw_char_end": 7219,
+      "source_text": "1.\t Suppose you made up your own ‘atom’, as Thomson described, using clay for the \npositive charge and small beads for the electrons spread through it. What will \nhappen if:\n(i)\t the positive charge on the clay is lesser than the total negative charge of the beads?\n(ii)\t by mistake, the clay itself carries a bit of negative charge? Would your model still \nrepresent a neutral atom?",
+      "references": [
+        "8.2"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_1"
+    },
+    {
+      "source_id": "pp2",
+      "section_id": "pp",
+      "number": "2",
+      "source_page": 4,
+      "raw_line_start": 197,
+      "raw_line_end": 198,
+      "raw_char_start": 7219,
+      "raw_char_end": 7389,
+      "source_text": "2.\t Could an orange or a lemon, which also contain seeds inside soft pulp, be a good \ncomparison? In what ways does it match Thomson’s idea and where does it fall short?",
+      "references": [
+        "8.3"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_2"
+    },
+    {
+      "source_id": "pp3",
+      "section_id": "pp",
+      "number": "3",
+      "source_page": 4,
+      "raw_line_start": 199,
+      "raw_line_end": 199,
+      "raw_char_start": 7389,
+      "raw_char_end": 7459,
+      "source_text": "3.\t Why did Thomson conclude that electrons are present in all atoms?",
+      "references": [
+        "8.1"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_3"
+    },
+    {
+      "source_id": "pp4",
+      "section_id": "pp",
+      "number": "4",
+      "source_page": 5,
+      "raw_line_start": 258,
+      "raw_line_end": 259,
+      "raw_char_start": 10756,
+      "raw_char_end": 10893,
+      "source_text": "4.\t What do you think would happen if α-particles were replaced with negatively \ncharged particles in Rutherford’s gold foil experiment?",
+      "references": [
+        "8.4"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_4"
+    },
+    {
+      "source_id": "pp5",
+      "section_id": "pp",
+      "number": "5",
+      "source_page": 5,
+      "raw_line_start": 260,
+      "raw_line_end": 262,
+      "raw_char_start": 10893,
+      "raw_char_end": 11064,
+      "source_text": "5.\t Rutherford found that a few α-particles bounced back sharply. How does this \nsingle surprising result completely rule out Thomson’s ʻplum pudding modelʼ \nof the atom?",
+      "references": [
+        "8.4"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_5"
+    },
+    {
+      "source_id": "pp6",
+      "section_id": "pp",
+      "number": "6",
+      "source_page": 5,
+      "raw_line_start": 263,
+      "raw_line_end": 263,
+      "raw_char_start": 11064,
+      "raw_char_end": 11143,
+      "source_text": "6.\t If you could ask Rutherford one question about his work, what would it be?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_6"
+    },
+    {
+      "source_id": "pp7",
+      "section_id": "pp",
+      "number": "7",
+      "source_page": 6,
+      "raw_line_start": 305,
+      "raw_line_end": 315,
+      "raw_char_start": 13075,
+      "raw_char_end": 13571,
+      "source_text": "7.\t Assertion (A): Rutherford concluded that most of the mass of an atom is concentrated in \na small region at the centre called the nucleus.\n\t\nReason (R): According to Thomson’s model, electrons are embedded in a uniformly \ndistributed positive charge sphere.\n\t\nChoose the correct option:\n(i)\t Both A and R are true, and R is the correct explanation of A.\n(ii)\t Both A and R are true, but R is not the correct explanation of A.\n(iii)\t A is true, but R is false.\n(iv)\t A is false, but R is true.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_7"
+    },
+    {
+      "source_id": "pp8",
+      "section_id": "pp",
+      "number": "8",
+      "source_page": 10,
+      "raw_line_start": 677,
+      "raw_line_end": 679,
+      "raw_char_start": 23416,
+      "raw_char_end": 23586,
+      "source_text": "8.\t Imagine you are a scientist who has discovered a new element. Name \nthis element after yourself and justify that the symbol you have chosen \nfollows the IUPAC rules.",
+      "references": [
+        "table8.2"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_8"
+    },
+    {
+      "source_id": "pp9",
+      "section_id": "pp",
+      "number": "9",
+      "source_page": 10,
+      "raw_line_start": 680,
+      "raw_line_end": 681,
+      "raw_char_start": 23586,
+      "raw_char_end": 23681,
+      "source_text": "9.\t What problems could arise if every scientist used different symbols for \nthe same element?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_pp_9"
+    },
+    {
+      "source_id": "pp10",
+      "section_id": "pp",
+      "number": "10",
+      "source_page": 11,
+      "raw_line_start": 762,
+      "raw_line_end": 768,
+      "raw_char_start": 26093,
+      "raw_char_end": 26213,
+      "source_text": "10.\tAn atom with an atomic \nnumber of 26 has 56 \nnucleons. Find out its \nnumber \nof \nelectrons, \nprotons and neutrons.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_10"
+    },
+    {
+      "source_id": "pp11",
+      "section_id": "pp",
+      "number": "11",
+      "source_page": 11,
+      "raw_line_start": 769,
+      "raw_line_end": 773,
+      "raw_char_start": 26213,
+      "raw_char_end": 26326,
+      "source_text": "11.\tThe nucleus of an atom \ncontains 20 protons. If its \nmass number is 41, find \nthe number of neutrons \nin it.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_11"
+    },
+    {
+      "source_id": "pp12",
+      "section_id": "pp",
+      "number": "12",
+      "source_page": 11,
+      "raw_line_start": 774,
+      "raw_line_end": 777,
+      "raw_char_start": 26326,
+      "raw_char_end": 26410,
+      "source_text": "12.\tAn atom has 18 neutrons \nand an atomic number \nof 17. What is its mass \nnumber?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_12"
+    },
+    {
+      "source_id": "pp13",
+      "section_id": "pp",
+      "number": "13",
+      "source_page": 11,
+      "raw_line_start": 778,
+      "raw_line_end": 786,
+      "raw_char_start": 26410,
+      "raw_char_end": 26487,
+      "source_text": "13.\tAn \natom \n23A \nhas \n11 \nelectrons. \nFind \nthe \nnumber of neutrons in it.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_13"
+    },
+    {
+      "source_id": "pp14",
+      "section_id": "pp",
+      "number": "14",
+      "source_page": 13,
+      "raw_line_start": 1027,
+      "raw_line_end": 1038,
+      "raw_char_start": 29128,
+      "raw_char_end": 29267,
+      "source_text": "14.\t Identify the number of electrons in the outermost shell of the following elements:\n\t\n\t (i)\t\n12\n6 C\n\t\n\t(ii)\t\n19\n9 F\n\t\n\t(iii)\t 28\n14 Si",
+      "references": [
+        "table8.4"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_14"
+    },
+    {
+      "source_id": "pp15",
+      "section_id": "pp",
+      "number": "15",
+      "source_page": 13,
+      "raw_line_start": 1039,
+      "raw_line_end": 1040,
+      "raw_char_start": 29267,
+      "raw_char_end": 29361,
+      "source_text": "15.\t Write the electronic configuration of the elements having atomic numbers 12, \n16 and 18.",
+      "references": [
+        "table8.4"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_15"
+    },
+    {
+      "source_id": "pp16",
+      "section_id": "pp",
+      "number": "16",
+      "source_page": 13,
+      "raw_line_start": 1041,
+      "raw_line_end": 1043,
+      "raw_char_start": 29361,
+      "raw_char_end": 29571,
+      "source_text": "16.\t Solve this riddle: I am an atom with a mass number of 23 and 11 protons. I \nam a soft metal and react vigorously with water. Who am I and how many \nneutrons do I have? You can also create one such riddle.",
+      "references": [
+        "table8.4"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_16"
+    },
+    {
+      "source_id": "pp17",
+      "section_id": "pp",
+      "number": "17",
+      "source_page": 17,
+      "raw_line_start": 1285,
+      "raw_line_end": 1288,
+      "raw_char_start": 37495,
+      "raw_char_end": 37704,
+      "source_text": "17.\t Two different atoms have 11 protons each, but one has \n12 neutrons, and the other has 13 neutrons. How do their \natomic numbers and mass numbers compare? Are they \nthe same element or different elements?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_17"
+    },
+    {
+      "source_id": "pp18",
+      "section_id": "pp",
+      "number": "18",
+      "source_page": 17,
+      "raw_line_start": 1289,
+      "raw_line_end": 1295,
+      "raw_char_start": 37704,
+      "raw_char_end": 37873,
+      "source_text": "18.\t If a bromine atom is available in the form of, say two \nisotopes, \n79\n35 Br (49.7%) and \n81\n35 Br (50.3%), calculate the \naverage atomic mass of the bromine atom.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_pp_18"
+    },
+    {
+      "source_id": "paper_atoms",
+      "section_id": "ready",
+      "number": "—",
+      "source_page": 5,
+      "raw_line_start": 242,
+      "raw_line_end": 245,
+      "raw_char_start": 9807,
+      "raw_char_end": 10067,
+      "source_text": "Can you calculate how many atoms would be needed to make a sheet of paper that \nis 0.1 mm thick, like the one in your textbook?\nIf the diameter of one atom is about 10–10 m, and the sheet is 0.1 mm (10–4 m) thick,\nnumber of atoms ≈ (10–4 m) ÷ (10–10 m) = 106.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "thick_foil",
+      "section_id": "scientist",
+      "number": "—",
+      "source_page": 5,
+      "raw_line_start": 252,
+      "raw_line_end": 256,
+      "raw_char_start": 10422,
+      "raw_char_end": 10735,
+      "source_text": "Observe Fig. 8.4 of the gold foil experiment. Predict the observations you would \nexpect if the gold foil in the experiment were made thicker. Also, draw a simple \ndiagram to show the observations you expect.\nHint: Compare thin foil vs thick foil. How does the thickness affect the chances of \nhitting a nucleus?",
+      "references": [
+        "8.4"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "bohr_stability",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 7,
+      "raw_line_start": 368,
+      "raw_line_end": 371,
+      "raw_char_start": 15344,
+      "raw_char_end": 15617,
+      "source_text": "You may be wondering, how does Bohr’s model explain stability? \nIn Bohr’s model, electrons also move in circular paths around the \npositively charged nucleus, as in Rutherford’s model. But why don’t \nthey lose energy while doing so? Bohr addressed this by introducing the",
+      "references": [
+        "8.6",
+        "8.7"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "shell_names",
+      "section_id": "threads",
+      "number": "—",
+      "source_page": 7,
+      "raw_line_start": 376,
+      "raw_line_end": 376,
+      "raw_char_start": 15901,
+      "raw_char_end": 15966,
+      "source_text": "Why are Bohr’s shells called K, L, M, N... and not, A, B, C, D?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "extra_nuclear_mass",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 8,
+      "raw_line_start": 429,
+      "raw_line_end": 434,
+      "raw_char_start": 17248,
+      "raw_char_end": 17626,
+      "source_text": "However, something puzzling appeared early in the 20th \ncentury. For instance, a hydrogen atom has one proton, whereas \na helium atom has two protons, yet the mass of a helium atom \nis about four times that of a hydrogen atom, not double. This led \nscientists to wonder whether besides protons, is there something \nelse in the nucleus adding mass without affecting its charge?",
+      "references": [
+        "table8.1",
+        "table8.3"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "nuclear_binding",
+      "section_id": "threads",
+      "number": "—",
+      "source_page": 8,
+      "raw_line_start": 468,
+      "raw_line_end": 470,
+      "raw_char_start": 18765,
+      "raw_char_end": 18901,
+      "source_text": "You may wonder that since all the protons with like charges \nare squished together in a nucleus why do they not push each \nother away?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "no_empty_space",
+      "section_id": "whatif",
+      "number": "—",
+      "source_page": 8,
+      "raw_line_start": 520,
+      "raw_line_end": 524,
+      "raw_char_start": 20200,
+      "raw_char_end": 20301,
+      "source_text": "What if ...\nan atom had no empty \nspace? How would this \nhave affected the size \nof various objects?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "dhruva_research",
+      "section_id": "research",
+      "number": "—",
+      "source_page": 9,
+      "raw_line_start": 528,
+      "raw_line_end": 554,
+      "raw_char_start": 20326,
+      "raw_char_end": 20730,
+      "source_text": "The \nBhabha \nAtomic \nResearch \nCentre (BARC, Fig. 8.8), Mumbai, \nleads advanced neutron-scattering \nexperiments using reactors, such \nas \nDhruva. \nThis \nhas \nrevealed \nkey \ninsights \ninto \nmaterials \nlike \nsuperconductors, \nbattery \nelectrodes, and drug molecules, \nhelping develop better medicines, \nenergy \nstorage, \nand \nindustrial \nalloys right here in India.\nResearch and explore more about Dhruva!",
+      "references": [
+        "8.8"
+      ],
+      "numerical_graph": false,
+      "prompt_text": "Research and explore more about Dhruva!"
+    },
+    {
+      "source_id": "atomic_identity",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 11,
+      "raw_line_start": 698,
+      "raw_line_end": 700,
+      "raw_char_start": 24385,
+      "raw_char_end": 24551,
+      "source_text": "Can you now say that elements with different atomic \nnumbers are distinct from each other, and the atomic \nnumber uniquely identifies an element? Observe Fig. 8.10.",
+      "references": [],
+      "numerical_graph": false,
+      "prompt_text": "Can you now say that elements with different atomic numbers are distinct from each other, and the atomic number uniquely identifies an element?"
+    },
+    {
+      "source_id": "lithium_counts",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 11,
+      "raw_line_start": 700,
+      "raw_line_end": 702,
+      "raw_char_start": 24492,
+      "raw_char_end": 24644,
+      "source_text": "number uniquely identifies an element? Observe Fig. 8.10. \nHow many neutrons and protons are present in a lithium \natom, and what is its atomic number?",
+      "references": [
+        "8.10",
+        "table8.3"
+      ],
+      "numerical_graph": true,
+      "prompt_text": "Observe Fig. 8.10. How many neutrons and protons are present in a lithium atom, and what is its atomic number?"
+    },
+    {
+      "source_id": "helium_shell",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 12,
+      "raw_line_start": 806,
+      "raw_line_end": 808,
+      "raw_char_start": 27436,
+      "raw_char_end": 27638,
+      "source_text": "The electron distribution for hydrogen (H) is depicted in Fig. 8.11. Helium \ncontains two protons in its nucleus and two electrons. In which way will \nthe two electrons be arranged in its atomic shell?",
+      "references": [
+        "8.11"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "build_atoms",
+      "section_id": "building",
+      "number": "—",
+      "source_page": 12,
+      "raw_line_start": 810,
+      "raw_line_end": 816,
+      "raw_char_start": 27662,
+      "raw_char_end": 28139,
+      "source_text": "Let us create two-dimensional (2-D) atomic structures for various elements \nby adding one electron to the appropriate energy level each time atomic \nnumber is increased by 1. The distribution of electrons among various \nshells is known as the electronic configuration of the atom (Fig. 8.11). \nTable 8.4 lists the symbols, atomic numbers, number of protons, number \nof neutrons, number of electrons, and the electron distribution in the \nshells of the first eighteen elements.",
+      "references": [
+        "8.11",
+        "table8.4"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "combining_capacity",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 14,
+      "raw_line_start": 1054,
+      "raw_line_end": 1057,
+      "raw_char_start": 30004,
+      "raw_char_end": 30283,
+      "source_text": "example, in H2O (water), oxygen combines with two hydrogen atoms, so \nthe combining capacity of oxygen is two. In NH3 (ammonia) and MgCl2 \n(magnesium chloride), what will be the combining capacities of nitrogen \nand magnesium respectively? These examples show how the combining",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "full_octet",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 14,
+      "raw_line_start": 1085,
+      "raw_line_end": 1088,
+      "raw_char_start": 32096,
+      "raw_char_end": 32329,
+      "source_text": "Can you predict what happens to the atoms that already have eight \nelectrons in their outermost shell (except the elements with one shell only, \nwhere only two electrons are possible)? Will they still try to lose or gain \nelectrons?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "valency_column",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 14,
+      "raw_line_start": 1089,
+      "raw_line_end": 1090,
+      "raw_char_start": 32329,
+      "raw_char_end": 32427,
+      "source_text": "Examine Table 8.4. Add one more column to it, and write down the \ncommon valency of each element.",
+      "references": [
+        "table8.4"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "neutron_variation",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 14,
+      "raw_line_start": 1091,
+      "raw_line_end": 1096,
+      "raw_char_start": 32427,
+      "raw_char_end": 32813,
+      "source_text": "You have learnt that all the atoms of an element have the same number \nof electrons and protons, which is equal to its atomic number. Can you say \nthe same regarding the number of neutrons too? Scientists have observed \nthat atoms of the same element can have different numbers of neutrons. \nWhat effect does this difference have on the properties of the atom? Let us \ntry to find out!",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "hydrogen_isotope_electrons",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 15,
+      "raw_line_start": 1121,
+      "raw_line_end": 1123,
+      "raw_char_start": 33569,
+      "raw_char_end": 33733,
+      "source_text": "contain one proton each, whereas deuterium contains one neutron, and \ntritium contains two neutrons. Can you guess how many electrons each of \nthese isotopes have?",
+      "references": [
+        "8.12"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "isotope_chemical_properties",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 15,
+      "raw_line_start": 1128,
+      "raw_line_end": 1134,
+      "raw_char_start": 33820,
+      "raw_char_end": 34225,
+      "source_text": "The chemical properties of isotopes are similar. Do you \nknow why? It is so because they have the same number of \nelectrons and the same electronic configuration. As you have \nlearnt, chemical properties depend mainly on the number of \nvalence electrons. All the isotopes will have the same chemical \nproperties although they differ in their physical properties, \nfor example, boiling and melting points.",
+      "references": [
+        "8.13"
+      ],
+      "numerical_graph": false,
+      "prompt_text": "The chemical properties of isotopes are similar. Do you know why?"
+    },
+    {
+      "source_id": "chlorine_average",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 16,
+      "raw_line_start": 1194,
+      "raw_line_end": 1197,
+      "raw_char_start": 35773,
+      "raw_char_end": 36026,
+      "source_text": "Chlorine occurs in nature in two isotopic forms. One isotope has a mass of \n35 u, and the other has a mass of 37 u. They occur in the ratio 3:1. This raises \nan interesting question — should we consider the mass of a chlorine atom \nto be 35 u or 37 u?",
+      "references": [
+        "8.14"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "isobars_prompt",
+      "section_id": "intext",
+      "number": "—",
+      "source_page": 17,
+      "raw_line_start": 1297,
+      "raw_line_end": 1301,
+      "raw_char_start": 37890,
+      "raw_char_end": 38124,
+      "source_text": "You have learnt that the two atoms that have the same \natomic number but different mass numbers are called \nisotopes. What if they have the same mass number but \ndifferent atomic numbers? What are such atoms called? Let \nus find out!",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "ex1",
+      "section_id": "ex",
+      "number": "1",
+      "source_page": 19,
+      "raw_line_start": 1423,
+      "raw_line_end": 1434,
+      "raw_char_start": 41940,
+      "raw_char_end": 42526,
+      "source_text": "1.\t Choose the correct options and explain the reason for the correct \nand incorrect options in the context of Ernest Rutherford’s gold foil \nexperiment:\n(i)\t The experiment clearly showed the existence of neutrons in the \nnucleus. \n(ii)\t The results disproved the plum pudding model and led to the idea \nof a nucleus at the centre of the atom.\n(iii)\t The large deﬂection of a few alpha particles indicated that most \nof the mass of the atom and positive charge are packed into a tiny \ncentre.\n(iv)\t The way alpha particles were deﬂected showed that electrons \nmove around the nucleus.",
+      "references": [
+        "8.4"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_1"
+    },
+    {
+      "source_id": "ex2",
+      "section_id": "ex",
+      "number": "2",
+      "source_page": 19,
+      "raw_line_start": 1435,
+      "raw_line_end": 1444,
+      "raw_char_start": 42526,
+      "raw_char_end": 43009,
+      "source_text": "2.\t Which of the following statements are correct or incorrect according \nto the Bohr’s atomic model? Give a reason for each statement.\n(i)\t Electrons lose energy while moving in fixed orbits and slowly fall \ninto the nucleus.\n(ii)\t Electrons can exist anywhere around the nucleus with no fixed \nenergy.\n(iii)\t Electrons revolve around the nucleus in orbits of fixed energy \nwithout losing energy.\n(iv)\t Electrons can be found between energy levels as they move \naround the nucleus.",
+      "references": [
+        "8.7"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_2"
+    },
+    {
+      "source_id": "ex3",
+      "section_id": "ex",
+      "number": "3",
+      "source_page": 19,
+      "raw_line_start": 1445,
+      "raw_line_end": 1461,
+      "raw_char_start": 43009,
+      "raw_char_end": 43237,
+      "source_text": "3.\t The composition of the nuclei of three atomic species X, Y, and Z are \ngiven as follows.\nX\nY\nZ\nNumber of protons\n18\n17\n17\nNumber of neutrons \n19\n18\n20\n\t\nExplain the relation between the following:\n(i)\t Y and Z\n(ii)\t Z and X",
+      "references": [
+        "ex3_table"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_3"
+    },
+    {
+      "source_id": "ex4",
+      "section_id": "ex",
+      "number": "4",
+      "source_page": 19,
+      "raw_line_start": 1462,
+      "raw_line_end": 1465,
+      "raw_char_start": 43237,
+      "raw_char_end": 43471,
+      "source_text": "4.\t What conclusion did Rutherford draw about the position and \ncharacteristics of the atom’s positively charged part based on the few \nalpha particles that bounced back or were deflected at large angles in \nthe gold foil experiment?",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_4"
+    },
+    {
+      "source_id": "ex5",
+      "section_id": "ex",
+      "number": "5",
+      "source_page": 20,
+      "raw_line_start": 1470,
+      "raw_line_end": 1479,
+      "raw_char_start": 43524,
+      "raw_char_end": 44031,
+      "source_text": "5.\t Explain and arrange the following statements in the correct \nchronological order to show how atomic models have evolved over \ntime.\n(i)\t Bohr’s model proposed that electrons move in fixed orbits around \nthe nucleus, each with a definite energy. \n(ii)\t Thomson’s model depicted the atom as a ʻplum puddingʼ with \nelectrons embedded in a sphere of positive charge.\n(iii)\t Rutherford’s model proposed that atoms have a dense central \nnucleus.\n(iv)\t Dalton’s model described atoms as indivisible particles.",
+      "references": [
+        "8.16"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_5"
+    },
+    {
+      "source_id": "ex6",
+      "section_id": "ex",
+      "number": "6",
+      "source_page": 20,
+      "raw_line_start": 1480,
+      "raw_line_end": 1481,
+      "raw_char_start": 44031,
+      "raw_char_end": 44171,
+      "source_text": "6.\t Electrons move around the nucleus in orbits. Why do they not fly away \nfrom the atom? Explain what keeps them attracted to the nucleus.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_6"
+    },
+    {
+      "source_id": "ex7",
+      "section_id": "ex",
+      "number": "7",
+      "source_page": 20,
+      "raw_line_start": 1482,
+      "raw_line_end": 1492,
+      "raw_char_start": 44171,
+      "raw_char_end": 44595,
+      "source_text": "7.\t Assertion (A):  The discovery of subatomic particles helped in \nunderstanding the atomic structure.\n\t\nReason (R): The number of electrons is equal to the number of protons \nin an atom.\n\t\nChoose the correct option:\n(i)\t Both A and R are true, and R is the correct explanation of A.\n(ii)\t Both A and R are true, but R is not the correct explanation of A.\n(iii)\t A is true, but R is false.\n(iv)\t A is false, but R is true.",
+      "references": [],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_7"
+    },
+    {
+      "source_id": "ex8",
+      "section_id": "ex",
+      "number": "8",
+      "source_page": 20,
+      "raw_line_start": 1493,
+      "raw_line_end": 1497,
+      "raw_char_start": 44595,
+      "raw_char_end": 44898,
+      "source_text": "8.\t Magnesium is essential for many biological processes, including \nmuscle contraction. For an atom of magnesium with a mass number \nof 24 and atomic number 12, determine the number of (i) protons, \n(ii) neutrons, (iii) electrons, and also illustrate the arrangement of \nelectrons in a magnesium atom.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_8"
+    },
+    {
+      "source_id": "ex9",
+      "section_id": "ex",
+      "number": "9",
+      "source_page": 20,
+      "raw_line_start": 1498,
+      "raw_line_end": 1510,
+      "raw_char_start": 44898,
+      "raw_char_end": 45181,
+      "source_text": "9.\t Find the following information for the elements shown in Fig. 8.17: \n(i)\t Name of the element \n(ii)\t Symbol \n(iii)\t Total number of electrons \n(iv)\t Number of valence electrons \n(v)\t Valency of the element \n(vi)\t Number of protons \n(vii)\t Atomic number\nFig. 8.17\n(a)\n(b)\n(c)\n(d)",
+      "references": [
+        "8.17"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_9"
+    },
+    {
+      "source_id": "ex10",
+      "section_id": "ex",
+      "number": "10",
+      "source_page": 21,
+      "raw_line_start": 1514,
+      "raw_line_end": 1516,
+      "raw_char_start": 45206,
+      "raw_char_end": 45377,
+      "source_text": "10.\t Both Rutherford’s and Bohr’s models have electrons orbiting the \nnucleus. Why did Rutherford’s model fail to explain atomic stability, \nwhile Bohr’s model succeeded?",
+      "references": [
+        "8.6"
+      ],
+      "numerical_graph": false,
+      "expected_qid": "ch08_ex_10"
+    },
+    {
+      "source_id": "ex11",
+      "section_id": "ex",
+      "number": "11",
+      "source_page": 21,
+      "raw_line_start": 1517,
+      "raw_line_end": 1518,
+      "raw_char_start": 45377,
+      "raw_char_end": 45459,
+      "source_text": "11.\t An atom 70  X has 31 electrons. How many neutrons are there in its \nnucleus?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_11"
+    },
+    {
+      "source_id": "ex12",
+      "section_id": "ex",
+      "number": "12",
+      "source_page": 21,
+      "raw_line_start": 1519,
+      "raw_line_end": 1520,
+      "raw_char_start": 45459,
+      "raw_char_end": 45586,
+      "source_text": "12.\t An atom has 79 protons and a mass number of 197. Calculate (i) the \nnumber of neutrons, and (ii) the number of electrons.",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_12"
+    },
+    {
+      "source_id": "ex13",
+      "section_id": "ex",
+      "number": "13",
+      "source_page": 21,
+      "raw_line_start": 1521,
+      "raw_line_end": 1564,
+      "raw_char_start": 45586,
+      "raw_char_end": 45808,
+      "source_text": "13.\t Complete the Table 8.5:\nTable 8.5\nAtomic \nnumber \nMass \nnumber\nNumber of \nneutrons\nNumber of \nprotons\nNumber of \nelectrons\nName of the \nelements\n5\n–\n6\n–\n–\n–\n–\n14\n–\n–\n7\nNitrogen\n–\n24\n–\n12\n–\n–\n15\n–\n16\n–\n–\n–\n–\n1\n0\n–\n–\n–",
+      "references": [
+        "table8.5"
+      ],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_13"
+    },
+    {
+      "source_id": "ex14",
+      "section_id": "ex",
+      "number": "14",
+      "source_page": 21,
+      "raw_line_start": 1565,
+      "raw_line_end": 1583,
+      "raw_char_start": 45808,
+      "raw_char_end": 46390,
+      "source_text": "14.\t Aman was discussing the structure of atom with his classmates. \nDuring the discussion, he learnt that an element X has a mass number \nof 35 and contains 18 neutrons. Based on this information, answer the \nfollowing questions:\n\t\n(i)\tHow many electrons and protons does element X have?\n\t\n(ii)\tWhat is its atomic number?\n\t\n(iii)\tIdentify the element X.\n\t\n(iv)\tWrite its electronic configuration.\n\t\n(v)\tHow many valence electrons does it have?\n\t\n(vi)\tWhat will be the mass number if two neutrons are added to its \nnucleus?\n\t\n(vii)\tWhat will be the relation of X with the new atom?",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_14"
+    },
+    {
+      "source_id": "ex15",
+      "section_id": "ex",
+      "number": "15",
+      "source_page": 21,
+      "raw_line_start": 1584,
+      "raw_line_end": 1595,
+      "raw_char_start": 46390,
+      "raw_char_end": 46747,
+      "source_text": "15.\t In an atom, there are 12 protons and 12 neutrons in the nucleus. \nNow, imagine that all the electrons are replaced with some hypothetical \nparticles that have the same charge as electrons but are 500 times \nheavier. What effect will this replacement have on the atom’s:\n\t\n(i)\tAtomic number\t\n\t\n(ii)\tAtomic mass\n\t\n(iii)\tMass number\n\t\n(iv)\tOverall charge",
+      "references": [],
+      "numerical_graph": true,
+      "expected_qid": "ch08_ex_15"
+    },
+    {
+      "source_id": "beyond1",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1599,
+      "raw_line_end": 1601,
+      "raw_char_start": 46776,
+      "raw_char_end": 46961,
+      "source_text": "y Create an ‘Atomic Prediction Board’ game based on atomic number, \nmass number, number of electrons, protons, neutrons and valency. \nStudents may predict elements using atomic clues.",
+      "references": [],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "beyond2",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1602,
+      "raw_line_end": 1604,
+      "raw_char_start": 46961,
+      "raw_char_end": 47112,
+      "source_text": "y Prepare a report on how the properties of atoms impact us in \neveryday life across fields, such as healthcare, energy, agriculture \nand technology.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond3",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1605,
+      "raw_line_end": 1607,
+      "raw_char_start": 47112,
+      "raw_char_end": 47287,
+      "source_text": "y Create a role-play, stage play or story about the ‘Journey Inside the Atom’, \nand the scientists who discovered and contributed to the identification \nof atomic structure.",
+      "references": [
+        "8.16"
+      ],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond4",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1608,
+      "raw_line_end": 1609,
+      "raw_char_start": 47287,
+      "raw_char_end": 47429,
+      "source_text": "y Use selected software or digital tools and try to create animations or \nsimulations of various atomic models, and share them in the class.",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond5",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1610,
+      "raw_line_end": 1623,
+      "raw_char_start": 47429,
+      "raw_char_end": 47945,
+      "source_text": "y Watch a film or documentary about the structure of the atom and write \na report answering the following questions:\n\t\n Which film or documentary did you watch, and what was its main \nidea or topic?\n\t\n What did the film or documentary teach you about the structure of \nthe atom and the atomic model(s)?\n\t\n Which scientists were mentioned in the film or documentary, and \nwhat were their contributions?\n\t\n What part of the film or documentary did you find most interesting, \nand what question do you still have?",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "beyond6",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1624,
+      "raw_line_end": 1625,
+      "raw_char_start": 47945,
+      "raw_char_end": 48043,
+      "source_text": "y Draw a bar graph showing the number of electrons in each energy level \nfor any three elements.",
+      "references": [
+        "table8.4"
+      ],
+      "numerical_graph": true
+    },
+    {
+      "source_id": "beyond7",
+      "section_id": "beyond",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1626,
+      "raw_line_end": 1630,
+      "raw_char_start": 48043,
+      "raw_char_end": 48249,
+      "source_text": "y To learn more about atoms, you can explore the links given below:\n\t\n https://phet.colorado.edu/en/simulations/rutherford-scattering\n\t\n https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+      "references": [],
+      "numerical_graph": false
+    },
+    {
+      "source_id": "quest",
+      "section_id": "quest",
+      "number": "—",
+      "source_page": 22,
+      "raw_line_start": 1632,
+      "raw_line_end": 1633,
+      "raw_char_start": 48273,
+      "raw_char_end": 48354,
+      "source_text": "Is it possible to completely understand everything that happens inside an \natom?",
+      "references": [
+        "8.16"
+      ],
+      "numerical_graph": false
+    }
+  ],
+  "source_illustrations": [
+    {
+      "reference": "8.1",
+      "source_page": 3
+    },
+    {
+      "reference": "8.2",
+      "source_page": 3
+    },
+    {
+      "reference": "8.3",
+      "source_page": 3
+    },
+    {
+      "reference": "8.4",
+      "source_page": 4
+    },
+    {
+      "reference": "8.5",
+      "source_page": 5
+    },
+    {
+      "reference": "8.6",
+      "source_page": 6
+    },
+    {
+      "reference": "8.7",
+      "source_page": 7
+    },
+    {
+      "reference": "8.8",
+      "source_page": 9
+    },
+    {
+      "reference": "8.9",
+      "source_page": 9
+    },
+    {
+      "reference": "8.10",
+      "source_page": 11
+    },
+    {
+      "reference": "8.11",
+      "source_page": 12
+    },
+    {
+      "reference": "8.12",
+      "source_page": 15
+    },
+    {
+      "reference": "8.13",
+      "source_page": 15
+    },
+    {
+      "reference": "8.14",
+      "source_page": 16
+    },
+    {
+      "reference": "8.15",
+      "source_page": 17
+    },
+    {
+      "reference": "8.16",
+      "source_page": 18
+    },
+    {
+      "reference": "8.17",
+      "source_page": 20
+    },
+    {
+      "reference": "table8.1",
+      "source_page": 8
+    },
+    {
+      "reference": "table8.2",
+      "source_page": 10
+    },
+    {
+      "reference": "table8.3",
+      "source_page": 11
+    },
+    {
+      "reference": "table8.4",
+      "source_page": 13
+    },
+    {
+      "reference": "table8.5",
+      "source_page": 21
+    },
+    {
+      "reference": "intro_atoms",
+      "source_page": 1
+    },
+    {
+      "reference": "ex3_table",
+      "source_page": 19
+    }
+  ],
+  "source_non_task_boxes": [
+    {
+      "label": "Meet a Scientist biographies",
+      "page": [
+        3,
+        6,
+        7,
+        8,
+        17
+      ],
+      "raw_lines": [
+        [
+          166,
+          187
+        ],
+        [
+          319,
+          341
+        ],
+        [
+          396,
+          420
+        ],
+        [
+          479,
+          502
+        ],
+        [
+          1339,
+          1360
+        ]
+      ],
+      "reason": "Biographical exposition, without a separate reader task."
+    },
+    {
+      "label": "Ready to Go Beyond neutron applications",
+      "page": 8,
+      "raw_lines": [
+        503,
+        519
+      ],
+      "reason": "Expository applications, no reader question."
+    },
+    {
+      "label": "Ready to Go Beyond mass units",
+      "page": 15,
+      "raw_lines": [
+        1152,
+        1168
+      ],
+      "reason": "Expository atomic-mass units, no reader question."
+    },
+    {
+      "label": "Ready to Go Beyond microscopes",
+      "page": 17,
+      "raw_lines": [
+        1323,
+        1338
+      ],
+      "reason": "Expository atomic imaging; Figure 8.15 preserved as scientific illustration."
+    },
+    {
+      "label": "Section headings and At a Glance",
+      "page": [
+        8,
+        12,
+        18
+      ],
+      "raw_lines": [
+        [
+          424,
+          425
+        ],
+        [
+          790,
+          791
+        ],
+        [
+          1391,
+          1419
+        ]
+      ],
+      "reason": "Section-title questions and summary statements are headings/exposition, not separate embedded reader prompts."
+    }
+  ]
+}

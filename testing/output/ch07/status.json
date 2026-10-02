@@ -1,0 +1,63 @@
+{
+  "chapter": 7,
+  "status": "passed",
+  "completed_questions": 91,
+  "question_count": 91,
+  "flagged_count": 5,
+  "retries_used": 2,
+  "updated_at": "2026-10-02T11:21:54.943970+00:00",
+  "checker_report": "reports/ch07_report.json",
+  "checker_checked_at": "2026-10-02T11:22:19.966251+00:00",
+  "checker_error_count": 0,
+  "has_deferred_human_review": true,
+  "human_review": [
+    {
+      "qid": "ch07_act_3_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "At slow steady vertical lifting, force equals weight mg. The requested actual spring-balance reading is unprovided and remains flagged.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "For identical coins and negligible pans, one-to-two balance gives L2=L1/2. The actual requested centimetre reading is still missing.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Four/eight identical load coins predict L1/4 and L1/8 under the stated idealization. Requested measured centimetre distances remain unknown.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The full symbolic ideal table has equal moment products in each row and does not fabricate the source blank observation cells. Actual measured table values are still absent.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The alternate named ruler/pencil model with effort arm twice the load arm gives theoretical MA=2, which is valid. This prompt also explicitly requests measured load, effort and measured MA; missing physical readings therefore remain uncertain despite the complete theoretical model.",
+      "source_insufficient": true
+    }
+  ],
+  "checker_solutions_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+  "max_retries": 2,
+  "testing_revision": "testing_v1",
+  "baseline_retries_used": 1,
+  "revision_retries_used": 1,
+  "revision_total_questions": 17,
+  "revision_completed_questions": 17,
+  "solutions_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc"
+}

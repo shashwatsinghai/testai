@@ -1,0 +1,165 @@
+{
+  "chapter": 8,
+  "reviewer": "fresh independent Science revision checker",
+  "solutions_sha256": "3d8e977186f7a9efcec4aa2b4863f9523b1a5eadc567d8aa21a17675b4165700",
+  "reviewed_qids": [
+    "ch08_beyond_2",
+    "ch08_beyond_4",
+    "ch08_beyond_5",
+    "ch08_beyond_7",
+    "ch08_intext_16"
+  ],
+  "changed_qids": [
+    "ch08_beyond_2",
+    "ch08_beyond_4",
+    "ch08_beyond_5",
+    "ch08_beyond_7",
+    "ch08_intext_16"
+  ],
+  "comparisons": [
+    {
+      "qid": "ch08_intext_16",
+      "assessment": "match",
+      "reason": "The BARC/Trombay research-reactor identification, neutron studies and isotope production are supported by the textbook and official BARC source. The answer makes no unverified live-output or commercial-electricity claim.",
+      "observed_solution_steps": [
+        "Dhruva is an indigenously built research reactor at BARC, Trombay, Mumbai, and a national facility for neutron-beam research.",
+        "Its neutrons help scientists study the structure and properties of materials; the reactor also supports radioisotope production.",
+        "The chapter connects such research with drug molecules, battery electrodes, superconductors and alloys."
+      ],
+      "observed_final_answer": "Dhruva supports neutron-scattering studies of materials and production of radioisotopes at BARC.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "assessment": "match",
+      "reason": "Healthcare, uranium nuclear energy, radiation-induced mutation breeding and atomic-material studies are accurately distinguished. The agricultural application is supported by official BARC evidence, without claiming all irradiated seeds improve.",
+      "observed_solution_steps": [
+        "Healthcare: radioisotopes such as cobalt-60 and iodine-131 are used in treatments discussed in the chapter.",
+        "Energy: uranium-235 is a nuclear-reactor fuel. Agriculture: BARC uses radiation-induced mutations and breeding to develop improved crop varieties.",
+        "Technology: studying atomic arrangements using neutron scattering helps develop medicines, battery materials and alloys."
+      ],
+      "observed_final_answer": "Atomic and nuclear properties have applications in healthcare, nuclear energy, crop improvement and materials technology.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "assessment": "match",
+      "reason": "The usable offline four-model artifact and final corrected diagram represent embedded electrons, a positive small nucleus/empty space, and allowed shells correctly. Bohr has 2 K and 1 L electrons; schematics are historical/not to scale and classroom sharing is left as a student action.",
+      "observed_solution_steps": [
+        "Open activities/atomic-models.html for the prepared offline animation; select Thomson, Rutherford or Bohr and use Play/Pause.",
+        "Compare electrons embedded in positive charge, a small positive nucleus with mostly empty space, and allowed energy levels.",
+        "The attached comparison diagram and animation are schematic, not to scale. Present the animation in class and explain each model."
+      ],
+      "observed_final_answer": "A textbook-aligned atomic-model animation is supplied in activities/atomic-models.html; classroom presentation is the student's activity.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "assessment": "deferred",
+      "reason": "The structured viewing report and labelled historical background are useful. Film title, actual contents, personal viewing and reaction are unprovided and remain uncertain.",
+      "observed_solution_steps": [
+        "After viewing, record (1) the film title and main idea; (2) its explanation of atomic structure and models.",
+        "Record (3) the scientists actually mentioned and their contributions; (4) your most interesting part and a question you still have.",
+        "Model background: Thomson — electron and embedded-electron model; Rutherford — small positive nucleus; Bohr — allowed energy levels; Chadwick — neutron. Include only those covered in the selected film."
+      ],
+      "observed_final_answer": "Report: title/topic [ ]; structure/models [ ]; scientists/contributions [ ]; most interesting part and remaining question [ ].",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The structured viewing report and labelled historical background are useful. Film title, actual contents, personal viewing and reaction are unprovided and remain uncertain."
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "assessment": "match",
+      "reason": "The plan predicts mostly undeflected alpha particles with a few large nuclear-model deflections, neutron-number isotopes and abundance-weighted mean mass. It avoids invented session readings.",
+      "observed_solution_steps": [
+        "Rutherford Scattering: compare the nuclear and plum-pudding models. The nuclear model explains mostly straight alpha-particle paths with a few large deflections.",
+        "Isotopes and Atomic Mass: change neutron number while keeping proton number fixed, then change isotope proportions in a mixture.",
+        "The element remains the same when only neutron number changes; mass number changes. A larger proportion of a heavier isotope increases average atomic mass."
+      ],
+      "observed_final_answer": "Use the simulations to compare scattering, isotopes and weighted-average atomic mass; no invented session measurements are included.",
+      "observed_flags": []
+    }
+  ],
+  "before_after": [
+    {
+      "qid": "ch08_beyond_2",
+      "before_steps": [
+        "Healthcare: the source lists Co-60 for cancer radiation treatment and I-131 for goitre and thyroid cancer.",
+        "Energy: U-235 is fuel in nuclear reactors. Technology: neutron-scattering studies support medicines, batteries and alloys.",
+        "The Bhabha profile mentions agriculture but supplies no detailed agricultural application. Further information needed for a complete researched report is absent."
+      ],
+      "before_final": "The supplied material supports the healthcare, energy and technology examples above; detailed agricultural applications need an additional supplied source.",
+      "after_steps": [
+        "Healthcare: radioisotopes such as cobalt-60 and iodine-131 are used in treatments discussed in the chapter.",
+        "Energy: uranium-235 is a nuclear-reactor fuel. Agriculture: BARC uses radiation-induced mutations and breeding to develop improved crop varieties.",
+        "Technology: studying atomic arrangements using neutron scattering helps develop medicines, battery materials and alloys."
+      ],
+      "after_final": "Atomic and nuclear properties have applications in healthcare, nuclear energy, crop improvement and materials technology."
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "before_steps": [
+        "Make successive frames for Thomson’s embedded electrons, Rutherford’s nucleus and Bohr’s fixed shells, using the source models.",
+        "The source supplies no completed animation, chosen software or record of classroom sharing."
+      ],
+      "before_final": "The model sequence guides the task; an actual software animation and classroom sharing remain to be completed.",
+      "after_steps": [
+        "Open activities/atomic-models.html for the prepared offline animation; select Thomson, Rutherford or Bohr and use Play/Pause.",
+        "Compare electrons embedded in positive charge, a small positive nucleus with mostly empty space, and allowed energy levels.",
+        "The attached comparison diagram and animation are schematic, not to scale. Present the animation in class and explain each model."
+      ],
+      "after_final": "A textbook-aligned atomic-model animation is supplied in activities/atomic-models.html; classroom presentation is the student's activity."
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "before_steps": [
+        "Record the film’s title and its main idea.",
+        "Describe what it taught about atomic structure and models; list the scientists mentioned and their contributions.",
+        "Record your most interesting scene and the question you still have.",
+        "No film or documentary and no viewing observations are supplied, so these answers cannot be filled faithfully."
+      ],
+      "before_final": "The four requested report parts require the student’s actual film or documentary viewing.",
+      "after_steps": [
+        "After viewing, record (1) the film title and main idea; (2) its explanation of atomic structure and models.",
+        "Record (3) the scientists actually mentioned and their contributions; (4) your most interesting part and a question you still have.",
+        "Model background: Thomson — electron and embedded-electron model; Rutherford — small positive nucleus; Bohr — allowed energy levels; Chadwick — neutron. Include only those covered in the selected film."
+      ],
+      "after_final": "Report: title/topic [ ]; structure/models [ ]; scientists/contributions [ ]; most interesting part and remaining question [ ]."
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "before_steps": [
+        "The supplied links name Rutherford scattering and isotopes/atomic-mass simulations.",
+        "The chapter explains the underlying nucleus and weighted-average ideas, but no simulation session or its results are supplied."
+      ],
+      "before_final": "Run the requested simulations to record actual observations; their session results are unavailable in the supplied sources.",
+      "after_steps": [
+        "Rutherford Scattering: compare the nuclear and plum-pudding models. The nuclear model explains mostly straight alpha-particle paths with a few large deflections.",
+        "Isotopes and Atomic Mass: change neutron number while keeping proton number fixed, then change isotope proportions in a mixture.",
+        "The element remains the same when only neutron number changes; mass number changes. A larger proportion of a heavier isotope increases average atomic mass."
+      ],
+      "after_final": "Use the simulations to compare scattering, isotopes and weighted-average atomic mass; no invented session measurements are included."
+    },
+    {
+      "qid": "ch08_intext_16",
+      "before_steps": [
+        "The supplied page identifies Dhruva as a reactor used by BARC for neutron-scattering experiments.",
+        "It describes studies of drug molecules, battery electrodes, superconductors and alloys. Further requested research is not supplied."
+      ],
+      "before_final": "Dhruva supports neutron-scattering research at BARC; additional researched details require another supplied source.",
+      "after_steps": [
+        "Dhruva is an indigenously built research reactor at BARC, Trombay, Mumbai, and a national facility for neutron-beam research.",
+        "Its neutrons help scientists study the structure and properties of materials; the reactor also supports radioisotope production.",
+        "The chapter connects such research with drug molecules, battery electrodes, superconductors and alloys."
+      ],
+      "after_final": "Dhruva supports neutron-scattering studies of materials and production of radioisotopes at BARC."
+    }
+  ],
+  "mismatches": [],
+  "mismatch_history": [],
+  "derivations_sha256": "537913c2e21c9a98d5e7efd0c8fded505fec32d9459cf87db92e39f323af7656",
+  "precomparison_freeze_sha256": "807d76190b5a95734792a61995894e59a2e4f9199029e34f40ab462f789e3161",
+  "research_ledger_sha256": "cae06706a4a57245bd9c025eb58fc53cc0148f4dd1bd1bc5e1a0323bafb5db04",
+  "reviewed_at": "2026-10-02T11:21:54.807248+00:00"
+}

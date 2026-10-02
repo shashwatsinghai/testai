@@ -1,0 +1,979 @@
+{
+  "reviewer": "fresh independent Science revision checker",
+  "source_policy": "supplied textbook plus user-authorized primary-source research",
+  "status": "completed",
+  "reviewed_at": "2026-10-02T11:21:16.256462+00:00",
+  "precomparison_freeze_sha256": "807d76190b5a95734792a61995894e59a2e4f9199029e34f40ab462f789e3161",
+  "solutions_sha256": {
+    "5": "ec11d2f85e23fb3c3af7ea0f875ad85e287caf5047b0c4e8c7d43f058b14e3e2",
+    "6": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+    "7": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+    "8": "3d8e977186f7a9efcec4aa2b4863f9523b1a5eadc567d8aa21a17675b4165700"
+  },
+  "comparisons": [
+    {
+      "qid": "ch05_think_2",
+      "assessment": "match",
+      "reason": "Correct surface-versus-bulk distinction, evaporation below boiling and pressure-dependent boiling temperature; no universal 100 C claim.",
+      "observed_solution_steps": [
+        "Evaporation takes place at the surface of a liquid and can occur below its boiling point; it is usually slow and causes cooling.",
+        "Boiling takes place throughout the liquid, with vapour bubbles, at its boiling point for a given pressure."
+      ],
+      "observed_final_answer": "Evaporation is a surface process below the boiling point; boiling is a bulk process at the boiling point.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_intext_7",
+      "assessment": "match",
+      "reason": "Fig.5.4 sample label amounts and per-100g basis agree; 5% m/v gives 25g in 500mL, and 5% v/v vinegar gives 5mL per 100mL. Explicit textbook samples satisfy the task without claiming personal collection.",
+      "observed_solution_steps": [
+        "Sample record from Fig. 5.4: milk powder contains 26 g fat, 49 g sugars and 15.5 g protein per 100 g; these are mass percentages.",
+        "The glucose bottle is 5% m/v: 5 g glucose per 100 mL solution, or 25 g in 500 mL.",
+        "The vinegar label is 5% v/v acetic acid: 5 mL acetic acid per 100 mL solution. Record the labels of the products you actually collect in the same way."
+      ],
+      "observed_final_answer": "Use a table with product, component, amount per 100 g or 100 mL, and concentration type; Fig. 5.4 gives the sample entries above.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_intext_23",
+      "assessment": "match",
+      "reason": "The repaired answer explicitly names a Punjabi kikli example and Marathi phugadi, with local verification requested only for personal adaptation. It makes no claim about the learner locality.",
+      "observed_solution_steps": [
+        "Example answer (Punjabi): this spinning game is called kikli. The textbook also calls it phugadi in Marathi.",
+        "For a personal local-language response, replace this sample with the name verified by a family member or local teacher."
+      ],
+      "observed_final_answer": "Example answer (Punjabi): this is called kikli.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_intext_26",
+      "assessment": "deferred",
+      "reason": "A correct ABO/Rh recording procedure is supplied; the learner actual blood group is absent and remains visibly uncertain.",
+      "observed_solution_steps": [
+        "Check an existing blood-group laboratory report, or ask a parent/guardian to help obtain a blood-group test from a qualified laboratory.",
+        "Record the ABO group (A, B, AB or O) and Rh type (+ or −) exactly as reported."
+      ],
+      "observed_final_answer": "My blood group: [ABO group] [Rh type], as shown in my laboratory report.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "A correct ABO/Rh recording procedure is supplied; the learner actual blood group is absent and remains visibly uncertain."
+    },
+    {
+      "qid": "ch05_intext_32",
+      "assessment": "match",
+      "reason": "Foldscope microscopy and hand-powered paperfuge centrifugation are genuine primary-source inventions with clear access benefits. The alternative named paperfuge example is acceptable; no universal diagnostic guarantee is made.",
+      "observed_solution_steps": [
+        "Foldscope is a small, inexpensive paper microscope that helps magnify specimens where conventional microscopes are difficult to obtain.",
+        "Paperfuge is a hand-powered centrifuge that separates blood components without electricity. Such portable tools support sample examination in remote areas."
+      ],
+      "observed_final_answer": "Examples are Foldscope for microscopy and paperfuge for centrifugation.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "assessment": "deferred",
+      "reason": "Truthful visit/no-visit options are supplied. An actual visit, place and firsthand observations cannot be inferred.",
+      "observed_solution_steps": [
+        "If you have visited a natural crystal deposit, write the place and describe the crystals you saw.",
+        "If you have not visited one, write “I have not visited such a place”; do not claim a visit based on pictures."
+      ],
+      "observed_final_answer": "Personal response: [place and observations], or “I have not visited a natural crystal deposit.”",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Truthful visit/no-visit options are supplied. An actual visit, place and firsthand observations cannot be inferred."
+    },
+    {
+      "qid": "ch05_whatif_prompt1",
+      "assessment": "match",
+      "reason": "Equal density does not imply miscibility; gravity gives no density-based upper/lower phase order. The qualified hypothetical explanation is complete.",
+      "observed_solution_steps": [
+        "Immiscibility means that the liquids do not mix into a single uniform phase.",
+        "Equal densities provide no gravity-based reason for one liquid to lie below the other. Separate phases may form, but their upper/lower order is not fixed by density."
+      ],
+      "observed_final_answer": "Equal density does not imply miscibility; the usual density-based upper/lower layer arrangement cannot be predicted.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "assessment": "deferred",
+      "reason": "The growth procedure and explicitly expected Epsom-salt needle example are valid. Actual colour/shape observations for grown specimens remain unprovided.",
+      "observed_solution_steps": [
+        "Prepare separate saturated solutions, and grow crystals by slow cooling or evaporation as described in the chapter.",
+        "Observe each sample with a magnifying glass. Record compound, colour and crystal shape in a table.",
+        "Expected example: Epsom salt can form colourless, needle-like crystals. This is a reference expectation, not a recorded result from your sample."
+      ],
+      "observed_final_answer": "Observation table: compound | observed colour | observed shape. Fill it from the crystals actually obtained.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The growth procedure and explicitly expected Epsom-salt needle example are valid. Actual colour/shape observations for grown specimens remain unprovided."
+    },
+    {
+      "qid": "ch05_beyond_3",
+      "assessment": "match",
+      "reason": "Many red leaves contain masked chlorophyll. Extraction/chromatography and a predicted green band are appropriate; the response avoids claiming an unperformed chromatogram.",
+      "observed_solution_steps": [
+        "Yes. Many red leaves contain green chlorophyll, which can be masked by red pigments.",
+        "Prepare an extract of a red leaf and place a spot on a pencil baseline of chromatography paper. Keep the spot above the solvent level.",
+        "Allow the solvent to rise. A separated green band would indicate chlorophyll; record the actual bands for the chosen leaf."
+      ],
+      "observed_final_answer": "Many red leaves also contain green chlorophyll; chromatography can separate it from the pigments giving the leaf its red colour.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "assessment": "deferred",
+      "reason": "Paper chromatography can reveal distinct components, while one unresolved spot does not establish purity. The chosen sample actual band/component count is absent.",
+      "observed_solution_steps": [
+        "Dissolve a little food colour and place a small spot above the solvent on chromatography paper.",
+        "Let the solvent rise and count the separated coloured spots. Different spots indicate separated colouring components.",
+        "For example, two resolved spots show at least two separated components; one spot alone does not prove purity because components may fail to separate."
+      ],
+      "observed_final_answer": "Report the number of resolved spots in the actual chromatogram; no fixed component count follows from the colour name.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Paper chromatography can reveal distinct components, while one unresolved spot does not establish purity. The chosen sample actual band/component count is absent."
+    },
+    {
+      "qid": "ch05_beyond_6",
+      "assessment": "match",
+      "reason": "The assumed pot/raised cup/cooled inverted lid implements evaporation and condensation with separated nonvolatile solutes. The supplied schematic agrees and no universal drinking-water guarantee is asserted.",
+      "observed_solution_steps": [
+        "Put impure water in a pot and place a small clean collecting cup on a support above the water level.",
+        "Cover the pot with an inverted lid and keep the lid cool with ice or cold water. Heat the water gently.",
+        "Water vapour condenses on the cool lid and drips into the collecting cup; non-volatile dissolved substances remain in the pot."
+      ],
+      "observed_final_answer": "A pot, raised collecting cup and cooled inverted lid form a simple distillation setup.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_beyond_7",
+      "assessment": "match",
+      "reason": "A usable plan for both named PhET activities correctly predicts state changes, dilution/concentration and saturation. Predictions are distinguished from invented readings.",
+      "observed_solution_steps": [
+        "States of Matter: Basics — use heating and cooling to compare the arrangement and motion of particles in solids, liquids and gases.",
+        "Concentration — for an unsaturated solution, adding dissolved solute or evaporating water increases concentration; adding water decreases it.",
+        "At saturation, additional solute remains undissolved. Use the linked controls to check these textbook predictions."
+      ],
+      "observed_final_answer": "Explore particle motion and changes of state; compare dilution, concentration and saturation without inventing a simulation reading.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch05_quest_prompt1",
+      "assessment": "match",
+      "reason": "The answer correctly distinguishes replacing selected functions from a whole-blood substitute for all patients. The primary-source research supports the qualified research-challenge conclusion.",
+      "observed_solution_steps": [
+        "A complete substitute would need to transport gases and nutrients, support defence and clotting, and be compatible with different patients.",
+        "Research substitutes aim to replace particular functions, such as oxygen transport or platelet action; these are not the same as reproducing every function of whole blood."
+      ],
+      "observed_final_answer": "Creating artificial blood that performs every function for all patients remains a research challenge; replacing one blood function is only a partial solution.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_1_4",
+      "assessment": "deferred",
+      "reason": "Friction explains slowing after rubber-band contact, but all three requested stopping distances require actual trials and remain blank.",
+      "observed_solution_steps": [
+        "Release the coins from the same rubber-band stretch C in all three trials.",
+        "Friction slows the coins after they leave the band and brings them to rest. Measure each stopping distance from C in centimetres."
+      ],
+      "observed_final_answer": "Trial distances: d₁ = [ ] cm, d₂ = [ ] cm, d₃ = [ ] cm; the gradual slowing is due to friction.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Friction explains slowing after rubber-band contact, but all three requested stopping distances require actual trials and remain blank."
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "assessment": "match",
+      "reason": "Same-launch lower-friction laminated-surface comparison is explicitly an expected trend, giving slower slowing and farther travel; no trial distances are invented.",
+      "observed_solution_steps": [
+        "Keep the coins and rubber-band stretch the same as on the wooden surface.",
+        "For the smoother laminated surface, the expected result is less friction, a slower decrease in speed and a longer stopping distance."
+      ],
+      "observed_final_answer": "Expected: the coins travel farther and slow more gradually on the laminated surface; compare using your trials.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "assessment": "match",
+      "reason": "The controlled-condition lower-friction comparison predicts farther travel. It is presented as an expected smoother-surface trend rather than measured centimetres.",
+      "observed_solution_steps": [
+        "Repeat with the same release on polished marble or tile.",
+        "Expected: a smoother surface gives smaller friction and a longer stopping distance than the rougher surface."
+      ],
+      "observed_final_answer": "Friction depends on the nature of the surfaces; lower friction gives a slower decrease in velocity and a greater stopping distance.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "assessment": "deferred",
+      "reason": "Onset reading corresponds to limiting static friction; steady sliding has zero net force and pull equal to sliding friction. Actual balance readings are still absent.",
+      "observed_solution_steps": [
+        "The reading just before the block starts sliding measures the limiting static friction.",
+        "When the block moves at constant velocity, its net force is zero and the horizontal pull equals the opposing friction."
+      ],
+      "observed_final_answer": "At constant velocity, Fnet = 0 and Fpull = Ffriction. Record the measured spring-balance reading in N.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Onset reading corresponds to limiting static friction; steady sliding has zero net force and pull equal to sliding friction. Actual balance readings are still absent."
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "assessment": "deferred",
+      "reason": "Repeating with the same block and reporting onset/steady-sliding readings in newtons is correct. The three actual surface measurements are unprovided.",
+      "observed_solution_steps": [
+        "Use the same block and repeat the spring-balance measurement on each of the remaining surfaces.",
+        "Record both the force needed to start sliding and the force during steady sliding, using newtons."
+      ],
+      "observed_final_answer": "Record each surface and its measured spring-balance readings in N.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Repeating with the same block and reporting onset/steady-sliding readings in newtons is correct. The three actual surface measurements are unprovided."
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "assessment": "match",
+      "reason": "Under otherwise comparable trials, smaller opposing friction means a smaller balance reading and longer stopping distance. This is a complete expected relation, not fabricated observations.",
+      "observed_solution_steps": [
+        "Different surfaces produce different frictional forces, so the spring-balance readings are expected to differ.",
+        "For otherwise comparable trials, the smallest friction reading corresponds to the greatest stopping distance, and the largest reading to the shortest."
+      ],
+      "observed_final_answer": "Expected comparison: smaller friction → smaller balance reading and longer stopping distance; larger friction → the reverse.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "assessment": "deferred",
+      "reason": "The procedure measures the total cup plus contents and converts grams to kilograms correctly. The actual measured hanging mass remains missing.",
+      "observed_solution_steps": [
+        "Measure the combined mass of the cup and its contents with the weighing scale.",
+        "Convert grams to kilograms when using SI force calculations: mass in kg = mass in g ÷ 1000."
+      ],
+      "observed_final_answer": "Mass of cup and contents, mc = [measured value] kg.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The procedure measures the total cup plus contents and converts grams to kilograms correctly. The actual measured hanging mass remains missing."
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "assessment": "match",
+      "reason": "The repaired recording procedure shows release and arrival and uses the original-time scale; this procedural prompt is complete without claiming a video has already been made.",
+      "observed_solution_steps": [
+        "Keep the start line and end position visible in a slow-motion video.",
+        "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+      ],
+      "observed_final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "assessment": "deferred",
+      "reason": "Real elapsed T1 is arrival timestamp minus release timestamp. Neither actual timestamp nor measured time is supplied.",
+      "observed_solution_steps": [
+        "Read the release time and arrival time on the original-time scale of the recording.",
+        "Subtract: T₁ = tarrival − trelease; express the result in seconds."
+      ],
+      "observed_final_answer": "T₁ = tarrival − trelease = [measured value] s.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Real elapsed T1 is arrival timestamp minus release timestamp. Neither actual timestamp nor measured time is supplied."
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "assessment": "deferred",
+      "reason": "Total cup-plus-contents mass is doubled and the same travel distance retained. Greater acceleration is an expectation; actual T2 remains unknown.",
+      "observed_solution_steps": [
+        "Double the mass of the cup and contents and release the cart over the same distance.",
+        "Record T₂ = tarrival − trelease in seconds. Increased pulling force is expected to produce increased acceleration."
+      ],
+      "observed_final_answer": "T₂ = [measured value] s for the second trial; compare T₂ with T₁.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Total cup-plus-contents mass is doubled and the same travel distance retained. Greater acceleration is an expectation; actual T2 remains unknown."
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "assessment": "match",
+      "reason": "Equal distance from rest gives a1/a2=T2^2/T1^2. The relation and fixed-mass larger-net-force explanation are complete; doubling hanging mass is not misrepresented as exact doubling of cart net force.",
+      "observed_solution_steps": [
+        "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+        "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+        "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+      ],
+      "observed_final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "assessment": "deferred",
+      "reason": "The total cart-plus-added-objects mass is correctly identified for measurement. Its actual kilogram reading is not supplied.",
+      "observed_solution_steps": [
+        "Weigh the cart together with the objects inside it, rather than the added objects alone.",
+        "Record the total moving mass in kilograms."
+      ],
+      "observed_final_answer": "Total mass of loaded cart, M = [measured value] kg.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The total cart-plus-added-objects mass is correctly identified for measurement. Its actual kilogram reading is not supplied."
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "assessment": "match",
+      "reason": "The repaired final answer supplies the full repeat-and-time procedure over the same distance with changed cart mass. It states arrival-minus-release without presenting an invented measured value.",
+      "observed_solution_steps": [
+        "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+        "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+      ],
+      "observed_final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "assessment": "match",
+      "reason": "Equal-distance timing ratio and fixed-net-force mass ratio agree. Doubling total mass halves ideal acceleration; a symbolic relation fully answers the analysis.",
+      "observed_solution_steps": [
+        "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+        "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+      ],
+      "observed_final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "assessment": "match",
+      "reason": "Two ideal balances show equal tension magnitudes at each pull, with opposite interaction directions. Expected equality is complete without invented repeated readings.",
+      "observed_solution_steps": [
+        "Repeat the pulls at several strengths and compare the two spring balances.",
+        "Expected: the two balances show equal magnitudes for each pull, although the magnitude changes when the pull changes."
+      ],
+      "observed_final_answer": "The predicted result is equal-magnitude forces in opposite directions, in agreement with Newton's third law; compare with your readings.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_pp_2",
+      "assessment": "deferred",
+      "reason": "The intended onset of tilt has an unbalanced turning effect. Fig.6.9 lacks a source-grounded front/back force cue establishing whether R or S is advantaged, so that named-player selection remains uncertain.",
+      "observed_solution_steps": [
+        "In the textbook's intended comparison, the tilt is caused by an unbalanced turning effect.",
+        "The player producing the larger turning effect in the direction of the tilt gains the advantage. Figure 6.9 does not specify which labelled player pushes towards the viewer."
+      ],
+      "observed_final_answer": "The turning effects are unbalanced; selecting R or S requires a direction cue not shown in the supplied figure.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The intended onset of tilt has an unbalanced turning effect. Fig.6.9 lacks a source-grounded front/back force cue establishing whether R or S is advantaged, so that named-player selection remains uncertain."
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "assessment": "match",
+      "reason": "The infographic correctly distinguishes limiting static friction from arbitrary static friction, uses comparable normal force/surfaces, and qualifies lower rolling resistance. It matches the primary-source friction explanation.",
+      "observed_solution_steps": [
+        "For the same dry surfaces, greater normal pressing force generally increases friction.",
+        "The limiting static friction just before sliding is generally greater than the friction during sliding.",
+        "Rolling resistance is usually much smaller than sliding friction; wheels therefore reduce the force required to move loads."
+      ],
+      "observed_final_answer": "Infographic: pressing harder → more friction; limiting static friction > sliding friction; rolling resistance is usually smaller.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "assessment": "deferred",
+      "reason": "The controlled magnet-car procedure, mass/distance units and blank graph template are correct; no empirical points or mass-distance law are invented. The source Fig.6.32/Fig.6.31 numbering discrepancy is correctly noted.",
+      "observed_solution_steps": [
+        "Keep the magnets, initial separation and surface the same. For each trial, measure each car's total mass, stopping distance and travel time.",
+        "Equal-mass cars under comparable conditions are expected to move equal distances in opposite directions; actual equality must be checked.",
+        "Plot total mass in kg on the x-axis and measured distance in m on the y-axis, with separate points for each car. The attached graph is a blank template.",
+        "The chapter prints Fig. 6.32 here, but the toy cars are drawn in Fig. 6.31."
+      ],
+      "observed_final_answer": "Plot the measured (mass, distance) pairs; no numerical trend or measured graph can be given without the experiment.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The controlled magnet-car procedure, mass/distance units and blank graph template are correct; no empirical points or mass-distance law are invented. The source Fig.6.32/Fig.6.31 numbering discrepancy is correctly noted."
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "assessment": "match",
+      "reason": "The account accurately summarizes the published 1687 Principia laws and distinguishes modern constant-mass Fnet=ma from Newton exact printed notation. It is consistent with the original axioms.",
+      "observed_solution_steps": [
+        "Newton's Principia (1687) presents three laws as the basis of a mathematical account of motion.",
+        "First: a body maintains rest or uniform straight-line motion unless a net force changes it. Second: force changes momentum; for constant mass, Fnet = ma.",
+        "Third: interacting bodies exert equal-magnitude, opposite forces. Newton used these principles to analyse motion, including orbital motion."
+      ],
+      "observed_final_answer": "The Principia unifies the analysis of motion using inertia, change of momentum by force, and equal-and-opposite interaction forces.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_think_1",
+      "assessment": "match",
+      "reason": "Energy conservation from rest over height h yields v=sqrt(2gh) under the stated no-friction assumption. The symbolic answer is complete without a numerical height.",
+      "observed_solution_steps": [
+        "Assume the child starts from rest, slides without friction and drops vertically by h.",
+        "Conservation of mechanical energy gives mgh = ½mv², hence v = √(2gh)."
+      ],
+      "observed_final_answer": "v = √(2gh) m s⁻¹ when h is in metres and g in m s⁻²; no numerical height is supplied.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_think_3",
+      "assessment": "match",
+      "reason": "Greatest vertical drop gives greatest ideal final speed, and equal drops tie regardless of slide shape. The repaired complete conditional explanation avoids an unjustified labelled ranking.",
+      "observed_solution_steps": [
+        "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+        "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+      ],
+      "observed_final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_intext_21",
+      "assessment": "match",
+      "reason": "The explicitly illustrative crane decomposes into a pivoted-boom lever and direction-changing pulley. This is a valid alternative named compound-machine model and does not assign force multiplication to a fixed pulley.",
+      "observed_solution_steps": [
+        "Example: a model crane can combine a pivoted boom acting as a lever with a pulley that guides the lifting rope.",
+        "The lever changes the effort needed through its arm lengths; the pulley changes the pull's direction. Identify these parts in the machine you observe."
+      ],
+      "observed_final_answer": "A crane with a pivoted boom and lifting pulley combines a lever and a pulley; this is an illustrative example.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_pp_9",
+      "assessment": "match",
+      "reason": "The genuine supplied Fig.4.26 is recovered. A longer incline for the same height lowers ideal force mgh/L while leaving work mgh unchanged; the explanation is complete.",
+      "observed_solution_steps": [
+        "A winding road increases the distance L travelled to gain the same vertical height h, making the slope gentler.",
+        "Ignoring friction, the required uphill force is F = mgh/L, so a longer gentle slope requires less force; the work mgh remains the same."
+      ],
+      "observed_final_answer": "Hill roads wind in gentle slopes to reduce the uphill force needed over a longer distance.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_3_2",
+      "assessment": "deferred",
+      "reason": "At slow steady vertical lifting, force equals weight mg. The requested actual spring-balance reading is unprovided and remains flagged.",
+      "observed_solution_steps": [
+        "During a slow, steady vertical lift, acceleration is approximately zero.",
+        "The balance reading is therefore the cart's weight: Fvertical = mg."
+      ],
+      "observed_final_answer": "Fvertical = mg N, with m in kg and g in m s⁻²; record the actual balance reading.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "At slow steady vertical lifting, force equals weight mg. The requested actual spring-balance reading is unprovided and remains flagged."
+    },
+    {
+      "qid": "ch07_act_3_3",
+      "assessment": "match",
+      "reason": "The ideal incline force mgh/L is less than mg, with the practical comparison qualified by sufficiently small friction. This expected force relation is complete.",
+      "observed_solution_steps": [
+        "For an ideal incline of length L and height h, steady uphill motion requires F = mgh/L.",
+        "Since L > h, the expected effort is less than mg; compare the measured readings, allowing for friction."
+      ],
+      "observed_final_answer": "Expected: the inclined-plane reading is smaller than the vertical-lift reading when friction is sufficiently small.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_3_4",
+      "assessment": "match",
+      "reason": "For the same rise, a longer gentler incline reduces ideal effort while work remains mgh. The stated fixed-rise condition avoids confusing lowered height with longer travel.",
+      "observed_solution_steps": [
+        "Reducing the slope for the same rise increases the distance L along the incline.",
+        "Ignoring friction, F = mgh/L decreases as L increases."
+      ],
+      "observed_final_answer": "A gentler incline requires less effort over a longer distance; its ideal work remains mgh.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "assessment": "match",
+      "reason": "The repaired eraser/stapler answer correctly uses effort moment versus load moment and gives a conditional lift criterion. Unknown actual masses do not prevent the complete conditional explanation.",
+      "observed_solution_steps": [
+        "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+        "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+      ],
+      "observed_final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_act_5_5",
+      "assessment": "deferred",
+      "reason": "For identical coins and negligible pans, one-to-two balance gives L2=L1/2. The actual requested centimetre reading is still missing.",
+      "observed_solution_steps": [
+        "Neglecting pan mass, equal coin weights cancel from the balance relation.",
+        "With one coin on the left and two on the right: L₁ = 2L₂, so L₂ = L₁/2."
+      ],
+      "observed_final_answer": "The heavier pan balances at half the lighter pan's arm length; measure and record L₂ in cm.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "For identical coins and negligible pans, one-to-two balance gives L2=L1/2. The actual requested centimetre reading is still missing."
+    },
+    {
+      "qid": "ch07_act_5_6",
+      "assessment": "deferred",
+      "reason": "Four/eight identical load coins predict L1/4 and L1/8 under the stated idealization. Requested measured centimetre distances remain unknown.",
+      "observed_solution_steps": [
+        "For one coin on the left and n equal coins on the right, L₂ = L₁/n, neglecting pan mass.",
+        "Four coins: L₂ = L₁/4. Eight coins: L₂ = L₁/8."
+      ],
+      "observed_final_answer": "Predicted right arms: L₁/4 for four coins and L₁/8 for eight coins; record the measured distances in cm.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "Four/eight identical load coins predict L1/4 and L1/8 under the stated idealization. Requested measured centimetre distances remain unknown."
+    },
+    {
+      "qid": "ch07_act_5_7",
+      "assessment": "deferred",
+      "reason": "The full symbolic ideal table has equal moment products in each row and does not fabricate the source blank observation cells. Actual measured table values are still absent.",
+      "observed_solution_steps": [
+        "Ideal table, neglecting pan mass: (n₁, n₂, L₁, L₂) = (1,1,L,L), (1,2,L,L/2), (1,4,L,L/4), (1,8,L,L/8).",
+        "In every row, n₁L₁ = n₂L₂ = L. Replace the symbolic lengths with the measured centimetre values in your observation table."
+      ],
+      "observed_final_answer": "Ideal products n₁L₁ and n₂L₂ are equal; the actual observation table needs measured lengths.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The full symbolic ideal table has equal moment products in each row and does not fabricate the source blank observation cells. Actual measured table values are still absent."
+    },
+    {
+      "qid": "ch07_act_5_analysis_1",
+      "assessment": "match",
+      "reason": "Independent source lines1618-1644 establish balanced moments; identical coins give n1L1=n2L2. The taught relation can be completed without measured cells or a claim of experimental confirmation.",
+      "observed_solution_steps": [
+        "With identical coins and negligible pan mass, W₁ = n₁mg and W₂ = n₂mg.",
+        "Balanced turning effects give W₁L₁ = W₂L₂, hence n₁L₁ = n₂L₂."
+      ],
+      "observed_final_answer": "A lever balances when load × load arm = effort × effort arm; here n₁L₁ = n₂L₂.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_ex_4",
+      "assessment": "match",
+      "reason": "All nine energy conversions agree: fuel/spring/photosynthesis/dam/match/firecracker/microphone/bulb/photovoltaic panel. Microphone output is electrical and solar-panel output is electrical, correcting the original incompleteness.",
+      "observed_solution_steps": [
+        "(i) Truck uphill: chemical energy of fuel → mechanical energy (kinetic and gravitational potential), with heat losses. (ii) Watch spring: elastic potential → kinetic.",
+        "(iii) Photosynthesis: light → chemical. (iv) Dam water: gravitational potential → kinetic.",
+        "(v) Matchstick: chemical → heat and light. (vi) Firecracker: chemical → heat, light, sound and kinetic.",
+        "(vii) Microphone: sound → electrical signal. (viii) Glowing bulb: electrical → light and heat. (ix) Solar panel: light → electrical."
+      ],
+      "observed_final_answer": "The principal energy transformations for all nine situations are listed above.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_ex_6",
+      "assessment": "match",
+      "reason": "The repaired answer explicitly solves both source interpretations: two ground-origin lifts give doubled work and equal average power; sequential upper-stage lifting gives equal stage work and half average power. No flag is needed for a fully resolved ambiguity.",
+      "observed_solution_steps": [
+        "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+        "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+        "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+      ],
+      "observed_final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_beyond_1",
+      "assessment": "match",
+      "reason": "Greater stretch gives greater elastic energy and expected travel under controlled conditions. The qualitative relation is correct and no universal numerical power law or measured trials are claimed.",
+      "observed_solution_steps": [
+        "Stretching the rubber band stores elastic potential energy, which becomes kinetic energy of the refill on release.",
+        "Keeping the refill, launch direction and other conditions the same, greater stretch generally gives a greater travel distance."
+      ],
+      "observed_final_answer": "Expected qualitative relationship: greater stretch → more stored energy → a longer travel distance; measure trials to find the numerical relationship.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch07_beyond_2",
+      "assessment": "deferred",
+      "reason": "The alternate named ruler/pencil model with effort arm twice the load arm gives theoretical MA=2, which is valid. This prompt also explicitly requests measured load, effort and measured MA; missing physical readings therefore remain uncertain despite the complete theoretical model.",
+      "observed_solution_steps": [
+        "Example model: balance a ruler on a pencil fulcrum, with an effort arm twice as long as the load arm.",
+        "Ideally, effort × effort arm = load × load arm, giving effort = load/2 and theoretical MA = 2.",
+        "Lift a small load and measure both forces in N. Actual MA = measured load ÷ measured effort; distinguish it from the ideal value."
+      ],
+      "observed_final_answer": "For the example lever, theoretical MA = 2; the measured MA must be calculated from the actual load and effort.",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The alternate named ruler/pencil model with effort arm twice the load arm gives theoretical MA=2, which is valid. This prompt also explicitly requests measured load, effort and measured MA; missing physical readings therefore remain uncertain despite the complete theoretical model."
+    },
+    {
+      "qid": "ch07_beyond_3",
+      "assessment": "match",
+      "reason": "The source lists simulations as examples. A usable Energy Skate Park plan correctly tracks mass, height, friction and total-energy conservation; theoretical predictions are complete without a claimed run.",
+      "observed_solution_steps": [
+        "In Energy Skate Park, compare mass, starting height and friction one at a time.",
+        "At the same height and speed, increasing mass increases both U = mgh and K = ½mv². Increasing starting height increases initial potential energy.",
+        "Without friction, K + U stays constant; with friction, mechanical energy is transferred to thermal energy. Compare the energy bars to check these predictions."
+      ],
+      "observed_final_answer": "Energy changes between kinetic, potential and thermal forms; total energy is conserved for the complete system.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_intext_16",
+      "assessment": "match",
+      "reason": "The BARC/Trombay research-reactor identification, neutron studies and isotope production are supported by the textbook and official BARC source. The answer makes no unverified live-output or commercial-electricity claim.",
+      "observed_solution_steps": [
+        "Dhruva is an indigenously built research reactor at BARC, Trombay, Mumbai, and a national facility for neutron-beam research.",
+        "Its neutrons help scientists study the structure and properties of materials; the reactor also supports radioisotope production.",
+        "The chapter connects such research with drug molecules, battery electrodes, superconductors and alloys."
+      ],
+      "observed_final_answer": "Dhruva supports neutron-scattering studies of materials and production of radioisotopes at BARC.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "assessment": "match",
+      "reason": "Healthcare, uranium nuclear energy, radiation-induced mutation breeding and atomic-material studies are accurately distinguished. The agricultural application is supported by official BARC evidence, without claiming all irradiated seeds improve.",
+      "observed_solution_steps": [
+        "Healthcare: radioisotopes such as cobalt-60 and iodine-131 are used in treatments discussed in the chapter.",
+        "Energy: uranium-235 is a nuclear-reactor fuel. Agriculture: BARC uses radiation-induced mutations and breeding to develop improved crop varieties.",
+        "Technology: studying atomic arrangements using neutron scattering helps develop medicines, battery materials and alloys."
+      ],
+      "observed_final_answer": "Atomic and nuclear properties have applications in healthcare, nuclear energy, crop improvement and materials technology.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "assessment": "match",
+      "reason": "The usable offline four-model artifact and final corrected diagram represent embedded electrons, a positive small nucleus/empty space, and allowed shells correctly. Bohr has 2 K and 1 L electrons; schematics are historical/not to scale and classroom sharing is left as a student action.",
+      "observed_solution_steps": [
+        "Open activities/atomic-models.html for the prepared offline animation; select Thomson, Rutherford or Bohr and use Play/Pause.",
+        "Compare electrons embedded in positive charge, a small positive nucleus with mostly empty space, and allowed energy levels.",
+        "The attached comparison diagram and animation are schematic, not to scale. Present the animation in class and explain each model."
+      ],
+      "observed_final_answer": "A textbook-aligned atomic-model animation is supplied in activities/atomic-models.html; classroom presentation is the student's activity.",
+      "observed_flags": []
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "assessment": "deferred",
+      "reason": "The structured viewing report and labelled historical background are useful. Film title, actual contents, personal viewing and reaction are unprovided and remain uncertain.",
+      "observed_solution_steps": [
+        "After viewing, record (1) the film title and main idea; (2) its explanation of atomic structure and models.",
+        "Record (3) the scientists actually mentioned and their contributions; (4) your most interesting part and a question you still have.",
+        "Model background: Thomson — electron and embedded-electron model; Rutherford — small positive nucleus; Bohr — allowed energy levels; Chadwick — neutron. Include only those covered in the selected film."
+      ],
+      "observed_final_answer": "Report: title/topic [ ]; structure/models [ ]; scientists/contributions [ ]; most interesting part and remaining question [ ].",
+      "observed_flags": [
+        "uncertain"
+      ],
+      "human_review_reason": "The structured viewing report and labelled historical background are useful. Film title, actual contents, personal viewing and reaction are unprovided and remain uncertain."
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "assessment": "match",
+      "reason": "The plan predicts mostly undeflected alpha particles with a few large nuclear-model deflections, neutron-number isotopes and abundance-weighted mean mass. It avoids invented session readings.",
+      "observed_solution_steps": [
+        "Rutherford Scattering: compare the nuclear and plum-pudding models. The nuclear model explains mostly straight alpha-particle paths with a few large deflections.",
+        "Isotopes and Atomic Mass: change neutron number while keeping proton number fixed, then change isotope proportions in a mixture.",
+        "The element remains the same when only neutron number changes; mass number changes. A larger proportion of a heavier isotope increases average atomic mass."
+      ],
+      "observed_final_answer": "Use the simulations to compare scattering, isotopes and weighted-average atomic mass; no invented session measurements are included.",
+      "observed_flags": []
+    }
+  ],
+  "mismatches": [],
+  "mismatch_history": [
+    {
+      "qid": "ch05_intext_23",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "622813b487c5d3dfd76f8191de692961b81ffadaa37b6a1b701e0bde83bf3ce5",
+      "before": {
+        "solution_steps": [
+          "The textbook names this spinning folk dance phugadi in Marathi and kikli in Punjabi.",
+          "Ask a family member or local teacher for the name used in your region and write that name."
+        ],
+        "final_answer": "Textbook examples: phugadi (Marathi) and kikli (Punjabi); the local name depends on the region.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Example answer (Punjabi): this spinning game is called kikli. The textbook also calls it phugadi in Marathi.",
+          "For a personal local-language response, replace this sample with the name verified by a family member or local teacher."
+        ],
+        "final_answer": "Example answer (Punjabi): this is called kikli.",
+        "flags": []
+      },
+      "reason": "An explicitly named language example can complete this open model-answer task; do not infer the learner locality.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "ec11d2f85e23fb3c3af7ea0f875ad85e287caf5047b0c4e8c7d43f058b14e3e2",
+      "after": {
+        "solution_steps": [
+          "Example answer (Punjabi): this spinning game is called kikli. The textbook also calls it phugadi in Marathi.",
+          "For a personal local-language response, replace this sample with the name verified by a family member or local teacher."
+        ],
+        "final_answer": "Example answer (Punjabi): this is called kikli.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": []
+      },
+      "reason": "The numbered step requests a usable recording procedure, not a supplied numerical observation; existing procedure is complete.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "Keep the start line and end position visible in a slow-motion video.",
+          "Release the cart from rest and record until it reaches the pipe; use the video's original-time scale for the timing."
+        ],
+        "final_answer": "Record the release-to-arrival video, then obtain the elapsed time from its timestamps.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": []
+      },
+      "reason": "The complete symbolic timing ratio and qualitative force relation are derivable; absent numeric times do not require a flag.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "For each trial starting from rest over the same distance: s = ½a₁T₁² = ½a₂T₂².",
+          "Therefore a₁/a₂ = T₂²/T₁². Insert the measured times to obtain the experimental ratio.",
+          "For fixed mass, a larger net force gives a larger acceleration; do not assume that doubling the hanging cup's mass exactly doubles the cart's net force."
+        ],
+        "final_answer": "a₁/a₂ = T₂²/T₁²; the numerical ratio needs the measured times.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "New elapsed time = arrival time − release time = [measured value] s.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+        "flags": []
+      },
+      "reason": "Complete the timing procedure without presenting a missing measured number as the final answer; an actual observation is not being claimed.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "Repeat the release-from-rest video and timing over the same distance, using the changed cart mass.",
+          "Keep the pulling arrangement the same and record the new elapsed time in seconds."
+        ],
+        "final_answer": "Repeat the timing procedure over the same distance with the changed cart mass; calculate elapsed time as arrival time minus release time.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "ec187022705e96044191bf0d712b98c2a7b88707b2fd92406254e9ba975b1e7e",
+      "before": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": []
+      },
+      "reason": "The symbolic timing/mass ratios and fixed-force ideal prediction are complete; no measurement is fabricated.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+      "after": {
+        "solution_steps": [
+          "For equal distance from rest, a₁/a₂ = T₂²/T₁².",
+          "For equal net force, a = Fnet/M, so a₁/a₂ = M₂/M₁. If the total mass doubles, the ideal acceleration halves."
+        ],
+        "final_answer": "At fixed net force, acceleration is inversely proportional to total mass; obtain the experimental ratio from the measured times.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch07_think_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": []
+      },
+      "reason": "The complete ideal height-to-speed conditional answer is source-grounded; no numerical labelled ranking is required to explain the relation.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "For release from rest with negligible friction, v = √(2gh), where h is the vertical drop.",
+          "The greatest vertical drop gives the greatest final speed. Equal drops give equal speeds even if slide shapes differ."
+        ],
+        "final_answer": "Choose the slide with the greatest vertical drop; the drawing has no measured heights to establish a reliable labelled ranking.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch07_act_4_3",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": []
+      },
+      "reason": "The conditional moment inequality fully answers when an eraser lifts the stapler; missing actual masses do not prevent that answer.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "Let the eraser weight be We, the stapler weight Ws, and their perpendicular lever arms de and ds.",
+          "One eraser lifts the stapler if We de > Ws ds; if this is insufficient, add another eraser and compare the turning effects again."
+        ],
+        "final_answer": "Whether one or two erasers are needed depends on the actual weights and lever arms.",
+        "flags": []
+      }
+    },
+    {
+      "qid": "ch07_ex_6",
+      "detected_at": "2026-10-02T11:08:01.370677+00:00",
+      "solutions_sha256": "fa70b658324fd2be297514f7cc8030209ab96c2bd91608e518f0163d666044dd",
+      "before": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": [
+          "uncertain"
+        ]
+      },
+      "corrected": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": []
+      },
+      "reason": "Both physically consistent starting-floor interpretations are explicitly solved, so the printed ambiguity is already fully handled.",
+      "resolved": true,
+      "resolved_at": "2026-10-02T11:21:16.256462+00:00",
+      "resolved_output_sha256": "6fc7e8dc47bdeacf3a2abd3fd3db5997a255227eed566a2557c65b46d45bdddc",
+      "after": {
+        "solution_steps": [
+          "Let H be the height of the 10th floor and t the first lift time: E₁ = mgH and P₁ = mgH/t.",
+          "If the comparison is of two lifts from ground level, the second rise is 2H in 2t: E₂ = 2E₁ and P₂ = P₁.",
+          "If “then raises” means continuing from the 10th to the 20th floor, the second rise is H in 2t: E₂ = E₁ and P₂ = P₁/2."
+        ],
+        "final_answer": "Ground-level comparison: twice the energy, same average power. Sequential 10th-to-20th lift: same additional energy, half the average power.",
+        "flags": []
+      }
+    }
+  ],
+  "independent_visual_review_path": "reports/testing_independent_visual_review.json",
+  "independent_visual_review_sha256": "7c52f4c330731eec63830834c3a891fd2d92827d3cffc2fcebc443deff56663d",
+  "scope_statement": "All 54 original flagged answers independently rereviewed against precomparison-frozen expectations; unchanged question records may carry forward only after literal-byte preservation verification."
+}

@@ -1,0 +1,92 @@
+{
+  "chapter": 8,
+  "status": "passed",
+  "completed_questions": 81,
+  "question_count": 81,
+  "flagged_count": 5,
+  "retries_used": 1,
+  "updated_at": "2026-10-02T14:08:04.245223+05:30",
+  "checker_report": "reports/ch08_report.json",
+  "checker_checked_at": "2026-10-02T08:38:04.613537+00:00",
+  "checker_error_count": 0,
+  "has_deferred_human_review": true,
+  "human_review": [
+    {
+      "qid": "ch08_intext_16",
+      "reason": "The page names Dhruva and its BARC neutron-scattering uses but supplies no further reactor research details.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 9,
+        "raw_lines": [
+          528,
+          554
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "reason": "Healthcare, energy and technology examples are supplied, but the agriculture mention lacks a detailed application required for the complete report.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_pages": [
+          9,
+          16,
+          17,
+          22
+        ],
+        "raw_lines": [
+          [
+            1172,
+            1190
+          ],
+          [
+            1339,
+            1360
+          ],
+          [
+            1602,
+            1604
+          ]
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "reason": "The source asks for a selected-software animation and classroom sharing but supplies no completed digital artifact, selected program or sharing evidence.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1608,
+          1609
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "reason": "No film, transcript or viewing observations are supplied; the four film-specific report answers must not be fabricated.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1610,
+          1623
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "reason": "The source supplies two external simulation URLs, not a simulation session or results. No external scientific source was used.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1626,
+          1630
+        ]
+      }
+    }
+  ],
+  "checker_solutions_sha256": "bd47738339ffaba83d9af70d896daecba7014117d42ada3584c0e999ad650c2c",
+  "max_retries": 2
+}

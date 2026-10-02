@@ -1,0 +1,285 @@
+{
+  "policy": "supplied textbook plus user-authorized primary-source research",
+  "authorized_by": "User explicitly permitted research while requiring textbook alignment.",
+  "created_at": "2026-10-02T16:34:01.610929+05:30",
+  "scope": "Only the 54 original deferred records; personal facts and measured observations remain unfilled.",
+  "sources": [
+    {
+      "source_id": "ncert_matter",
+      "title": "NCERT Matter in Our Surroundings, hosted by IIT Kanpur SATHEE",
+      "url": "https://sathee.iitk.ac.in/or/sathee-ssc/student-corner/ncert-books/class-09/nb-science-09/sci-09-chapter-1-matter-in-our-surroundings/",
+      "publisher": "NCERT / IIT Kanpur",
+      "qids": [
+        "ch05_think_2",
+        "ch05_beyond_7"
+      ],
+      "supported_claims": "Evaporation is a surface process below boiling; boiling occurs throughout a liquid. Particle motion and interconversion of states are covered at school level.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "ncert_friction",
+      "title": "NCERT Class 8 Science: Friction",
+      "url": "https://ncert.nic.in/textbook/pdf/hesc109.pdf",
+      "publisher": "NCERT",
+      "qids": [
+        "ch06_act_2_3",
+        "ch06_beyond_1"
+      ],
+      "supported_claims": "Greater pressing force increases friction for comparable surfaces; limiting static, sliding and rolling friction differ. Used only for elementary comparisons.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "stanford_tools",
+      "title": "Global Health — Prakash Lab",
+      "url": "https://prakashlab.stanford.edu/global-health",
+      "publisher": "Stanford University",
+      "qids": [
+        "ch05_intext_32"
+      ],
+      "supported_claims": "The lab develops low-cost science tools including Foldscope for microscopy and paperfuge for centrifugation.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "stanford_paperfuge",
+      "title": "Paperfuge: a low-cost, high-speed, human-powered centrifuge",
+      "url": "https://techfinder2.stanford.edu/technology_detail.php?ID=40452",
+      "publisher": "Stanford University",
+      "qids": [
+        "ch05_intext_32"
+      ],
+      "supported_claims": "Paperfuge is a portable paper centrifuge powered by hand; it supports sample separation without an electricity-powered centrifuge.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "who_blood",
+      "title": "Blood Donor Counselling: frequently asked questions",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK310558/?report=printable",
+      "publisher": "World Health Organization, hosted by NCBI",
+      "qids": [
+        "ch05_intext_26"
+      ],
+      "supported_claims": "ABO and Rh type are laboratory-established blood-group information; blood components have different functions. No personal blood group is inferred.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "acs_crystals",
+      "title": "Celebrating Chemistry: Epsom Salt Needle Crystals",
+      "url": "https://www.acs.org/content/dam/acsorg/education/outreach/celebrating-chemistry/2017-ncw-celebrating-chemistry-english.pdf",
+      "publisher": "American Chemical Society",
+      "qids": [
+        "ch05_beyond_2"
+      ],
+      "supported_claims": "Epsom salt can grow needle-like crystals; the example is an expectation, never a claimed observation of the learner's samples.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "leaf_chromatography",
+      "title": "Red Leaf / Green Leaf: Plant Pigments activity",
+      "url": "https://cbs.umn.edu/sites/cbs.umn.edu/files/migrated-files/downloads/RedLeafGreeLeafPlantPigments_Nelson.pdf",
+      "publisher": "University of Minnesota",
+      "qids": [
+        "ch05_beyond_3"
+      ],
+      "supported_claims": "Red/purple leaf extracts can contain green chlorophyll and other pigments; chromatography separates pigments into coloured bands.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "imperial_chromatography",
+      "title": "Paper chromatography activity",
+      "url": "https://www.imperial.ac.uk/be-inspired/schools-outreach/secondary-schools/stem-in-action/the-human-body/paper-chromatography--activity/",
+      "publisher": "Imperial College London",
+      "qids": [
+        "ch05_beyond_4"
+      ],
+      "supported_claims": "Paper chromatography uses a spot above the initial solvent level to separate colouring components. A sample's count depends on the actual resolved spots.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "phet_states",
+      "title": "States of Matter: Basics",
+      "url": "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_en.html",
+      "publisher": "PhET, University of Colorado Boulder",
+      "qids": [
+        "ch05_beyond_7"
+      ],
+      "supported_claims": "The linked simulation supports exploration of solid, liquid and gas states and heating/cooling. Qualitative expectations are also grounded in NCERT matter; no user session is claimed.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "phet_concentration",
+      "title": "Concentration",
+      "url": "https://phet.colorado.edu/sims/html/concentration/latest/concentration_en.html",
+      "publisher": "PhET, University of Colorado Boulder",
+      "qids": [
+        "ch05_beyond_7"
+      ],
+      "supported_claims": "Official simulation controls add solute/water, drain solution, evaporate water and read concentration. Textbook expectations are described without invented meter readings.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "nih_blood",
+      "title": "Blood-Based Products Regulatory Knowledge Guide",
+      "url": "https://seed.nih.gov/sites/default/files/2024-03/Regulatory-Knowledge-Guide-for-Blood-and-Blood-Products.pdf",
+      "publisher": "NIH SEED",
+      "qids": [
+        "ch05_quest_prompt1"
+      ],
+      "supported_claims": "The 2024 guide describes research into blood-component substitutes and explains that replacing gas transport does not reproduce all natural blood functions. No current approval claim is made.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "nih_platelets",
+      "title": "Synthetic platelets research feature",
+      "url": "https://www.nhlbi.nih.gov/news/2024/potential-game-changer-emergency-medicine-synthetic-platelets",
+      "publisher": "NHLBI, National Institutes of Health",
+      "qids": [
+        "ch05_quest_prompt1"
+      ],
+      "supported_claims": "Synthetic platelet research targets clotting, a particular blood function. The answer is an open research discussion, not treatment advice or a claim that a universal substitute exists.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "principia_context",
+      "title": "Newton Project: introduction to Principia-related texts",
+      "url": "https://newtonproject.ox.ac.uk/texts/introduction",
+      "publisher": "University of Oxford Newton Project",
+      "qids": [
+        "ch06_beyond_4"
+      ],
+      "supported_claims": "The scholarly archive describes how Newton developed the Principia and its 1687 publication. The three-law summaries use the supplied Chapter 6; early unpublished laws are not presented as the final Principia laws.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "ncert_energy",
+      "title": "NCERT Life Processes: photosynthesis",
+      "url": "https://www.ncert.nic.in/textbook/pdf/jesc105.pdf",
+      "publisher": "NCERT",
+      "qids": [
+        "ch07_ex_4"
+      ],
+      "supported_claims": "Photosynthesis changes absorbed light energy into stored chemical energy; only this elementary transformation is used.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "ncert_microphone",
+      "title": "NCERT Sound, hosted by IIT Kanpur SATHEE",
+      "url": "https://sathee.iitk.ac.in/ncert-books/class-09/nb-science-09/sci-09-chapter-11-sound/",
+      "publisher": "NCERT / IIT Kanpur",
+      "qids": [
+        "ch07_ex_4"
+      ],
+      "supported_claims": "A microphone converts sound waves to electrical signals; no circuit construction or amplification gain is added.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "doe_solar",
+      "title": "Solar Photovoltaic Cell Basics",
+      "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics",
+      "publisher": "United States Department of Energy",
+      "qids": [
+        "ch07_ex_4"
+      ],
+      "supported_claims": "Photovoltaic cells convert absorbed sunlight into electrical energy; only this school-level energy transformation is used.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "phet_energy",
+      "title": "Energy Skate Park: Basics — Friction",
+      "url": "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_en.html?screens=2",
+      "publisher": "PhET, University of Colorado Boulder",
+      "qids": [
+        "ch07_beyond_3"
+      ],
+      "supported_claims": "Official controls vary friction and mass and display kinetic, potential and thermal energy. K + U and thermal energy predictions are inferred using supplied Chapter 7 conservation laws.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "barc_dhruva",
+      "title": "Research Reactors in BARC; Dhruva overview",
+      "url": "https://www.barc.gov.in/about/",
+      "publisher": "Bhabha Atomic Research Centre, Government of India",
+      "qids": [
+        "ch08_intext_16"
+      ],
+      "supported_claims": "Dhruva is an indigenous research reactor and national neutron-beam facility supporting materials research and radioisotope production.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "barc_agriculture",
+      "title": "Applications of Radiation in Nuclear Agriculture",
+      "url": "https://www.barc.gov.in/pubaware/agri.html",
+      "publisher": "Bhabha Atomic Research Centre, Government of India",
+      "qids": [
+        "ch08_beyond_2"
+      ],
+      "supported_claims": "Radiation-induced mutations and breeding help develop improved crop varieties. Changing release counts are deliberately omitted.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "phet_rutherford",
+      "title": "Rutherford Scattering",
+      "url": "https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_all.html?colorProfile=projector",
+      "publisher": "PhET, University of Colorado Boulder",
+      "qids": [
+        "ch08_beyond_7"
+      ],
+      "supported_claims": "The simulation compares nuclear and plum-pudding models and offers alpha-particle energy and atomic composition controls; textbook scattering conclusions are supplied.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    },
+    {
+      "source_id": "phet_isotopes",
+      "title": "Isotopes and Atomic Mass",
+      "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+      "publisher": "PhET, University of Colorado Boulder",
+      "qids": [
+        "ch08_beyond_7"
+      ],
+      "supported_claims": "Explore isotope composition and mixture proportions; same-proton-number isotope identity and weighted-average mass are derived from supplied Chapter 8.",
+      "accessed_on": "2026-10-02",
+      "verification": "Official primary-source page/PDF inspected or searched; simulation availability/controls verified, no simulation-session readings claimed.",
+      "quotes": []
+    }
+  ],
+  "inference_policy": "Expected trends, symbolic models and sample answers are labelled; they are never represented as measured student results.",
+  "coverage_note": "Additional sources for ch07_ex_4 are recorded here and in the revision journal."
+}

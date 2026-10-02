@@ -1,0 +1,192 @@
+{
+  "chapter": 8,
+  "status": "passed",
+  "checked_at": "2026-10-02T08:38:04.613537+00:00",
+  "solutions_sha256": "bd47738339ffaba83d9af70d896daecba7014117d42ada3584c0e999ad650c2c",
+  "source_sha256": "d5f989dec3ab26988cea71d73a3fb681d38c58a70afe892b6d7684c275415b39",
+  "question_count": 81,
+  "independent_source_prompt_count": 73,
+  "covered_source_prompt_count": 73,
+  "coverage_mapping": {
+    "intro_observe": "ch08_intext_1",
+    "intro_divisible": "ch08_intext_2",
+    "intro_constituents": "ch08_intext_3",
+    "think1": "ch08_think_1",
+    "think2": "ch08_think_2",
+    "think3": "ch08_think_3",
+    "everything_made": "ch08_intext_4",
+    "dalton_evolution": "ch08_intext_5",
+    "atoms_made": "ch08_intext_6",
+    "atoms_appearance": "ch08_intext_7",
+    "element_difference": "ch08_intext_8",
+    "positive_charge": "ch08_intext_9",
+    "pp1": "ch08_pp_1",
+    "pp2": "ch08_pp_2",
+    "pp3": "ch08_pp_3",
+    "pp4": "ch08_pp_4",
+    "pp5": "ch08_pp_5",
+    "pp6": "ch08_pp_6",
+    "pp7": "ch08_pp_7",
+    "pp8": "ch08_pp_8",
+    "pp9": "ch08_pp_9",
+    "pp10": "ch08_pp_10",
+    "pp11": "ch08_pp_11",
+    "pp12": "ch08_pp_12",
+    "pp13": "ch08_pp_13",
+    "pp14": "ch08_pp_14",
+    "pp15": "ch08_pp_15",
+    "pp16": "ch08_pp_16",
+    "pp17": "ch08_pp_17",
+    "pp18": "ch08_pp_18",
+    "paper_atoms": "ch08_ready_1",
+    "thick_foil": "ch08_scientist_1",
+    "bohr_stability": "ch08_intext_11",
+    "shell_names": "ch08_intext_12",
+    "extra_nuclear_mass": "ch08_intext_14",
+    "nuclear_binding": "ch08_intext_15",
+    "no_empty_space": "ch08_whatif_1",
+    "dhruva_research": "ch08_intext_16",
+    "atomic_identity": "ch08_intext_18",
+    "lithium_counts": "ch08_intext_18",
+    "helium_shell": "ch08_intext_21",
+    "build_atoms": "ch08_intext_22",
+    "combining_capacity": "ch08_intext_23",
+    "full_octet": "ch08_intext_24",
+    "valency_column": "ch08_intext_25",
+    "neutron_variation": "ch08_intext_26",
+    "hydrogen_isotope_electrons": "ch08_intext_27",
+    "isotope_chemical_properties": "ch08_intext_28",
+    "chlorine_average": "ch08_intext_31",
+    "isobars_prompt": "ch08_intext_32",
+    "ex1": "ch08_ex_1",
+    "ex2": "ch08_ex_2",
+    "ex3": "ch08_ex_3",
+    "ex4": "ch08_ex_4",
+    "ex5": "ch08_ex_5",
+    "ex6": "ch08_ex_6",
+    "ex7": "ch08_ex_7",
+    "ex8": "ch08_ex_8",
+    "ex9": "ch08_ex_9",
+    "ex10": "ch08_ex_10",
+    "ex11": "ch08_ex_11",
+    "ex12": "ch08_ex_12",
+    "ex13": "ch08_ex_13",
+    "ex14": "ch08_ex_14",
+    "ex15": "ch08_ex_15",
+    "beyond1": "ch08_beyond_1",
+    "beyond2": "ch08_beyond_2",
+    "beyond3": "ch08_beyond_3",
+    "beyond4": "ch08_beyond_4",
+    "beyond5": "ch08_beyond_5",
+    "beyond6": "ch08_beyond_6",
+    "beyond7": "ch08_beyond_7",
+    "quest": "ch08_quest_1"
+  },
+  "errors": [],
+  "error_count": 0,
+  "human_review": [
+    {
+      "qid": "ch08_intext_16",
+      "reason": "The page names Dhruva and its BARC neutron-scattering uses but supplies no further reactor research details.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 9,
+        "raw_lines": [
+          528,
+          554
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_2",
+      "reason": "Healthcare, energy and technology examples are supplied, but the agriculture mention lacks a detailed application required for the complete report.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_pages": [
+          9,
+          16,
+          17,
+          22
+        ],
+        "raw_lines": [
+          [
+            1172,
+            1190
+          ],
+          [
+            1339,
+            1360
+          ],
+          [
+            1602,
+            1604
+          ]
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_4",
+      "reason": "The source asks for a selected-software animation and classroom sharing but supplies no completed digital artifact, selected program or sharing evidence.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1608,
+          1609
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_5",
+      "reason": "No film, transcript or viewing observations are supplied; the four film-specific report answers must not be fabricated.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1610,
+          1623
+        ]
+      }
+    },
+    {
+      "qid": "ch08_beyond_7",
+      "reason": "The source supplies two external simulation URLs, not a simulation session or results. No external scientific source was used.",
+      "source_insufficient": true,
+      "source_evidence": {
+        "source_page": 22,
+        "raw_lines": [
+          1626,
+          1630
+        ]
+      }
+    }
+  ],
+  "has_deferred_human_review": true,
+  "max_generator_retries": 2,
+  "generator_retries_observed": 1,
+  "semantic_required": true,
+  "deterministic_only": false,
+  "registry_images": 149,
+  "registry_links": 306,
+  "registry_links_retained_including_retired": 325,
+  "retired_image_links": 19,
+  "extraction_occurrences": 145,
+  "source_occurrences_pixel_verified": 26,
+  "reused_cross_chapter_occurrences_pixel_verified": 0,
+  "generated_specs": 4,
+  "svg_rasters_independently_rendered": 4,
+  "perceptual_hashes_independently_recomputed": 149,
+  "verification_warnings": [
+    {
+      "code": "svg_phash_raster_basis_difference",
+      "image_id": "img_de08638c9e17fff41709",
+      "path": "images/generated/ch08_p00_thick_foil_de08638c.svg",
+      "registered_phash": "a3c82c26857b3e6d",
+      "independently_recomputed_svg_phash": "a3c80c26857f3e6d",
+      "hamming_distance": 2,
+      "renderer": "sharp SVG raster at150dpi",
+      "registry_basis": "Generator reports matplotlib savefig PNG at150dpi; direct SVG raster is an alternate basis. Exact registered PNG-basis hash is not claimed verified."
+    }
+  ],
+  "image_scope": "All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Retained retired links are audited but excluded from active-link matching. Qid membership checked for assigned chapter. Source occurrence pixels checked for assigned chapter and every cross-chapter extraction linked to it."
+}

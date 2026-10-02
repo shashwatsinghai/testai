@@ -1,0 +1,121 @@
+{
+  "chapter": 5,
+  "status": "passed",
+  "completed_questions": 117,
+  "question_count": 117,
+  "flagged_count": 13,
+  "retries_used": 1,
+  "updated_at": "2026-10-02T08:14:01.233174+05:30",
+  "checker_report": "reports/ch05_report.json",
+  "checker_checked_at": "2026-10-02T02:45:43.569692+00:00",
+  "checker_error_count": 0,
+  "has_deferred_human_review": true,
+  "human_review": [
+    {
+      "qid": "ch05_think_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "A complete general evaporation/boiling comparison is asked but not taught in the supplied chapter; prior-grade content is referenced without being supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_intext_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Product-specific labels depend on which packaged items the learner collects; supplied examples do not determine every observation.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_intext_23",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The requested local-language name depends on the learner; the supplied chapter names Marathi and Punjabi examples only.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_intext_26",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "A personal blood group cannot be inferred from supplied pages.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_intext_32",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Research into other inventions requires evidence outside the supplied chapter.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_ready_prompt1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Whether the learner has visited a crystal deposit is personal information absent from the source.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_whatif_prompt1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The supplied chapter explains density-based layering but does not settle the equal-density hypothetical.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Actual colours and shapes of all listed compounds require observations not supplied in the chapter.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_beyond_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The red-leaf chromatographic observation is an investigation without supplied result.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_beyond_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The number of components depends on the chosen food colour/mouth freshener and its observed chromatogram.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_beyond_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Available camping items are unspecified; the chapter states distillation but gives no particular camping setup.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_beyond_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Following the external learning links is outside the source-only scope.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch05_quest_prompt1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The source poses an open research question without evidence sufficient to answer it.",
+      "source_insufficient": true
+    }
+  ],
+  "checker_solutions_sha256": "3b8c8ba8826240cb3e7095497b0212579bfc5657ca7eef3417862a40a271a3fa",
+  "max_retries": 2
+}

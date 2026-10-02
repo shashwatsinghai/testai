@@ -1,0 +1,22 @@
+{
+  "class": 9,
+  "subject": "Science",
+  "chapters": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "math_format": "plain_unicode",
+  "source_policy": "supplied textbook plus user-authorized primary-source research",
+  "source_pages": "one-based page-image index; printed-page mapping in input/chXX/source_manifest.json",
+  "batch_size": 5,
+  "max_retries": 2,
+  "phash_bits": 64,
+  "phash_near_distance": 4,
+  "semantic_min_fraction": 0.3,
+  "semantic_numerical_and_graph_fraction": 1.0,
+  "timezone": "Asia/Calcutta",
+  "repository": "https://github.com/shashwatsinghai/bachelorpulsedata",
+  "source_policy_authorization": "User explicitly authorized research on 2026-10-02; textbook alignment remains mandatory."
+}

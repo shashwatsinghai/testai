@@ -1,0 +1,95 @@
+{
+  "chapter": 6,
+  "status": "passed",
+  "completed_questions": 109,
+  "question_count": 109,
+  "flagged_count": 9,
+  "retries_used": 2,
+  "updated_at": "2026-10-02T11:21:54.937585+00:00",
+  "checker_report": "reports/ch06_report.json",
+  "checker_checked_at": "2026-10-02T11:22:12.863315+00:00",
+  "checker_error_count": 0,
+  "has_deferred_human_review": true,
+  "human_review": [
+    {
+      "qid": "ch06_act_1_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Friction explains slowing after rubber-band contact, but all three requested stopping distances require actual trials and remain blank.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Onset reading corresponds to limiting static friction; steady sliding has zero net force and pull equal to sliding friction. Actual balance readings are still absent.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Repeating with the same block and reporting onset/steady-sliding readings in newtons is correct. The three actual surface measurements are unprovided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The procedure measures the total cup plus contents and converts grams to kilograms correctly. The actual measured hanging mass remains missing.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Real elapsed T1 is arrival timestamp minus release timestamp. Neither actual timestamp nor measured time is supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Total cup-plus-contents mass is doubled and the same travel distance retained. Greater acceleration is an expectation; actual T2 remains unknown.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The total cart-plus-added-objects mass is correctly identified for measurement. Its actual kilogram reading is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_pp_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The intended onset of tilt has an unbalanced turning effect. Fig.6.9 lacks a source-grounded front/back force cue establishing whether R or S is advantaged, so that named-player selection remains uncertain.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The controlled magnet-car procedure, mass/distance units and blank graph template are correct; no empirical points or mass-distance law are invented. The source Fig.6.32/Fig.6.31 numbering discrepancy is correctly noted.",
+      "source_insufficient": true
+    }
+  ],
+  "checker_solutions_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00",
+  "max_retries": 2,
+  "testing_revision": "testing_v1",
+  "baseline_retries_used": 1,
+  "revision_retries_used": 1,
+  "revision_total_questions": 19,
+  "revision_completed_questions": 19,
+  "solutions_sha256": "948a9fa39df162b318afbe791221b372a475786331dc76e1bf755b7d7f99ad00"
+}
