@@ -1,0 +1,7 @@
+# Preserve bytes used by source, image and independent-review SHA checks.
+/input/** -text whitespace=-blank-at-eol
+/output/** -text
+/images/** -text whitespace=-blank-at-eol
+/reports/*.json -text
+/checker/*.json -text
+/generator/*.json -text
