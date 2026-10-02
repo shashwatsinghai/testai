@@ -1,0 +1,6 @@
+Pillow>=11
+numpy>=2
+matplotlib>=3.10
+ImageHash>=4.3
+scipy>=1.15
+jsonschema>=4.23

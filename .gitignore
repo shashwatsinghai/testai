@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.pyc
+db/*-wal
+db/*-shm
+reports/contact_*.jpg
+reports/checker_watch.pid
+*.tmp

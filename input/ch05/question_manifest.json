@@ -1,0 +1,1557 @@
+[
+  {
+    "section_id": "think",
+    "number": "—",
+    "qid": "ch05_think_1",
+    "question_text": "Why do suspended particles settle in muddy water over time but not in milk?",
+    "source_pages": [
+      1
+    ],
+    "start": 780,
+    "end": 860,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "think",
+    "number": "—",
+    "qid": "ch05_think_2",
+    "question_text": "How is evaporation different from boiling?",
+    "source_pages": [
+      1
+    ],
+    "start": 862,
+    "end": 908,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "think",
+    "number": "—",
+    "qid": "ch05_think_3",
+    "question_text": "Why do you see bright rays of sunlight when it passes through small gaps between the leaves of a dense tree?",
+    "source_pages": [
+      1
+    ],
+    "start": 910,
+    "end": 1023,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_1",
+    "question_text": "Have you ever wondered how sweet, white crystals of sugar are obtained from tall, green sugarcane plants? Or how do doctors detect diseases like malaria using just a few drops of blood?",
+    "source_pages": [
+      1
+    ],
+    "start": 52,
+    "end": 240,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_2",
+    "question_text": "Is the mixture of oil and water homogeneous or heterogeneous? Can you think of some other heterogeneous mixtures?",
+    "source_pages": [
+      2
+    ],
+    "start": 1740,
+    "end": 1855,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_3",
+    "question_text": "These are indeed different types of mixtures. How? Let us explore further!",
+    "source_pages": [
+      3
+    ],
+    "start": 3385,
+    "end": 3460,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_4",
+    "question_text": "In what proportion are a solute and a solvent present in a solution? Can these be expressed quantitatively?",
+    "source_pages": [
+      3
+    ],
+    "start": 3785,
+    "end": 3893,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_5",
+    "question_text": "If they do not do so, what is likely to happen?",
+    "source_pages": [
+      3
+    ],
+    "start": 4593,
+    "end": 4641,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_6",
+    "question_text": "Can you think of other such examples?",
+    "source_pages": [
+      3,
+      5
+    ],
+    "start": 4746,
+    "end": 4783,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_7",
+    "question_text": "Collect some commercial packaged products (Fig. 5.4) and note down the information given for each item.",
+    "source_pages": [
+      3,
+      4
+    ],
+    "start": 5355,
+    "end": 5459,
+    "figures": [
+      "5.4"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_8",
+    "question_text": "Why do we mention the temperature?",
+    "source_pages": [
+      5
+    ],
+    "start": 10183,
+    "end": 10218,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_9",
+    "question_text": "What do you think will happen if you make a saturated solution at a higher temperature and cool it slowly?",
+    "source_pages": [
+      6
+    ],
+    "start": 12192,
+    "end": 12299,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_10",
+    "question_text": "When we allow a solvent to evaporate to get a solute, such as salt from a salt solution, the solvent disappears. However, we may also want to recover the solvent. What should we do then?",
+    "source_pages": [
+      9
+    ],
+    "start": 17813,
+    "end": 18003,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_11",
+    "question_text": "How can we separate the two miscible liquids? Is it possible to separate the mixture of two miscible liquids by evaporation and obtain both the liquids?",
+    "source_pages": [
+      9,
+      10
+    ],
+    "start": 18115,
+    "end": 18270,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_12",
+    "question_text": "Have you ever observed what happens when a drop of water falls on something written with a sketch pen on a paper? You may have noticed that the colour spreads. If the sketch pen is black, different colours might spread out. If you have not noticed this before, try it now!",
+    "source_pages": [
+      11
+    ],
+    "start": 22170,
+    "end": 22446,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_13",
+    "question_text": "Will water work as a solvent in every case?",
+    "source_pages": [
+      11
+    ],
+    "start": 23808,
+    "end": 23852,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_14",
+    "question_text": "Have you noticed what happens when water falls into a container that has oil?",
+    "source_pages": [
+      12
+    ],
+    "start": 25022,
+    "end": 25100,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_15",
+    "question_text": "How can you separate the components of a mixture of two immiscible liquids?",
+    "source_pages": [
+      12
+    ],
+    "start": 25311,
+    "end": 25388,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_16",
+    "question_text": "Can you think of any heterogeneous mixtures with a gas as one of the components?",
+    "source_pages": [
+      12
+    ],
+    "start": 26185,
+    "end": 26267,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_17",
+    "question_text": "Can you think of any other mixtures where sublimation can be used to separate the components?",
+    "source_pages": [
+      13
+    ],
+    "start": 28602,
+    "end": 28696,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_18",
+    "question_text": "Is it possible to dissolve one metal in another?",
+    "source_pages": [
+      13
+    ],
+    "start": 28697,
+    "end": 28745,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_19",
+    "question_text": "If you take a saturated solution of compound ‘B’ in water at 60 °C, prepared by dissolving 287 g of compound ‘B’ in 100 g of water, what will happen if you gradually cool it to 40 °C?",
+    "source_pages": [
+      6
+    ],
+    "start": 12438,
+    "end": 12624,
+    "figures": [
+      "5.6"
+    ],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_20",
+    "question_text": "How can we separate mud from water?",
+    "source_pages": [
+      14
+    ],
+    "start": 30629,
+    "end": 30664,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_21",
+    "question_text": "If the muddy water is still not clear even after keeping for some time, how can it be cleaned?",
+    "source_pages": [
+      14
+    ],
+    "start": 31032,
+    "end": 31128,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_22",
+    "question_text": "Do you feel as if you are being pulled outwards?",
+    "source_pages": [
+      14
+    ],
+    "start": 31419,
+    "end": 31468,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_23",
+    "question_text": "What is this called in your local language?",
+    "source_pages": [
+      14
+    ],
+    "start": 32242,
+    "end": 32286,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_24",
+    "question_text": "Can you think of any other coagulation processes used in everyday life?",
+    "source_pages": [
+      15
+    ],
+    "start": 33831,
+    "end": 33903,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_25",
+    "question_text": "If the components of blood can be separated by centrifugation and the blood coagulates, is it a suspension? However, we cannot see blood cells with the naked eye. Is it a solution?",
+    "source_pages": [
+      15,
+      16
+    ],
+    "start": 34114,
+    "end": 34296,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_26",
+    "question_text": "Do you know your blood group? Find out!",
+    "source_pages": [
+      16
+    ],
+    "start": 35607,
+    "end": 35646,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_27",
+    "question_text": "How are they different from solutions and suspensions? Can you think of some other substances that could be colloids?",
+    "source_pages": [
+      16
+    ],
+    "start": 35700,
+    "end": 35819,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_28",
+    "question_text": "What happened to the thin beam of laser light when it was passed through the beakers containing the mixtures?",
+    "source_pages": [
+      16
+    ],
+    "start": 36373,
+    "end": 36484,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_29",
+    "question_text": "Have you ever observed light scattering by particles in your surroundings?",
+    "source_pages": [
+      16,
+      17
+    ],
+    "start": 36810,
+    "end": 36885,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_30",
+    "question_text": "We use various properties, such as size, density and solubility to separate mixtures. However, separation is not always simple. Imagine trying to separate all the ingredients in a lemonade once they have been mixed. Can you do it?",
+    "source_pages": [
+      18
+    ],
+    "start": 39577,
+    "end": 39811,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_31",
+    "question_text": "Do you know that separation happens in nature and in our bodies, too?",
+    "source_pages": [
+      18
+    ],
+    "start": 39812,
+    "end": 39882,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_32",
+    "question_text": "Find out more about such simple technological inventions that improve access to medical care in remote places.",
+    "source_pages": [
+      15
+    ],
+    "start": 32804,
+    "end": 32916,
+    "figures": [
+      "5.20"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_33",
+    "question_text": "the dust and smoke particles in the air. You might have also observed this phenomenon in the floodlights in a sports stadium (Fig. 5.24). Think of some more examples!",
+    "source_pages": [
+      17
+    ],
+    "start": 37325,
+    "end": 37493,
+    "figures": [
+      "5.24"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "intext",
+    "number": "—",
+    "qid": "ch05_intext_34",
+    "question_text": "You can make an emulsion by thoroughly mixing and shaking a few drops of cooking oil with water containing a few drops of soap solution.",
+    "source_pages": [
+      17
+    ],
+    "start": 38672,
+    "end": 38812,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "1",
+    "qid": "ch05_act_1_1",
+    "question_text": "1. Group A: Add one spatula of common salt to 50 mL of water in a beaker and stir it well. Label it A.",
+    "source_pages": [
+      2
+    ],
+    "start": 2076,
+    "end": 2183,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "2",
+    "qid": "ch05_act_1_2",
+    "question_text": "2. Group B: Add one spatula of chalk powder to 50 mL of water in a beaker and stir it well. Label it B.",
+    "source_pages": [
+      2
+    ],
+    "start": 2183,
+    "end": 2290,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "3",
+    "qid": "ch05_act_1_3",
+    "question_text": "3. Group C: Add a few drops of milk to 50 mL of water in a beaker and stir it well. Label it C.",
+    "source_pages": [
+      2
+    ],
+    "start": 2290,
+    "end": 2389,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "4",
+    "qid": "ch05_act_1_4",
+    "question_text": "4. Are the particles visible in each mixture? Record your observations.",
+    "source_pages": [
+      2
+    ],
+    "start": 2389,
+    "end": 2472,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "5",
+    "qid": "ch05_act_1_5",
+    "question_text": "5. Direct the light from a laser pointer through the beakers containing the mixtures (Fig. 5.3) and observe it from the side of the beaker in a direction perpendicular to the laser beam. Record your observations. Safety first: Do not look directly into the laser beam. It can cause irreversible eye damage.",
+    "source_pages": [
+      2
+    ],
+    "start": 2472,
+    "end": 2792,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "6",
+    "qid": "ch05_act_1_6",
+    "question_text": "6. Predict what you would observe in each of the beakers if you leave them undisturbed for a few minutes.",
+    "source_pages": [
+      2
+    ],
+    "start": 2792,
+    "end": 2901,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "7",
+    "qid": "ch05_act_1_7",
+    "question_text": "7. Set up a filtration apparatus and filter each mixture separately. Is there any residue left on the filter paper?",
+    "source_pages": [
+      3
+    ],
+    "start": 3161,
+    "end": 3279,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_1",
+    "number": "8",
+    "qid": "ch05_act_1_8",
+    "question_text": "8. Based on your observations, do you think these are the same types of mixtures or are they different?",
+    "source_pages": [
+      3
+    ],
+    "start": 3279,
+    "end": 3384,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "examples",
+    "number": "5.1",
+    "qid": "ch05_examples_5_1",
+    "question_text": "Example 5.1: If 10 g of salt is dissolved in 90 g of water, calculate the mass by mass percentage of the solution formed.",
+    "source_pages": [
+      4
+    ],
+    "start": 6886,
+    "end": 7008,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "examples",
+    "number": "5.2",
+    "qid": "ch05_examples_5_2",
+    "question_text": "Example 5.2: If 5 g of glucose is dissolved in water to make 100 mL of solution, calculate its concentration in mass by volume percentage.",
+    "source_pages": [
+      4
+    ],
+    "start": 7701,
+    "end": 7840,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "examples",
+    "number": "5.3",
+    "qid": "ch05_examples_5_3",
+    "question_text": "Example 5.3: If 1 mL of a liquid pesticide is mixed with a sufficient amount of water to form 100 mL of a pesticide spray for rice crop, calculate its volume by volume percentage.",
+    "source_pages": [
+      5
+    ],
+    "start": 8568,
+    "end": 8749,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "pp",
+    "number": "1",
+    "qid": "ch05_pp_1",
+    "question_text": "1. A common talcum powder contains 4 % m/m zinc oxide, which acts as an antiseptic. How much zinc oxide is present in 300 g of the talcum powder?",
+    "source_pages": [
+      5
+    ],
+    "start": 9136,
+    "end": 9284,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "pp",
+    "number": "2",
+    "qid": "ch05_pp_2",
+    "question_text": "2. Your mother gives you a bottle of orange juice concentrate to mix with water and serve it to your visiting friends. She asks you to mix two tablespoons of the concentrate with water in a glass tumbler. If each tablespoon measures 15 mL and you make 150 mL of juice per person, what is the % v/v of orange juice concentrate in the mixture you prepared?",
+    "source_pages": [
+      5
+    ],
+    "start": 9284,
+    "end": 9643,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "pp",
+    "number": "3",
+    "qid": "ch05_pp_3",
+    "question_text": "3. Vinegar, used as a food preservative and additive, contains 5 % v/v acetic acid. Glacial acetic acid is a liquid, i.e., 100% acetic acid. If you want to make vinegar from glacial acetic acid, how would you proceed?",
+    "source_pages": [
+      5
+    ],
+    "start": 9643,
+    "end": 9864,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "pp",
+    "number": "4",
+    "qid": "ch05_pp_4",
+    "question_text": "4. Refer to the solubility curves given in Activity 5.2. If equal masses of hot, saturated solutions of compounds ‘A’ and ‘B’ are cooled from 80 °C to 60 °C, which solution is likely to deposit more solid?",
+    "source_pages": [
+      8
+    ],
+    "start": 16680,
+    "end": 16890,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "pp",
+    "number": "5",
+    "qid": "ch05_pp_5",
+    "question_text": "5. Will there be any change in the size of common salt crystals if the rate of evaporation is increased or decreased? Explain.",
+    "source_pages": [
+      8
+    ],
+    "start": 16890,
+    "end": 17018,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "pp",
+    "number": "6",
+    "qid": "ch05_pp_6",
+    "question_text": "6. State whether the following statements are True or False. Also, correct the False statements. (i) Salt can be separated from a salt solution by evaporation or distillation. (ii) Distillation can be used for separation of two liquids even when these have the same boiling point. (iii) In paper chromatography, the solvent level should be above the sample spot at the beginning of the experiment. (iv) Evaporation and crystallization are the same processes.",
+    "source_pages": [
+      11
+    ],
+    "start": 23952,
+    "end": 24417,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "pp",
+    "number": "7",
+    "qid": "ch05_pp_7",
+    "question_text": "7. Why do immiscible liquids form two separate layers in a separating funnel?",
+    "source_pages": [
+      13
+    ],
+    "start": 29782,
+    "end": 29863,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "pp",
+    "number": "8",
+    "qid": "ch05_pp_8",
+    "question_text": "8. Is sublimation different from evaporation? Justify.",
+    "source_pages": [
+      13
+    ],
+    "start": 29863,
+    "end": 29919,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "pp",
+    "number": "9",
+    "qid": "ch05_pp_9",
+    "question_text": "9. Clouds are made up of tiny water droplets or ice crystals floating in the air. Based on what you know about solutions, suspensions and colloids, what type of mixture do you think clouds are and why?",
+    "source_pages": [
+      17
+    ],
+    "start": 38836,
+    "end": 39043,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "pp",
+    "number": "10",
+    "qid": "ch05_pp_10",
+    "question_text": "10. Why do cities with a lot of smoke and dust in the air often look hazy?",
+    "source_pages": [
+      17
+    ],
+    "start": 39043,
+    "end": 39118,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_2",
+    "number": "—",
+    "qid": "ch05_act_2_prompt1",
+    "question_text": "Based on the information from the above graph, predict which of the two compounds, ‘A’ or ‘B’, will dissolve more in a given amount of water at a given temperature?",
+    "source_pages": [
+      6
+    ],
+    "start": 11577,
+    "end": 11744,
+    "figures": [
+      "5.6"
+    ],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "act_2",
+    "number": "—",
+    "qid": "ch05_act_2_prompt2",
+    "question_text": "Observe Fig. 5.6 and fill in the blanks of the following statements: (i) The solubility of compound ‘A’ in water at 20 °C is ______________ (less than/more than/similar to) its solubility at 60 °C. (ii) The solubility of compound ‘B’ at 20 °C is ____________ (less than/ more than/similar to) its solubility at 60 °C. (iii) The solubility of _____________ increases more than that of ______________ with an increase in the temperature.",
+    "source_pages": [
+      6
+    ],
+    "start": 11745,
+    "end": 12191,
+    "figures": [
+      "5.6"
+    ],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "act_3",
+    "number": "1",
+    "qid": "ch05_act_3_1",
+    "question_text": "1. Collect a sample of copper sulfate (blue vitriol). If copper sulfate is unavailable, you can use common salt as an alternative. Safety first: Copper sulfate is toxic. Perform the experiment under adult supervision and do not touch it with your bare hands.",
+    "source_pages": [
+      7
+    ],
+    "start": 13925,
+    "end": 14188,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3",
+    "number": "2",
+    "qid": "ch05_act_3_2",
+    "question_text": "2. Take 1 g of copper sulfate and place it in a 100 mL beaker. Add 25 mL of water to the beaker and add a drop of dilute sulfuric acid. Gently heat the mixture in a water bath while stirring constantly. Sulfuric acid helps in making pure crystals by preventing unwanted reactions. Safety first: It is advised that the teacher should add a drop of sulfuric acid. Handle sulfuric acid very carefully!",
+    "source_pages": [
+      7
+    ],
+    "start": 14188,
+    "end": 14599,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3",
+    "number": "3",
+    "qid": "ch05_act_3_3",
+    "question_text": "3. Gradually, add more copper sulfate until the solution becomes saturated (Fig. 5.8a).",
+    "source_pages": [
+      7
+    ],
+    "start": 14599,
+    "end": 14693,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3",
+    "number": "4",
+    "qid": "ch05_act_3_4",
+    "question_text": "4. Filter the hot solution to remove insoluble impurities (Fig. 5.8b). Collect it in a clean beaker and cover it with a watch glass.",
+    "source_pages": [
+      7
+    ],
+    "start": 14693,
+    "end": 14830,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3",
+    "number": "5",
+    "qid": "ch05_act_3_5",
+    "question_text": "5. Allow the solution to cool slowly without disturbing it (Fig. 5.8c). It gives enough time to the particles in the solution to come together, resulting in the formation of larger, shiny, well-shaped and blue-coloured crystals.",
+    "source_pages": [
+      7
+    ],
+    "start": 14830,
+    "end": 15067,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3",
+    "number": "6",
+    "qid": "ch05_act_3_6",
+    "question_text": "6. Filter the crystals, rinse them with cold water and allow them to dry on a watch glass (Fig. 5.8d).",
+    "source_pages": [
+      7
+    ],
+    "start": 15067,
+    "end": 15172,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3_extra",
+    "number": "1",
+    "qid": "ch05_act_3_extra_1",
+    "question_text": "1. Place 1 – 2 mL of the saturated copper sulfate solution on a small glass plate or a lamination sheet.",
+    "source_pages": [
+      8
+    ],
+    "start": 15792,
+    "end": 15899,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_3_extra",
+    "number": "2",
+    "qid": "ch05_act_3_extra_2",
+    "question_text": "2. Leave it for some time. What do you observe? Did you get crystals? If yes, is this a good way to experiment? Explain.",
+    "source_pages": [
+      8
+    ],
+    "start": 15899,
+    "end": 16023,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "scientist",
+    "number": "—",
+    "qid": "ch05_scientist_prompt1",
+    "question_text": "If a hot, saturated solution of copper sulfate is cooled rapidly in ice-cold water, smaller and less well-formed crystals will form than if it is cooled slowly at room temperature. How would you design and perform an experiment to test this hypothesis?",
+    "source_pages": [
+      8
+    ],
+    "start": 16310,
+    "end": 16564,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_4",
+    "number": "—",
+    "qid": "ch05_act_4_prompt1",
+    "question_text": "Observe Fig. 5.9, it shows how salt crystals are obtained from seawater. Can you describe the process in your own words? Seawater Saturated solution Salt crystals",
+    "source_pages": [
+      8
+    ],
+    "start": 17076,
+    "end": 17240,
+    "figures": [
+      "5.9"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ready",
+    "number": "—",
+    "qid": "ch05_ready_prompt1",
+    "question_text": "Have you visited a place where large crystal deposits can be observed in nature?",
+    "source_pages": [
+      8
+    ],
+    "start": 17329,
+    "end": 17411,
+    "figures": [
+      "5.10"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "1",
+    "qid": "ch05_act_5_1",
+    "question_text": "1. Take a 3 cm wide strip of chromatographic paper and draw a straight, horizontal line, 2 cm from the bottom of the paper with a pencil (Fig. 5.15a). Alternatively, you can use a strip of filter paper.",
+    "source_pages": [
+      11
+    ],
+    "start": 22480,
+    "end": 22687,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "2",
+    "qid": "ch05_act_5_2",
+    "question_text": "2. Mark a spot with a black sketch pen at the centre of the line (Fig. 5.15b).",
+    "source_pages": [
+      11
+    ],
+    "start": 22687,
+    "end": 22769,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "3",
+    "qid": "ch05_act_5_3",
+    "question_text": "3. Take enough water to make a thin layer at the bottom of a gas jar, a measuring cylinder, or a beaker.",
+    "source_pages": [
+      11
+    ],
+    "start": 22769,
+    "end": 22877,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "4",
+    "qid": "ch05_act_5_4",
+    "question_text": "4. Place the paper strip with the ink spot vertically into the container, so that its lower end dips into the water. The water level should be below the spot, as shown in Fig. 5.15c.",
+    "source_pages": [
+      11
+    ],
+    "start": 22877,
+    "end": 23066,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "5",
+    "qid": "ch05_act_5_5",
+    "question_text": "5. Observe the paper as the water rises through the paper. What do you notice?",
+    "source_pages": [
+      11
+    ],
+    "start": 23066,
+    "end": 23148,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_5",
+    "number": "6",
+    "qid": "ch05_act_5_6",
+    "question_text": "6. As the water rises, the ink starts to separate into different colour spots. What can you infer from this?",
+    "source_pages": [
+      11
+    ],
+    "start": 23148,
+    "end": 23260,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "1",
+    "qid": "ch05_act_6_1",
+    "question_text": "1. Pour a mixture of 5 mL mustard oil and 20 mL water into a 50 mL separating funnel.",
+    "source_pages": [
+      12
+    ],
+    "start": 25467,
+    "end": 25557,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "2",
+    "qid": "ch05_act_6_2",
+    "question_text": "2. Let it stand undisturbed. What do you observe?",
+    "source_pages": [
+      12
+    ],
+    "start": 25557,
+    "end": 25609,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "3",
+    "qid": "ch05_act_6_3",
+    "question_text": "3. You will see the formation of two separate layers of mustard oil and water (Fig. 5.16). The yellow-coloured mustard oil forms the upper layer and water forms the lower layer. Can you explain why?",
+    "source_pages": [
+      12
+    ],
+    "start": 25609,
+    "end": 25813,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "4",
+    "qid": "ch05_act_6_4",
+    "question_text": "4. Open the stopcock of the separating funnel slowly to collect the lower layer of water carefully into a container.",
+    "source_pages": [
+      12
+    ],
+    "start": 25813,
+    "end": 25933,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "5",
+    "qid": "ch05_act_6_5",
+    "question_text": "5. Close the stopcock when the water is almost fully drained.",
+    "source_pages": [
+      12
+    ],
+    "start": 25933,
+    "end": 25997,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "6",
+    "qid": "ch05_act_6_6",
+    "question_text": "6. Collect the next small portion that may contain both liquids and discard it.",
+    "source_pages": [
+      12
+    ],
+    "start": 25997,
+    "end": 26079,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_6",
+    "number": "7",
+    "qid": "ch05_act_6_7",
+    "question_text": "7. Collect the layer of oil separately by opening the stopcock again.",
+    "source_pages": [
+      12
+    ],
+    "start": 26079,
+    "end": 26149,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "whatif",
+    "number": "—",
+    "qid": "ch05_whatif_prompt1",
+    "question_text": "two immiscible liquids of the same density are mixed in a separating funnel, how will the layers form?",
+    "source_pages": [
+      12
+    ],
+    "start": 27161,
+    "end": 27267,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "1",
+    "qid": "ch05_act_7_1",
+    "question_text": "1. Take a spatula full of the mixture containing crushed camphor and sand. Put it into a clean and dry china dish. Place it on the tripod stand using a wire gauze.",
+    "source_pages": [
+      13
+    ],
+    "start": 27340,
+    "end": 27507,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "2",
+    "qid": "ch05_act_7_2",
+    "question_text": "2. Take a clean and dry glass funnel. Plug its nozzle with cotton.",
+    "source_pages": [
+      13
+    ],
+    "start": 27507,
+    "end": 27576,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "3",
+    "qid": "ch05_act_7_3",
+    "question_text": "3. Keep this funnel inverted on the china dish and set up the apparatus as shown in Fig. 5.17.",
+    "source_pages": [
+      13
+    ],
+    "start": 27576,
+    "end": 27674,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "4",
+    "qid": "ch05_act_7_4",
+    "question_text": "4. Light the burner and place it under the wire gauze.",
+    "source_pages": [
+      13
+    ],
+    "start": 27674,
+    "end": 27731,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "5",
+    "qid": "ch05_act_7_5",
+    "question_text": "5. Heat the china dish gently for a few minutes.",
+    "source_pages": [
+      13
+    ],
+    "start": 27731,
+    "end": 27781,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "6",
+    "qid": "ch05_act_7_6",
+    "question_text": "6. Observe the inner wall of the funnel carefully. Do you notice any solid deposits?",
+    "source_pages": [
+      13
+    ],
+    "start": 27781,
+    "end": 27868,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_7",
+    "number": "7",
+    "qid": "ch05_act_7_7",
+    "question_text": "7. You may find white, solid camphor deposits on the inner wall of the funnel while sand remains in the china dish.",
+    "source_pages": [
+      13
+    ],
+    "start": 27868,
+    "end": 27987,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_8",
+    "number": "—",
+    "qid": "ch05_act_8_prompt1",
+    "question_text": "Make your own centrifuge with a cardboard disc and thick thread. You will be able to see how the heavier particles move outwards. It is a fun and hands-on way to understand the science behind separation. Which mixture would you like to separate using this mini centrifuge?",
+    "source_pages": [
+      15
+    ],
+    "start": 33050,
+    "end": 33328,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "act_9",
+    "number": "—",
+    "qid": "ch05_act_9_prompt1",
+    "question_text": "Activity 5.9: Complete Table 5.1 and review what you have learnt about solutions, suspensions and colloids. Table 5.1: Properties of different types of mixtures S. No. Property Solution Suspension Colloid 1. Nature (homogeneous/heterogeneous) 2. Particle size 3. Visibility 4. Separation by filtration 5. Settling 6. Tyndall effect",
+    "source_pages": [
+      17
+    ],
+    "start": 39136,
+    "end": 39468,
+    "figures": [
+      "table5.1"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "1",
+    "qid": "ch05_ex_1",
+    "question_text": "1. Which of the following mixtures are correctly classified as homogeneous (Hm) and heterogeneous (Ht)? Choose the correct option. (i) Air — Hm, Milk — Ht, Sugar solution — Hm, Smoke — Hm (ii) Brass — Ht, Fog — Ht, Vinegar — Ht, Muddy water — Hm (iii) Copper sulfate solution — Hm, Salt solution — Hm, Milk — Hm, Bronze — Hm (iv) Muddy water — Ht, Milk — Ht, Blood — Ht, Brass — Hm",
+    "source_pages": [
+      19
+    ],
+    "start": 42179,
+    "end": 42569,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "2",
+    "qid": "ch05_ex_2",
+    "question_text": "2. Choose the correct options, and explain the reason for the correct and incorrect options. Which among the following mixtures show the Tyndall Effect? A mixture of: (a) air and dust particles (b) copper sulfate and water (c) starch and water (d) acetone and water (i) a and b (ii) b and d (iii) a and c (iv) c and d",
+    "source_pages": [
+      19
+    ],
+    "start": 42569,
+    "end": 42904,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "3",
+    "qid": "ch05_ex_3",
+    "question_text": "3. A mixture can be categorised as a solution, a suspension, or a colloid, each possessing distinct properties. Utilise the words or phrases provided in the box to fill in the Table 5.2. Words and phrases may be used more than once. Words and Phrases Large-sized particles; Particles remain evenly distributed; Small-sized particles (less than 1 nm diameter); Moderate-sized particles (1 – 1000 nm); Settles down when left undisturbed (more than 1000 nm in diameter); Does not settle down; Scatters light; Separates by filtration; Transparent; Salt solution; Milk; Sand in water; Smoke; Heterogeneous mixture; Cannot be separated by filtration; Mud; Butter; Brass. Complete the Table 5.2. Table 5.2 Solution Suspension Colloid Properties __________________________ __________________________ Properties __________________________ __________________________ Properties __________________________ __________________________ Examples __________________________ __________________________ Examples __________________________ __________________________ Examples __________________________ __________________________",
+    "source_pages": [
+      19
+    ],
+    "start": 42904,
+    "end": 44026,
+    "figures": [
+      "table5.2"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "4",
+    "qid": "ch05_ex_4",
+    "question_text": "4. Solve the following problems: (i) A cake recipe uses dry ingredients, namely 75 g of sugar for 420 g of all-purpose flour and 5 g of sodium hydrogencarbonate. Express the concentration of each component in the mixture using an appropriate method. (ii) A brass alloy contains 70% copper by mass. Calculate the quantities of copper and zinc present in 120 g of brass.",
+    "source_pages": [
+      20
+    ],
+    "start": 44095,
+    "end": 44472,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "ex",
+    "number": "5",
+    "qid": "ch05_ex_5",
+    "question_text": "5. The label on a cooking oil pack says one litre (910 g). If this oil is mixed with water, will it form a separate layer? If so, which substance will be on top? How will you separate the two layers? Also, draw the diagram of the apparatus used.",
+    "source_pages": [
+      20
+    ],
+    "start": 44472,
+    "end": 44722,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "ex",
+    "number": "6",
+    "qid": "ch05_ex_6",
+    "question_text": "6. Assertion (A): Solutions do not exhibit the Tyndall effect. Reason (R): The particles in solutions are larger than 100 nm, so they cannot scatter light. Choose the correct option: (i) Both A and R are true, and R is the correct explanation of A. (ii) Both A and R are true, but R is not the correct explanation of A. (iii) A is true, but R is false. (iv) A is false, but R is true.",
+    "source_pages": [
+      20
+    ],
+    "start": 44722,
+    "end": 45117,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "7",
+    "qid": "ch05_ex_7",
+    "question_text": "7. How would you separate the mixtures given in Table 5.3? Mention the reason for choosing your method. If a mixture cannot be separated, explain why. Table 5.3 Mixture Method of separation Reason for selection Mud from muddy water Plasma from other components in the blood sample Naphthalene and sand Chalk powder and common salt Common salt and water Oil from water Pigments of the flower",
+    "source_pages": [
+      20
+    ],
+    "start": 45117,
+    "end": 45516,
+    "figures": [
+      "table5.3"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "8",
+    "qid": "ch05_ex_8",
+    "question_text": "8. Two miscible liquids, A and B, are present in a mixture. The boiling point of A is 60 °C and the boiling point of B is 90 °C. Suggest a method to separate them. Also, draw a labelled diagram of the method suggested.",
+    "source_pages": [
+      20
+    ],
+    "start": 45516,
+    "end": 45739,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "ex",
+    "number": "9",
+    "qid": "ch05_ex_9",
+    "question_text": "9. Compare evaporation, crystallization and distillation. In which situation, would you prefer each of these over the others?",
+    "source_pages": [
+      20
+    ],
+    "start": 45739,
+    "end": 45867,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "10",
+    "qid": "ch05_ex_10",
+    "question_text": "10. Blood is an example of a colloidal mixture. (i) What would happen if blood behaved like a true suspension inside the body? (ii) In a blood sample, identify the dispersed phase and the dispersion medium. Exploration|Grade 9 92",
+    "source_pages": [
+      20
+    ],
+    "start": 45867,
+    "end": 46101,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "11",
+    "qid": "ch05_ex_11",
+    "question_text": "11. You are given a mixture of sand, common salt and naphthalene (Fig. 5.25a). The Fig. 5.25b depicts various steps used to separate the components of this mixture. Identify and write down the correct sequence of separation techniques. 1 2 3 Fig. 5.25: (b) Fig. 5.25: (a)",
+    "source_pages": [
+      21
+    ],
+    "start": 46101,
+    "end": 46377,
+    "figures": [
+      "5.25"
+    ],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "12",
+    "qid": "ch05_ex_12",
+    "question_text": "12. Why is distillation an effective method for separating a mixture of water and acetone?",
+    "source_pages": [
+      21
+    ],
+    "start": 46377,
+    "end": 46470,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "ex",
+    "number": "13",
+    "qid": "ch05_ex_13",
+    "question_text": "13. Answer the following questions with the help of the data given in Table 5.4. Table 5.4: Solubility of various salts (in g per 100 g of water) at different temperatures Salts Temperature (°C) 10 °C 20 °C 30 °C 40 °C 60 °C 80 °C Potassium nitrate 21 32 45 62 106 167 Sodium chloride 36 36 36.3 36.5 37 37 Potassium chloride 35 35 37.4 40 46 54 Ammonium chloride 24 37 41 41 55 66 (i) What mass of potassium nitrate would be needed to prepare its saturated solution in 50 g of water at 40 °C? (ii) A student makes a saturated solution of potassium chloride in water at 80 °C and leaves the solution to cool at room temperature (25 °C). What would she observe as the solution cools? Explain. (iii) What is the effect of a change in temperature on the solubility of salts? Also, compare the changes in the solubility of the four given salts with increasing temperature from 10 °C to 80 °C.",
+    "source_pages": [
+      21
+    ],
+    "start": 46470,
+    "end": 47371,
+    "figures": [
+      "table5.4"
+    ],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "ex",
+    "number": "14",
+    "qid": "ch05_ex_14",
+    "question_text": "14. Three students, A, B and C, are preparing sugar solutions for an experiment: y Student A dissolves 20 g of sugar in 80 g of water. y Student B dissolves 20 g of sugar in 100 g of water. y Student C dissolves 30 g of sugar in 80 g of water. (i) Calculate the mass percentage (% m/m) concentration of sugar in each student’s solution. (ii) Whose solution is the most concentrated? Explain why.",
+    "source_pages": [
+      21
+    ],
+    "start": 47371,
+    "end": 47775,
+    "figures": [],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "ex",
+    "number": "15",
+    "qid": "ch05_ex_15",
+    "question_text": "15. Examine Fig. 5.26. (i) Identify the separation technique marked as ‘S’. (ii) Label the apparatus A, B and C. (iii) Which of the following mixtures can be separated by the technique identified above? Use the data given in Table 5.5. Mixtures: (a) water — acetone (b) water — salt (c) acetone — alcohol (d) sand — salt (e) alcohol — chloroform (f) alcohol — benzene",
+    "source_pages": [
+      22
+    ],
+    "start": 47839,
+    "end": 48227,
+    "figures": [
+      "5.26",
+      "table5.5"
+    ],
+    "numerical_or_graph": true
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_1",
+    "question_text": "Demonstrate the Tyndall effect using different colloids. Create a series of experiments showcasing how light scatters in colloids making the beam visible. Use laser pointers (Safety first: Use it under the supervision of an adult), flashlights, or other light sources for your demonstrations.",
+    "source_pages": [
+      22
+    ],
+    "start": 48293,
+    "end": 48590,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_2",
+    "question_text": "Make crystals of different compounds (common salt, epsom salt, sugar, borax, nickel sulfate, etc.). Observe them under a magnifying glass or a microscope. Note down their colours and shapes.",
+    "source_pages": [
+      22
+    ],
+    "start": 48592,
+    "end": 48787,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_3",
+    "question_text": "Do red leaves also contain green pigments? Investigate it using paper chromatography.",
+    "source_pages": [
+      22
+    ],
+    "start": 48789,
+    "end": 48877,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_4",
+    "question_text": "You can try chromatography to find the number of components present in a food colour (green, orange, yellow, etc.) or in coloured mouth fresheners (fennel seeds).",
+    "source_pages": [
+      22
+    ],
+    "start": 48879,
+    "end": 49045,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_5",
+    "question_text": "Design an educational game where players identify and apply separation techniques to different mixtures through interactive challenges and hands-on activities.",
+    "source_pages": [
+      22
+    ],
+    "start": 49047,
+    "end": 49210,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_6",
+    "question_text": "If you are camping outdoors and running short on clean water, you can obtain clean water by distillation. Can you think of a set-up with the items available to you?",
+    "source_pages": [
+      22
+    ],
+    "start": 49212,
+    "end": 49380,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "beyond",
+    "number": "—",
+    "qid": "ch05_beyond_7",
+    "question_text": "To learn more about the states of matter and concentration of solutions, you can explore the links given below:  https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/ states-of-matter-basics_en.html  https://phet.colorado.edu/sims/html/concentration/latest/ concentration_all.html",
+    "source_pages": [
+      22
+    ],
+    "start": 49382,
+    "end": 49683,
+    "figures": [],
+    "numerical_or_graph": false
+  },
+  {
+    "section_id": "quest",
+    "number": "—",
+    "qid": "ch05_quest_prompt1",
+    "question_text": "Can we create artificial blood that works just as real blood for all patients?",
+    "source_pages": [
+      22
+    ],
+    "start": 49825,
+    "end": 49903,
+    "figures": [],
+    "numerical_or_graph": false
+  }
+]

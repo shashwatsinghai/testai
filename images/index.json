@@ -1,0 +1,219 @@
+{
+  "img_0b18089a073882426a2f": {
+    "path": "images/extracted/ch05_p16_5_22_0b18089a.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "879919dc16a2d3ee3a5f9336e4265a7b2fc40ca9aaa9333980d010ac28a57786"
+  },
+  "img_0e51eb5f76f95ae05955": {
+    "path": "images/extracted/ch05_p04_5_4_0e51eb5f.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "f151c200025a46d6f99b46967223c7d4b5b6b58c80591dca1cce6e9a191b9a38"
+  },
+  "img_1bfb9191831c9700cbd3": {
+    "path": "images/extracted/ch05_p13_5_17_1bfb9191.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "4d005d66dccc696a19e259a61a4dd2a7eaf2a683a0ad1aed4ea719c97cd7e28b"
+  },
+  "img_29b2dab8fc05202313c2": {
+    "path": "images/extracted/ch05_p15_5_20_29b2dab8.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "c07f3e29f8089ae6f66e5c878ec6431f3ce47b97cab89b0f6da0cdc244b217cb"
+  },
+  "img_2c0b9694cd57991dadfc": {
+    "path": "images/extracted/ch05_p16_5_23_2c0b9694.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "b8d079dd4f39ef33c9b37ebdb2e3ed35028d390822eecd2ad26855526da12b64"
+  },
+  "img_3463ff31b7490bb01954": {
+    "path": "images/extracted/ch05_p14_5_18_3463ff31.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "57e734f7725c77deb5284103f38016aa4eef342d4dd53882b35ad9c13a789dbc"
+  },
+  "img_4297c001d7bdb76a18a7": {
+    "path": "images/extracted/ch05_p02_5_2_4297c001.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "21ec0763cacebefcdf26149641f4c5960c0eb0a91e1cad37ef6dc3ad52446c50"
+  },
+  "img_4410b20bf41b9f366080": {
+    "path": "images/extracted/ch05_p19_table5_2_4410b20b.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "de4749e6f0021c21fe603fd31aa79768f497f7c63c6969c5d12753773ff3d5a6"
+  },
+  "img_5769b497dd0302384016": {
+    "path": "images/extracted/ch05_p02_5_3_5769b497.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "e18f19f0d634cbe4ea47680f3fff301dd033d26834182f84590f9fe9eeafa156"
+  },
+  "img_5e98b545006b9de8bb0d": {
+    "path": "images/extracted/ch05_p05_5_5_5e98b545.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "ec797fe5bcb95fa87f664df60fc36a71031589752163a62ca99e82a4274305d6"
+  },
+  "img_677baaa0017118ab59dc": {
+    "path": "images/extracted/ch05_p22_table5_5_677baaa0.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "e659d01268015f456ed1adf7d8fe62164aacbe48ec481f0d0cd5787099ca7293"
+  },
+  "img_6982ce1d653ee9b5d958": {
+    "path": "images/extracted/ch05_p02_5_1_6982ce1d.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "fa0efe420714c79541f2a3777cb3ebad0346299c6326e2bd80cba5049206e487"
+  },
+  "img_6e9d6159375ca773d423": {
+    "path": "images/extracted/ch05_p22_5_26_6e9d6159.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "cbebd04633fb0b3493f7a68509b67cb366dfeade37449ac3c9fa3facdbad94d5"
+  },
+  "img_75a2fe9e3bc1fe8fe7e8": {
+    "path": "images/extracted/ch05_p17_5_24_75a2fe9e.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "30b553933840a3a4b5f3190f6231ae1fd1cfadbd9ffc175c03274a76a12ec60c"
+  },
+  "img_8124fa270fd5adc882e4": {
+    "path": "images/extracted/ch05_p08_5_10_8124fa27.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "eac3b4fcf728d2ea9dc678786758cddce24053187b3c0263679e94fffdf7087e"
+  },
+  "img_983b3c37bb0a2470e9cd": {
+    "path": "images/extracted/ch05_p07_5_8_983b3c37.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "1e8fc0b7226e9babbdbed04504d687678aca29255030e1bfdcd0afb94f6df0c6"
+  },
+  "img_a332d609752f50f5227c": {
+    "path": "images/extracted/ch05_p06_5_6_a332d609.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "304a3e01464241b0d10b645ff104467d3ca3999776c2c815678ffde5892e3336"
+  },
+  "img_a4e7dbb47f18f560b859": {
+    "path": "images/extracted/ch05_p09_5_11_a4e7dbb4.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "c7b16a67a6d0f2eaa65c6da717ecf8317fc06e73ad8732d217980ae187635a08"
+  },
+  "img_b268cddb1d566154d36c": {
+    "path": "images/extracted/ch05_p10_5_13_b268cddb.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "f2ab0e593e928fdcfcb76807f91ccc6daa8f0ef57339831de61e4d04d67eb0d1"
+  },
+  "img_bc45579585addf507379": {
+    "path": "images/extracted/ch05_p12_5_16_bc455795.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "1ae724dd7cbb19bbea1cdcdd383ccf89474c85673e6cc971b81376478d821ae5"
+  },
+  "img_bf709e23c2d465f9ac01": {
+    "path": "images/extracted/ch05_p20_table5_3_bf709e23.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "171e670bf72581a009283a58ee3f116f1b94d04cba6530c5cf5b2d4f3b20c736"
+  },
+  "img_cec59a124e2cf7b478b3": {
+    "path": "images/extracted/ch05_p07_5_7_cec59a12.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "0b321137efc1e4c35aca09c918c440c479abeab4391e0fead522a634f379027e"
+  },
+  "img_d4a9d8a126292b3922f1": {
+    "path": "images/extracted/ch05_p17_table5_1_d4a9d8a1.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "007e9c1433f7ac87e4b12de0fb24329eecefcdd0d0a9fbf5263fc881527a215b"
+  },
+  "img_d71b362c43bf99c47a2d": {
+    "path": "images/extracted/ch05_p15_5_21_d71b362c.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "a585f9afebf91f8a336c0ffd457f5b4ad15e1674f6452bbe216a05550d57f0d3"
+  },
+  "img_d96a85a742d70c0e2732": {
+    "path": "images/extracted/ch05_p21_table5_4_d96a85a7.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "8d4ca963e53c0093120d821dfd6b3eb121a2f79de93ca456d9af474cdf26a5be"
+  },
+  "img_e5fd7f8857e01322a3f3": {
+    "path": "images/extracted/ch05_p08_5_9_e5fd7f88.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "255c3dd801f0d242b740b32f573dfd2653ce0e6ce155cb1ffeb577140f21c527"
+  },
+  "img_e7e2ab425b50bf0b7a81": {
+    "path": "images/extracted/ch05_p21_5_25_e7e2ab42.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "50818998eb0ca8efa870d8c357552c9b46089709ad83369fa3916800f3dd426d"
+  },
+  "img_e8ba8fd752f0799984b3": {
+    "path": "images/extracted/ch05_p09_5_12_e8ba8fd7.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "050a559c850dec12c26e9ed3ebcc7b302e4310544b4150972e12c96e8a28a4f7"
+  },
+  "img_ea1ee56b0a00b7093f37": {
+    "path": "images/extracted/ch05_p11_5_15_ea1ee56b.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "f19bf7ebe3bebdb5a9706182e00b8e00d8987a66ae247585a583b641ca5caa51"
+  },
+  "img_ec1a995eff2362aa694f": {
+    "path": "images/extracted/ch05_p10_5_14_ec1a995e.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "964cd279ea590be23936442e1691abbcf0a2bb4664730a9c2789870a4d240efb"
+  },
+  "img_f0649b47737f8aebb129": {
+    "path": "images/extracted/ch05_p14_5_19_f0649b47.png",
+    "kind": "question_figure",
+    "source": "extracted",
+    "chapter": 5,
+    "sha256": "3ced9f74e2ff4900192c16645a097e18b42a88c19d30f1e263e05470f45f63e4"
+  }
+}
