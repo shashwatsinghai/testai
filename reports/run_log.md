@@ -63,3 +63,28 @@
 - 2026-10-02T08:07:01.840083+05:30 | chapter 5 | batch 23 | Checkpoint: 115/117 questions; 10 flagged.
 - 2026-10-02T08:07:01.867382+05:30 | chapter 5 | batch 24 | Checkpoint: 117/117 questions; 12 flagged.
 - 2026-10-02T08:14:01.236029+05:30 | chapter 5 | batch retry1 | Changed only ch05_think_2, ch05_ex_10 and ch05_ex_14 from independent mismatch log; preserved114otherqids.
+- 2026-10-02T08:23:02.590277+05:30 | chapter 6 | batch registry | Visually inspected all22pages; registered43numbered scientificfigures as44crops (6.3two panels).
+- 2026-10-02T08:30:30.095742+05:30 | chapter 6 | batch registry | Refined44crops after full-page visual inspection; preserved image IDs and registry rows.
+- 2026-10-02T08:36:48.352099+05:30 | chapter 6 | batch 1 | Checkpoint: 5/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.369541+05:30 | chapter 6 | batch 2 | Checkpoint: 10/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.387760+05:30 | chapter 6 | batch 3 | Checkpoint: 15/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.406007+05:30 | chapter 6 | batch 4 | Checkpoint: 20/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.424598+05:30 | chapter 6 | batch 5 | Checkpoint: 25/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.443432+05:30 | chapter 6 | batch 6 | Checkpoint: 30/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.460451+05:30 | chapter 6 | batch 7 | Checkpoint: 35/108 questions; 0 flagged.
+- 2026-10-02T08:36:48.479317+05:30 | chapter 6 | batch 8 | Checkpoint: 40/108 questions; 3 flagged.
+- 2026-10-02T08:36:48.496389+05:30 | chapter 6 | batch 9 | Checkpoint: 45/108 questions; 6 flagged.
+- 2026-10-02T08:36:48.515135+05:30 | chapter 6 | batch 10 | Checkpoint: 50/108 questions; 7 flagged.
+- 2026-10-02T08:36:48.533415+05:30 | chapter 6 | batch 11 | Checkpoint: 55/108 questions; 11 flagged.
+- 2026-10-02T08:36:48.553152+05:30 | chapter 6 | batch 12 | Checkpoint: 60/108 questions; 14 flagged.
+- 2026-10-02T08:36:48.571716+05:30 | chapter 6 | batch 13 | Checkpoint: 65/108 questions; 15 flagged.
+- 2026-10-02T08:36:48.591896+05:30 | chapter 6 | batch 14 | Checkpoint: 70/108 questions; 15 flagged.
+- 2026-10-02T08:36:48.611662+05:30 | chapter 6 | batch 15 | Checkpoint: 75/108 questions; 15 flagged.
+- 2026-10-02T08:36:48.630456+05:30 | chapter 6 | batch 16 | Checkpoint: 80/108 questions; 16 flagged.
+- 2026-10-02T08:36:48.651063+05:30 | chapter 6 | batch 17 | Checkpoint: 85/108 questions; 16 flagged.
+- 2026-10-02T08:36:48.670201+05:30 | chapter 6 | batch 18 | Checkpoint: 90/108 questions; 16 flagged.
+- 2026-10-02T08:36:48.690121+05:30 | chapter 6 | batch 19 | Checkpoint: 95/108 questions; 16 flagged.
+- 2026-10-02T08:36:48.710874+05:30 | chapter 6 | batch 20 | Checkpoint: 100/108 questions; 16 flagged.
+- 2026-10-02T08:36:48.730192+05:30 | chapter 6 | batch 21 | Checkpoint: 105/108 questions; 17 flagged.
+- 2026-10-02T08:36:48.751091+05:30 | chapter 6 | batch 22 | Checkpoint: 108/108 questions; 19 flagged.
+- 2026-10-02T08:50:17.077586+05:30 | chapter 6 | batch retry1 | Applied only14listed transcription/image fixes; added omitted intext30; all numerical answers unchanged. Preserved every unlisted qid.

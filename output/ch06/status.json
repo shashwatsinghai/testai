@@ -1,0 +1,169 @@
+{
+  "chapter": 6,
+  "status": "passed",
+  "completed_questions": 109,
+  "question_count": 109,
+  "flagged_count": 19,
+  "retries_used": 1,
+  "updated_at": "2026-10-02T08:54:01.695836+05:30",
+  "checker_report": "reports/ch06_report.json",
+  "checker_checked_at": "2026-10-02T03:24:03.139288+00:00",
+  "checker_error_count": 0,
+  "has_deferred_human_review": true,
+  "human_review": [
+    {
+      "qid": "ch06_act_1_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s measured stopping distances for three trials are not supplied; the frictional slowing prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual laminated-surface distances/velocity observations are not supplied; the conditional lower-friction prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual marble/tile stopping distances are not supplied; surface-dependent friction conclusion is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The observed spring-balance start/constant-velocity readings are not supplied; their physical interpretation is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s three remaining-surface spring-balance readings are not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The four actual measured readings/distances needed for the observed comparison are not supplied; the expected relation is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual cup-plus-contents weighing-scale result is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s slow-motion cart recording is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Release/arrival times in a slow-motion video are not supplied, so a measuredT₁ cannot be calculated.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No second slow-motion recording/timings for the doubled hanging mass are supplied, so measuredT₂ is unknown.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Neither measuredT₁ norT₂ is supplied; the independently derived symbolic ratioa₁/a₂=T₂²/T₁² is supplied and no numerical ratio is fabricated.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual cart-plus-added-objects weighing-scale result is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s repeated video and measured time for the doubled cart mass are not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No measured travel times are supplied; the ideal fixed-force predictiona₂=a₁/2 and symbolic timing ratio are answerable and supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual repetitions/readings are not supplied; the source-supported equal-readings prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_pp_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "SourceFig6.9 shows labelsR/S but no force arrow distinguishing the out-of-page push; unbalanced effects are answerable but naming the stronger player is not reliably established.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The chapter does not establish all requested pressure/static/sliding/rolling friction comparisons or the full infographic; external research/experiments are outside scope.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The requested distance-versus-mass graph needs measured masses/distances/times absent from the supplied source. The printedFig6.32 reference is preserved and its mismatch with the toy-car illustration6.31 is visible.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Principia excerpts and external commentaries needed by this research task are not supplied.",
+      "source_insufficient": true
+    }
+  ],
+  "checker_solutions_sha256": "0d38176951e7fa2b22b31ceb98cb6739a43eba4d895a26d8cc86aa777de2d10d",
+  "max_retries": 2
+}

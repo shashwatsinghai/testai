@@ -1,0 +1,285 @@
+{
+  "chapter": 6,
+  "status": "passed",
+  "checked_at": "2026-10-02T03:24:03.139288+00:00",
+  "solutions_sha256": "0d38176951e7fa2b22b31ceb98cb6739a43eba4d895a26d8cc86aa777de2d10d",
+  "source_sha256": "8d261627c2190c47a583a097c52617606f7cf3727f28b2b3689d6a5d46e6f4d5",
+  "question_count": 109,
+  "independent_source_prompt_count": 104,
+  "covered_source_prompt_count": 104,
+  "coverage_mapping": {
+    "intro": "ch06_intext_1",
+    "think1": "ch06_think_1",
+    "think2": "ch06_think_2",
+    "force_direction": "ch06_intext_2",
+    "measure_force": "ch06_intext_3",
+    "multiple_forces": "ch06_intext_4",
+    "tug_war": "ch06_intext_5",
+    "example1": "ch06_examples_6_1",
+    "box_start": "ch06_intext_8",
+    "pp1": "ch06_pp_1",
+    "pp2": "ch06_pp_2",
+    "continuing_force": "ch06_intext_9",
+    "recall_friction": "ch06_intext_10",
+    "act1_1": "ch06_act_1_1",
+    "act1_2": "ch06_act_1_2",
+    "act1_3": "ch06_act_1_3",
+    "act1_4": "ch06_act_1_4",
+    "act1_5": "ch06_act_1_5",
+    "act1_6": "ch06_act_1_6",
+    "act2_1": "ch06_act_2_1",
+    "act2_2": "ch06_act_2_2",
+    "act2_3": "ch06_act_2_3",
+    "act2_4": "ch06_act_2_4",
+    "act2_5": "ch06_act_2_5",
+    "act3_1": "ch06_act_3_1",
+    "act3_2": "ch06_act_3_2",
+    "act3_3": "ch06_act_3_3",
+    "act3_4": "ch06_act_3_4",
+    "act3_5": "ch06_act_3_5",
+    "act3_6": "ch06_act_3_6",
+    "act3_7": "ch06_act_3_7",
+    "act4_1": "ch06_act_4_1",
+    "act4_2": "ch06_act_4_2",
+    "act4_3": "ch06_act_4_3",
+    "act5_1": "ch06_act_5_1",
+    "act5_2": "ch06_act_5_2",
+    "act5_3": "ch06_act_5_3",
+    "act6_1": "ch06_act_6_1",
+    "act6_2": "ch06_act_6_2",
+    "act6_3": "ch06_act_6_3",
+    "act6_4": "ch06_act_6_4",
+    "act7_1": "ch06_act_7_1",
+    "act7_2": "ch06_act_7_2",
+    "act7_3": "ch06_act_7_3",
+    "act7_4": "ch06_act_7_4",
+    "act7_5": "ch06_act_7_5",
+    "whatif": "ch06_what_if_1",
+    "friction_check": "ch06_intext_11",
+    "scientist1": "ch06_scientist_1",
+    "galileo": "ch06_intext_12",
+    "example2": "ch06_examples_6_2",
+    "example3": "ch06_examples_6_3",
+    "pp3": "ch06_pp_3",
+    "pp4": "ch06_pp_4",
+    "pp5": "ch06_pp_5",
+    "first_second": "ch06_intext_30",
+    "force_acceleration": "ch06_intext_13",
+    "scientist2": "ch06_scientist_2",
+    "act3_analysis": "ch06_act_3_analysis_1",
+    "scientist3": "ch06_scientist_3",
+    "act4_analysis": "ch06_act_4_analysis_1",
+    "one_newton": "ch06_intext_14",
+    "coconut": "ch06_intext_17",
+    "example4": "ch06_examples_6_4",
+    "example5": "ch06_examples_6_5",
+    "example6": "ch06_examples_6_6",
+    "pp6": "ch06_pp_6",
+    "pp7": "ch06_pp_7",
+    "pp8": "ch06_pp_8",
+    "interacting_objects": "ch06_intext_18",
+    "act5_conclusion": "ch06_intext_19",
+    "bicycle": "ch06_intext_20",
+    "walking": "ch06_intext_21",
+    "equal_forces_measure": "ch06_intext_22",
+    "act6_conclusion": "ch06_intext_29",
+    "canoe": "ch06_intext_24",
+    "rocket_braking": "ch06_intext_25",
+    "pp9": "ch06_pp_9",
+    "pp10": "ch06_pp_10",
+    "third_contact": "ch06_intext_26",
+    "example7": "ch06_examples_6_7",
+    "example8": "ch06_examples_6_8",
+    "system_laws": "ch06_intext_27",
+    "system_acceleration": "ch06_intext_28",
+    "ex1": "ch06_ex_1",
+    "ex2": "ch06_ex_2",
+    "ex3": "ch06_ex_3",
+    "ex4": "ch06_ex_4",
+    "ex5": "ch06_ex_5",
+    "ex6": "ch06_ex_6",
+    "ex7": "ch06_ex_7",
+    "ex8": "ch06_ex_8",
+    "ex9": "ch06_ex_9",
+    "ex10": "ch06_ex_10",
+    "ex11": "ch06_ex_11",
+    "ex12": "ch06_ex_12",
+    "ex13": "ch06_ex_13",
+    "ex14": "ch06_ex_14",
+    "ex15": "ch06_ex_15",
+    "ex16": "ch06_ex_16",
+    "beyond1": "ch06_beyond_1",
+    "beyond2": "ch06_beyond_2",
+    "beyond3": "ch06_beyond_3",
+    "beyond4": "ch06_beyond_4"
+  },
+  "errors": [],
+  "error_count": 0,
+  "human_review": [
+    {
+      "qid": "ch06_act_1_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s measured stopping distances for three trials are not supplied; the frictional slowing prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_1_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual laminated-surface distances/velocity observations are not supplied; the conditional lower-friction prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_1_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual marble/tile stopping distances are not supplied; surface-dependent friction conclusion is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The observed spring-balance start/constant-velocity readings are not supplied; their physical interpretation is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s three remaining-surface spring-balance readings are not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_2_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The four actual measured readings/distances needed for the observed comparison are not supplied; the expected relation is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual cup-plus-contents weighing-scale result is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_5",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s slow-motion cart recording is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_6",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Release/arrival times in a slow-motion video are not supplied, so a measuredT₁ cannot be calculated.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_7",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No second slow-motion recording/timings for the doubled hanging mass are supplied, so measuredT₂ is unknown.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_3_analysis_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Neither measuredT₁ norT₂ is supplied; the independently derived symbolic ratioa₁/a₂=T₂²/T₁² is supplied and no numerical ratio is fabricated.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The actual cart-plus-added-objects weighing-scale result is not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_3",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s repeated video and measured time for the doubled cart mass are not supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_4_analysis_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "No measured travel times are supplied; the ideal fixed-force predictiona₂=a₁/2 and symbolic timing ratio are answerable and supplied.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_act_6_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The learner’s actual repetitions/readings are not supplied; the source-supported equal-readings prediction is provided.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_pp_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "SourceFig6.9 shows labelsR/S but no force arrow distinguishing the out-of-page push; unbalanced effects are answerable but naming the stronger player is not reliably established.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_1",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The chapter does not establish all requested pressure/static/sliding/rolling friction comparisons or the full infographic; external research/experiments are outside scope.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_2",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "The requested distance-versus-mass graph needs measured masses/distances/times absent from the supplied source. The printedFig6.32 reference is preserved and its mismatch with the toy-car illustration6.31 is visible.",
+      "source_insufficient": true
+    },
+    {
+      "qid": "ch06_beyond_4",
+      "flags": [
+        "uncertain"
+      ],
+      "reason": "Principia excerpts and external commentaries needed by this research task are not supplied.",
+      "source_insufficient": true
+    }
+  ],
+  "has_deferred_human_review": true,
+  "max_generator_retries": 2,
+  "generator_retries_observed": 1,
+  "semantic_required": true,
+  "deterministic_only": false,
+  "registry_images": 76,
+  "registry_links": 163,
+  "extraction_occurrences": 75,
+  "generated_specs": 1,
+  "svg_rasters_independently_rendered": 1,
+  "perceptual_hashes_independently_recomputed": 76,
+  "verification_warnings": [],
+  "image_scope": "All registry rows checked for files/SHA/spec hashes; raster pHashes and duplicate distances independently recomputed where rendering succeeds, with unavailable SVG checks explicitly listed. Qid membership and source occurrences checked only for explicitly assigned chapter."
+}

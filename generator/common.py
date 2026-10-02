@@ -39,8 +39,16 @@ def publish_batches(ch,sections,points,submit=False):
     for s in sections:
         for q in s['questions']:
             manifest.append({'section_id':s['section_id'],'number':q['number'],'qid':q['qid'],'question_text':q['question_text'],'source_pages':q['source_pages'],**q.pop('_source')})
+    saved=state(ch).get('completed_questions',0)
+    checkpoint=folder/'solutions.json'
+    if saved and checkpoint.exists():
+        previous=json.loads(checkpoint.read_text(encoding='utf-8'))
+        old=[q for s in previous['sections'] for q in s['questions']]
+        if old!=questions[:len(old)]:raise RuntimeError('Existing checkpoint differs; use the listed-qid repair workflow, not a full overwrite.')
+        saved=len(old)
+    else:saved=0
     write(ROOT/f'input/ch{ch:02d}/question_manifest.json',manifest)
-    for done in range(5,len(questions)+5,5):
+    for done in range(saved+5,len(questions)+5,5):
         limit=min(done,len(questions));remaining=limit;partial=[]
         for s in sections:
             take=min(remaining,len(s['questions']));remaining-=take

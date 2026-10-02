@@ -30,9 +30,12 @@ limited to the assigned chapter's `input/chXX/raw.txt` and `pages/*.png`.
    confer `passed`. Every mismatch lists qid, before, corrected and reason.
 7. `human_review` is a separate explicit report list; entries must have qid and
    reason, and match `uncertain`/`image_required` flags. Numerical/graph tasks need
-  100% independent review; insufficient-source tasks may be visibly deferred
-   after the maximum2 generator retries, with explicit source-insufficiency evidence.
-   Such cases may be deferred only visibly. Passing
+   100% independent review. Per the user's Step2.5, missing-data/source-insufficient
+   tasks are flagged uncertain and continued from the initial generation, with
+   explicit source-insufficiency evidence; there is no minimum retry count.
+   The maximum2 retries applies to genuine checker mismatches, not to fabricated
+   repair attempts for absent observations. A real solvable mismatch remains a
+   failure even when uncertain is present. Such cases may be deferred only visibly. Passing
    writes `passed` with `has_deferred_human_review: true` and the explicit list.
 8. Chapter reports and status updates are atomic. Unstable or incomplete files
    are retried; they are not mistaken for stable errors. No more than two
@@ -46,6 +49,7 @@ Add `--write-status` to atomically publish the result to status.json.
 `python checker/test_checker.py` runs meaningful malformed-schema and omitted
 source-procedure negative checks without changing generator files.
 
-Semantic evidence lives in `reports/ch05_semantic_review.json`. Independent
-answers are frozen in `checker/ch05_independent_answers.json`; source inventory
-is in `checker/ch05_coverage_manifest.json`.
+Semantic evidence lives in `reports/chXX_semantic_review.json`. Independent
+answers are frozen in `checker/chXX_independent_answers.json`; source inventory
+is in `checker/chXX_coverage_manifest.json`. Chapter6 additionally retains a
+pre-output SHA freeze proof and transparent metadata clarification ledger.

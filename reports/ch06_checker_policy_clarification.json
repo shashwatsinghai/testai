@@ -1,0 +1,13 @@
+{
+  "chapter": 6,
+  "recorded_at": "2026-10-02T03:20:21.384287+00:00",
+  "user_rule": "Step2.5: missing data -> flag uncertain and continue",
+  "superseded_checker_interpretation": "Numerical/graph source-insufficient deferral required exhausting two generator retries.",
+  "corrected_policy": "No artificial minimum retry count. Require explicit named source-insufficiency evidence and 100% independent numerical/graph review. Actual solvable mismatches still fail; no more than two genuine repair retries.",
+  "preserved_preoutput_answers": true,
+  "tests": [
+    "Missing numerical observations may be deferred with zero retries.",
+    "A real supplied-data numerical mismatch remains semantic_mismatch even if uncertain/source_insufficient is declared."
+  ],
+  "test_suite": "14 tests passed"
+}

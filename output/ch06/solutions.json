@@ -1,0 +1,1986 @@
+{
+  "chapter": 6,
+  "subject": "Science",
+  "sections": [
+    {
+      "section_id": "think",
+      "title": "Think It Over",
+      "questions": [
+        {
+          "qid": "ch06_think_1",
+          "number": "—",
+          "question_text": "Why does a canoe move forward when the canoeist pushes water backwards with their paddle and why does it move faster when they push harder?",
+          "question_images": [
+            "img_3c87f57d3b0713b7f9f2"
+          ],
+          "solution_steps": [
+            "The paddle pushes water backwards; water applies an equal forward force on the paddle and canoe.",
+            "A harder push gives a larger forward force and acceleration."
+          ],
+          "final_answer": "The canoe moves forward by Newton’s third law; a harder push increases its velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "qid": "ch06_think_2",
+          "number": "—",
+          "question_text": "Suppose the same canoeist uses the same paddle force in two different canoes, one empty and one carrying another passenger. In which case will the canoe move faster?",
+          "question_images": [
+            "img_3c87f57d3b0713b7f9f2"
+          ],
+          "solution_steps": [
+            "For equal net force, a = F/m. The empty canoe has a smaller total mass."
+          ],
+          "final_answer": "With other conditions alike, the empty canoe gains velocity faster.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "intext",
+      "title": "In-text questions and prompts",
+      "questions": [
+        {
+          "qid": "ch06_intext_1",
+          "number": "—",
+          "question_text": "Is there an underlying cause for a change in position and velocity of an object? What is the nature of this cause? Do all motions require a cause?",
+          "question_images": [
+            "img_ef12ea0d3c27846895af"
+          ],
+          "solution_steps": [
+            "A net force changes velocity; force is an interaction between objects. Uniform motion does not require a net force."
+          ],
+          "final_answer": "A net force causes a change in motion.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "qid": "ch06_intext_2",
+          "number": "—",
+          "question_text": "While learning about force earlier, did you notice that whenever any type of force acting on an object was described, its direction was also specified?",
+          "question_images": [],
+          "solution_steps": [
+            "A force has magnitude, direction and unit."
+          ],
+          "final_answer": "Yes; specify the magnitude and direction of force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            2
+          ]
+        },
+        {
+          "qid": "ch06_intext_3",
+          "number": "—",
+          "question_text": "How can we measure the magnitude of a force? Do you remember using a spring balance earlier to measure the weight of objects (Fig. 6.2)? Do you also remember that the weight of an object is the gravitational force with which the Earth pulls the object?",
+          "question_images": [
+            "img_366fe2ea9c17208fe060"
+          ],
+          "solution_steps": [
+            "Use a spring balance; its scale measures force in newtons. Weight is the gravitational force exerted by the Earth."
+          ],
+          "final_answer": "Use a spring balance.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            2
+          ]
+        },
+        {
+          "qid": "ch06_intext_4",
+          "number": "—",
+          "question_text": "In such cases, what is the effect of forces when more than one force is acting on an object at rest or in motion?",
+          "question_images": [
+            "img_9e922d5a9f0549190675",
+            "img_98641b9e15c3f12ea76d"
+          ],
+          "solution_steps": [
+            "Combine all forces on the object to find the net force. Balanced forces give zero net force; unbalanced forces change velocity."
+          ],
+          "final_answer": "Motion depends on the net force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            2
+          ]
+        },
+        {
+          "qid": "ch06_intext_5",
+          "number": "—",
+          "question_text": "Have you ever played a game of tug of war where two teams pull at a rope in opposite directions? If both the teams pull the rope with equal force, the rope does not move (Fig. 6.4a). Such two forces, which are equal in magnitude but opposite in direction are called balanced forces. However, if one team pulls harder, i.e., it applies a force of larger magnitude, the forces are no longer balanced and the rope moves in the direction of the larger force (Fig. 6.4b). The rope does not move if the forces applied on it are balanced but moves if the forces are unbalanced.",
+          "question_images": [
+            "img_eccbdf9c235d0523ca9f",
+            "img_9e922d5a9f0549190675",
+            "img_98641b9e15c3f12ea76d"
+          ],
+          "solution_steps": [
+            "Equal opposite pulls balance. Unequal pulls give a net force equal to their difference, towards the stronger team."
+          ],
+          "final_answer": "The rope moves towards the larger pull when the forces are unbalanced.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "qid": "ch06_intext_6",
+          "number": "—",
+          "question_text": "Now, think of a situation where two people are applying forces in the same direction on a stalled car to make it move (Fig. 6.5). In this case, the magnitude of the net force applied by them on the car is the sum of the magnitudes of two forces. The direction of the net force is in the same direction as the two individual forces.",
+          "question_images": [
+            "img_7884846ea610b1215ca8"
+          ],
+          "solution_steps": [
+            "For forces in the same direction, add their magnitudes."
+          ],
+          "final_answer": "Net force = F₁ + F₂, in their common direction.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            3
+          ]
+        },
+        {
+          "qid": "ch06_intext_7",
+          "number": "—",
+          "question_text": "There are situations in which forces do not act parallel or opposite to each other but act at an angle to each other. You will learn in higher grades how to calculate the net force in such cases. Also, there are situations where equal and opposite forces are applied to the two ends of an extended object which make the object rotate (Fig. 6.7). For example, applying equal and opposite forces to a handlebar or a tap makes it turn. You will also learn about this in higher grades.",
+          "question_images": [
+            "img_7fc89edd85ac50b15111"
+          ],
+          "solution_steps": [
+            "Equal opposite forces applied at different ends can rotate an extended object, as shown by the handlebar."
+          ],
+          "final_answer": "The object can turn even when the forces are equal and opposite.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            3
+          ]
+        },
+        {
+          "qid": "ch06_intext_8",
+          "number": "—",
+          "question_text": "Suppose an object is kept at rest on the floor and you apply a force on it in the forward direction (Fig. 6.10). Will the force applied by you make the object move? Many a times, you might have experienced that on applying a force on an object, it did not move and you had to apply a larger force to move it. Why is it so?",
+          "question_images": [
+            "img_580df8b2ea34cd7c6e40",
+            "img_333416612145cc91f5b2"
+          ],
+          "solution_steps": [
+            "Friction may balance the applied force. Motion starts when the forward force exceeds the opposing friction, producing a net force."
+          ],
+          "final_answer": "A larger force is needed to overcome friction.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            4
+          ]
+        },
+        {
+          "qid": "ch06_intext_9",
+          "number": "—",
+          "question_text": "Does it mean that you need to continuously apply a force to keep it moving?",
+          "question_images": [
+            "img_580df8b2ea34cd7c6e40",
+            "img_5de077154ea5547bc5de",
+            "img_8bad3fac8b375fc9ceb8"
+          ],
+          "solution_steps": [
+            "On a surface with friction, a continuous forward force counters friction. Without net force, a moving object keeps constant velocity."
+          ],
+          "final_answer": "A continuous force is needed to counter friction, not to maintain frictionless uniform motion.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "qid": "ch06_intext_10",
+          "number": "—",
+          "question_text": "Do you remember doing an activity in an earlier grade where you found that the force of friction depends upon the nature of the surfaces in contact?",
+          "question_images": [],
+          "solution_steps": [
+            "The force of friction depends on the nature of the surfaces in contact."
+          ],
+          "final_answer": "Different surfaces can exert different frictional forces.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_intext_11",
+          "number": "—",
+          "question_text": "But how can you check if the force of friction is indeed different for different surfaces?",
+          "question_images": [],
+          "solution_steps": [
+            "Pull the same block using a spring balance on each surface. Compare readings while it moves at constant velocity."
+          ],
+          "final_answer": "Compare spring-balance readings on the different surfaces.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "qid": "ch06_intext_12",
+          "number": "—",
+          "question_text": "But was a force required to keep an object moving with a constant velocity?",
+          "question_images": [],
+          "solution_steps": [
+            "When all impediments are removed, an object moving horizontally continues indefinitely with constant velocity."
+          ],
+          "final_answer": "No net force is required to maintain constant velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            7
+          ]
+        },
+        {
+          "qid": "ch06_intext_13",
+          "number": "—",
+          "question_text": "But what is the relationship between the net force acting on an object and its acceleration?",
+          "question_images": [],
+          "solution_steps": [
+            "Newton’s second law gives a = F/m. Acceleration is in the direction of the net force."
+          ],
+          "final_answer": "a = F/m, or F = ma.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_intext_14",
+          "number": "—",
+          "question_text": "How much does a force of 1 N feel? If you hold a 100 g mass in your palm, the upward force your palm applies on the mass is around 1 N.",
+          "question_images": [],
+          "solution_steps": [
+            "100 g = 0.1 kg; weight = mg = 0.1 × 9.8 = 0.98 N."
+          ],
+          "final_answer": "About 1 N feels like supporting a 100 g mass.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            11
+          ]
+        },
+        {
+          "qid": "ch06_intext_15",
+          "number": "—",
+          "question_text": "In a game of cricket, you might have noticed that while catching a fast-moving ball, the fielder gradually pulls their hands backwards with the moving ball just after catching it (Fig. 6.18). In doing so, the time duration is increased during which the high velocity of the ball reduces to zero. This reduces the magnitude of the acceleration of the ball as it slows down, thus requiring a smaller force to be applied by the fielder to stop the ball. Applying a smaller force to the moving ball also minimises injury to the fielder.",
+          "question_images": [
+            "img_ffb1e80bdc8bd09263c6"
+          ],
+          "solution_steps": [
+            "Pulling the hands backwards increases the stopping time and decreases the ball’s acceleration and the required force."
+          ],
+          "final_answer": "A longer stopping time reduces the force and injury risk.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            11,
+            12
+          ]
+        },
+        {
+          "qid": "ch06_intext_16",
+          "number": "—",
+          "question_text": "For a similar reason, airbags are provided in vehicles (Fig. 6.19). In the event of a collision and the vehicle coming to an abrupt halt, the airbag inflates quickly into a soft compressible cushion. Instead of directly hitting the hard steering wheel or dashboard, the passenger’s head and chest push into the bag, and the time over which the hitting occurs increases. Smaller acceleration means a reduced force exerted on the person, thereby lowering the risk of serious injuries, particularly when combined with the seat belt usage.",
+          "question_images": [
+            "img_ff26e52c7a1221445cf9",
+            "img_6155e0e8f2634b27932f"
+          ],
+          "solution_steps": [
+            "An airbag increases the time over which the passenger stops. The smaller deceleration reduces the force on the passenger."
+          ],
+          "final_answer": "Airbags reduce collision force by increasing stopping time.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            12
+          ]
+        },
+        {
+          "qid": "ch06_intext_17",
+          "number": "—",
+          "question_text": "Have you ever attempted cracking a fresh coconut in one go?",
+          "question_images": [
+            "img_6155e0e8f2634b27932f"
+          ],
+          "solution_steps": [
+            "The coconut stops in a very short time on the hard surface. Its large deceleration requires a large force, which breaks the shell."
+          ],
+          "final_answer": "A large stopping force breaks the coconut shell.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            12
+          ]
+        },
+        {
+          "qid": "ch06_intext_18",
+          "number": "—",
+          "question_text": "But do you remember learning earlier that at least two objects must interact for a force to come into play? Haven’t you experienced that when you push a ball with your foot, you feel a force applied by the ball on your foot (Fig. 6.22)?",
+          "question_images": [
+            "img_1233976a8ef144030a3d"
+          ],
+          "solution_steps": [
+            "At least two objects interact. The ball exerts a force on the foot while the foot exerts a force on the ball."
+          ],
+          "final_answer": "Forces arise through interaction between objects.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_intext_19",
+          "number": "—",
+          "question_text": "What conclusion can you draw from this activity? Each time, when you applied a force on the table, the table applied a force upon you in the opposite direction. You may have experienced this in various other situations.",
+          "question_images": [
+            "img_dd9efe3fded060e8ddec"
+          ],
+          "solution_steps": [
+            "The table exerts a force on you opposite to the force you exert on it. These forces act on different objects."
+          ],
+          "final_answer": "The interacting objects exert equal and opposite forces on each other.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_intext_20",
+          "number": "—",
+          "question_text": "If you are sitting on a bicycle and you want to move forward without pedalling, what do you do (Fig. 6.24)?",
+          "question_images": [
+            "img_c4dcbb17eb144452ddc2"
+          ],
+          "solution_steps": [
+            "Push the ground backwards with your feet; the ground applies a forward force on you."
+          ],
+          "final_answer": "Push the ground backwards to move forward.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_intext_21",
+          "number": "—",
+          "question_text": "In fact, this is how you walk or run. Notice what you do while walking or running. You push the ground backwards with your feet (Fig. 6.25). The ground applies an opposite force on your feet to make you move forward. The force applied by the ground is in the form of friction. Thus, in this case friction helps you move rather than oppose you.",
+          "question_images": [
+            "img_6bfe83639851a95464fc"
+          ],
+          "solution_steps": [
+            "Your feet push the ground backwards. Forward friction from the ground pushes you forward."
+          ],
+          "final_answer": "Friction helps walking by providing a forward force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_intext_22",
+          "number": "—",
+          "question_text": "Can you also observe this in some other way? You know how to measure the magnitude of the force using a spring balance.",
+          "question_images": [
+            "img_2c72015d3eef6bac14e1"
+          ],
+          "solution_steps": [
+            "Connect two spring balances and pull them while they remain stationary. Their readings are equal."
+          ],
+          "final_answer": "Equal readings show equal magnitudes of the interaction forces.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_intext_23",
+          "number": "—",
+          "question_text": "Many daily life observations can be understood on the basis of the Newton’s third law of motion. You might have seen a person climbing a coconut tree or palm tree (Fig. 6.27). The legs of the person climbing the vertically erect tree push down against the trunk. The friction between the trunk and the legs of the person pushes the person upwards by an equal force. Thus, it is harder to climb up the smooth tree trunks that have lesser friction.",
+          "question_images": [
+            "img_292c4d9b6a8c61741090"
+          ],
+          "solution_steps": [
+            "The climber pushes the trunk down; upward friction from the trunk acts on the climber. Smoother trunks give less grip."
+          ],
+          "final_answer": "Upward friction helps the person climb.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_intext_24",
+          "number": "—",
+          "question_text": "Have you ever noticed how a boat or a canoe moves forward (Fig. 6.28)? When the canoeist pushes the water backwards with their paddle, the water pushes the paddle forward with an equal force. The two forces are equal in magnitude but act on different objects, the paddle and the water, so they do not cancel each other. The force on the paddle makes the paddle and the canoe move forward. When the canoeist pushes harder on the water, the forward force on the paddle is larger, and the canoe’s velocity increases.",
+          "question_images": [
+            "img_3c87f57d3b0713b7f9f2"
+          ],
+          "solution_steps": [
+            "The paddle pushes water backwards; water pushes the paddle forwards with an equal force. The forces act on different objects."
+          ],
+          "final_answer": "The forward reaction force propels the canoe.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_intext_25",
+          "number": "—",
+          "question_text": "What will happen if the engine of a rocket moving in the space, fires in the direction of its motion?",
+          "question_images": [
+            "img_8b7f18ed95d76979c75d"
+          ],
+          "solution_steps": [
+            "Expelling gas in the direction of motion gives the rocket a force opposite to its motion."
+          ],
+          "final_answer": "The rocket slows down.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        },
+        {
+          "qid": "ch06_intext_26",
+          "number": "—",
+          "question_text": "Is Newton’s third law applicable only for contact forces?",
+          "question_images": [
+            "img_c6b93047a7ce56f37826",
+            "img_7f29cde2448d4ba28e27",
+            "img_f332936b52c497542b15"
+          ],
+          "solution_steps": [
+            "Newton’s third law applies to both contact and non-contact forces, including magnetic, electrostatic and gravitational interactions."
+          ],
+          "final_answer": "No; it applies to contact and non-contact forces.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            17
+          ]
+        },
+        {
+          "qid": "ch06_intext_27",
+          "number": "—",
+          "question_text": "But can we apply these laws to two or more objects connected together?",
+          "question_images": [],
+          "solution_steps": [
+            "Treat the connected objects as one system and apply Newton’s second law to its total mass and external net force."
+          ],
+          "final_answer": "Yes; use the total mass and external net force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            18
+          ]
+        },
+        {
+          "qid": "ch06_intext_28",
+          "number": "—",
+          "question_text": "Consider two boxes of masses m1 and m2 placed on a frictionless horizontal surface and connected by a string (Fig. 6.34). A force F pulls Box 1 to the right. Box 1 applies a force on Box 2 via the string. By Newton’s third law, Box 2 applies an equal and opposite force via the string on Box 1. We call this force tension T. On Box 1, the force F acts to the right, while the tension force T acts to the left. On Box 2, the tension force T acts on the right. How can we find the acceleration of each box?",
+          "question_images": [
+            "img_087c163d9a5f597af711",
+            "img_068678ff63a202ab0898"
+          ],
+          "solution_steps": [
+            "The boxes form a system of mass m₁ + m₂; the tension forces are internal and cancel in the system calculation.",
+            "The vertical normal force and weight balance. The external horizontal net force is F."
+          ],
+          "final_answer": "Each box has acceleration a = F/(m₁ + m₂) to the right.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            18
+          ]
+        },
+        {
+          "qid": "ch06_intext_29",
+          "number": "—",
+          "question_text": "The readings of the scales of two spring balances are the same every time. What does it indicate?",
+          "question_images": [],
+          "solution_steps": [
+            "Equal readings mean the forces the balances exert on each other have equal magnitudes and opposite directions."
+          ],
+          "final_answer": "The interaction forces are equal and opposite.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_intext_30",
+          "number": "—",
+          "question_text": "It is natural to ask what happens to the motion of an object when there is a net force acting upon it.",
+          "question_images": [],
+          "solution_steps": [
+            "A non-zero net force changes velocity and produces acceleration in the force direction. Newton’s second law gives a = F/m."
+          ],
+          "final_answer": "The object accelerates in the direction of the net force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "what_if",
+      "title": "What if …",
+      "questions": [
+        {
+          "qid": "ch06_what_if_1",
+          "number": "—",
+          "question_text": "What if the force of friction disappears in the world? How will the motion of objects be impacted?",
+          "question_images": [],
+          "solution_steps": [
+            "Without friction and other opposing forces, a moving object keeps its velocity. Walking loses the forward frictional force from the ground."
+          ],
+          "final_answer": "Objects would not slow due to friction; walking would lose the required grip.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_1",
+      "title": "Activity 6.1: Let us investigate",
+      "questions": [
+        {
+          "qid": "ch06_act_1_1",
+          "number": "1",
+          "question_text": "1. Collect four coins of ₹10, one large strong rubber band and an adhesive tape. Locate horizontal surfaces of different materials, such as wooden table top, cemented floor, laminated table top, and polished marble or tiled floor (you may also choose other surfaces). Check that the surfaces are level.",
+          "question_images": [
+            "img_735fc7476144a24edbfe"
+          ],
+          "solution_steps": [
+            "Collect the stated coins, rubber band and tape; choose level surfaces of different materials."
+          ],
+          "final_answer": "Collect the stated coins, rubber band and tape; choose level surfaces of different materials.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_act_1_2",
+          "number": "2",
+          "question_text": "2. Stack the four coins on top of each other and secure them together with an adhesive tape around the sides.",
+          "question_images": [
+            "img_735fc7476144a24edbfe"
+          ],
+          "solution_steps": [
+            "Tape the four coins into one stack."
+          ],
+          "final_answer": "Tape the four coins into one stack.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_act_1_3",
+          "number": "3",
+          "question_text": "3. Hold the rubber band slightly stretched between your forefinger and thumb on the wooden table top (Fig. 6.12a). Mark points A and B at its ends as shown in Fig. 6.12b. Make another mark C up to which you will stretch the rubber band.",
+          "question_images": [
+            "img_735fc7476144a24edbfe"
+          ],
+          "solution_steps": [
+            "Mark A and B at the rubber-band ends and C as the fixed stretch point."
+          ],
+          "final_answer": "Mark A and B at the rubber-band ends and C as the fixed stretch point.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_act_1_4",
+          "number": "4",
+          "question_text": "4. Holding the ends of the rubber band at A and B, place the stack of coins near the middle of A and B. Now, using a finger of your other hand, push back the stack of coins till the rubber band is pulled back to the mark C (Fig. 6.12c). Then, release the stack of coins and observe its motion. Do you find that after losing contact with the rubber band, the velocity of the stack of coins decreases gradually and it comes to rest after travelling some distance? Measure the distance travelled from C and record it. Repeat this step twice.",
+          "question_images": [
+            "img_735fc7476144a24edbfe",
+            "img_e1f7107a3c557888d8cb"
+          ],
+          "solution_steps": [
+            "Release the stack from the same stretch C and measure its stopping distance for three trials.",
+            "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied."
+          ],
+          "final_answer": "Expected: after losing rubber-band contact, friction slows it to rest. Actual distances are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_act_1_5",
+          "number": "5",
+          "question_text": "5. Repeat steps 3 and 4 for laminated table top while ensuring that the points A, B and C are marked at the same distances as earlier. Does the stack of coins travel a larger distance than it did on the wooden table top before coming to rest? Does its velocity decrease more slowly now?",
+          "question_images": [
+            "img_735fc7476144a24edbfe"
+          ],
+          "solution_steps": [
+            "Repeat with the same A, B and C on the laminated surface.",
+            "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements."
+          ],
+          "final_answer": "Smaller friction gives a longer stopping distance and slower decrease of velocity; verify with your measurements.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            5
+          ]
+        },
+        {
+          "qid": "ch06_act_1_6",
+          "number": "6",
+          "question_text": "6. Next, repeat step 5 on a horizontal polished marble or tile floor. Does the stack of coins travel an even larger distance and its velocity decrease even more slowly? What conclusion do you draw from your observations?",
+          "question_images": [
+            "img_735fc7476144a24edbfe"
+          ],
+          "solution_steps": [
+            "Repeat on polished marble or tile.",
+            "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded."
+          ],
+          "final_answer": "Friction depends on the surfaces; less friction gives a greater distance before stopping. Actual observations must be recorded.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_2",
+      "title": "Activity 6.2: Let us measure",
+      "questions": [
+        {
+          "qid": "ch06_act_2_1",
+          "number": "1",
+          "question_text": "1. Take a spring balance and a wooden block.",
+          "question_images": [
+            "img_bf52758cd1ee52095e6e"
+          ],
+          "solution_steps": [
+            "Take a spring balance and wooden block."
+          ],
+          "final_answer": "Take a spring balance and wooden block.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "qid": "ch06_act_2_2",
+          "number": "2",
+          "question_text": "2. Place the spring balance in a horizontal position on one of the surfaces used in Activity 6.1 and check that its scale reading is zero. Attach the wooden block to the hook of the spring balance as shown in Fig. 6.14.",
+          "question_images": [
+            "img_bf52758cd1ee52095e6e"
+          ],
+          "solution_steps": [
+            "Set the balance horizontally, check zero and attach the block to its hook."
+          ],
+          "final_answer": "Set the balance horizontally, check zero and attach the block to its hook.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "qid": "ch06_act_2_3",
+          "number": "3",
+          "question_text": "3. Pull the spring balance with gradually increasing force and note down the reading on it when the block just starts moving. What does this reading indicate? The forces acting on the block are the force applied by the spring on it and the force of friction. If the velocity of the block is neither increasing nor decreasing, what can you say about the net force acting on the block? Does the reading of the spring balance indicate the magnitude of the force of friction acting on the wooden block?",
+          "question_images": [
+            "img_bf52758cd1ee52095e6e"
+          ],
+          "solution_steps": [
+            "Increase the pull and record the reading when motion starts; this measures the opposing friction approximately.",
+            "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied."
+          ],
+          "final_answer": "At constant velocity the net force is zero, so the pull equals friction. An actual measured reading is not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "qid": "ch06_act_2_4",
+          "number": "4",
+          "question_text": "4. Now repeat step 3 on the remaining three surfaces from Activity 6.1.",
+          "question_images": [
+            "img_bf52758cd1ee52095e6e"
+          ],
+          "solution_steps": [
+            "Repeat the same measurement on the other three surfaces; record your own readings."
+          ],
+          "final_answer": "Repeat the same measurement on the other three surfaces; record your own readings.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "qid": "ch06_act_2_5",
+          "number": "5",
+          "question_text": "5. Compare the readings of the spring balance for all surfaces. Are the readings different? Is the reading smallest for the surface on which the stack of coins travelled the largest distance? Is the reading largest for which the distance travelled was the smallest?",
+          "question_images": [
+            "img_bf52758cd1ee52095e6e"
+          ],
+          "solution_steps": [
+            "Compare the readings: smaller reading means smaller friction.",
+            "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied."
+          ],
+          "final_answer": "The surface giving the largest stopping distance should give the smallest reading, and conversely; measured readings are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "scientist",
+      "title": "Think as a Scientist",
+      "questions": [
+        {
+          "qid": "ch06_scientist_1",
+          "number": "—",
+          "question_text": "Now, conduct a thought experiment. We do a thought experiment when the conditions required for the experiment are difficult to recreate in the real world. Suppose, you find an object and a horizontal floor having such smooth surfaces that the force of friction between them is zero. Imagine, what will happen if you repeat steps 3 and 4 of Activity 6.1 with such an object and a horizontal floor? Will the velocity of the object decrease? Will the object ever come to rest or continue moving forever?",
+          "question_images": [],
+          "solution_steps": [
+            "After the initial push ends, the net horizontal force is zero."
+          ],
+          "final_answer": "Its velocity stays constant; it keeps moving unless another net force acts.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            7
+          ]
+        },
+        {
+          "qid": "ch06_scientist_2",
+          "number": "—",
+          "question_text": "From our everyday experiences, you know that if a ball is pushed gently, it moves slowly starting from rest, i.e., the acceleration due to the force applied by you is small. On the other hand, a strong push results in the ball starting to move fast, i.e., a larger acceleration due to the force applied by you. So based on your experiences, you can make a hypothesis — for the same object, a larger force results in larger acceleration (or a smaller force results in smaller acceleration). Now, how can you test your hypothesis? You will have to think of an activity where you can apply forces of different magnitudes on the same object and the same surface to find the resultant acceleration. How can you apply forces of different magnitudes? You have learnt in earlier grade about gravitational force with which the Earth pulls an object towards itself. It is called the weight of an object and is different for different objects. Hence, you can use weights of different magnitudes to apply forces of different magnitudes.",
+          "question_images": [],
+          "solution_steps": [
+            "Keep the cart mass and surface unchanged; use different hanging weights to change the applied force.",
+            "Release from rest over the same distance and compare a = 2s/T²."
+          ],
+          "final_answer": "A larger net force gives larger acceleration for the same mass.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_scientist_3",
+          "number": "—",
+          "question_text": "Apart from force, does acceleration depends on any other factor? From everyday experiences, you know that with the same magnitude of force, it is easier to set lighter objects in motion than heavier ones. This leads to a second hypothesis, that for the same force, a smaller mass has a larger acceleration (or a larger mass has a smaller acceleration). Now how can you test your second hypothesis?",
+          "question_images": [],
+          "solution_steps": [
+            "Keep the applied force and surface alike; increase the cart mass. Compare a = 2s/T² over the same distance."
+          ],
+          "final_answer": "For the same net force, a larger mass has a smaller acceleration.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_3",
+      "title": "Activity 6.3: Let us experiment (Demonstration activity)",
+      "questions": [
+        {
+          "qid": "ch06_act_3_1",
+          "number": "1",
+          "question_text": "1. Take four ball bearing wheels, two pencils, an empty cardboard box (to make a cart), a paper cup, a piece of pipe (to use as a pulley), a length of thread, some coins or other objects (to place in cup) and a weighing scale to measure mass.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Collect the stated wheels, pencils, box, cup, pipe, thread, coins and weighing scale."
+          ],
+          "final_answer": "Collect the stated wheels, pencils, box, cup, pipe, thread, coins and weighing scale.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_act_3_2",
+          "number": "2",
+          "question_text": "2. Insert two pencils through the sides of the box near the bottom, to function as axles and attach a wheel to each of their free ends as shown in Fig. 6.17a (if the wheels are loose, wrap some adhesive tape at the pencil ends to fit the wheels tightly). Attach a thread to the front end of the box with which you can pull the cart.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Make the wheeled cart using pencil axles and attach a pulling thread."
+          ],
+          "final_answer": "Make the wheeled cart using pencil axles and attach a pulling thread.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_act_3_3",
+          "number": "3",
+          "question_text": "3. Draw a line at one end of the table, which will mark the starting point for the cart. Put the thread over a small pipe attached at the other end of the table (Fig. 6.17b). To this thread attach a cup in which you can put some objects. As you let the system go, the cup will move down due to the gravitational force by the Earth on it, and the thread will pull the cart with a constant force.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Mark the start line; pass the thread over the pipe and attach the weighted cup."
+          ],
+          "final_answer": "Mark the start line; pass the thread over the pipe and attach the weighted cup.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_act_3_4",
+          "number": "4",
+          "question_text": "4. Measure the mass of the cup along with any other objects put inside it with the weighing scale.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Weigh the cup and contents; their measured mass is not supplied."
+          ],
+          "final_answer": "Weigh the cup and contents; their measured mass is not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_act_3_5",
+          "number": "5",
+          "question_text": "5. Start recording a video of the cart in slow motion. Release the cart from the start line, and record the video until it reaches the pipe at the other end of the table.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied."
+          ],
+          "final_answer": "Record a slow-motion video from release at the start line to arrival at the pipe; no video is supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "qid": "ch06_act_3_6",
+          "number": "6",
+          "question_text": "6. Read the time when you released the cart and when it reached the end of the table by seeing the slow-motion video, and record the difference as time T1.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Find T₁ = arrival time − release time from the video; those times are not supplied."
+          ],
+          "final_answer": "Find T₁ = arrival time − release time from the video; those times are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        },
+        {
+          "qid": "ch06_act_3_7",
+          "number": "7",
+          "question_text": "7. Now double the mass of the cup with the objects inside it, and repeat steps 5 and 6 to record the time difference T2.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied."
+          ],
+          "final_answer": "Double the cup-and-contents mass and repeat to obtain T₂; the measured time is not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_3_analysis",
+      "title": "Activity 6.3: Analysis",
+      "questions": [
+        {
+          "qid": "ch06_act_3_analysis_1",
+          "number": "—",
+          "question_text": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two cases respectively, using kinematic equation, we obtain s = ½a₁T₁² and s = ½a₂T₂². Equating the two equations, we obtain a₁/a₂ = T₂²/T₁². Substituting the values of T1 and T2 , you find that when you increased the force for the same mass of the cart, the acceleration increased. You may conclude that the acceleration of an object of fixed mass increases as the net force applied on it increases.",
+          "question_images": [],
+          "solution_steps": [
+            "For equal distance from rest, s = ½a₁T₁² = ½a₂T₂².",
+            "Thus a₁/a₂ = T₂²/T₁². Substitute the measured T₁ and T₂; they are not supplied."
+          ],
+          "final_answer": "a₁/a₂ = T₂²/T₁²; the measured numerical ratio requires observations.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_4",
+      "title": "Activity 6.4: Let us experiment (Demonstration activity)",
+      "questions": [
+        {
+          "qid": "ch06_act_4_1",
+          "number": "1",
+          "question_text": "1. Repeat Activity 6.3 with a variation. Keep the mass of the cup and objects inside it constant. Double the mass of the cart by adding more objects in it.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Keep the hanging cup-and-contents mass fixed and double the cart mass."
+          ],
+          "final_answer": "Keep the hanging cup-and-contents mass fixed and double the cart mass.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            10
+          ]
+        },
+        {
+          "qid": "ch06_act_4_2",
+          "number": "2",
+          "question_text": "2. Measure the mass of the cart along with the objects inside it with a weighing scale.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Weigh the cart with its added objects; the actual mass is not supplied."
+          ],
+          "final_answer": "Weigh the cart with its added objects; the actual mass is not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        },
+        {
+          "qid": "ch06_act_4_3",
+          "number": "3",
+          "question_text": "3. Carry out steps 5 and 6 of Activity 6.3.",
+          "question_images": [
+            "img_048f32ee248e65346128"
+          ],
+          "solution_steps": [
+            "Repeat the video timing over the same distance; the measured times are not supplied."
+          ],
+          "final_answer": "Repeat the video timing over the same distance; the measured times are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_4_analysis",
+      "title": "Activity 6.4: Analysis",
+      "questions": [
+        {
+          "qid": "ch06_act_4_analysis_1",
+          "number": "—",
+          "question_text": "Using the values of time measured, find the ratio of acceleration for these two cases. Do you find that for the same force, when you increased the mass of the cart, the acceleration decreased? This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object.",
+          "question_images": [],
+          "solution_steps": [
+            "At fixed net force, a = F/m. Doubling the cart mass ideally halves its acceleration.",
+            "Use a₁/a₂ = T₂²/T₁² for the measured times; no measured times are supplied."
+          ],
+          "final_answer": "Ideal prediction: a₂ = a₁/2. The measured ratio requires the experiment.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_5",
+      "title": "Activity 6.5: Let us explore",
+      "questions": [
+        {
+          "qid": "ch06_act_5_1",
+          "number": "1",
+          "question_text": "1. Locate a chair with wheels and a large heavy table.",
+          "question_images": [
+            "img_dd9efe3fded060e8ddec"
+          ],
+          "solution_steps": [
+            "Use a wheeled chair and a large heavy table."
+          ],
+          "final_answer": "Use a wheeled chair and a large heavy table.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_act_5_2",
+          "number": "2",
+          "question_text": "2. Sit on the chair with your legs raised above the floor. Now, using both your hands, push the table away from you, i.e., apply a force on the table in the forward direction as shown in Fig. 6.23a. What happens to you? Does the chair you are sitting upon move in the opposite direction?",
+          "question_images": [
+            "img_dd9efe3fded060e8ddec"
+          ],
+          "solution_steps": [
+            "When you push the table away with feet raised, the table pushes you and the chair backwards."
+          ],
+          "final_answer": "When you push the table away with feet raised, the table pushes you and the chair backwards.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        },
+        {
+          "qid": "ch06_act_5_3",
+          "number": "3",
+          "question_text": "3. Now, try to pull the table towards you, i.e., apply a force on the table in the direction opposite to that in step 2 (Fig. 6.23b). In which direction does your chair move now?",
+          "question_images": [
+            "img_dd9efe3fded060e8ddec"
+          ],
+          "solution_steps": [
+            "When you pull the table towards yourself, its opposite force moves you and the chair towards it."
+          ],
+          "final_answer": "When you pull the table towards yourself, its opposite force moves you and the chair towards it.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_6",
+      "title": "Activity 6.6: Let us verify",
+      "questions": [
+        {
+          "qid": "ch06_act_6_1",
+          "number": "1",
+          "question_text": "1. Take two identical spring balances.",
+          "question_images": [
+            "img_2c72015d3eef6bac14e1"
+          ],
+          "solution_steps": [
+            "Take two identical spring balances."
+          ],
+          "final_answer": "Take two identical spring balances.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_act_6_2",
+          "number": "2",
+          "question_text": "2. Place them in horizontal position on a table and connect them by their hooks as shown in Fig. 6.26. Fix the free end of one of the spring balances to an immovable object or hold it fixed by your hand.",
+          "question_images": [
+            "img_2c72015d3eef6bac14e1"
+          ],
+          "solution_steps": [
+            "Connect their hooks horizontally and fix the free end of one balance."
+          ],
+          "final_answer": "Connect their hooks horizontally and fix the free end of one balance.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_act_6_3",
+          "number": "3",
+          "question_text": "3. Imagine that you are pulling the free end of the other spring balance with your other hand. Predict what will be the readings of their scales if the spring balances are stationary.",
+          "question_images": [
+            "img_2c72015d3eef6bac14e1"
+          ],
+          "solution_steps": [
+            "Both stationary balances show the same reading, equal to the applied pull; they do not show twice the pull."
+          ],
+          "final_answer": "Both stationary balances show the same reading, equal to the applied pull; they do not show twice the pull.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            15
+          ]
+        },
+        {
+          "qid": "ch06_act_6_4",
+          "number": "4",
+          "question_text": "4. Now, carry out step 3. Repeat it multiple times by varying the magnitude of the force applied by you. Is your observation same as your prediction?",
+          "question_images": [
+            "img_2c72015d3eef6bac14e1"
+          ],
+          "solution_steps": [
+            "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied."
+          ],
+          "final_answer": "Repeat for different pulls. Equal readings are expected; your actual observations are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "act_7",
+      "title": "Activity 6.7: Let us understand",
+      "questions": [
+        {
+          "qid": "ch06_act_7_1",
+          "number": "1",
+          "question_text": "1. Collect a large balloon, a piece of drinking straw, adhesive tape, a long thread, and two nails or hooks on two walls.",
+          "question_images": [
+            "img_a802c2e2a231e02bea1b"
+          ],
+          "solution_steps": [
+            "Collect the balloon, straw, tape, long thread and wall hooks."
+          ],
+          "final_answer": "Collect the balloon, straw, tape, long thread and wall hooks.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        },
+        {
+          "qid": "ch06_act_7_2",
+          "number": "2",
+          "question_text": "2. Inflate the balloon and tie its neck with a small piece of thread.",
+          "question_images": [
+            "img_a802c2e2a231e02bea1b"
+          ],
+          "solution_steps": [
+            "Inflate the balloon and tie its neck temporarily."
+          ],
+          "final_answer": "Inflate the balloon and tie its neck temporarily.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        },
+        {
+          "qid": "ch06_act_7_3",
+          "number": "3",
+          "question_text": "3. Stick the piece of straw with an adhesive tape on the surface of the balloon such that, one end of the straw points towards the neck of the balloon, as shown in Fig. 6.29.",
+          "question_images": [
+            "img_a802c2e2a231e02bea1b"
+          ],
+          "solution_steps": [
+            "Tape the straw to the balloon with one end pointing towards its neck."
+          ],
+          "final_answer": "Tape the straw to the balloon with one end pointing towards its neck.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        },
+        {
+          "qid": "ch06_act_7_4",
+          "number": "4",
+          "question_text": "4. Pass the thread through the straw and tie its two ends to the nails, keeping the thread taut (Fig. 6.29).",
+          "question_images": [
+            "img_a802c2e2a231e02bea1b"
+          ],
+          "solution_steps": [
+            "Pass the thread through the straw and tie it taut between the hooks."
+          ],
+          "final_answer": "Pass the thread through the straw and tie it taut between the hooks.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        },
+        {
+          "qid": "ch06_act_7_5",
+          "number": "5",
+          "question_text": "5. Remove the thread tied to the neck of the balloon and observe in which direction the straw and the balloon move.",
+          "question_images": [
+            "img_a802c2e2a231e02bea1b"
+          ],
+          "solution_steps": [
+            "Release the balloon neck; balloon and straw move opposite to the direction of the escaping air."
+          ],
+          "final_answer": "Release the balloon neck; balloon and straw move opposite to the direction of the escaping air.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "examples",
+      "title": "Worked examples",
+      "questions": [
+        {
+          "qid": "ch06_examples_6_1",
+          "number": "6.1",
+          "question_text": "Example 6.1: Two forces of 10 N and 6 N are acting on a block lying on the table as shown in Fig. 6.6. What is the magnitude and the direction of the net force acting on the block in each case?",
+          "question_images": [
+            "img_ff1315329eb60f81d2b5"
+          ],
+          "solution_steps": [
+            "(a) Same direction: 10 + 6 = 16 N right.",
+            "(b) Opposite directions: 10 − 6 = 4 N right.",
+            "(c) Opposite directions: 10 − 6 = 4 N left."
+          ],
+          "final_answer": "(a) 16 N right; (b) 4 N right; (c) 4 N left.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            3
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_2",
+          "number": "6.2",
+          "question_text": "Example 6.2: A person is exerting a force on a moving box in the forward direction which is equal to the force of friction acting between the bottom surface of the box and the floor. Will the box continue moving or will it come to rest after some time?",
+          "question_images": [],
+          "solution_steps": [
+            "Forward push and backward friction are equal, so the net force and acceleration are zero."
+          ],
+          "final_answer": "The box continues moving with constant velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_3",
+          "number": "6.3",
+          "question_text": "Example 6.3: Draw (i) position-time, and (ii) velocity-time graphs for an object on which no net force is acting.",
+          "question_images": [
+            "img_54c0522db9d3d0622f40",
+            "img_f7db9ecf319ecec52e09"
+          ],
+          "solution_steps": [
+            "At rest: position is constant and velocity is zero; both graphs are horizontal.",
+            "Moving with constant velocity: the position–time graph is a straight line of constant slope, and the velocity–time graph is horizontal."
+          ],
+          "final_answer": "The required graphs are shown in the attached book figures.",
+          "solution_images": [
+            "img_54c0522db9d3d0622f40",
+            "img_f7db9ecf319ecec52e09"
+          ],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_4",
+          "number": "6.4",
+          "question_text": "Example 6.4: A weight lifter is holding a barbell with mass of 10 kg fixed on each side of the bar (Fig. 6.8). The mass of the bar itself is 10 kg. How much force is she applying to keep the barbell steady?",
+          "question_images": [
+            "img_5de077154ea5547bc5de"
+          ],
+          "solution_steps": [
+            "Total mass = 10 + 10 + 10 = 30 kg.",
+            "Weight = mg = 30 × 9.8 = 294 N downward."
+          ],
+          "final_answer": "The lifter applies 294 N upward.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            12
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_5",
+          "number": "6.5",
+          "question_text": "Example 6.5: A student is trying to push a stationary block of 25 kg on a horizontal floor. The maximum force of friction opposing this motion is 50 N. Determine the displacement of the block in 2 seconds if Rahul pushes it with a constant force of (i) 50 N and (ii) 55 N in the forward direction.",
+          "question_images": [],
+          "solution_steps": [
+            "(i) Net force = 50 − 50 = 0 N; the initially stationary block stays at rest, s = 0 m.",
+            "(ii) Net force = 55 − 50 = 5 N; a = 5/25 = 0.2 m s⁻².",
+            "s = ut + ½at² = 0 + ½ × 0.2 × 2² = 0.4 m."
+          ],
+          "final_answer": "(i) 0 m; (ii) 0.4 m forward.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            12
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_6",
+          "number": "6.6",
+          "question_text": "Example 6.6: A sports car of mass 1500 kg is moving towards the east and its velocity-time graph is shown in Fig. 6.21. Calculate the force acting on the car during (i) 0 s to 5 s (ii) 5 s to 10 s (iii) 10 s to 15 s",
+          "question_images": [
+            "img_9ab58c23dd68a10de323"
+          ],
+          "solution_steps": [
+            "(i) 0–5 s: a = (10 − 0)/5 = 2 m s⁻²; F = 1500 × 2 = 3000 N east.",
+            "(ii) 5–10 s: velocity is constant, so a = 0 and net F = 0 N.",
+            "(iii) 10–15 s: a = (0 − 10)/5 = −2 m s⁻²; F = −3000 N."
+          ],
+          "final_answer": "(i) 3000 N east; (ii) 0 N net; (iii) 3000 N west.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            13
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_7",
+          "number": "6.7",
+          "question_text": "Example 6.7: As shown in Fig. 6.33, the Earth and the fruit apply equal and opposite gravitational forces on each other. Then why does the fruit move towards the Earth while the Earth doesn’t seem to move towards the fruit?",
+          "question_images": [
+            "img_f332936b52c497542b15"
+          ],
+          "solution_steps": [
+            "The interaction forces are equal. Since a = F/m and the Earth has a much greater mass, its acceleration is extremely small."
+          ],
+          "final_answer": "The Earth’s acceleration is too small to be noticed.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            17
+          ]
+        },
+        {
+          "qid": "ch06_examples_6_8",
+          "number": "6.8",
+          "question_text": "Example 6.8: When a 0.1 kg bullet is fired from a 5 kg gun with a force of 2 N, the gun recoils. What are the magnitudes of initial accelerations of the bullet and the gun?",
+          "question_images": [],
+          "solution_steps": [
+            "The gun and bullet experience equal 2 N forces in opposite directions.",
+            "Bullet: a = 2/0.1 = 20 m s⁻². Gun: a = 2/5 = 0.4 m s⁻²."
+          ],
+          "final_answer": "Bullet: 20 m s⁻²; gun: 0.4 m s⁻², in opposite directions.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "pp",
+      "title": "Pause and Ponder",
+      "questions": [
+        {
+          "qid": "ch06_pp_1",
+          "number": "1",
+          "question_text": "1. A weightlifter lifts a barbell (Fig. 6.8). List two forces that are acting on the barbell. Are these forces balanced if the weightlifter keeps the barbell steady?",
+          "question_images": [
+            "img_5de077154ea5547bc5de"
+          ],
+          "solution_steps": [
+            "The lifter’s force acts upward and weight acts downward."
+          ],
+          "final_answer": "Yes; the two forces are balanced when the barbell is steady.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            4
+          ]
+        },
+        {
+          "qid": "ch06_pp_2",
+          "number": "2",
+          "question_text": "2. Two players R and S are participating in an arm-wrestling match (Fig. 6.9). At the instant, when the arms tilt to the front direction (out of the page towards you), are the forces exerted by the players balanced? If not, which player exerted the larger force?",
+          "question_images": [
+            "img_8bad3fac8b375fc9ceb8"
+          ],
+          "solution_steps": [
+            "Tilting means the opposing effects are unbalanced. The supplied drawing gives no forward force-direction cue to distinguish R from S."
+          ],
+          "final_answer": "Unbalanced; which player exerted the larger force cannot be identified reliably from the supplied figure.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            4
+          ]
+        },
+        {
+          "qid": "ch06_pp_3",
+          "number": "3",
+          "question_text": "3. An object is moving with a constant velocity. Is there a net force acting upon it?",
+          "question_images": [],
+          "solution_steps": [
+            "Constant velocity means a = 0; therefore net F = ma = 0."
+          ],
+          "final_answer": "No; the net force is zero.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "qid": "ch06_pp_4",
+          "number": "4",
+          "question_text": "4. Suppose, no net force is acting on an object. Which of the following situations are possible? (i) Object remains at rest if at rest. (ii) Object keeps moving with a constant velocity if already moving. (iii) Object is moving with a constant acceleration.",
+          "question_images": [],
+          "solution_steps": [
+            "Zero net force means zero acceleration. The object may stay at rest or keep constant velocity."
+          ],
+          "final_answer": "(i) and (ii); (iii) is possible only if the stated constant acceleration is zero.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "qid": "ch06_pp_5",
+          "number": "5",
+          "question_text": "5. In the real world, it is difficult to find a situation where no forces are acting on an object. But by applying additional forces, a condition can be achieved where the net force on the object is zero. Explain with the help of an example.",
+          "question_images": [],
+          "solution_steps": [
+            "Push a moving box forward with a force equal to its backward friction; the vertical normal force and weight also balance."
+          ],
+          "final_answer": "The forces balance and the box moves at constant velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "qid": "ch06_pp_6",
+          "number": "6",
+          "question_text": "6. A toy car of mass 100 g is moving with a constant velocity of 0.5 m s–1. What is the net force acting on the toy car?",
+          "question_images": [],
+          "solution_steps": [
+            "Constant velocity gives a = 0; net F = 0.1 × 0 = 0 N."
+          ],
+          "final_answer": "0 N.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            13
+          ]
+        },
+        {
+          "qid": "ch06_pp_7",
+          "number": "7",
+          "question_text": "7. Two children of different masses are sitting on identical swings. To impart identical initial acceleration, for which child would you require to apply a larger force? Explain why.",
+          "question_images": [],
+          "solution_steps": [
+            "F = ma; for identical acceleration, the greater mass requires the greater force."
+          ],
+          "final_answer": "The heavier child requires a larger force.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            13
+          ]
+        },
+        {
+          "qid": "ch06_pp_8",
+          "number": "8",
+          "question_text": "8. How are glass items packed for transportation using a bubble wrap or hay protected from damage?",
+          "question_images": [],
+          "solution_steps": [
+            "Bubble wrap or hay increases stopping time during impact, reducing deceleration and force."
+          ],
+          "final_answer": "A longer stopping time reduces the force on the glass.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            13
+          ]
+        },
+        {
+          "qid": "ch06_pp_9",
+          "number": "9",
+          "question_text": "9. Why does a fireperson sometimes struggle when holding the pipe issuing water?",
+          "question_images": [],
+          "solution_steps": [
+            "The pipe pushes water forward; the water exerts an equal backward force on the pipe."
+          ],
+          "final_answer": "The backward reaction force makes the pipe difficult to hold.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            17
+          ]
+        },
+        {
+          "qid": "ch06_pp_10",
+          "number": "10",
+          "question_text": "10. Suppose a spacecraft is moving in a region of space where the gravitational force acting upon it is negligible. Suggest how can it change its velocity.",
+          "question_images": [],
+          "solution_steps": [
+            "Expel gas using a thruster; the gas applies an opposite force on the spacecraft."
+          ],
+          "final_answer": "Use a gas jet to change the spacecraft’s velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "ex",
+      "title": "Revise, Reflect, Refine",
+      "questions": [
+        {
+          "qid": "ch06_ex_1",
+          "number": "1",
+          "question_text": "1. Using a horizontal force F, a table is moved across the floor at a constant velocity. How much is the frictional force exerted by the floor on the table?",
+          "question_images": [],
+          "solution_steps": [
+            "At constant velocity, the net force is zero."
+          ],
+          "final_answer": "Friction has magnitude F, opposite to the table’s motion.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            19
+          ]
+        },
+        {
+          "qid": "ch06_ex_2",
+          "number": "2",
+          "question_text": "2. For a ball moving on a smooth frictionless surface, choose the appropriate option that will make the following statements physically correct. (i) If no net force is applied on the ball, the velocity of the ball will remain the same/increase/decrease. (ii) If a net force is applied on the ball in the direction of its motion, the magnitude of the velocity of the ball will remain the same/ increase/decrease. (iii) If a net force is applied on the ball in a direction opposite to the direction of its motion, the magnitude of the velocity of the ball will remain the same/increase/decrease.",
+          "question_images": [],
+          "solution_steps": [
+            "(i) Zero net force maintains velocity.",
+            "(ii) A force along motion increases its speed.",
+            "(iii) An opposing force decreases its speed while it is still moving in the original direction."
+          ],
+          "final_answer": "(i) Remain the same; (ii) increase; (iii) decrease.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            19
+          ]
+        },
+        {
+          "qid": "ch06_ex_3",
+          "number": "3",
+          "question_text": "3. Two blocks P and Q on a smooth horizontal surface are shown in Fig. 6.36a and Fig. 6.36b. Two forces of magnitudes 4 N and 5 N are acting in opposite directions on block P, while block Q is moving with a constant velocity. Which of the following statement is correct? (i) P experiences a net force and Q does not experience a net force. (ii) P does not experience a net force and Q experiences a net force. (iii) Both P and Q experience a net force. (iv) Neither P nor Q experiences a net force.",
+          "question_images": [
+            "img_6e9a8eaf39e8dda03552"
+          ],
+          "solution_steps": [
+            "P: net force = 5 − 4 = 1 N right. Q has constant velocity, so its net force is zero."
+          ],
+          "final_answer": "(i) P experiences a net force; Q does not.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            19
+          ]
+        },
+        {
+          "qid": "ch06_ex_4",
+          "number": "4",
+          "question_text": "4. While practising for the snake boat race (Vallum kalli in Kerala), 100 oarsmen are rowing a boat together. Out of these, 95 row backwards to propel the boat forward. But by mistake, 5 oarsmen row in the opposite direction. If each oarsman applies a horizontal force of 200 N, what is the net force on the snake boat? (Ignore drag forces, air friction, etc.)",
+          "question_images": [],
+          "solution_steps": [
+            "Forward force = 95 × 200 = 19,000 N.",
+            "Backward force = 5 × 200 = 1,000 N.",
+            "Net force = 19,000 − 1,000 = 18,000 N."
+          ],
+          "final_answer": "18,000 N forward.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            20
+          ]
+        },
+        {
+          "qid": "ch06_ex_5",
+          "number": "5",
+          "question_text": "5. When a net force acts on an object, we observe that the object accelerates: (i) opposite to the direction of force, with acceleration proportional to the force acting on the object. (ii) opposite to the direction of force, with acceleration proportional to the mass of the object. (iii) in the direction of force, with acceleration inversely proportional to the force acting on the object. (iv) in the direction of force, with acceleration proportional to the force acting on the object.",
+          "question_images": [],
+          "solution_steps": [
+            "a = F/m: for fixed mass, acceleration is proportional to net force and in its direction."
+          ],
+          "final_answer": "(iv).",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            20
+          ]
+        },
+        {
+          "qid": "ch06_ex_6",
+          "number": "6",
+          "question_text": "6. The position-time graph for four objects A, B, C and D moving along a straight line are given in Fig. 6.37. A net force acts on: (i) Object A (ii) Object B (iii) Object C (iv) Object D",
+          "question_images": [
+            "img_33643f5c2c235587a7c2"
+          ],
+          "solution_steps": [
+            "The slope of a position–time graph gives velocity. Only C has a changing slope and hence non-zero acceleration."
+          ],
+          "final_answer": "(iii) Object C.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            20
+          ]
+        },
+        {
+          "qid": "ch06_ex_7",
+          "number": "7",
+          "question_text": "7. A sailor jumps out from a small boat to the shore (Fig. 6.38). As the sailor jumps forward, will the boat move? If yes, in which direction and why.",
+          "question_images": [
+            "img_0b24e90bcb0b91191537"
+          ],
+          "solution_steps": [
+            "The sailor pushes the boat backwards; the boat pushes the sailor forwards."
+          ],
+          "final_answer": "Yes; the boat moves backwards, by Newton’s third law.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            20
+          ]
+        },
+        {
+          "qid": "ch06_ex_8",
+          "number": "8",
+          "question_text": "8. During a high jump event, a landing mat or sand bed is placed for the athlete to fall upon (Fig. 6.39). Explain the reason behind it.",
+          "question_images": [
+            "img_1a80a0113d1aaf430eab"
+          ],
+          "solution_steps": [
+            "The mat increases the time taken to stop, reducing the athlete’s deceleration and the stopping force."
+          ],
+          "final_answer": "The smaller stopping force reduces injury risk.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            20
+          ]
+        },
+        {
+          "qid": "ch06_ex_9",
+          "number": "9",
+          "question_text": "9. A hand cart loaded with vegetables collides with an identical but empty hand cart. During the collision: (i) the loaded cart exerts a force of larger magnitude on the empty cart. (ii) the empty cart exerts a force of larger magnitude on the loaded cart. (iii) neither cart exerts a force on the other. (iv) the loaded cart and the empty cart, both exert an equal magnitude of force on each other.",
+          "question_images": [],
+          "solution_steps": [
+            "Newton’s third law gives equal and opposite forces on the two carts."
+          ],
+          "final_answer": "(iv) Both exert equal magnitudes of force on each other.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_10",
+          "number": "10",
+          "question_text": "10. The acceleration-mass graph for the acceleration produced by a force on objects of different masses is plotted in Fig. 6.40. Plot the force-mass graph for this case.",
+          "question_images": [
+            "img_f5e9a224e68d22aece42"
+          ],
+          "solution_steps": [
+            "Read (m, a) = (1 kg, 10 m s⁻²), (2 kg, 5 m s⁻²), (4 kg, 2.5 m s⁻²), (5 kg, 2 m s⁻²).",
+            "Each gives F = ma = 10 N. Plot mass on x and force on y."
+          ],
+          "final_answer": "A horizontal force–mass graph at F = 10 N.",
+          "solution_images": [
+            "img_f1dede686d3c37613bba"
+          ],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_11",
+          "number": "11",
+          "question_text": "11. The velocity-time graph of an object of mass 10 kg moving along a straight line is shown in Fig. 6.41. Calculate the force acting on the object by using the graph.",
+          "question_images": [
+            "img_0ca5b22f52245107ad43"
+          ],
+          "solution_steps": [
+            "From the graph, v changes from 10 to 30 m s⁻¹ in 8 s.",
+            "a = (30 − 10)/8 = 2.5 m s⁻².",
+            "F = ma = 10 × 2.5 = 25 N."
+          ],
+          "final_answer": "25 N in the direction of increasing velocity.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_12",
+          "number": "12",
+          "question_text": "12. A bullet of mass 50 g moving with a speed of 100 m s–1 enters a heavy stationary wooden block and stops after penetrating a distance of 50 cm. Estimate the stopping force acting on the bullet (assume that the bullet undergoes constant acceleration within the block).",
+          "question_images": [],
+          "solution_steps": [
+            "m = 50 g = 0.05 kg; u = 100 m s⁻¹; v = 0; s = 50 cm = 0.5 m.",
+            "Using v = u + at and s = ut + ½at² gives v² = u² + 2as.",
+            "a = (0 − 100²)/(2 × 0.5) = −10,000 m s⁻².",
+            "F = 0.05 × (−10,000) = −500 N."
+          ],
+          "final_answer": "Stopping force: 500 N opposite to the bullet’s motion.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_13",
+          "number": "13",
+          "question_text": "13. An ace footballer converted a penalty shot by kicking the football with a speed of 108 km h–1. The estimated force they imparted was 800 N. The mass of the football was 0.4 kg. Calculate the time of contact between their foot and the ball.",
+          "question_images": [],
+          "solution_steps": [
+            "108 km h⁻¹ = 30 m s⁻¹; initially the penalty ball is at rest.",
+            "a = F/m = 800/0.4 = 2000 m s⁻².",
+            "t = (v − u)/a = (30 − 0)/2000 = 0.015 s."
+          ],
+          "final_answer": "0.015 s.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_14",
+          "number": "14",
+          "question_text": "14. An object of mass 2 kg moving with a constant velocity of 10 m s–1 encounters a rough patch where the force of friction on the object is 7 N. At the same time, an additional constant force of 3 N opposing the motion is applied on the object. After entering the rough patch, how much distance does the object travel before coming to rest?",
+          "question_images": [],
+          "solution_steps": [
+            "Total opposing force = 7 + 3 = 10 N; a = −10/2 = −5 m s⁻².",
+            "From v = u + at, stopping time t = (0 − 10)/(−5) = 2 s.",
+            "s = ut + ½at² = 10 × 2 + ½ × (−5) × 2² = 10 m."
+          ],
+          "final_answer": "10 m.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_15",
+          "number": "15",
+          "question_text": "15. A tractor pulls a harrow (a ploughing tool) of mass m1 with a net force F resulting in an acceleration of a1. The same tractor pulls a trolley of mass m2 with a force F producing an acceleration of a2. If the tractor now pulls the trolley with the harrow placed on it (with the same force F ), then obtain an expression for the resulting acceleration in terms of a1 and a2. Ignore friction.",
+          "question_images": [],
+          "solution_steps": [
+            "m₁ = F/a₁ and m₂ = F/a₂.",
+            "a = F/(m₁ + m₂) = F/(F/a₁ + F/a₂)."
+          ],
+          "final_answer": "a = a₁a₂/(a₁ + a₂).",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        },
+        {
+          "qid": "ch06_ex_16",
+          "number": "16",
+          "question_text": "16. When the pole of a bar magnet is brought close to a magnetic compass, the bar magnet and the compass needle (which is also a magnet) exert a magnetic force on each other. As per Newton’s third law of motion, both the forces are equal in magnitude and opposite in direction. However, the compass needle moves, whereas the bar magnet does not move (Fig. 6.42). Explain why.",
+          "question_images": [
+            "img_62d8eff695bfbcb34f97"
+          ],
+          "solution_steps": [
+            "Equal interaction forces do not necessarily produce equal motion. The small compass needle is free to turn; the much larger bar has a much smaller acceleration under the same force."
+          ],
+          "final_answer": "The freely moving, lighter needle shows a noticeable motion; the heavier bar’s response is negligible.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "beyond",
+      "title": "The Journey Beyond",
+      "questions": [
+        {
+          "qid": "ch06_beyond_1",
+          "number": "—",
+          "question_text": "You know that the force of friction depends on the nature of the surfaces in contact. Does it also depend on how hard the surfaces press each other? Is the friction acting on an object that is about to move larger than the friction after motion begins? Is the friction which acts on a rolling object less than that on a sliding object? Find answers to these questions and create an infographic. Such observations help explain why the invention of the wheel was a major milestone in human history.",
+          "question_images": [],
+          "solution_steps": [
+            "The requested pressure, sliding/rolling and pre-motion comparisons are not established in the supplied chapter."
+          ],
+          "final_answer": "Requires research or experiments not supplied by the chapter.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            22
+          ]
+        },
+        {
+          "qid": "ch06_beyond_2",
+          "number": "—",
+          "question_text": "Take two toy cars of equal mass and stick a bar magnet on top of each (Fig. 6.32). Fix a metre scale on a smooth surface. Place the cars near the midpoint of the metre scale with the like poles touching. Release the cars and record the time taken (using two stopwatches), and distance travelled by each before coming to a rest. Repeat the experiment after adding equal masses to both cars. Did the cars travel equal distances in opposite directions? Plot a graph of distance travelled versus mass. Analyse and discuss your findings.",
+          "question_images": [
+            "img_7f29cde2448d4ba28e27",
+            "img_c6b93047a7ce56f37826"
+          ],
+          "solution_steps": [
+            "Measure each car’s distance for each total mass and plot mass on x and distance on y. No measured masses or distances are supplied.",
+            "The printed reference is Fig. 6.32; the toy cars are actually shown in Fig. 6.31."
+          ],
+          "final_answer": "A reliable distance–mass graph requires the recorded experimental data.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            22
+          ]
+        },
+        {
+          "qid": "ch06_beyond_3",
+          "number": "—",
+          "question_text": "Wrap a rope once around a rough tree branch or post. Attach a heavy bucket to one end and try to hold it by the other end (Fig. 6.43). Now, add one more turn of the rope and repeat. You will find that each extra turn increases the ‘grip’ between the rope and the branch, increasing the friction and reducing the force required, making it much easier to hold the same load. The reduction in effort is much larger than you might expect from just adding one turn. This shows that friction does not increase in a simple linear way, small changes in contact can lead to large changes in force. In the same way, friction between a rope and a post allows large ships to be held safely at a pier.",
+          "question_images": [
+            "img_e6d4bd482f9f5d172fd8"
+          ],
+          "solution_steps": [
+            "An extra turn increases grip and friction, reducing the holding force needed for the same bucket."
+          ],
+          "final_answer": "More turns make the load easier to hold; the change is not simply linear.",
+          "solution_images": [],
+          "flags": [],
+          "source_pages": [
+            22
+          ]
+        },
+        {
+          "qid": "ch06_beyond_4",
+          "number": "—",
+          "question_text": "It is often instructive to examine how scientific ideas develop over time. If you are interested, explore how Newton formulated the laws of motion by reading excerpts from his original work, the Principia. Both the original text and commentaries are available online.",
+          "question_images": [],
+          "solution_steps": [],
+          "final_answer": "Requires excerpts or commentary on the Principia, which are not supplied.",
+          "solution_images": [],
+          "flags": [
+            "uncertain"
+          ],
+          "source_pages": [
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "important_points": [
+    "Forces have magnitude and direction; combine them to find the net force.",
+    "Zero net force means an object stays at rest or keeps constant velocity.",
+    "Newton’s second law: F = ma; acceleration is in the net force’s direction. Weight = mg.",
+    "Newton’s third law: interaction forces are equal and opposite and act on different objects.",
+    "Friction depends on the contacting surfaces; longer stopping time reduces the force in an impact."
+  ]
+}

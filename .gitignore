@@ -4,5 +4,7 @@ __pycache__/
 db/*-wal
 db/*-shm
 reports/contact_*.jpg
+reports/*_checker_contact_*.png
+reports/*_checker_generated_*.png
 reports/checker_watch.pid
 *.tmp
