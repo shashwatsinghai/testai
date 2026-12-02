@@ -385,15 +385,16 @@ if(cached) return Promise.resolve(cached.map(q => ({...q, _chapter:chTag, _sourc
 return fetch(url)
 .then(r => r.ok ? r.json() : [])
 .then(data => {
-if(!Array.isArray(data)) return [];
-const norm = normalizeMCQ(data);
+const rawList = extractMCQArray(data);
+if(!rawList.length) return [];
+const norm = normalizeMCQ(rawList, url);
 mcqCacheSet(url, norm);
 return norm.map(q => ({...q, _chapter:chTag, _sourceFile:url.split('/').pop()}));
 })
 .catch(() => []);
 })
 ).then(allArrays => {
-const merged = allArrays.flat().sort(() => Math.random() - 0.5);
+const merged = selectQuizQuestions(allArrays.flat(), 0);
 if(merged.length === 0){
 qs.innerHTML = `<div class="url-error">
 <div class="big">⚠️</div>
@@ -475,14 +476,220 @@ function mcqCacheGet(url){
 function mcqCacheSet(url, data){
   _mcqMemCache[mcqCacheKey(url)] = data;
 }
-function normalizeMCQ(data){
-return data.map(item => ({
-question: item.question || item.q  || '',
-options : item.options  || item.o  || [],
-correct : item.correct  !== undefined ? item.correct
-: item.a        !== undefined ? item.a : 0,
-sol     : item.sol || item.solution || ''
-}));
+function formatBPText(raw){
+const s = String(raw || '')
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;');
+const formatted = s.replace(/\$([^$]+)\$/g, (_, expr) => {
+  let m = expr
+    .replace(/\\mathrm\{([^}]*)\}/g, '$1')
+    .replace(/\\text\{([^}]*)\}/g, '$1')
+    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+    .replace(/\\mu/g, 'μ')
+    .replace(/\\times/g, '×')
+    .replace(/\\rightarrow/g, '→')
+    .replace(/\\pm/g, '±')
+    .replace(/\\leq/g, '≤')
+    .replace(/\\geq/g, '≥')
+    .replace(/\\ /g, ' ')
+    .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>')
+    .replace(/\^([A-Za-z0-9\-+]+)/g, '<sup>$1</sup>')
+    .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
+    .replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
+  return `<span class="bp-math">${m}</span>`;
+});
+return formatted.replace(/\n/g, '<br>');
+}
+function resolveMCQImage(imgPath, sourceUrl){
+if(!imgPath) return '';
+if(/^(https?:|\/|data:)/i.test(imgPath)) return imgPath;
+if(/^database\//i.test(imgPath)){
+  return (window.location.protocol === 'file:' ? './' : SITE_ROOT) + imgPath;
+}
+const dir = sourceUrl ? sourceUrl.slice(0, sourceUrl.lastIndexOf('/') + 1) : '';
+return dir + imgPath;
+}
+function extractMCQArray(data){
+if(Array.isArray(data)) return data;
+if(data && Array.isArray(data.mcqs)) return data.mcqs;
+return [];
+}
+function normalizeOptions(rawOpts){
+if(Array.isArray(rawOpts)) return rawOpts;
+if(rawOpts && typeof rawOpts === 'object'){
+  const keys = ['A','B','C','D'].filter(k => rawOpts[k] !== undefined);
+  if(keys.length) return keys.map(k => rawOpts[k]);
+  return Object.values(rawOpts);
+}
+return [];
+}
+function resolveCorrectIndex(item, opts){
+if(typeof item.a === 'number' && Number.isInteger(item.a) && item.a >= 0 && item.a < opts.length){
+  return item.a;
+}
+const parseAns = (val) => {
+  if(typeof val === 'number' && Number.isInteger(val) && val >= 0 && val < opts.length) return val;
+  if(typeof val === 'string'){
+    const t = val.trim();
+    if(/^[A-Da-d]$/.test(t)){
+      const idx = t.toUpperCase().charCodeAt(0) - 65;
+      if(idx >= 0 && idx < opts.length) return idx;
+    }
+    if(/^\d+$/.test(t)){
+      const idx = parseInt(t, 10);
+      if(idx >= 0 && idx < opts.length) return idx;
+    }
+    const exactIdx = opts.indexOf(val);
+    if(exactIdx !== -1) return exactIdx;
+    const trimIdx = opts.findIndex(o => String(o).trim() === t);
+    if(trimIdx !== -1) return trimIdx;
+  }
+  return -1;
+};
+let idx = parseAns(item.answer);
+if(idx !== -1) return idx;
+idx = parseAns(item.correct);
+if(idx !== -1) return idx;
+idx = parseAns(item.a);
+if(idx !== -1) return idx;
+return 0;
+}
+function normalizeMCQ(data, sourceUrl){
+return extractMCQArray(data).map(item => {
+const opts = normalizeOptions(item.options || item.o || []);
+return {
+id           : item.id || item.mcq_id || '',
+question     : item.question || item.q || item.stem || '',
+options      : opts,
+correct      : resolveCorrectIndex(item, opts),
+sol          : item.sol || item.solution || item.explanation || '',
+img          : resolveMCQImage(item.img || (item.image && item.image.file) || '', sourceUrl),
+alt          : item.alt || (item.image && item.image.alt_text) || 'Question diagram',
+topic        : item.topic || item.topic_id || '',
+sub_topic    : item.sub_topic || '',
+type         : item.type || '',
+difficulty   : item.difficulty || '',
+skill        : item.skill || item.cognitive_skill || '',
+hint         : item.hint || '',
+hinglish     : item.hinglish || null,
+case_group_id: item.case_group_id || item.caseGroupId || item.case_id || item.group_id || '',
+ncert_p      : item.ncert_p || '',
+ncert_url    : item.ncert_url || ''
+};
+});
+}
+let bpLang = (function(){ try { return localStorage.getItem('bp_lang') === 'hi' ? 'hi' : 'en'; } catch(_){ return 'en'; } })();
+function getLocalizedQuestion(q){
+  if(bpLang === 'hi' && q && q.hinglish){
+    const h = q.hinglish;
+    const opts = h.options
+      ? ['A','B','C','D'].map((k, idx) => h.options[k] || (q.options && q.options[idx]) || '')
+      : (q.options || []);
+    return {
+      question: h.stem || q.question || '',
+      options : opts,
+      sol     : h.explanation || q.sol || '',
+      hint    : h.hint || q.hint || ''
+    };
+  }
+  return {
+    question: q.question || '',
+    options : q.options || [],
+    sol     : q.sol || '',
+    hint    : q.hint || ''
+  };
+}
+function toggleQuizLang(){
+  bpLang = bpLang === 'hi' ? 'en' : 'hi';
+  try { localStorage.setItem('bp_lang', bpLang); } catch(_){}
+  const resScreen = document.getElementById('resultScreen');
+  if(resScreen && resScreen.classList.contains('active')){
+    if(typeof submitQuiz === 'function') submitQuiz();
+    return;
+  }
+  if(document.getElementById('pollCard')){
+    pollRender(pollIdx);
+  } else if(document.getElementById('qText')){
+    renderQ(typeof curQ !== 'undefined' ? curQ : 0);
+  }
+}
+function fisherYatesShuffle(arr){
+const a = arr.slice();
+for(let i = a.length - 1; i > 0; i--){
+  const j = Math.floor(Math.random() * (i + 1));
+  const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+}
+return a;
+}
+function selectQuizQuestions(pool, count){
+if(!Array.isArray(pool) || pool.length === 0) return [];
+const targetCount = (count && count > 0) ? Math.min(count, pool.length) : pool.length;
+const standalone = [];
+const groupMap = new Map();
+pool.forEach(q => {
+  const rawCg = (q && q.case_group_id ? String(q.case_group_id) : '').trim();
+  if(rawCg){
+    const key = ((q._sourceFile || '') + '::' + rawCg);
+    if(!groupMap.has(key)) groupMap.set(key, []);
+    groupMap.get(key).push(q);
+  } else {
+    standalone.push(q);
+  }
+});
+const shuffledStandalone = fisherYatesShuffle(standalone);
+const shuffledGroups = fisherYatesShuffle(Array.from(groupMap.values()));
+const blocks = [];
+if(targetCount >= pool.length){
+  shuffledGroups.forEach(g => blocks.push(g));
+  shuffledStandalone.forEach(q => blocks.push([q]));
+  return fisherYatesShuffle(blocks).flat();
+}
+let totalSelected = 0;
+let standaloneIdx = 0;
+const usedGroupIndices = new Set();
+if(targetCount <= 15){
+  // Cap to at most 1 case study (max 3 consecutive questions, never splitting mid-group)
+  if(shuffledGroups.length > 0 && targetCount >= 3){
+    const preferredIdx = shuffledGroups.findIndex(g => g.length <= 3);
+    const chosenIdx = preferredIdx !== -1 ? preferredIdx : 0;
+    const rawGroup = shuffledGroups[chosenIdx];
+    const block = rawGroup.length > 3 ? rawGroup.slice(0, 3) : rawGroup.slice();
+    if(block.length <= targetCount){
+      blocks.push(block);
+      totalSelected += block.length;
+      usedGroupIndices.add(chosenIdx);
+    }
+  }
+} else {
+  const maxCaseQs = Math.max(3, Math.floor(targetCount * 0.25));
+  let caseQsUsed = 0;
+  for(let i = 0; i < shuffledGroups.length; i++){
+    const g = shuffledGroups[i];
+    const block = g.length > 4 ? g.slice(0, 4) : g.slice();
+    if(caseQsUsed + block.length <= maxCaseQs && totalSelected + block.length <= targetCount){
+      blocks.push(block);
+      totalSelected += block.length;
+      caseQsUsed += block.length;
+      usedGroupIndices.add(i);
+    }
+  }
+}
+while(totalSelected < targetCount && standaloneIdx < shuffledStandalone.length){
+  blocks.push([shuffledStandalone[standaloneIdx++]]);
+  totalSelected++;
+}
+// Only if standalone questions are exhausted, fill remaining slots cleanly
+for(let i = 0; i < shuffledGroups.length && totalSelected < targetCount; i++){
+  if(usedGroupIndices.has(i)) continue;
+  const g = shuffledGroups[i];
+  const take = Math.min(g.length, targetCount - totalSelected);
+  if(take > 0){
+    blocks.push(g.slice(0, take));
+    totalSelected += take;
+  }
+}
+return fisherYatesShuffle(blocks).flat();
 }
 async function fetchMCQFromURL(url, count){
 const qs = document.getElementById('quizScreen');
@@ -490,8 +697,8 @@ qs.innerHTML = LOADING_HTML;
 showScreen('quiz');
 const cached = mcqCacheGet(url);
 if(cached){
-const pool = [...cached].sort(() => Math.random() - 0.5);
-startInlineQuiz(pool.slice(0, Math.min(count, pool.length)));
+const pool = selectQuizQuestions(cached, count);
+startInlineQuiz(pool);
 return;
 }
 try {
@@ -499,12 +706,13 @@ const res = await fetch(url);
 if(res.status === 404){ showComingSoon('mcq', ''); return; }
 if(!res.ok) throw new Error(`HTTP ${res.status}`);
 const data = await res.json();
-if(!Array.isArray(data) || data.length === 0)
+const rawList = extractMCQArray(data);
+if(!rawList.length)
 throw new Error('Empty or invalid JSON');
-const normalized = normalizeMCQ(data).map(q => ({...q, _sourceFile:url.split('/').pop()}));
+const normalized = normalizeMCQ(rawList, url).map(q => ({...q, _sourceFile:url.split('/').pop()}));
 mcqCacheSet(url, normalized);
-const pool = [...normalized].sort(() => Math.random() - 0.5);
-startInlineQuiz(pool.slice(0, Math.min(count, pool.length)));
+const pool = selectQuizQuestions(normalized, count);
+startInlineQuiz(pool);
 } catch(err) {
 qs.innerHTML = `<div class="url-error">
 <div class="big">⚠️</div>
@@ -983,10 +1191,12 @@ if(to==='count')  {selCount=null;updateBreadcrumb();showScreen('count');}
 function goHome(){selClass=null;selSubject=null;selChapter=null;selCount=null;selMode=null;selLearnType=null;updateBreadcrumb();showScreen('class');
 }
 let pollIdx = 0; // current question index in poll mode
+let _quizStartTime = 0;
 function startPollMode(pool){
 questions   = pool;
 userAnswers = new Array(questions.length).fill(null);
 pollIdx     = 0;
+_quizStartTime = Date.now();
 StrikeManager.updateStrike();
 if(typeof PerfDash !== 'undefined') PerfDash.quizStart();
 showScreen('quiz');
@@ -994,6 +1204,7 @@ pollRender(pollIdx);
 }
 function pollRender(idx){
 const q     = questions[idx];
+const loc   = getLocalizedQuestion(q);
 const total = questions.length;
 const label = selChapter === ALL_KEY ? 'All Chapters' : selChapter.replace(/^Chapter\s*\d+:\s*/i,'');
 const attempted = userAnswers.filter(a => a !== null).length;
@@ -1006,7 +1217,7 @@ if(a === questions[i].correct) scoreC++; else scoreW++;
 const alreadyAns = userAnswers[idx] !== null;
 const chosen     = userAnswers[idx];
 const correct    = q.correct;
-const optsHtml = q.options.map((opt, oi) => {
+const optsHtml = loc.options.map((opt, oi) => {
 let cls = 'poll-opt';
 let barW = '0%', iconHtml = '';
 if(alreadyAns){
@@ -1020,7 +1231,7 @@ return `<div class="${cls}" onclick="pollAnswer(${idx},${oi})">
 <div class="poll-opt-bar" style="width:${barW}"></div>
 <div class="poll-opt-lbl">${LABELS[oi]}</div>
 <div class="poll-opt-content">
-<span class="poll-opt-txt">${opt}</span>
+<span class="poll-opt-txt">${formatBPText(opt)}</span>
 </div>
 <span class="poll-opt-icon">${iconHtml}</span>
 </div>`;
@@ -1030,16 +1241,32 @@ if(alreadyAns){
 const isRight = chosen === correct;
 fbHtml = isRight
 ? `<div class="poll-feedback show fb-correct">🎉 Correct! Well done!</div>`
-: `<div class="poll-feedback show fb-wrong">❌ Oops! Correct answer: ${LABELS[correct]}) ${q.options[correct]}</div>`;
+: `<div class="poll-feedback show fb-wrong">❌ Oops! Correct answer: ${LABELS[correct]}) ${formatBPText(loc.options[correct])}</div>`;
 }
-const hasSol = (q.sol || '').toString().trim().length > 0;
+const hasSol = (loc.sol || '').toString().trim().length > 0;
+const ncertHref = (q.ncert_url && q.ncert_p)
+  ? `${window.location.protocol === 'file:' ? './' : SITE_ROOT}${q.ncert_url}?p=${encodeURIComponent(q.ncert_p)}&q=${encodeURIComponent(q.id || '')}#${q.ncert_p}`
+  : '';
 const explHtml = (alreadyAns && hasSol)
 ? `<button class="poll-expl-btn show" id="poll-expl-btn" onclick="pollToggleExpl()">💡 View Explanation</button>
+${ncertHref ? `<a href="${ncertHref}" target="_blank" class="bp-hint-btn" style="text-decoration:none;margin-left:8px;">📖 View NCERT [${q.ncert_p}] ↗</a>` : ''}
 <div class="poll-expl-box" id="poll-expl-box">
 <div class="poll-expl-label">📖 Explanation</div>
-<div class="poll-expl-text">${q.sol}</div>
+<div class="poll-expl-text">${formatBPText(loc.sol)}</div>
 </div>`
 : '';
+const hasHint = !alreadyAns && (loc.hint || '').toString().trim().length > 0;
+const hintHtml = hasHint
+? `<div class="bp-hint-wrap"><button class="bp-hint-btn" onclick="this.nextElementSibling.classList.toggle('open')">💡 Need a Hint?</button><div class="bp-hint-box">${formatBPText(loc.hint)}</div></div>`
+: '';
+const imgHtml = q.img
+? `<div class="bp-q-img-wrap" onclick="openLightbox('${q.img.replace(/'/g,"\\'")}','${('Question '+(idx+1)).replace(/'/g,"\\'")}')"><img src="${q.img}" alt="${String(q.alt||'Diagram').replace(/"/g,'&quot;')}" loading="lazy" /><div class="bp-q-img-hint">🔍 Tap diagram to zoom</div></div>`
+: '';
+const metaPills = [
+q.type ? `<span class="bp-meta-pill">${q.type}</span>` : '',
+q.case_group_id && q.type !== 'CASE-BASED' ? `<span class="bp-meta-pill case-pill">CASE-BASED</span>` : '',
+q.difficulty ? `<span class="bp-meta-pill diff-${q.difficulty}">${q.difficulty}</span>` : ''
+].filter(Boolean).join('');
 const isBm = typeof BookmarkSystem !== 'undefined' && BookmarkSystem.isSaved(q);
 const bmCls = isBm ? 'poll-bm-btn saved' : 'poll-bm-btn';
 const bmTxt = isBm ? '🔖 Bookmarked' : '🔖 Bookmark';
@@ -1067,10 +1294,16 @@ document.getElementById('quizScreen').innerHTML = `
 <div class="${cardCls}" id="pollCard">
 <div class="poll-q-meta">
 <span class="poll-q-num">Q${idx+1} / ${total}</span>
+<div style="display:flex;align-items:center;gap:8px;">
+${q.hinglish ? `<button class="bp-hint-btn" style="margin:0;" onclick="toggleQuizLang()">${bpLang==='hi' ? '🇬🇧 English' : '🌐 Hinglish'}</button>` : ''}
 <button class="${bmCls}" id="pollBmBtn" onclick="pollToggleBm()">${bmTxt}</button>
 </div>
-<div class="poll-q-text">${q.question}</div>
+</div>
+${metaPills ? `<div class="bp-meta-strip">${metaPills}</div>` : ''}
+<div class="poll-q-text">${formatBPText(loc.question)}</div>
+${imgHtml}
 <div class="poll-options">${optsHtml}</div>
+${hintHtml}
 ${fbHtml}
 ${explHtml}
 </div>
@@ -1140,9 +1373,12 @@ showResults();
 }
 function pollShowResults(){ pollFinish(); }
 function startInlineQuiz(pool){
-questions = pool.slice(0, Math.min(selCount || pool.length, pool.length));
+questions = (selCount && pool.length > selCount)
+  ? selectQuizQuestions(pool, selCount)
+  : pool.slice();
 userAnswers = new Array(questions.length).fill(null);
 currentIdx = 0;
+_quizStartTime = Date.now();
 StrikeManager.updateStrike(); // 🔥 Student started a quiz — credit activity
 if (typeof PerfDash !== 'undefined') PerfDash.quizStart();
 const label = selChapter === ALL_KEY ? 'All Chapters' : selChapter.replace(/^Chapter\s*\d+:\s*/i,'');
@@ -1155,7 +1391,7 @@ document.getElementById('quizScreen').innerHTML = `
 </div>
 </div>
 <div class="grid-wrap"><div class="grid-title">Questions Navigator</div><div class="q-grid" id="qGrid"></div></div>
-<div class="qcard"><div class="q-num" id="qNum"></div><div class="q-text" id="qText"></div><div class="options" id="optCont"></div></div>
+<div class="qcard"><div class="q-num" id="qNum"></div><div class="bp-meta-strip" id="qMetaStrip" style="display:none"></div><div class="q-text" id="qText"></div><div id="qImgCont"></div><div class="options" id="optCont"></div><div id="qHintCont"></div></div>
 <div class="nav-row">
 <div class="grp">
 <button class="qbtn qbtn-sec" onclick="goHome()" title="Go to Home" style="padding:9px 13px;font-size:.82rem;">🏠</button>
@@ -1170,16 +1406,45 @@ initGrid(); renderQ(0); updateProgress(); showScreen('quiz');
 }
 function renderQ(idx){
 const q = questions[idx];
+const loc = getLocalizedQuestion(q);
 document.getElementById('qNum').textContent = `Question ${idx+1} of ${questions.length}`;
-document.getElementById('qText').textContent = q.question;
+const metaStrip = document.getElementById('qMetaStrip');
+if(metaStrip){
+  const pills = [
+    q.hinglish ? `<button class="bp-hint-btn" style="margin:0;padding:3px 10px;font-size:.75rem;" onclick="toggleQuizLang()">${bpLang==='hi' ? '🇬🇧 English' : '🌐 Hinglish'}</button>` : '',
+    q.type ? `<span class="bp-meta-pill">${q.type}</span>` : '',
+    q.case_group_id && q.type !== 'CASE-BASED' ? `<span class="bp-meta-pill case-pill">CASE-BASED</span>` : '',
+    q.difficulty ? `<span class="bp-meta-pill diff-${q.difficulty}">${q.difficulty}</span>` : '',
+    q.topic ? `<span class="bp-meta-pill" style="text-transform:none;">${q.topic}</span>` : ''
+  ].filter(Boolean).join('');
+  metaStrip.innerHTML = pills;
+  metaStrip.style.display = pills ? 'flex' : 'none';
+}
+document.getElementById('qText').innerHTML = formatBPText(loc.question);
+const imgCont = document.getElementById('qImgCont');
+if(imgCont){
+  imgCont.innerHTML = q.img
+    ? `<div class="bp-q-img-wrap" onclick="openLightbox('${q.img.replace(/'/g,"\\'")}','${('Question '+(idx+1)).replace(/'/g,"\\'")}')"><img src="${q.img}" alt="${String(q.alt||'Diagram').replace(/"/g,'&quot;')}" loading="lazy" /><div class="bp-q-img-hint">🔍 Tap diagram to zoom</div></div>`
+    : '';
+}
 const oc = document.getElementById('optCont'); oc.innerHTML='';
-q.options.forEach((opt, i) => {
+loc.options.forEach((opt, i) => {
 const d = document.createElement('div');
 d.className = 'opt' + (userAnswers[idx]===i ? ' selected' : '');
-d.innerHTML = `<span class="opt-lbl">${LABELS[i]}</span><span class="opt-txt">${opt}</span>`;
+d.innerHTML = `<span class="opt-lbl">${LABELS[i]}</span><span class="opt-txt">${formatBPText(opt)}</span>`;
 d.onclick = () => { userAnswers[idx]=i; renderQ(idx); updateProgress(); updateGrid(); };
 oc.appendChild(d);
 });
+const hintCont = document.getElementById('qHintCont');
+if(hintCont){
+  const hTxt = (loc.hint || '').toString().trim();
+  const qNcertHref = (q.ncert_url && q.ncert_p)
+    ? `${window.location.protocol === 'file:' ? './' : SITE_ROOT}${q.ncert_url}?p=${encodeURIComponent(q.ncert_p)}&q=${encodeURIComponent(q.id || '')}#${q.ncert_p}`
+    : '';
+  hintCont.innerHTML = (hTxt || qNcertHref)
+    ? `<div class="bp-hint-wrap">${hTxt ? `<button class="bp-hint-btn" onclick="this.nextElementSibling.classList.toggle('open')">💡 Need a Hint?</button><div class="bp-hint-box">${formatBPText(hTxt)}</div>` : ''}${qNcertHref ? `<a href="${qNcertHref}" target="_blank" class="bp-hint-btn" style="text-decoration:none;margin-top:8px;">📖 View NCERT [${q.ncert_p}] ↗</a>` : ''}</div>`
+    : '';
+}
 const pb = document.getElementById('prevBtn'), nb = document.getElementById('nextBtn');
 if(pb) pb.disabled = idx===0;
 if(nb) nb.disabled = idx===questions.length-1;
@@ -1277,21 +1542,110 @@ setTimeout(()=>fireConfetti(),100);
 } else if(pct>=80){trophy='🏆';msg='🎉 Excellent!';}
 else if(pct>=60){trophy='✨';msg='👍 Well Done!';}
 else if(pct>=40){trophy='📚';msg='📖 Keep Learning!';}
+const elapsedSec = _quizStartTime ? Math.max(1, Math.round((Date.now() - _quizStartTime) / 1000)) : 0;
+const mins = Math.floor(elapsedSec / 60), secs = elapsedSec % 60;
+const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+const attemptedCount = correct + wrong;
+const attAcc = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
+
+const topicStats = {}, diffStats = {}, typeStats = {};
+questions.forEach((q, i) => {
+  const isC = userAnswers[i] === q.correct;
+  const isAtt = userAnswers[i] !== null;
+  if(q.topic){
+    if(!topicStats[q.topic]) topicStats[q.topic] = {total:0, correct:0, att:0};
+    topicStats[q.topic].total++;
+    if(isAtt) topicStats[q.topic].att++;
+    if(isC) topicStats[q.topic].correct++;
+  }
+  if(q.difficulty){
+    if(!diffStats[q.difficulty]) diffStats[q.difficulty] = {total:0, correct:0};
+    diffStats[q.difficulty].total++;
+    if(isC) diffStats[q.difficulty].correct++;
+  }
+  if(q.type){
+    if(!typeStats[q.type]) typeStats[q.type] = {total:0, correct:0};
+    typeStats[q.type].total++;
+    if(isC) typeStats[q.type].correct++;
+  }
+});
+
+let reportSectionsHtml = '';
+const topicEntries = Object.entries(topicStats);
+if(topicEntries.length > 0){
+  topicEntries.sort((a,b) => (a[1].correct/a[1].total) - (b[1].correct/b[1].total));
+  const topicRows = topicEntries.map(([tName, st]) => {
+    const p = Math.round((st.correct / st.total) * 100);
+    const barCol = p >= 75 ? '#10b981' : p >= 50 ? '#f59e0b' : '#ef4444';
+    const tag = p >= 75 ? '✅ Strong' : p >= 50 ? '⚡ Fair' : '📌 Revise';
+    return `<div class="bp-rep-row">
+      <div class="bp-rep-row-head"><span>${tName}</span><span style="font-weight:700;color:${barCol}">${st.correct}/${st.total} (${p}%) · ${tag}</span></div>
+      <div class="bp-rep-bar"><div class="bp-rep-fill" style="width:${Math.max(4,p)}%;background:${barCol}"></div></div>
+    </div>`;
+  }).join('');
+  reportSectionsHtml += `<div class="bp-rep-section"><div class="bp-rep-sub">📚 Topic-wise Mastery</div>${topicRows}</div>`;
+}
+
+const diffEntries = ['EASY','MEDIUM','HARD'].filter(k => diffStats[k]).map(k => [k, diffStats[k]]);
+if(diffEntries.length > 0){
+  const diffChips = diffEntries.map(([dName, st]) => {
+    const p = Math.round((st.correct / st.total) * 100);
+    const col = dName === 'EASY' ? '#6ee7b7' : dName === 'MEDIUM' ? '#fcd34d' : '#fca5a5';
+    return `<div class="bp-stat-chip"><strong style="color:${col}">${dName}</strong>: ${st.correct}/${st.total} (${p}%)</div>`;
+  }).join('');
+  reportSectionsHtml += `<div class="bp-rep-section"><div class="bp-rep-sub">🎯 Difficulty Breakdown</div><div class="bp-chip-grid">${diffChips}</div></div>`;
+}
+
+const typeEntries = Object.entries(typeStats);
+if(typeEntries.length > 0){
+  const typeChips = typeEntries.map(([tp, st]) => {
+    const p = Math.round((st.correct / st.total) * 100);
+    return `<div class="bp-stat-chip"><strong>${tp}</strong>: ${st.correct}/${st.total} (${p}%)</div>`;
+  }).join('');
+  reportSectionsHtml += `<div class="bp-rep-section"><div class="bp-rep-sub">🧠 Question-Type Breakdown</div><div class="bp-chip-grid">${typeChips}</div></div>`;
+}
+
+const firstNcert = questions.find(q => q.ncert_url);
+const mainNcertHref = firstNcert ? `${window.location.protocol === 'file:' ? './' : SITE_ROOT}${firstNcert.ncert_url}` : '';
+const reportCardHtml = `<div class="bp-report-card">
+  <div class="bp-report-title"><span>📊 Detailed Performance Report</span><span style="display:flex;gap:10px;align-items:center;">${mainNcertHref ? `<a href="${mainNcertHref}" target="_blank" class="bp-hint-btn" style="text-decoration:none;">📖 View NCERT Revised Plan ↗</a>` : ''}<span style="font-size:.76rem;color:var(--muted);font-weight:600;">⏱ Time: ${timeStr}</span></span></div>
+  <div class="bp-report-kpis">
+    <div class="bp-kpi-box"><div class="bp-kpi-val" style="color:#10b981">${pct}%</div><div class="bp-kpi-lbl">Overall Score</div></div>
+    <div class="bp-kpi-box"><div class="bp-kpi-val" style="color:#60a5fa">${attAcc}%</div><div class="bp-kpi-lbl">Attempted Accuracy</div></div>
+    <div class="bp-kpi-box"><div class="bp-kpi-val" style="color:#fbbf24">${attemptedCount}/${questions.length}</div><div class="bp-kpi-lbl">Attempted</div></div>
+    <div class="bp-kpi-box"><div class="bp-kpi-val">${timeStr}</div><div class="bp-kpi-lbl">Time Spent</div></div>
+  </div>
+  ${reportSectionsHtml}
+</div>`;
+
 let dh = '';
 questions.forEach((q,i)=>{
+const loc = getLocalizedQuestion(q);
 const a=userAnswers[i],isC=a===q.correct,isU=a===null;
-const solText = (q.sol || '').toString().trim();
+const statusTag = isU ? 'skipped' : isC ? 'correct' : 'wrong';
+const solText = (loc.sol || '').toString().trim();
+const revNcertHref = (q.ncert_url && q.ncert_p)
+  ? `${window.location.protocol === 'file:' ? './' : SITE_ROOT}${q.ncert_url}?p=${encodeURIComponent(q.ncert_p)}&q=${encodeURIComponent(q.id || '')}#${q.ncert_p}`
+  : '';
 const solBtn = solText ? `<button class="sol-toggle-btn" onclick="toggleSol(this)" aria-expanded="false">💡 View Explanation</button>` : '';
-const solBox = solText ? `<div class="sol-box"><div class="sol-label">📖 Solution</div><div class="sol-text">${solText}</div></div>` : '';
-dh+=`<div class="res-item">
-<div class="res-q-row"><span class="res-q-num">Q${i+1}</span><span class="res-mark">${isC?'✅ +1':'❌ 0'}</span>${sessionStorage.getItem('bp_rpt_'+i)?'<span style="font-size:.72rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;border-radius:12px;padding:2px 9px;font-weight:700;flex-shrink:0;">✓ Reported</span>':''}</div>
-<div class="res-q-text">${q.question}</div>
+const ncertBtn = revNcertHref ? `<a href="${revNcertHref}" target="_blank" class="bp-hint-btn" style="text-decoration:none;margin-top:10px;">📖 View in NCERT [${q.ncert_p}] ↗</a>` : '';
+const solBox = solText ? `<div class="sol-box"><div class="sol-label">📖 Solution</div><div class="sol-text">${formatBPText(solText)}</div></div>` : '';
+const revImg = q.img ? `<div class="res-img-thumb" onclick="openLightbox('${q.img.replace(/'/g,"\\'")}','${('Q'+(i+1)).replace(/'/g,"\\'")}')"><img src="${q.img}" alt="${String(q.alt||'Diagram').replace(/"/g,'&quot;')}" loading="lazy" /></div>` : '';
+const revMeta = [
+  q.topic ? `<span class="bp-meta-pill" style="text-transform:none;">${q.topic}</span>` : '',
+  q.difficulty ? `<span class="bp-meta-pill diff-${q.difficulty}">${q.difficulty}</span>` : ''
+].filter(Boolean).join('');
+dh+=`<div class="res-item" data-status="${statusTag}">
+<div class="res-q-row"><span class="res-q-num">Q${i+1}</span><span class="res-mark">${isC?'✅ +1':isU?'⬜ 0':'❌ 0'}</span>${sessionStorage.getItem('bp_rpt_'+i)?'<span style="font-size:.72rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;border-radius:12px;padding:2px 9px;font-weight:700;flex-shrink:0;">✓ Reported</span>':''}</div>
+${revMeta ? `<div class="bp-meta-strip">${revMeta}</div>` : ''}
+<div class="res-q-text">${formatBPText(loc.question)}</div>
+${revImg}
 <div class="ans-row">
 ${isU?`<span class="pill pill-u">Not Answered</span>`:
-isC?`<span class="pill pill-c">✔ ${LABELS[a]}) ${q.options[a]}</span>`:
-`<span class="pill pill-w">✘ ${LABELS[a]}) ${q.options[a]}</span>`}
-<span class="pill pill-ans">Correct: ${LABELS[q.correct]}) ${q.options[q.correct]}</span>
-${solBtn}
+isC?`<span class="pill pill-c">✔ ${LABELS[a]}) ${formatBPText(loc.options[a])}</span>`:
+`<span class="pill pill-w">✘ ${LABELS[a]}) ${formatBPText(loc.options[a])}</span>`}
+<span class="pill pill-ans">Correct: ${LABELS[q.correct]}) ${formatBPText(loc.options[q.correct])}</span>
+${solBtn}${ncertBtn}
 </div>${solBox}</div>`;
 });
 const _displayUname = (typeof _uname !== 'undefined' && _uname) ? _uname : null;
@@ -1326,9 +1680,16 @@ ${extraHtml}
 </div>
 <button class="share-score-btn bp-share-hero-btn" id="bpShareBtn" onclick="shareScore(${correct},${questions.length},${pct},'${_chapterLabel.replace(/'/g,"\\'")}','${_displayUname || ''}')">📤 Share My Score</button>
 </div>
+${reportCardHtml}
 <div class="res-list-wrap">
 <div class="res-list-title">📋 Detailed Review</div>
-<div>${dh}</div>
+<div class="bp-filter-pills">
+<button class="bp-filter-btn active" onclick="bpFilterReview('all',this)">All (${questions.length})</button>
+<button class="bp-filter-btn" onclick="bpFilterReview('wrong',this)">❌ Wrong (${wrong})</button>
+<button class="bp-filter-btn" onclick="bpFilterReview('correct',this)">✅ Correct (${correct})</button>
+<button class="bp-filter-btn" onclick="bpFilterReview('skipped',this)">⬜ Skipped (${unanswered})</button>
+</div>
+<div id="bpReviewList">${dh}</div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
 <button class="qbtn qbtn-rst" onclick="fetchChapterContent('mcq')">🔄 Try Again</button>
@@ -1356,6 +1717,14 @@ if(!box || !box.classList.contains('sol-box')) return;
 const open = box.classList.toggle('open');
 btn.textContent = open ? '🔼 Hide Explanation' : '💡 View Explanation';
 btn.setAttribute('aria-expanded', open);
+}
+function bpFilterReview(mode, btn){
+document.querySelectorAll('.bp-filter-btn').forEach(b => b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+document.querySelectorAll('#bpReviewList .res-item').forEach(el => {
+  const st = el.getAttribute('data-status');
+  el.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+});
 }
 function _showShareToast(msg) {
   const t = document.getElementById('bpShareToast');
@@ -1704,132 +2073,328 @@ function closeHamPanel() {
 document.getElementById('hamPanel').classList.remove('open');
 document.getElementById('hamOverlay').classList.remove('open');
 }
+const BADGE_IMG_BASE = window.location.protocol === 'file:'
+  ? './assets/images/badges/'
+  : `${SITE_ROOT}assets/images/badges/`;
+function getBadgeImgUrl(badgeId){
+  return `${BADGE_IMG_BASE}${encodeURIComponent(String(badgeId || ''))}.png`;
+}
 const BadgeSystem = (() => {
-const STATS_KEY  = 'bp_stats';
-const EARNED_KEY = 'bp_badges';
+const STATS_KEY      = 'bp_stats';
+const EARNED_KEY     = 'bp_badges';
+const SCHEMA_VER_KEY = 'bp_badge_schema_ver';
+const BADGE_SCHEMA_VERSION = 2;
 const BADGES = [
-{ id:'mcq_1',     cat:'MCQ',      icon:'🌱', name:'First Step',       sub:'Complete your first quiz',          req: s => (s.totalMCQ||0) >= 1    },
-{ id:'mcq_100',   cat:'MCQ',      icon:'📝', name:'First 100',        sub:'100 MCQs done',                     req: s => (s.totalMCQ||0) >= 100  },
-{ id:'mcq_500',   cat:'MCQ',      icon:'✏️', name:'500 Club',         sub:'500 MCQs done',                     req: s => (s.totalMCQ||0) >= 500  },
-{ id:'mcq_1k',    cat:'MCQ',      icon:'🎯', name:'1K Champ',         sub:'1,000 MCQs done',                   req: s => (s.totalMCQ||0) >= 1000 },
-{ id:'mcq_5k',    cat:'MCQ',      icon:'🚀', name:'5K Legend',        sub:'5,000 MCQs done',                   req: s => (s.totalMCQ||0) >= 5000 },
-{ id:'acc_50',    cat:'Accuracy', icon:'🎯', name:'Getting There',    sub:'Score 50%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 50  },
-{ id:'acc_80',    cat:'Accuracy', icon:'✅', name:'Sharpshooter',     sub:'Score 80%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 80  },
-{ id:'acc_90',    cat:'Accuracy', icon:'🎖️', name:'Excellence',       sub:'Score 90%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 90  },
-{ id:'acc_100',   cat:'Accuracy', icon:'🏆', name:'Perfect Score',    sub:'Score 100% in any quiz',            req: s => (s.bestAccuracy||0) >= 100 },
-{ id:'acc80_5',   cat:'Accuracy', icon:'💫', name:'Consistent',       sub:'Score 80%+ in 5 quizzes',           req: s => (s.acc80Count||0) >= 5  },
-{ id:'acc80_10',  cat:'Accuracy', icon:'🌠', name:'Sharp Mind',       sub:'Score 80%+ in 10 quizzes',          req: s => (s.acc80Count||0) >= 10 },
-{ id:'acc90_5',   cat:'Accuracy', icon:'🔬', name:'Precision',        sub:'Score 90%+ in 5 quizzes',           req: s => (s.acc90Count||0) >= 5  },
-{ id:'acc90_10',  cat:'Accuracy', icon:'🧠', name:'Mastermind',       sub:'Score 90%+ in 10 quizzes',          req: s => (s.acc90Count||0) >= 10 },
-{ id:'acc100_5',  cat:'Accuracy', icon:'💎', name:'Diamond Brain',    sub:'Score 100% in 5 quizzes',           req: s => (s.acc100Count||0) >= 5 },
-{ id:'str_1',     cat:'Streak',   icon:'✨', name:'Day One',          sub:'Study for 1 day',                   req: s => (s.bestStreak||0) >= 1  },
-{ id:'str_3',     cat:'Streak',   icon:'🔥', name:'On Fire',          sub:'3-day streak',                      req: s => (s.bestStreak||0) >= 3  },
-{ id:'str_7',     cat:'Streak',   icon:'⚡', name:'Week Warrior',     sub:'7-day streak',                      req: s => (s.bestStreak||0) >= 7  },
-{ id:'str_14',    cat:'Streak',   icon:'🌟', name:'Fortnight Pro',    sub:'14-day streak',                     req: s => (s.bestStreak||0) >= 14 },
-{ id:'str_30',    cat:'Streak',   icon:'💎', name:'Iron Scholar',     sub:'30-day streak',                     req: s => (s.bestStreak||0) >= 30 },
-{ id:'bm_1',      cat:'Focus',    icon:'🔖', name:'Bookmarker',       sub:'Bookmark 1 question',               req: s => (s.totalBM||0) >= 1     },
-{ id:'bm_10',     cat:'Focus',    icon:'📌', name:'Collector',        sub:'Bookmark 10 questions',             req: s => (s.totalBM||0) >= 10    },
-{ id:'comeback',  cat:'Special',  icon:'💪', name:'Never Give Up',    sub:'Retake after scoring below 60%',    req: s => !!s.retakeAfterFail     },
-{ id:'allsub',    cat:'Special',  icon:'🌍', name:'All-Rounder',      sub:'Practice all 3 subjects',           req: s => (s.subjectsDone||0) >= 3},
-{ id:'yt_visit',  cat:'Special',  icon:'▶️', name:'Subscriber',       sub:'Visit BachelorPulse YouTube channel', req: s => !!s.ytVisited          },
-{ id:'fbk_short', cat:'Special',  icon:'💬', name:'Voice Heard',      sub:'Fill the short feedback form',      req: s => !!s.fbkShortFilled      },
-{ id:'fbk_long',  cat:'Special',  icon:'📋', name:'Super Reviewer',   sub:'Fill the detailed feedback form',   req: s => !!s.fbkLongFilled       },
+{ id:'mcq_1',          cat:'MCQ',      icon:'🌱', name:'First Step',     sub:'Complete your first quiz',          req: s => (s.totalMCQ||0) >= 1    },
+{ id:'mcq_100',        cat:'MCQ',      icon:'📝', name:'First 100',      sub:'100 MCQs done',                     req: s => (s.totalMCQ||0) >= 100  },
+{ id:'mcq_500',        cat:'MCQ',      icon:'✏️', name:'500 Club',       sub:'500 MCQs done',                     req: s => (s.totalMCQ||0) >= 500  },
+{ id:'mcq_1k',         cat:'MCQ',      icon:'🎯', name:'1K Champ',       sub:'1,000 MCQs done',                   req: s => (s.totalMCQ||0) >= 1000 },
+{ id:'mcq_5k',         cat:'MCQ',      icon:'🚀', name:'5K Legend',      sub:'5,000 MCQs done',                   req: s => (s.totalMCQ||0) >= 5000 },
+{ id:'acc_50',         cat:'Accuracy', icon:'🎯', name:'Getting There',  sub:'Score 50%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 50  },
+{ id:'acc_80',         cat:'Accuracy', icon:'✅', name:'Sharpshooter',   sub:'Score 80%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 80  },
+{ id:'acc_90',         cat:'Accuracy', icon:'🎖️', name:'Excellence',     sub:'Score 90%+ in any quiz',            req: s => (s.bestAccuracy||0) >= 90  },
+{ id:'acc_100',        cat:'Accuracy', icon:'🏆', name:'Perfect Score',  sub:'Score 100% in any quiz',            req: s => (s.bestAccuracy||0) >= 100 },
+{ id:'acc80_5',        cat:'Accuracy', icon:'💫', name:'Consistent',     sub:'Score 80%+ in 5 quizzes',           req: s => (s.acc80Count||0) >= 5  },
+{ id:'acc80_10',       cat:'Accuracy', icon:'🌠', name:'Sharp Mind',     sub:'Score 80%+ in 10 quizzes',          req: s => (s.acc80Count||0) >= 10 },
+{ id:'acc90_5',        cat:'Accuracy', icon:'🔬', name:'Precision',      sub:'Score 90%+ in 5 quizzes',           req: s => (s.acc90Count||0) >= 5  },
+{ id:'acc90_10',       cat:'Accuracy', icon:'🧠', name:'Mastermind',     sub:'Score 90%+ in 10 quizzes',          req: s => (s.acc90Count||0) >= 10 },
+{ id:'acc100_5',       cat:'Accuracy', icon:'💎', name:'Diamond Brain',  sub:'Score 100% in 5 quizzes',           req: s => (s.acc100Count||0) >= 5 },
+{ id:'str_1',          cat:'Streak',   icon:'✨', name:'Day One',        sub:'Study for 1 day',                   req: s => (s.bestStreak||0) >= 1  },
+{ id:'str_3',          cat:'Streak',   icon:'🔥', name:'On Fire',        sub:'3-day streak',                      req: s => (s.bestStreak||0) >= 3  },
+{ id:'str_7',          cat:'Streak',   icon:'⚡', name:'Week Warrior',   sub:'7-day streak',                      req: s => (s.bestStreak||0) >= 7  },
+{ id:'str_14',         cat:'Streak',   icon:'🌟', name:'Fortnight Pro',  sub:'14-day streak',                     req: s => (s.bestStreak||0) >= 14 },
+{ id:'str_30',         cat:'Streak',   icon:'💎', name:'Iron Scholar',   sub:'30-day streak',                     req: s => (s.bestStreak||0) >= 30 },
+{ id:'bm_1',           cat:'Focus',    icon:'🔖', name:'Bookmarker',     sub:'Bookmark 1 question',               req: s => (s.totalBM||0) >= 1     },
+{ id:'bm_10',          cat:'Focus',    icon:'📌', name:'Collector',      sub:'Bookmark 10 questions',             req: s => (s.totalBM||0) >= 10    },
+{ id:'comeback',       cat:'Special',  icon:'💪', name:'Never Give Up',  sub:'Retake after scoring below 60%',    req: s => !!s.retakeAfterFail     },
+{ id:'allsub',         cat:'Special',  icon:'🌍', name:'All-Rounder',    sub:'Practice all 3 subjects',           req: s => (s.subjectsDone||0) >= 3},
+{ id:'yt_visit',       cat:'Special',  icon:'▶️', name:'Subscriber',     sub:'Visit BachelorPulse YouTube channel', req: s => !!s.ytVisited          },
+{ id:'fbk_short',      cat:'Special',  icon:'💬', name:'Voice Heard',    sub:'Fill the short feedback form',      req: s => !!s.fbkShortFilled      },
+{ id:'fbk_long',       cat:'Special',  icon:'📋', name:'Super Reviewer', sub:'Fill the detailed feedback form',   req: s => !!s.fbkLongFilled       },
+{ id:'legacy_pioneer', cat:'Special',  icon:'🏛️', name:'OG Pioneer',     sub:'Migrated from the classic BachelorPulse badge era', req: s => !!s.isLegacyUser },
 ];
-function loadStats()  {
-try {
-  const d = JSON.parse(localStorage.getItem(STATS_KEY)) || {};
-  return Object.assign({ totalMCQ:0, bestAccuracy:0, bestStreak:0, currentStreak:0, totalBM:0, retakeAfterFail:false, subjectsDone:0, lastAccuracy:0, sessions:0, acc80Count:0, acc90Count:0, acc100Count:0, ytVisited:false, fbkShortFilled:false, fbkLongFilled:false }, d);
-} catch(e) { return { totalMCQ:0, bestAccuracy:0, bestStreak:0, currentStreak:0, totalBM:0, retakeAfterFail:false, subjectsDone:0, lastAccuracy:0, sessions:0, acc80Count:0, acc90Count:0, acc100Count:0, ytVisited:false, fbkShortFilled:false, fbkLongFilled:false }; }
+const DEFAULT_STATS = () => ({
+  totalMCQ:0, bestAccuracy:0, bestStreak:0, currentStreak:0, totalBM:0,
+  retakeAfterFail:false, subjectsDone:0, lastAccuracy:0, sessions:0,
+  acc80Count:0, acc90Count:0, acc100Count:0,
+  ytVisited:false, fbkShortFilled:false, fbkLongFilled:false,
+  isLegacyUser:false, badgeSchemaVersion:BADGE_SCHEMA_VERSION
+});
+function _safeJsonParse(raw, fallback){
+  if(!raw || typeof raw !== 'string') return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed !== null && parsed !== undefined ? parsed : fallback;
+  } catch(e){ return fallback; }
+}
+function loadStats() {
+  const d = _safeJsonParse(localStorage.getItem(STATS_KEY), {});
+  return Object.assign(DEFAULT_STATS(), (d && typeof d === 'object' && !Array.isArray(d)) ? d : {});
+}
+function _resolveLegacyBadgeId(rawKey){
+  if(!rawKey || typeof rawKey !== 'string') return '';
+  if(rawKey === 'badgeSchemaVersion' || rawKey === '_schemaVersion') return '';
+  if(BADGES.some(b => b.id === rawKey)) return rawKey;
+  const byIcon = BADGES.find(b => b.icon === rawKey);
+  if(byIcon) return byIcon.id;
+  const byName = BADGES.find(b => b.name.toLowerCase() === rawKey.trim().toLowerCase());
+  if(byName) return byName.id;
+  return rawKey;
+}
+function _normalizeEarnedObject(rawEarned){
+  const out = {};
+  let hadBadgeEntry = false;
+  const now = Date.now();
+  if(Array.isArray(rawEarned)){
+    rawEarned.forEach(entry => {
+      if(typeof entry === 'string'){
+        const id = _resolveLegacyBadgeId(entry);
+        if(id){ out[id] = now; hadBadgeEntry = true; }
+      } else if(entry && typeof entry === 'object'){
+        const id = _resolveLegacyBadgeId(entry.id || entry.badgeId || entry.icon || entry.name || '');
+        if(id){
+          const ts = Number(entry.earnedAt || entry.ts || entry.unlockedAt || 0);
+          out[id] = ts > 0 ? ts : now;
+          hadBadgeEntry = true;
+        }
+      }
+    });
+  } else if(rawEarned && typeof rawEarned === 'object'){
+    Object.entries(rawEarned).forEach(([k, v]) => {
+      if(k === 'badgeSchemaVersion' || k === '_schemaVersion') return;
+      if(!v) return;
+      const id = _resolveLegacyBadgeId(k);
+      if(!id) return;
+      let ts = 0;
+      if(typeof v === 'number' && isFinite(v) && v > 0) ts = v;
+      else if(typeof v === 'object' && v !== null) ts = Number(v.earnedAt || v.ts || v.unlockedAt || 0);
+      out[id] = ts > 0 ? ts : now;
+      hadBadgeEntry = true;
+    });
+  }
+  return { normalized: out, hadBadgeEntry };
 }
 function loadEarned() {
-try { return JSON.parse(localStorage.getItem(EARNED_KEY)) || {}; }
-catch { return {}; }
+  const raw = _safeJsonParse(localStorage.getItem(EARNED_KEY), {});
+  const { normalized } = _normalizeEarnedObject(raw);
+  if(raw && typeof raw === 'object' && !Array.isArray(raw) && raw.badgeSchemaVersion){
+    normalized.badgeSchemaVersion = Number(raw.badgeSchemaVersion);
+  }
+  return normalized;
 }
 function saveStats(s) {
-try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch(e) {}
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch(e) {}
 }
-function saveEarned(e) { localStorage.setItem(EARNED_KEY, JSON.stringify(e)); }
+function saveEarned(e) {
+  try {
+    const payload = Object.assign({}, e, { badgeSchemaVersion: BADGE_SCHEMA_VERSION });
+    localStorage.setItem(EARNED_KEY, JSON.stringify(payload));
+    localStorage.setItem(SCHEMA_VER_KEY, String(BADGE_SCHEMA_VERSION));
+  } catch(err) {}
+}
 function showToast(badge) {
-const t = document.getElementById('badgeToast');
-if (!t) return;
-t.textContent = `${badge.icon} Badge Unlocked: ${badge.name}!`;
-t.classList.add('show');
-setTimeout(() => t.classList.remove('show'), 3200);
+  let t = document.getElementById('badgeToast');
+  if (!t && document.body) {
+    t = document.createElement('div');
+    t.id = 'badgeToast';
+    t.className = 'badge-toast';
+    document.body.appendChild(t);
+  }
+  if (!t) return;
+  const imgUrl = getBadgeImgUrl(badge.id);
+  t.innerHTML = `<img class="bdg-toast-img" src="${imgUrl}" alt="${badge.name}" onerror="this.style.display='none'" /><span>Badge Unlocked: <strong>${badge.name}</strong>!</span>`;
+  t.classList.add('show');
+  clearTimeout(t._badgeTimer);
+  t._badgeTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
-function checkBadges(stats, earned) {
-let changed = false;
-BADGES.forEach(b => {
-if (!earned[b.id] && b.req(stats)) {
-earned[b.id] = Date.now();
-changed = true;
-setTimeout(() => showToast(b), 400);
+function _backfillStatsFromStorage(stats){
+  let changed = false;
+  try {
+    const subs = JSON.parse(localStorage.getItem('bp_subjects_done') || '[]');
+    if(Array.isArray(subs) && subs.length > (stats.subjectsDone || 0)){
+      stats.subjectsDone = subs.length; changed = true;
+    }
+  } catch(e) {}
+  try {
+    const sd = JSON.parse(localStorage.getItem('bp_strike') || '{}');
+    const best = Math.max(sd.high || 0, sd.current || 0);
+    if(best > (stats.bestStreak || 0)){ stats.bestStreak = best; changed = true; }
+    if((sd.current || 0) !== (stats.currentStreak || 0)){ stats.currentStreak = sd.current || 0; changed = true; }
+  } catch(e) {}
+  try {
+    const bm = JSON.parse(localStorage.getItem('bp_bookmarks') || '[]');
+    if(Array.isArray(bm) && bm.length > (stats.totalBM || 0)){ stats.totalBM = bm.length; changed = true; }
+  } catch(e) {}
+  try {
+    const pd = JSON.parse(localStorage.getItem('bp_pd_log') || '[]');
+    if(Array.isArray(pd) && pd.length > 0 && !(stats.totalMCQ > 0)){
+      let totQ = 0, bestAcc = 0, c80 = 0, c90 = 0, c100 = 0;
+      pd.forEach(entry => {
+        if(Array.isArray(entry) && entry[1] > 0){
+          const q = Number(entry[1]) || 0;
+          const c = Number(entry[2]) || 0;
+          const acc = Math.round((c / q) * 100);
+          totQ += q;
+          if(acc > bestAcc) bestAcc = acc;
+          if(acc >= 80) c80++;
+          if(acc >= 90) c90++;
+          if(acc >= 100) c100++;
+        }
+      });
+      if(totQ > 0){
+        stats.totalMCQ = totQ;
+        stats.sessions = Math.max(stats.sessions || 0, pd.length);
+        stats.bestAccuracy = Math.max(stats.bestAccuracy || 0, bestAcc);
+        stats.acc80Count = Math.max(stats.acc80Count || 0, c80);
+        stats.acc90Count = Math.max(stats.acc90Count || 0, c90);
+        stats.acc100Count = Math.max(stats.acc100Count || 0, c100);
+        changed = true;
+      }
+    }
+  } catch(e) {}
+  return changed;
 }
-});
-if (changed) {
-saveEarned(earned);
-updateChip();
-renderBadgeGrid();
-if (typeof window._bpSyncToCloud === 'function') {
-  window._bpSyncToCloud();
+function checkBadges(stats, earned, opts) {
+  const silent = !!(opts && opts.silent);
+  const workingEarned = Object.assign({}, earned || loadEarned());
+  let changed = false;
+  const newlyUnlocked = [];
+  BADGES.forEach(b => {
+    if (!workingEarned[b.id] && b.req(stats)) {
+      workingEarned[b.id] = Date.now();
+      changed = true;
+      newlyUnlocked.push(b);
+    }
+  });
+  if (changed || workingEarned.badgeSchemaVersion !== BADGE_SCHEMA_VERSION) {
+    workingEarned.badgeSchemaVersion = BADGE_SCHEMA_VERSION;
+    saveEarned(workingEarned);
+    updateChip();
+    renderBadgeGrid();
+  }
+  if (!silent && newlyUnlocked.length > 0) {
+    newlyUnlocked.forEach((b, idx) => {
+      setTimeout(() => showToast(b), 400 + idx * 300);
+      setTimeout(() => {
+        if (window.BPBadgeUnlock && typeof window.BPBadgeUnlock.queue === 'function') {
+          window.BPBadgeUnlock.queue(b);
+        }
+      }, 250 + idx * 150);
+    });
+  }
+  if ((changed || (opts && opts.forceSync)) && typeof window._bpSyncToCloud === 'function') {
+    window._bpSyncToCloud();
+  }
+  return { changed, newlyUnlocked, earned: workingEarned };
 }
-}
+function migrateLegacyBadges(opts) {
+  const options = opts || {};
+  const fromCloud = !!options.fromCloud;
+  const cloudData = options.cloudData || null;
+  const rawBadges = _safeJsonParse(localStorage.getItem(EARNED_KEY), null);
+  const rawStats  = _safeJsonParse(localStorage.getItem(STATS_KEY), null);
+  const localVer = Math.max(
+    Number(rawBadges && !Array.isArray(rawBadges) ? (rawBadges.badgeSchemaVersion || 0) : 0),
+    Number(rawStats && !Array.isArray(rawStats) ? (rawStats.badgeSchemaVersion || 0) : 0),
+    (!rawBadges && !rawStats) ? Number(localStorage.getItem(SCHEMA_VER_KEY) || 0) : 0
+  );
+  const cloudVer = cloudData ? Math.max(
+    Number(cloudData.badgeSchemaVersion || 0),
+    Number(cloudData.bp_badges && !Array.isArray(cloudData.bp_badges) ? (cloudData.bp_badges.badgeSchemaVersion || 0) : 0),
+    Number(cloudData.bp_stats && !Array.isArray(cloudData.bp_stats) ? (cloudData.bp_stats.badgeSchemaVersion || 0) : 0)
+  ) : 0;
+  const storedVer = fromCloud ? cloudVer : localVer;
+  const stats = loadStats();
+  const statsBackfilled = _backfillStatsFromStorage(stats);
+  const { normalized: earned, hadBadgeEntry } = _normalizeEarnedObject(rawBadges);
+
+  const hasLegacyStats = !!(rawStats && (
+    (rawStats.totalMCQ || 0) > 0 || (rawStats.sessions || 0) > 0 ||
+    (rawStats.bestAccuracy || 0) > 0 || (rawStats.bestStreak || 0) > 0 ||
+    (rawStats.totalBM || 0) > 0 || rawStats.ytVisited ||
+    rawStats.fbkShortFilled || rawStats.fbkLongFilled ||
+    rawStats.retakeAfterFail || (rawStats.subjectsDone || 0) > 0
+  ));
+  let hasOtherActivity = false;
+  try {
+    const pd = JSON.parse(localStorage.getItem('bp_pd_log') || '[]');
+    const sd = JSON.parse(localStorage.getItem('bp_strike') || '{}');
+    const bm = JSON.parse(localStorage.getItem('bp_bookmarks') || '[]');
+    const hasDone = Object.keys(localStorage).some(k => k.startsWith('bp_done_') && localStorage.getItem(k) === '1');
+    hasOtherActivity = (Array.isArray(pd) && pd.length > 0) ||
+      (sd.high || 0) > 0 || (sd.current || 0) > 0 ||
+      (Array.isArray(bm) && bm.length > 0) || hasDone ||
+      !!(cloudData && ((cloudData.points || 0) > 0 || (cloudData.streak || 0) > 0));
+  } catch(e) {}
+
+  const isCloudLegacyAccount = !!(fromCloud && cloudData && !(Number(cloudData.badgeSchemaVersion || 0) >= BADGE_SCHEMA_VERSION) && !(cloudData.bp_badges && Number(cloudData.bp_badges.badgeSchemaVersion || 0) >= BADGE_SCHEMA_VERSION) && !(cloudData.bp_stats && Number(cloudData.bp_stats.badgeSchemaVersion || 0) >= BADGE_SCHEMA_VERSION));
+  const needsMigration = storedVer < BADGE_SCHEMA_VERSION;
+  const isLegacyUser = needsMigration && (hadBadgeEntry || hasLegacyStats || hasOtherActivity || isCloudLegacyAccount || !!stats.isLegacyUser);
+
+  let migrated = false;
+  if (isLegacyUser) {
+    if (!stats.isLegacyUser) { stats.isLegacyUser = true; migrated = true; }
+    if (!earned.legacy_pioneer) { earned.legacy_pioneer = Date.now(); migrated = true; }
+  }
+  if (needsMigration && (hadBadgeEntry || isLegacyUser || fromCloud)) {
+    migrated = true;
+  }
+  if (migrated || statsBackfilled || stats.badgeSchemaVersion !== BADGE_SCHEMA_VERSION) {
+    stats.badgeSchemaVersion = BADGE_SCHEMA_VERSION;
+    if (hadBadgeEntry || isLegacyUser || fromCloud || statsBackfilled) {
+      saveStats(stats);
+    }
+  }
+  if (hadBadgeEntry || isLegacyUser || fromCloud) {
+    earned.badgeSchemaVersion = BADGE_SCHEMA_VERSION;
+    saveEarned(earned);
+  } else {
+    try { localStorage.setItem(SCHEMA_VER_KEY, String(BADGE_SCHEMA_VERSION)); } catch(e) {}
+  }
+
+  const res = checkBadges(stats, earned, { silent: fromCloud, forceSync: migrated && fromCloud });
+  renderBadgeGrid();
+  return { migrated, isLegacyUser, earned: res.earned, stats };
 }
 function recordQuiz(totalQs, correctQs) {
-if (!totalQs || totalQs < 1) return;
-const accuracy = Math.round((correctQs / totalQs) * 100);
-const stats  = loadStats();
-const earned = loadEarned();
-const lastAcc = stats.lastAccuracy || 0;
-stats.totalMCQ     = (stats.totalMCQ    || 0) + totalQs;
-stats.sessions     = (stats.sessions    || 0) + 1;
-stats.lastAccuracy = accuracy;
-if (accuracy > (stats.bestAccuracy || 0)) stats.bestAccuracy = accuracy;
-if (accuracy >= 80)  stats.acc80Count  = (stats.acc80Count  || 0) + 1;
-if (accuracy >= 90)  stats.acc90Count  = (stats.acc90Count  || 0) + 1;
-if (accuracy >= 100) stats.acc100Count = (stats.acc100Count || 0) + 1;
-if (lastAcc > 0 && lastAcc < 60) stats.retakeAfterFail = true;
-try {
-  const subs = new Set(JSON.parse(localStorage.getItem('bp_subjects_done') || '[]'));
-  if (typeof selSubject !== 'undefined' && selSubject) subs.add(selSubject);
-  localStorage.setItem('bp_subjects_done', JSON.stringify([...subs]));
-  stats.subjectsDone = subs.size;
-} catch(e) {}
-try {
-  const sd = JSON.parse(localStorage.getItem('bp_strike')) || {};
-  const cur = Math.max(sd.high || 0, sd.current || 0);
-  if (cur > (stats.bestStreak || 0)) stats.bestStreak = cur;
-} catch(e) {}
-try {
-  stats.totalBM = (JSON.parse(localStorage.getItem('bp_bookmarks') || '[]')).length;
-} catch(e) {}
-saveStats(stats);
-checkBadges(stats, earned);
+  if (!totalQs || totalQs < 1) return;
+  const accuracy = Math.round((correctQs / totalQs) * 100);
+  const stats    = loadStats();
+  const earned   = loadEarned();
+  const prevSessions = stats.sessions || 0;
+  const lastAcc  = stats.lastAccuracy || 0;
+  stats.totalMCQ     = (stats.totalMCQ    || 0) + totalQs;
+  stats.sessions     = prevSessions + 1;
+  stats.lastAccuracy = accuracy;
+  stats.badgeSchemaVersion = BADGE_SCHEMA_VERSION;
+  if (accuracy > (stats.bestAccuracy || 0)) stats.bestAccuracy = accuracy;
+  if (accuracy >= 80)  stats.acc80Count  = (stats.acc80Count  || 0) + 1;
+  if (accuracy >= 90)  stats.acc90Count  = (stats.acc90Count  || 0) + 1;
+  if (accuracy >= 100) stats.acc100Count = (stats.acc100Count || 0) + 1;
+  if (prevSessions > 0 && lastAcc < 60) stats.retakeAfterFail = true;
+  try {
+    const subs = new Set(JSON.parse(localStorage.getItem('bp_subjects_done') || '[]'));
+    if (typeof selSubject !== 'undefined' && selSubject) subs.add(selSubject);
+    localStorage.setItem('bp_subjects_done', JSON.stringify([...subs]));
+    stats.subjectsDone = subs.size;
+  } catch(e) {}
+  _backfillStatsFromStorage(stats);
+  saveStats(stats);
+  return BadgeSystem._cb(stats, earned);
 }
 function syncStreak() {
-try {
-const strData = JSON.parse(localStorage.getItem('bp_strike')) || {};
-const cur  = strData.current || 0;
-const best = strData.high    || 0;
-const stats = loadStats();
-let changed = false;
-if (best > (stats.bestStreak || 0)) { stats.bestStreak = best; changed = true; }
-if (cur  !== (stats.currentStreak || 0)) { stats.currentStreak = cur; changed = true; }
-if (changed) { saveStats(stats); checkBadges(stats, loadEarned()); }
-} catch(e) {}
+  try {
+    const strData = JSON.parse(localStorage.getItem('bp_strike')) || {};
+    const cur  = strData.current || 0;
+    const best = strData.high    || 0;
+    const stats = loadStats();
+    let changed = false;
+    if (best > (stats.bestStreak || 0)) { stats.bestStreak = best; changed = true; }
+    if (cur  !== (stats.currentStreak || 0)) { stats.currentStreak = cur; changed = true; }
+    if (changed) { saveStats(stats); BadgeSystem._cb(stats); }
+  } catch(e) {}
 }
 function updateChip() {  }
-function renderBadgeGrid() {
-const grid = document.getElementById('badgeGrid');
-const label = document.getElementById('badgeCountLabel');
-if (!grid) return;
-const earned = loadEarned();
-const earnedCount = BADGES.filter(b => !!earned[b.id]).length;
-if (label) label.textContent = `(${earnedCount}/${BADGES.length})`;
-const frag = document.createDocumentFragment();
-BADGES.forEach(b => {
-const isUnlocked = !!earned[b.id];
-const stats = loadStats();
-// Build progress text for locked badges
 function getBadgeProgress(b, s) {
   if (b.id==='mcq_1')    return s.totalMCQ>=1    ? null : `${s.totalMCQ||0}/1`;
   if (b.id==='mcq_100')  return s.totalMCQ>=100  ? null : `${s.totalMCQ||0}/100`;
@@ -1854,32 +2419,63 @@ function getBadgeProgress(b, s) {
   if (b.id==='bm_10')    return s.totalBM>=10 ? null : `${s.totalBM||0}/10`;
   return null;
 }
-const progress = getBadgeProgress(b, stats);
-const progressHtml = (!isUnlocked && progress)
-  ? `<span class="bdg-prog">${progress}</span>`
-  : '';
-const card = document.createElement('div');
-card.className = 'bdg-card ' + (isUnlocked ? 'unlocked' : 'locked');
-card.title = isUnlocked ? `${b.name}: ${b.sub}` : `Locked — ${b.sub}`;
-card.innerHTML =
-`<span class="bdg-icon">${isUnlocked ? b.icon : '🔒'}</span>` +
-`<span class="bdg-name">${b.name}</span>` +
-`<span class="bdg-sub">${b.sub}</span>` +
-progressHtml;
-frag.appendChild(card);
-});
-grid.innerHTML = '';
-grid.appendChild(frag);
+function renderBadgeGrid() {
+  const grid = document.getElementById('badgeGrid');
+  const label = document.getElementById('badgeCountLabel');
+  if (!grid) return;
+  const earned = loadEarned();
+  const stats = loadStats();
+  const earnedCount = BADGES.filter(b => !!earned[b.id]).length;
+  if (label) label.textContent = `(${earnedCount}/${BADGES.length})`;
+  const frag = document.createDocumentFragment();
+  BADGES.forEach(b => {
+    const isUnlocked = !!earned[b.id];
+    const progress = getBadgeProgress(b, stats);
+    const progressHtml = (!isUnlocked && progress)
+      ? `<span class="bdg-prog">${progress}</span>`
+      : '';
+    const imgUrl = getBadgeImgUrl(b.id);
+    const card = document.createElement('div');
+    card.className = 'bdg-card ' + (isUnlocked ? 'unlocked' : 'locked');
+    card.title = isUnlocked ? `${b.name}: ${b.sub}` : `Locked — ${b.sub}`;
+    card.innerHTML =
+      `<div class="bdg-img-wrap">` +
+        `<img class="bdg-img" src="${imgUrl}" alt="${b.name}" loading="lazy" />` +
+        (isUnlocked ? '' : `<span class="bdg-lock-badge" aria-hidden="true">🔒</span>`) +
+      `</div>` +
+      `<span class="bdg-name">${b.name}</span>` +
+      `<span class="bdg-sub">${b.sub}</span>` +
+      progressHtml;
+    frag.appendChild(card);
+  });
+  grid.innerHTML = '';
+  grid.appendChild(frag);
 }
 function onPanelOpen() {
-renderBadgeGrid();
+  renderBadgeGrid();
 }
-function init() {
-updateChip();
-syncStreak();
+function init(opts) {
+  updateChip();
+  const mig = migrateLegacyBadges(opts);
+  syncStreak();
+  return mig;
 }
-return { recordQuiz, syncStreak, onPanelOpen, init, _ls:loadStats, _ss:saveStats, _cb:(s)=>checkBadges(s,loadEarned()) };
+return {
+  recordQuiz,
+  syncStreak,
+  onPanelOpen,
+  init,
+  migrateLegacyBadges,
+  getBadgeImgUrl,
+  _badges: BADGES,
+  _allBadges: () => BADGES,
+  _ls: loadStats,
+  _ss: saveStats,
+  _le: loadEarned,
+  _cb: (s, earned) => checkBadges(s, earned || loadEarned())
+};
 })();
+window.BadgeSystem = BadgeSystem;
 BadgeSystem.init();
 const BookmarkSystem = (() => {
 const BM_KEY = 'bp_bookmarks';
@@ -2631,18 +3227,19 @@ async function syncDataToCloud() {
     });
 
     await setDoc(doc(_db, 'users', _user.uid), {
-      bp_stats:         get('bp_stats',         '{}'),
-      bp_badges:        get('bp_badges',         '{}'),
-      bp_bookmarks:     get('bp_bookmarks',      '[]'),
-      bp_strike:        get('bp_strike',         '{}'),
-      bp_pd_log:        get('bp_pd_log',         '[]'),
-      bp_pd_time:       get('bp_pd_time',        '{}'),
-      bp_subjects_done: get('bp_subjects_done',  '[]'),
-      bp_guide_done:    localStorage.getItem('bp_guide_done') || null,
-      bp_chal_prog:     get('bp_chal_prog',      '{}'),
-      bp_chal_gen:      get('bp_chal_gen',       'null'),
-      bp_complete:      bpComplete,
-      lastSync:         serverTimestamp()
+      bp_stats:           get('bp_stats',         '{}'),
+      bp_badges:          get('bp_badges',         '{}'),
+      badgeSchemaVersion: 2,
+      bp_bookmarks:       get('bp_bookmarks',      '[]'),
+      bp_strike:          get('bp_strike',         '{}'),
+      bp_pd_log:          get('bp_pd_log',         '[]'),
+      bp_pd_time:         get('bp_pd_time',        '{}'),
+      bp_subjects_done:   get('bp_subjects_done',  '[]'),
+      bp_guide_done:      localStorage.getItem('bp_guide_done') || null,
+      bp_chal_prog:       get('bp_chal_prog',      '{}'),
+      bp_chal_gen:        get('bp_chal_gen',       'null'),
+      bp_complete:        bpComplete,
+      lastSync:           serverTimestamp()
     }, { merge: true });
 
   } catch(err) {
@@ -2681,7 +3278,12 @@ async function loadDataFromCloud(uid) {
       });
     }
 
-    if (typeof BadgeSystem    !== 'undefined') BadgeSystem.init();
+    if (typeof BadgeSystem    !== 'undefined') {
+      const mig = BadgeSystem.init({ fromCloud: true, cloudData: data });
+      if (mig && mig.migrated && typeof syncDataToCloud === 'function') {
+        await syncDataToCloud();
+      }
+    }
     if (typeof BookmarkSystem !== 'undefined') { try { BookmarkSystem._refreshUI(); } catch(_) {} }
     if (typeof StrikeManager  !== 'undefined') StrikeManager.init();
 
@@ -2949,16 +3551,18 @@ async function saveUsername() {
     const batch = writeBatch(_db);
     batch.set(doc(_db, 'usernames', val), { uid: _user.uid, createdAt: serverTimestamp() });
     batch.set(doc(_db, 'users', _user.uid), {
-      username:  val,
-      email:     _user.email,
-      photoURL:  _user.photoURL || '',
-      points:    0,
-      isPremium: false,
-      streak:    0,
-      createdAt: serverTimestamp()
+      username:           val,
+      email:              _user.email,
+      photoURL:           _user.photoURL || '',
+      points:             0,
+      isPremium:          false,
+      streak:             0,
+      badgeSchemaVersion: 2,
+      createdAt:          serverTimestamp()
     });
     await batch.commit();
     _uname = val;
+    await syncDataToCloud();
     showSection('dashboard');
   } catch (err) {
     showErr('bpUnameError', 'Save nahi hua — please try again.');
@@ -3128,7 +3732,12 @@ const BPBadgeUnlock = (() => {
     card.style.boxShadow   = `0 30px 80px rgba(0,0,0,.7), 0 0 60px ${col.glow}`;
     document.getElementById('bpBadgeUnlockCat').textContent  = badge.cat + ' — Achievement Unlocked! 🎉';
     document.getElementById('bpBadgeUnlockCat').style.color   = col.text;
-    document.getElementById('bpBadgeUnlockIcon').textContent  = badge.icon;
+    const iconEl = document.getElementById('bpBadgeUnlockIcon');
+    if (badge.id && typeof getBadgeImgUrl === 'function') {
+      iconEl.innerHTML = `<img class="bp-unlock-badge-img" src="${getBadgeImgUrl(badge.id)}" alt="${badge.name}" />`;
+    } else {
+      iconEl.textContent = badge.icon || '🏆';
+    }
     document.getElementById('bpBadgeUnlockName').textContent  = badge.name;
     document.getElementById('bpBadgeUnlockName').style.color  = col.text;
     document.getElementById('bpBadgeUnlockSub').textContent   = badge.sub;
@@ -3137,10 +3746,9 @@ const BPBadgeUnlock = (() => {
     requestAnimationFrame(() => {
       card.style.animation = 'bpBadgePopIn .55s cubic-bezier(.34,1.56,.64,1) both';
     });
-    document.getElementById('bpBadgeUnlockIcon').style.animation = 'none';
+    iconEl.style.animation = 'none';
     requestAnimationFrame(() => {
-      document.getElementById('bpBadgeUnlockIcon').style.animation =
-        'bpBadgeIconBounce 1.2s ease .45s infinite';
+      iconEl.style.animation = 'bpBadgeIconBounce 1.2s ease .45s infinite';
     });
     _burstParticles(col.border);
     fireConfetti && fireConfetti();
@@ -3160,34 +3768,9 @@ const BPBadgeUnlock = (() => {
     show(badge);
   }
 
-  // Override BadgeSystem._cb to also trigger animation
-  const _origCb = typeof BadgeSystem !== 'undefined' ? BadgeSystem._cb : null;
-  if (_origCb) {
-    BadgeSystem._cb = function(stats) {
-      const before = Object.keys(BadgeSystem._le ? BadgeSystem._le() : {});
-      _origCb.call(BadgeSystem, stats);
-      // Detect newly unlocked badges
-      setTimeout(() => {
-        const after = BadgeSystem._le ? BadgeSystem._le() : {};
-        Object.keys(after).forEach(id => {
-          if (!before.includes(id)) {
-            const b = (BadgeSystem._badges || []).find(x => x.id === id);
-            if (b) queue(b);
-          }
-        });
-      }, 100);
-    };
-  }
-
-  // Patch BadgeSystem to expose internals
-  if (typeof BadgeSystem !== 'undefined') {
-    BadgeSystem._le = BadgeSystem._le || function() {
-      try { return JSON.parse(localStorage.getItem('bp_badges')) || {}; } catch(e) { return {}; }
-    };
-  }
-
   return { show, queue, close };
 })();
+window.BPBadgeUnlock = BPBadgeUnlock;
 
 /* ════════════════════════════════════════════════════════
    SESSION MILESTONE BADGES (1, 10, 25, 50, 100 correct)
@@ -3545,51 +4128,11 @@ if (typeof showResults === 'function') {
 
       // Record challenge progress
       BPChallengeSystem.recordQuizResult(correct, total, accuracy, subject);
-
-      // Check and animate newly unlocked badges
-      setTimeout(() => {
-        if (typeof BadgeSystem !== 'undefined') {
-          const earned = BadgeSystem._le ? BadgeSystem._le() : {};
-          const stats  = BadgeSystem._ls ? BadgeSystem._ls() : {};
-          // We let BadgeSystem handle it, but we now patch _cb for animation
-        }
-      }, 200);
     }, 200);
   };
 }
 
-// 3. Patch BadgeSystem._cb to trigger unlock animation
-if (typeof BadgeSystem !== 'undefined') {
-  const _origLe     = BadgeSystem._le  || (() => { try { return JSON.parse(localStorage.getItem('bp_badges')) || {}; } catch { return {}; } });
-  const _origCbPrev = BadgeSystem._cb;
-  let _prevEarned   = JSON.stringify(_origLe());
-
-  BadgeSystem._cb = function(stats) {
-    const before = JSON.parse(_prevEarned);
-    _origCbPrev && _origCbPrev.call(this, stats);
-    const after = _origLe();
-    // Queue animations for newly unlocked badges
-    Object.keys(after).forEach(id => {
-      if (!before[id]) {
-        const badges = BadgeSystem._badges ||
-          (BadgeSystem._allBadges ? BadgeSystem._allBadges() : []);
-        const b = Array.isArray(badges) ? badges.find(x => x.id === id) : null;
-        if (b) setTimeout(() => BPBadgeUnlock.queue(b), 300);
-      }
-    });
-    _prevEarned = JSON.stringify(after);
-  };
-
-  // Also expose badges list
-  try {
-    const _bs = (function(){
-      // Try to find BADGES constant from BadgeSystem closure — use recordQuiz side-effect
-      return [];
-    })();
-  } catch(e){}
-}
-
-// 4. Session milestone toast during poll mode too
+// 3. Session milestone toast during poll mode too
 const _origPollAnswer = window.pollAnswer;
 if (typeof pollAnswer === 'function') {
   window.pollAnswer = function(idx, oi) {
@@ -3670,3 +4213,12 @@ function selectSkills() {
   updateBreadcrumb('skills');
   showScreen('skills');
 }
+window.BPQuizUtils = {
+  normalizeMCQ,
+  selectQuizQuestions,
+  fisherYatesShuffle,
+  resolveMCQImage,
+  normalizeOptions,
+  resolveCorrectIndex,
+  extractMCQArray
+};
